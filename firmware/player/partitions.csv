@@ -1,0 +1,23 @@
+﻿# 分区表 —— ESP32-S31-Korvo-1 16 MB flash（W01 预留 OTA）
+# 语法：Name, Type, SubType, Offset, Size, Flags
+# 由 sdkconfig.defaults 的 CONFIG_PARTITION_TABLE_CUSTOM=y 启用，
+# 构建时生成 build/partition_table/partition-table.bin，烧到 0x8000。
+# 布局说明（总容量 0x1000000 = 16 MB）：
+#   0x000000-0x008000  bootloader + 分区表（分区表在 0x8000）
+#   0x009000-0x00F000  nvs        24 KB  设置/播放进度
+#   0x00F000-0x011000  otadata     8 KB  OTA 启动选择（必须 0x2000）
+#   0x011000-0x012000  phy_init    4 KB  射频校准数据
+#   0x020000-0x420000  ota_0       4 MB  应用槽 A（按 0x10000 对齐）
+#   0x420000-0x820000  ota_1       4 MB  应用槽 B（OTA 写备用槽）
+#   0x820000-0xD20000  models      5 MB  语音模型区（W11~W13 使用）
+#   0xD20000-0x1000000 assets   2.875 MB  字库/UI 资源区
+# 应用槽按 4 MB 预留：当前固件约 1.02 MB，留 15% 余量后单槽可用上限约 3.48 MB。
+
+# Name,     Type, SubType, Offset,    Size,     Flags
+nvs,        data, nvs,     0x9000,    0x6000,
+otadata,    data, ota,     0xf000,    0x2000,
+phy_init,   data, phy,     0x11000,   0x1000,
+ota_0,      app,  ota_0,   0x20000,   0x400000,
+ota_1,      app,  ota_1,   0x420000,  0x400000,
+models,     data, spiffs,  0x820000,  0x500000,
+assets,     data, spiffs,  0xd20000,  0x2e0000,

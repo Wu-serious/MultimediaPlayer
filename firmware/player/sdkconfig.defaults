@@ -1,0 +1,105 @@
+# ==============================================================================
+# sdkconfig.defaults —— 工程默认配置（Kconfig 的"出厂值"）
+# ==============================================================================
+# 【最重要的机制】这个文件只在 sdkconfig 不存在时才被读入，用来生成 sdkconfig。
+# 一旦 sdkconfig 存在（本工程已有，131 KB，与出厂固件构建一致），改这里不会生效！
+#
+#   想改配置的正确姿势：
+#     idf.py menuconfig        交互式改，存进 sdkconfig（推荐）
+#     或直接编辑 sdkconfig      （等价，但容易改错依赖项）
+#     想用 defaults 覆盖现有配置：删掉 sdkconfig 再 idf.py reconfigure
+#
+#   sdkconfig          最终生效的配置，构建时读它，随工程保存，改它才算数
+#   sdkconfig.defaults 模板 / 初始值，用于新建配置或团队共享基线
+#
+# 注意：配置项的行尾不能写注释（会被当成值的一部分），注释一律单独成行。
+# 下面按用途分组说明，配置项本身未做任何改动。
+# ==============================================================================
+
+# ---- 芯片与 flash ----
+# 目标芯片，决定用哪套工具链与寄存器头文件
+CONFIG_IDF_TARGET="esp32s31"
+# 4 线高速模式，吞吐最高（DIO 会慢一半）
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+# 板载 16 MB flash，与 partitions.csv 对应
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# 用工程里的 partitions.csv，不用 IDF 内置分区表
+CONFIG_PARTITION_TABLE_CUSTOM=y
+# -O2 偏性能。摄像头 + LVGL 是算力瓶颈，不能选 Size
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# ---- PSRAM（8 MB，帧缓冲都在这儿）----
+CONFIG_SPIRAM=y
+# 250 MHz，带宽越大刷屏越稳
+CONFIG_SPIRAM_SPEED_250M=y
+# 代码可直接从 PSRAM 执行，省内部 RAM
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+# 启动不做全片内存测试，省 1~2 秒启动时间
+CONFIG_SPIRAM_MEMTEST=n
+# WiFi 协议栈缓冲优先放 PSRAM
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# 给内部 RAM 留一点底，防止全被外部占满
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=12768
+# 允许大块静态数组（.bss/.noinit）放 PSRAM
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y
+
+# ---- 系统节拍 ----
+# 1 ms 一个 tick。默认 100 Hz 时 vTaskDelay(1) 就是 10 ms，
+# 摄像头取帧与 UI 刷新的精细延时不够用
+CONFIG_FREERTOS_HZ=1000
+
+# ---- LVGL 适配层（esp_lvgl_adapter）----
+# 打开文件系统支持 -> 才能用 "C:/xxx.png" 这种路径
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FS=y
+# 打开图片解码器 -> 才能读分区里的 PNG
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_DECODER=y
+# 打印帧率，调性能时看这个
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FPS_STATS=y
+
+# ---- 摄像头 ----
+# 关掉 SPI 接口摄像头，本板用 DVP 并口
+CONFIG_ESP_VIDEO_ENABLE_SPI_VIDEO_DEVICE=n
+# OV3660 档位：240x240 RGB565 直出（不需要 PPA）。
+# 注意这一档不支持 640x480 全屏 —— 代码里会明确拒绝。
+CONFIG_CAMERA_OV3660=y
+CONFIG_CAMERA_OV3660_DVP_RGB565_BE_240X240_24FPS=y
+CONFIG_CAMERA_OV3660_DVP_DEFAULT_FMT_RGB565_BE_240X240_24FPS=y
+# SC101 档位：640x480 YUV422(UYVY) 15 fps —— 本板实际用的传感器，
+# 也是全屏功能的前提：PPA 把 UYVY 缩放到 640x480 并转 RGB565，
+# 再居中贴到 800x480 的整屏帧上。
+CONFIG_CAMERA_SC101IOT=y
+CONFIG_CAMERA_SC101IOT_DVP_YUV422_640X480_15FPS=y
+# 720p 带宽吃紧，关掉
+CONFIG_CAMERA_SC101IOT_DVP_YUV422_1280X720_15FPS=n
+CONFIG_CAMERA_SC101IOT_DVP_DEFAULT_FMT_YUV422_640X480_15FPS=y
+
+# ---- USB 主机 ----
+# 支持接 USB Hub（鼠标键盘同时插也能用）
+CONFIG_USB_HOST_HUBS_SUPPORTED=y
+
+# ---- LVGL 本体 ----
+# 用 C 库的 malloc/string/sprintf，而不是 LVGL 自带的小实现：省 flash，性能更好
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+# 刷新周期 15 ms，约 66 fps 上限
+CONFIG_LV_DEF_REFR_PERIOD=15
+CONFIG_LV_DPI_DEF=60
+# 渲染缓冲（800 px 宽 x 若干行 x 2 字节）
+CONFIG_LV_DRAW_LAYER_SIMPLE_BUF_SIZE=29152
+# 4 MB 图片缓存，放 PSRAM，够装多屏背景图
+CONFIG_LV_CACHE_DEF_SIZE=4194304
+# 缓存 32 个图片头，避免反复解析
+CONFIG_LV_IMAGE_HEADER_CACHE_DEF_CNT=32
+# 界面里用到的字号；LVGL 只编进这几个，多选会显著增大固件
+CONFIG_LV_FONT_MONTSERRAT_18=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_32=y
+CONFIG_LV_FONT_MONTSERRAT_46=y
+
+CONFIG_LV_ASSERT_HANDLER_INCLUDE="assert.h"
+# LVGL 9.6 起该宏已弃用，会触发 #warning；工程启用 -Werror，必须显式关掉这条告警
+CONFIG_LV_DISABLE_ASSERT_HANDLER_INCLUDE_WARNING=y
+
+CONFIG_ESPTOOLPY_NO_STUB=n

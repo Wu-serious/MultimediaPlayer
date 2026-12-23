@@ -1,0 +1,99 @@
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 14:41:00
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=500c0020 size=37a8ch (227980) map
+I (156) esp_image: segment 1: paddr=00057ab4 vaddr=2f000000 size=08564h ( 34148) load
+I (164) esp_image: segment 2: paddr=00060020 vaddr=50000020 size=b6e60h (749152) map
+I (281) esp_image: segment 3: paddr=00116e88 vaddr=2f008564 size=09ac0h ( 39616) load
+I (290) esp_image: segment 4: paddr=00120950 vaddr=2f012080 size=05044h ( 20548) load
+I (301) boot: Loaded app from partition at offset 0x20000
+I (301) boot: Disabling RNG early entropy source...
+I (312) oct_psram: vendor id    : 0x0d (AP)
+I (312) oct_psram: Latency      : 0x01 (Fixed)
+I (312) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (313) oct_psram: dev id       : 0x03 (generation 4)
+I (318) oct_psram: density      : 0x05 (128 Mbit)
+I (322) oct_psram: good-die     : 0x06 (Pass)
+I (326) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (331) oct_psram: BurstType    : 0x00 ( Wrap)
+I (335) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (340) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (344) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (349) oct_psram: DriveStrength: 0x00 (1/1)
+I (353) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (519) mmu_psram: .rodata xip on psram
+I (559) mmu_psram: .text xip on psram
+I (559) oct_psram: psram CS IO is dedicated
+I (560) cpu_start: Multicore app
+I (569) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (570) cpu_start: Pro cpu start user code
+I (570) cpu_start: cpu freq: 320000000 Hz
+I (572) app_init: Application information:
+I (575) app_init: Project name:     player
+I (579) app_init: App version:      1
+I (583) app_init: Compile time:     Dec 23 2026 14:40:22
+I (588) app_init: ELF file SHA256:  3da14ff8c...
+I (592) app_init: ESP-IDF:          v6.1
+I (596) efuse_init: Min chip rev:     v0.0
+I (599) efuse_init: Max chip rev:     v0.99 
+I (603) efuse_init: Chip rev:         v0.0
+I (607) heap_init: Initializing. RAM available for dynamic allocation:
+I (614) heap_init: At 2F018E80 len 00062130 (392 KiB): RAM
+I (619) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (624) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (629) esp_psram: Adding pool of 15360K of PSRAM memory to heap allocator
+I (636) esp_psram: Adding pool of 36K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (647) esp_psram: Adding pool of 33K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (658) spi_flash: detected chip: generic
+I (662) spi_flash: flash io: qio
+I (665) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (671) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (677) oct_psram: psram CS IO is dedicated
+I (681) coexist: coex firmware version: a830d28
+I (686) coexist: coexist rom version cdcf52b
+I (690) main_task: Started on CPU0
+I (693) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (701) main_task: Calling app_main()
+I (704) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (731) S31-Korvo: RGB LCD initialized
+I (732) esp_lvgl:adapter: Decoder initialized successfully
+I (732) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (736) esp_lvgl:bridge_v9: Initializing hardware resources
+I (740) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (746) esp_lvgl:bridge: Initializing hardware resources
+I (752) esp_lvgl:bridge: Hardware resources initialized successfully
+I (757) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (762) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (768) S31-Korvo: GT1151 touch initialized
+W (772) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (782) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (790) esp_lvgl:adapter: LVGL task started successfully
+I (795) S31-Korvo: Display registered to esp_lvgl_adapter
+I (801) main_task: Returned from app_main()

@@ -1,0 +1,10 @@
+# main 组件依赖 —— 最小骨架
+# 只声明 BSP 的本地路径依赖；LVGL / adapter / 触摸等由 BSP 的
+# idf_component.yml 传递引入，不需要在这里重复写。
+version: "0.1.0"
+
+dependencies:
+  idf:
+    version: ">=6.1.0"
+  esp32_s31_korvo:
+    path: "../common_components/esp32_s31_korvo"

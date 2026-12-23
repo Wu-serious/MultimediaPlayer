@@ -1,0 +1,63 @@
+# ==============================================================================
+# esp32_s31_korvo BSP 的依赖清单（厂家文件，未改动，只补注释）
+# ==============================================================================
+# main 只声明依赖 bsp，bsp 再声明自己依赖谁 —— 组件管理器会把整棵树展开，
+# 所以你在这里看到的组件，最终都会出现在 managed_components/ 里。
+# 这就是 main/idf_component.yml 里不写 lvgl、esp_video 的原因：间接依赖会传递。
+# ==============================================================================
+
+version: "0.1.0"
+description: Board Support Package for ESP32-S31-Korvo
+url: https://github.com/espressif/esp-dev-kits/tree/master/examples/esp32-s31-korvo/examples/common_components/esp32_s31_korvo
+
+# 只允许在 esp32s31 这个 target 下使用。换 target（例如 esp32s3）编译时，
+# 组件管理器会直接排除这个组件，避免链接到不存在的寄存器定义。
+targets:
+  - esp32s31
+
+# 仅用于在 components.espressif.com 上分类检索（tag: bsp = 板级支持包）
+tags:
+  - bsp
+
+dependencies:
+  idf: ">=6.1.0"
+
+  # ---- LVGL 与 LCD 的适配层：提供 esp_lv_adapter_* 与 dummy draw ----
+  # public: true —— BSP 头文件里出现 lv_display_t / esp_lv_adapter_* 类型，
+  # 使用方（main）必须也能看到这些头文件，所以必须公开传递。
+  espressif/esp_lvgl_adapter:
+    version: "^0.7.0"
+    public: true
+
+  # ---- 按键组件：bsp_iot_button_create() 的底层实现 ----
+  button:
+    version: "^4"
+    public: true
+
+  # ---- 触摸驱动 GT1151（800x480 面板的触摸 IC）----
+  espressif/esp_lcd_touch_gt1151:
+    version: "^1"
+    public: true
+
+  # ---- 摄像头链路 ----
+  # esp_video 提供 V4L2 风格设备节点，bsp_camera_* 就是它的封装
+  espressif/esp_video:
+    version: "2.4.1"
+    public: true
+  # esp_cam_sensor 提供 SC101 的寄存器初始化序列。
+  # 这里写 2.4.*，而工程里实际用的是 components/esp_cam_sensor（本地 2.4.0）——
+  # 组件管理器优先采用本地同名组件，不会去下载。见 dependencies.lock 中的
+  # source: {path: components/esp_cam_sensor, type: local}。
+  esp_cam_sensor:
+    version: "2.4.*"
+    public: true
+
+  # ---- 音频编解码器抽象：ES8389 的 read/write 接口 ----
+  esp_codec_dev:
+    version: "^1.5.9"
+    public: true
+
+  # ---- WS2812 灯珠驱动 ----
+  led_strip:
+    version: "^3.0.3"
+    public: true
