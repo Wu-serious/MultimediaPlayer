@@ -1,6 +1,6 @@
 # 问题排查与解决方案记录
 
-- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）
+- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）、W03（SD 卡 WAV 播放）
 - 记录日期：2026-12-23
 - 说明：按「现象 → 根因 → 解决 → 教训/预防」归档，供后续阶段复用；过程流水见项目工作日志。
 
@@ -28,7 +28,13 @@
 | 13 | `start_discovery` 扫不到耳机；打开耳机却自动连上；日志有 `status 0x24`、`hci_status=36`、`ESP_BT_GAP_MODE_CHG_EVT mode: 0/2`、`OLM_LMP: acl lmp unpack failed` | 耳机曾配对过，开机走 **bonded 回连**，无需扫描；`0x24 = ESP_HCI_ERR_LMP_PDU_NOT_ALLOWED`（sniff 省电协商被对端拒绝），mode 0/2 为链路省电切换，LMP 解包告警位于连上前的协商阶段——均无害 | 打开耳机等自动回连即可（或让耳机进配对模式再 `start_discovery`）；忽略上述告警，直接 `start_media` | 经典蓝牙「扫不到」多因耳机未进配对模式 / 已配对回连；HCI `0x24` 是正常省电协商失败，非连接故障 |
 | 14 | T3 播放约 25s 后耳机停声：`E BT_L2CAP: l2cab is_cong_cback_context` 高频（100+ 次）→ `audio tx queue overflow: 28` → `Failed to send frame batch: ESP_FAIL, data_len: 257, MTU: 666` → `A2DP media suspend successfully.` | A2DP Source 以 AAC 48kHz/2ch 推流，2.4G 链路 L2CAP 流控拥塞、发送队列积压溢出，发送失败后示例自动 media stop（非连接断开，也无 panic；随后 `rsn 0x13` 是耳机侧主动断开） | W02 T3 仅要求「连接出声」，此项不影响通过；后续 W07 长时蓝牙播放需缓解：降低码率/改 SBC、缩短距离避开干扰、调大发送队列或流控策略 | 看到 `l2cab is_cong_cback_context` 成片出现 = 链路拥塞，不是连接故障；`tx queue overflow` + `Failed to send frame batch` 会触发自动 suspend，排查方向是带宽/流控而非重连 |
 
-## 三、可复用的定位手法
+## 三、W03：SD 卡与 WAV 播放
+
+| # | 现象 | 根因 | 解决办法 | 教训 / 预防 |
+|---|---|---|---|---|
+| 15 | 点 `RESCAN` 卸载重挂 SD 卡时打印 `W (25846) gpio: conflict found for GPIO[23]` | SD 4 线模式的 D3 = GPIO23；卸载后引脚配置未完全释放，重挂时 `gpio_config` 检测到与旧配置冲突打印警告。首次上电挂载无此警告 | 忽略；重挂成功、`scan done: 10 wav file(s)` 正常，功能不受影响 | 仅 RESCAN 重挂时出现的非致命告警，不按故障处理；如需消除可在 unmount 后对 D0~D3 调 `gpio_reset_pin`，W03 不做 |
+
+## 四、可复用的定位手法
 
 - **固件是否编进新代码**：`strings build/player.bin | grep -F "<关键字符串>"`，先区分「没编进去」还是「没烧进去」。
 - **栈死机/卡死定位**：抓串口 `MEPC` / `PC` 地址，用 `riscv32-esp-elf-addr2line -e build/player.elf -f -C -i <addr>` 反查到函数与源码行（#9 即由此定位到 `lv_inv_area`）。

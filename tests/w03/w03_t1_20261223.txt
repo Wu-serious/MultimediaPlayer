@@ -1,0 +1,150 @@
+# W03 T1 原始串口日志（2026-12-23）
+# 固件：firmware/player（feat/w03 分支），SD 卡根目录 10 个 WAV（各 264644 B）
+# 说明：第一段为快速逐首切歌（只触发 PLAY，无 EOF）；第二段为每首等满 3 秒（PLAY + EOF）。
+
+==================== 第一段：挂载扫描 / 快速切歌 / 音量 / 暂停恢复 / RESCAN ====================
+
+I (881) ES8389: Set internal reference signal
+[SD] rescan start
+I (882) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (882) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (892) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=1 total=1
+I (7556) I2S_IF: Paired data: 0x2f03d3a0, current mode: playback, paired in_enable: 0, paired out_enable: 0
+I (7557) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (7564) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 16
+I (7588) Adev_Codec: Open codec device OK
+[AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=55
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=0 total=2
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=3
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=4
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=4 total=5
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=4 arg=0 total=6
+[AUDIO] vol=45
+[AUDIO] cmd=4 arg=0 total=7
+[AUDIO] vol=35
+[AUDIO] cmd=5 arg=5 total=8
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=6 total=9
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=7 total=10
+[AUDIO] PLAY id=8 file=08_C5_523Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=8 total=11
+[AUDIO] PLAY id=9 file=09_D5_587Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=9 total=12
+[AUDIO] PLAY id=10 file=10_E5_659Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=8 total=13
+[AUDIO] PLAY id=9 file=09_D5_587Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=7 total=14
+[AUDIO] PLAY id=8 file=08_C5_523Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=6 total=15
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=5 total=16
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=0 arg=0 total=17
+[AUDIO] pause id=6
+[AUDIO] cmd=0 arg=0 total=18
+[AUDIO] resume id=6
+[AUDIO] cmd=5 arg=4 total=19
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=20
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=21
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=3 arg=0 total=22
+[AUDIO] vol=45
+[AUDIO] cmd=6 arg=0 total=23
+[SD] rescan start
+I (25824) S31-Korvo: Disable SD card power/control GPIO39, level=1
+[SD] unmounted
+I (25824) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (25830) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (25841) SD_HOST: src_freq_hz: 500000000
+W (25846) gpio: conflict found for GPIO[23]
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+
+==================== 第二段：每首等满 3 秒（自然播完 EOF） ====================
+
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=0 total=24
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=1 played=264600/264600
+[AUDIO] cmd=5 arg=1 total=25
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=2 played=264600/264600
+[AUDIO] cmd=5 arg=2 total=26
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=3 played=264600/264600
+[AUDIO] cmd=5 arg=4 total=27
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=5 played=264600/264600
+[AUDIO] cmd=5 arg=3 total=28
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=4 played=264600/264600
+[AUDIO] cmd=5 arg=5 total=29
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=6 played=264600/264600
+[AUDIO] cmd=5 arg=6 total=30
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=7 played=264600/264600
+[AUDIO] cmd=5 arg=7 total=31
+[AUDIO] PLAY id=8 file=08_C5_523Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=8 played=264600/264600
+[AUDIO] cmd=5 arg=8 total=32
+[AUDIO] PLAY id=9 file=09_D5_587Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=4 arg=0 total=33
+[AUDIO] vol=35
+[AUDIO] EOF id=9 played=264600/264600
+[AUDIO] cmd=5 arg=9 total=34
+[AUDIO] PLAY id=10 file=10_E5_659Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=0 arg=0 total=35
+[AUDIO] pause id=10
+[AUDIO] cmd=0 arg=0 total=36
+[AUDIO] resume id=10
+[AUDIO] EOF id=10 played=264600/264600
+[AUDIO] cmd=0 arg=0 total=37
+[AUDIO] PLAY id=10 file=10_E5_659Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=10 played=264600/264600
+测试完成

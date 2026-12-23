@@ -1,0 +1,38 @@
+# W03 T3 原始串口日志（2026-12-23）
+# 固件：firmware/player（feat/w03 分支）
+# 场景：SD 卡根目录含 10 首正常 WAV + bad/11_truncated.wav(1000B) + bad/12_badheader.wav(31B)，共 12 项
+
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] id=11 name=11_truncated.wav size=1000
+[SD] id=12 name=12_badheader.wav size=31
+[SD] scan done: 12 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] cmd=5 arg=10 total=1
+[AUDIO] wav error: id=11 file=11_truncated.wav reason=truncated data
+[AUDIO] cmd=5 arg=6 total=2
+I (37666) I2S_IF: Paired data: 0x2f03d3a0, current mode: playback, paired in_enable: 0, paired out_enable: 0
+I (37667) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (37674) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 16
+I (37699) Adev_Codec: Open codec device OK
+[AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=55
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=7 played=264600/264600
+
+# 屏幕照片：可见红色状态栏 "ERROR: truncated data"，列表第 11 项橙色高亮，
+# 下方 12_badheader.wav 在列；照片文件 IMG_20261223_232525.jpg（用户提供，2026-12-23 23:25）

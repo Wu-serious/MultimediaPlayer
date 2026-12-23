@@ -1,0 +1,287 @@
+# W03 T2 原始串口日志（2026-12-23）
+# 固件：firmware/player（feat/w03 分支）；场景：无 SD 卡上电 x3，插入卡后 RESCAN 恢复
+# 说明：三段对应三次无卡上电；每段均以 [SD] mount failed ... mount_ok=0 tracks=0 message=no sd card 开头
+
+==================== 第 1 次（无卡上电；无卡期间点 RESCAN、音量、PLAY；后插卡 RESCAN 恢复） ====================
+
+[SD] mount failed: ESP_ERR_TIMEOUT (0x107)
+[SD] rescan done: mount_ok=0 tracks=0 message=no sd card
+[AUDIO] cmd=6 arg=0 total=1
+[AUDIO] rescan requested
+[SD] rescan start
+I (6748) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (6749) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (6760) SD_HOST: src_freq_hz: 500000000
+W (6765) gpio: conflict found for GPIO[23]
+E (6796) sdmmc_common: sdmmc_init_ocr: send_op_cond (1) returned 0x107
+E (6796) vfs_fat_sdmmc: sdmmc_card_init failed (0x107).
+E (6796) vfs_fat_sdmmc: esp_vfs_fat_sdmmc_sdcard_init failed (0x107).
+E (6802) S31-Korvo: SD card mount failed (ESP_ERR_TIMEOUT)
+[SD] mount failed: ESP_ERR_TIMEOUT (0x107)
+[SD] rescan done: mount_ok=0 tracks=0 message=no sd card
+[AUDIO] cmd=6 arg=0 total=2
+[AUDIO] rescan requested
+[SD] rescan start
+I (20159) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (20161) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (20171) SD_HOST: src_freq_hz: 500000000
+W (20175) gpio: conflict found for GPIO[23]
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=5 total=3
+I (23036) I2S_IF: Paired data: 0x2f03d3a0, current mode: playback, paired in_enable: 0, paired out_enable: 0
+I (23036) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (23044) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 16
+I (23068) Adev_Codec: Open codec device OK
+[AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=55
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=4
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=5
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=6
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=7
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=0 total=8
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=4 arg=0 total=9
+[AUDIO] vol=45
+[AUDIO] cmd=5 arg=1 total=10
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=11
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=12
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=0 arg=0 total=13
+[AUDIO] pause id=3
+[AUDIO] cmd=5 arg=2 total=14
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=15
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=16
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=17
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=6 arg=0 total=18
+[SD] rescan start
+I (34735) S31-Korvo: Disable SD card power/control GPIO39, level=1
+[SD] unmounted
+I (34736) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (34742) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (34752) SD_HOST: src_freq_hz: 500000000
+W (34756) gpio: conflict found for GPIO[23]
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=0 total=19
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=20
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=21
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=5 total=22
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=4 total=23
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=24
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=25
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=26
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=6 total=27
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=5 total=28
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=29
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=4 total=30
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=31
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=32
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=2 played=264600/264600
+
+==================== 第 2 次（无卡上电；RESCAN 失败一次、音量/PLAY 无卡操作；后插卡 RESCAN 恢复） ====================
+
+I (850) main_task: Returned from app_main()
+I (850) S31-Korvo: Audio I2S initialized
+I (877) ES8389: Work in Slave mode
+I (881) ES8389: Set internal reference signal
+[SD] rescan start
+I (882) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (882) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (892) SD_HOST: src_freq_hz: 500000000
+E (923) sdmmc_common: sdmmc_init_ocr: send_op_cond (1) returned 0x107
+E (923) vfs_fat_sdmmc: sdmmc_card_init failed (0x107).
+E (923) vfs_fat_sdmmc: esp_vfs_fat_sdmmc_sdcard_init failed (0x107).
+E (929) S31-Korvo: SD card mount failed (ESP_ERR_TIMEOUT)
+[SD] mount failed: ESP_ERR_TIMEOUT (0x107)
+[SD] rescan done: mount_ok=0 tracks=0 message=no sd card
+[AUDIO] cmd=6 arg=0 total=1
+[AUDIO] rescan requested
+[SD] rescan start
+I (4618) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (4619) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (4630) SD_HOST: src_freq_hz: 500000000
+W (4635) gpio: conflict found for GPIO[23]
+E (4666) sdmmc_common: sdmmc_init_ocr: send_op_cond (1) returned 0x107
+E (4666) vfs_fat_sdmmc: sdmmc_card_init failed (0x107).
+E (4666) vfs_fat_sdmmc: esp_vfs_fat_sdmmc_sdcard_init failed (0x107).
+E (4672) S31-Korvo: SD card mount failed (ESP_ERR_TIMEOUT)
+[SD] mount failed: ESP_ERR_TIMEOUT (0x107)
+[SD] rescan done: mount_ok=0 tracks=0 message=no sd card
+[AUDIO] cmd=3 arg=0 total=2
+[AUDIO] vol=65
+[AUDIO] cmd=3 arg=0 total=3
+[AUDIO] vol=75
+[AUDIO] cmd=4 arg=0 total=4
+[AUDIO] vol=65
+[AUDIO] cmd=0 arg=0 total=5
+[AUDIO] no track to play
+[AUDIO] cmd=6 arg=0 total=6
+[AUDIO] rescan requested
+[SD] rescan start
+I (18793) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (18795) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (18805) SD_HOST: src_freq_hz: 500000000
+W (18809) gpio: conflict found for GPIO[23]
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=4 total=7
+I (22693) I2S_IF: Paired data: 0x2f03d3a0, current mode: playback, paired in_enable: 0, paired out_enable: 0
+I (22693) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (22701) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 16
+I (22725) Adev_Codec: Open codec device OK
+[AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=65
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=8
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=2 total=9
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=10
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=4 arg=0 total=11
+[AUDIO] vol=55
+[AUDIO] cmd=5 arg=1 total=12
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=0 total=13
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=1 played=264600/264600
+
+==================== 第 3 次（无卡上电；约 14s 后插卡 RESCAN 恢复） ====================
+
+I (882) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (882) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (892) SD_HOST: src_freq_hz: 500000000
+E (923) sdmmc_common: sdmmc_init_ocr: send_op_cond (1) returned 0x107
+E (923) vfs_fat_sdmmc: sdmmc_card_init failed (0x107).
+E (923) vfs_fat_sdmmc: esp_vfs_fat_sdmmc_sdcard_init failed (0x107).
+E (929) S31-Korvo: SD card mount failed (ESP_ERR_TIMEOUT)
+[SD] mount failed: ESP_ERR_TIMEOUT (0x107)
+[SD] rescan done: mount_ok=0 tracks=0 message=no sd card
+[AUDIO] cmd=6 arg=0 total=1
+[AUDIO] rescan requested
+[SD] rescan start
+I (14278) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (14280) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (14290) SD_HOST: src_freq_hz: 500000000
+W (14296) gpio: conflict found for GPIO[23]
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_D4_294Hz.wav size=264644
+[SD] id=3 name=03_E4_330Hz.wav size=264644
+[SD] id=4 name=04_F4_349Hz.wav size=264644
+[SD] id=5 name=05_G4_392Hz.wav size=264644
+[SD] id=6 name=06_A4_440Hz.wav size=264644
+[SD] id=7 name=07_B4_494Hz.wav size=264644
+[SD] id=8 name=08_C5_523Hz.wav size=264644
+[SD] id=9 name=09_D5_587Hz.wav size=264644
+[SD] id=10 name=10_E5_659Hz.wav size=264644
+[SD] scan done: 10 wav file(s)
+[SD] rescan done: mount_ok=1 tracks=10 message=ok
+[AUDIO] cmd=5 arg=0 total=2
+I (24941) I2S_IF: Paired data: 0x2f03d3a0, current mode: playback, paired in_enable: 0, paired out_enable: 0
+I (24941) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (24948) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 16
+I (24973) Adev_Codec: Open codec device OK
+[AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=55
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=4 arg=0 total=3
+[AUDIO] vol=45
+[AUDIO] EOF id=1 played=264600/264600
+[AUDIO] cmd=5 arg=2 total=4
+[AUDIO] PLAY id=3 file=03_E4_330Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=1 total=5
+[AUDIO] PLAY id=2 file=02_D4_294Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=3 total=6
+[AUDIO] PLAY id=4 file=04_F4_349Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=4 total=7
+[AUDIO] PLAY id=5 file=05_G4_392Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=5 total=8
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=5 total=9
+[AUDIO] PLAY id=6 file=06_A4_440Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=6 total=10
+[AUDIO] PLAY id=7 file=07_B4_494Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] cmd=5 arg=7 total=11
+[AUDIO] PLAY id=8 file=08_C5_523Hz.wav rate=44100 ch=1 bits=16 data=264600
+[AUDIO] EOF id=8 played=264600/264600
