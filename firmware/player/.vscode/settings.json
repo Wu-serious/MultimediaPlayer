@@ -20,7 +20,7 @@
     }
   },
   "idf.openOcdConfigs": [
-    "board/esp32-wrover-kit-3.3v.cfg"
+    "board/esp32s31-builtin.cfg"
   ],
   "idf.port": "COM7",
   "idf.currentSetup": "C:\\esp\\v6.1\\esp-idf",

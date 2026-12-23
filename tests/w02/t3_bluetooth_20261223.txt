@@ -1,0 +1,87 @@
+# W02 T3 蓝牙耳机独立验证 —— 关键串口日志摘录
+# 抓取日期：2026-12-23
+# 工程：MultimediaPlayer/examples/bt_audio（官方 esp_bt_audio=1.2.0:bt_audio）
+# 说明：原始串口输出中 `E BT_L2CAP: l2cab is_cong_cback_context` 大量重复（约 100+ 行），
+#       此处保留首条并标注数量；其余关键行按设备时间戳(ms)原样摘录。
+# ============================================================
+
+# --- 1. 上电与 SD 卡挂载（前次启动日志已单独核对）---
+# DEV_FS_FAT: Filesystem mounted, base path: /sdcard
+# SDABC / SDHC / 29638MB / bus_width=4
+# ============================================================
+
+# --- 2. 耳机自动回连（此前已配对，打开耳机后主动连板子）---
+W (4565) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+I (5040) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (6049) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+I (6071) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (6072) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+I (6079) BT_AUD_EXAMPLE: Connection state changed: Connected
+I (6085) BT_AUD_EXAMPLE: Connected device address: 0d:be:1a:3c:2b:ea
+W (13269) BT_HCI: hci cmd send: sniff: hdl 0x801, intv(400 800)
+W (13289) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x24
+E (13289) BT_APPL: bta_dm_pm_btm_status hci_status=36
+
+# --- 3. 串口 start_media 启动推流 ---
+BTAudio > start_media
+Media started
+I (21569) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (21572) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (21587) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (21593) BT_AUD_A2D_SRC: A2DP Source: 48000Hz, 0.94 frames/20ms, max batch 1
+I (21605) STREAM_PROC: Codec Info: type=541278529, bits=16, channels=0x3 (2 ch), sample_rate=48000, cfg_size=20
+I (21623) STREAM_PROC: Set media file: file://sdcard/media0.mp3 (index 0)
+I (21655) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (21695) ESP_GMF_TASK: ... label:aud_asrc_open        (成功，无 weight length 报错)
+I (21708) STREAM_PROC: [local to bt media pipeline] state => RUNNING(3)
+
+# --- 4. 播放列表循环（media0 → media1 → media2 → media0 …）---
+I (24219) ESP_GMF_FILE: No more data, ret: 0
+I (24308) STREAM_PROC: Local to BT media finished
+I (24311) STREAM_PROC: Local to BT media play: file://sdcard/media1.mp3 (index 1)
+I (27288) STREAM_PROC: Local to BT media finished
+I (27291) STREAM_PROC: Local to BT media play: file://sdcard/media2.mp3 (index 2)
+I (30248) STREAM_PROC: Local to BT media finished
+I (30251) STREAM_PROC: Local to BT media play: file://sdcard/media0.mp3 (index 0)
+I (33208) STREAM_PROC: Local to BT media finished
+I (33211) STREAM_PROC: Local to BT media play: file://sdcard/media1.mp3 (index 1)
+I (36185) STREAM_PROC: Local to BT media finished
+I (36191) STREAM_PROC: Local to BT media play: file://sdcard/media2.mp3 (index 2)
+I (39156) STREAM_PROC: Local to BT media finished
+I (39160) STREAM_PROC: Local to BT media play: file://sdcard/media0.mp3 (index 0)
+I (42116) STREAM_PROC: Local to BT media finished
+I (42120) STREAM_PROC: Local to BT media play: file://sdcard/media1.mp3 (index 1)
+I (45076) STREAM_PROC: Local to BT media finished
+I (45079) STREAM_PROC: Local to BT media play: file://sdcard/media2.mp3 (index 2)
+
+# --- 5. 约 37.7s 起大量 L2CAP 拥塞日志（~100+ 行重复，间隔 20~70ms）---
+E (37682) BT_L2CAP: l2cab is_cong_cback_context
+...（同内容重复约 100+ 行，省略）...
+E (46075) BT_L2CAP: l2cab is_cong_cback_context
+
+# --- 6. 发送队列溢出 → 媒体流 suspend ---
+W (46220) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (46220) BT_AUD_A2D_SRC: Failed to send frame batch: ESP_FAIL, data_len: 257, MTU: 666
+I (46349) BT_AUD_A2D_SRC: A2DP media suspend successfully.
+I (46349) BT_AUD_A2D_SRC: A2DP audio state: Suspended (source)
+I (46350) STREAM_PROC: Stream state changed: dir 2, state STOPPED
+I (46361) BT_AUD_A2D_SRC: A2DP source stop timer
+I (46361) STREAM_PROC: Reset pipeline local2bt_task-0x502dd7b4
+I (46369) STREAM_PROC: Stream state changed: dir 2, state RELEASED
+I (46377) STREAM_PROC: Destroyed stream user data
+I (46386) BT_AUD_CLASSIC_STREAM: stream release 0x50460f58
+I (46421) STREAM_PROC: [local to bt media pipeline] state => STOPPED(5)
+
+# --- 7. 之后保持连接、链路嗅探，最终耳机侧断开 ---
+W (53546) BT_HCI: hci cmd send: sniff: hdl 0x801, intv(400 800)
+W (53564) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x24
+W (66096) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+W (66685) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+W (71964) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x13 dev_find 1
+I (71977) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (71992) BT_AUD_EXAMPLE: Connection state changed: Disconnected
+I (72010) BT_AUD_AVRC_TG: TG conn_state evt: state 0, [0d:be:1a:3c:2b:ea]
+
+# 备注：status 0x24 = ESP_HCI_ERR_LMP_PDU_NOT_ALLOWED（sniff 省电协商被耳机拒绝，无害）；
+#       rsn 0x13 = Remote User Terminated Connection（耳机侧主动断开）；
+#       全程无 panic / task_wdt / 重启日志。

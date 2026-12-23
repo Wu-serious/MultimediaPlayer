@@ -1,0 +1,6 @@
+# 本地配置与 bmgr 备份
+sdkconfig
+sdkconfig.old
+*.bmgr_board.old
+build/
+managed_components/
