@@ -9,14 +9,13 @@
 
 1. 把 `assets/sd_music/w04/` 目录下的 **20 个文件**（01~20）拷到 SD 卡**根目录**（不要拷 `bad/` 子目录）。
 2. VS Code 打开 `firmware/player/`，`Ctrl+E D` 烧录 + Monitor（`IDF_TARGET=esp32s31`、`COM7`）。
-3. 确认开机日志：
+3. 确认开机日志（PA 电源由 gmf_backend 随管线开关，上电不 open codec、无底噪）：
    ```
-   [AUDIO] codec opened: rate=44100 bits=16 out_ch=2 vol=55
    [SD] scan done: 20 audio file(s)
    [SD] rescan done: mount_ok=1 tracks=20 message=ok
    [AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
    ```
-   屏幕标题 `Media Player - SD WAV/MP3`，列表显示 20 项（可上下滚动）。
+   点播时首帧 PCM 前出现 `[AUDIO] codec open: PA on vol=55`，播完出现 `[AUDIO] codec close: PA off`；I2S 为 `TDM TX: 44100Hz ... mclk=256x bdiv=8`，**无 `MCLK jitter` / `APLL occupied` 告警**。屏幕列表显示 20 项（可上下滚动）。
 
 ## T1 基本功能：20 个有效文件可播放
 
