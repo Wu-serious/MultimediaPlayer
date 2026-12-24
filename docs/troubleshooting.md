@@ -1,7 +1,7 @@
 # 问题排查与解决方案记录
 
-- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）、W03（SD 卡 WAV 播放）
-- 记录日期：2026-12-23
+- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）、W03（SD 卡 WAV 播放）、W04（GMF 管线、噪音根治与连续播放）
+- 记录日期：2026-12-24
 - 说明：按「现象 → 根因 → 解决 → 教训/预防」归档，供后续阶段复用；过程流水见项目工作日志。
 
 ## 一、W01：工程构建、分区与归档
@@ -34,7 +34,20 @@
 |---|---|---|---|---|
 | 15 | 点 `RESCAN` 卸载重挂 SD 卡时打印 `W (25846) gpio: conflict found for GPIO[23]` | SD 4 线模式的 D3 = GPIO23；卸载后引脚配置未完全释放，重挂时 `gpio_config` 检测到与旧配置冲突打印警告。首次上电挂载无此警告 | 忽略；重挂成功、`scan done: 10 wav file(s)` 正常，功能不受影响 | 仅 RESCAN 重挂时出现的非致命告警，不按故障处理；如需消除可在 unmount 后对 D0~D3 调 `gpio_reset_pin`，W03 不做 |
 
-## 四、可复用的定位手法
+## 四、W04：GMF 管线、噪音根治与连续播放
+
+| # | 现象 | 根因 | 解决办法 | 教训 / 预防 |
+|---|---|---|---|---|
+| 16 | 上电空闲即有噪音，与音量无关，`pause` 也不关闭 | W04 `audio.c` 上电即 `esp_codec_dev_open()`，ES8389 DAC + PA（`BSP_AUDIO_PA_CTRL`）常开，GMF 管线未 run 时 I2S 无数据写入，PA 放大空闲总线噪声。方案 A `esp_codec_dev_set_out_mute()` → `es8389_dac_mute()` 只静音 DAC 数字寄存器，**不动 PA**，故实测无效 | 撤回方案 A，移除上电 `esp_codec_dev_open()`，PA 保持关闭；改方案 B 由 `gmf_backend.c` 的 `codec_power(bool)` 封装 `esp_codec_dev_open/close`（默认 `disable_when_closed=true` → `es8389_pa_power(DISABLE)`），播放前开 PA、停止/暂停/播完/错误关 PA | DAC mute 只静音数字域不关 PA；要真正关 PA 必须走 `esp_codec_dev_close()`；PA 电源精确卡在 pipeline stop/run 之间 |
+| 17 | 空闲静音生效，但一播放噪音就与音频叠加；日志 `MCLK jitter ratio: 91%, source_clk: 40000000` | 主工程旧 `esp32_s31_korvo.c` 用 `I2S_STD_CLK_DEFAULT_CONFIG`（默认 40MHz XTAL，无法整除 `44100×256`）+ STD 模式 + `mclk=GPIO2`；`esp_codec_dev` 2.0.0-rc2 的 `I2S_RECONFIG` 重配后 STD 布局异常。Step1 官方 BSP 用 APLL + TDM + `mclk=-1`（BCLK 精确无 jitter） | 对齐 Step1 已验证配置：`bsp_audio_default_i2s_config` 改 `i2s_tdm_config_t`（APLL、`mclk_multiple=256`、`bclk_div=8`、TDM 2-slot 16bit、`mclk=-1`，bclk/ws/dout/din=3/4/5/6），`bsp_audio_init` 改 `i2s_channel_init_tdm_mode` | 44100Hz 音频必须用 APLL 而非 40MHz XTAL（无法整除）；`esp_codec_dev` 2.x 推荐 TDM 布局，STD 重配易出 jitter |
+| 18 | 补 `.clk_src = I2S_CLK_SRC_APLL` 后报 `APLL is occupied already, it is working at 24575996 Hz while expected 22579200 Hz`、`MCLK jitter ratio: 35%`，仍有噪音 | `esp_codec_dev` 2.0.0-rc2 在 `open` 时按 `audio_codec_i2s_cfg_t.clk_src` 重配 I2S，主工程 `bsp_audio_init` 未设 `.clk_src`（=0 → 默认 40MHz）把 BSP 初始化的 APLL 覆盖回 40MHz；补 APLL 后 `bsp/audio.h` 的 `BSP_AUDIO_DEFAULT_SAMPLE_RATE=48000` 先占用 APLL（24576000），GMF `CONFIG_GMF_AUDIO_EFFECT_RATE_CVT_DEST_RATE=44100` 需 22579200，APLL 被占用无法改频 | `bsp/audio.h` 改 `BSP_AUDIO_DEFAULT_SAMPLE_RATE` 48000→44100，与 GMF 目标一致，APLL 从初始化起即 22579200、重配无需改频 | APLL 全系统单一且锁定频率，BSP 与 GMF 的采样率目标必须一致；`audio_codec_i2s_cfg_t.clk_src` 要显式设 `I2S_CLK_SRC_APLL`，否则 0 值默认 40MHz 覆盖 BSP |
+| 19 | 只有第一首能播，第二首起失败：`Element[aud_dec] not ready to register job, ret:0xffffdff8` + `Run timeout -3` | 首曲 `FINISHED` 回调仅置 `s_active=false` + 关 PA，未 `esp_gmf_pipeline_reset`；次曲 `gmf_backend_play` 因 `s_active==false` 跳过 `stop + reset`，直接 `loading_jobs + run`。GMF `register_working_jobs_to_task` 要求 element 处于 `INITIALIZED`，否则返 `NOT_READY(-8200/0xffffdff8)` 不注册 job → `esp_gmf_task_run` 空跑 2s 后 `Run timeout` | `gmf_backend_play` 改为 `if (s_active) stop` 后**无条件 `esp_gmf_pipeline_reset(s_pipe)`**（task/in/out 与所有 element 复位到 INITIALIZED、清 job_mask），再 reconfig/set_in_uri/loading_jobs/run | GMF pipeline 每次 run 前都必须 reset 回 `INITIALIZED`；不能把 `FINISHED` 回调当作复位点，也不能依赖 `s_active` 决定是否 reset |
+| 20 | 播放音乐时滑动曲目列表出现爆音/噪音 | 优先级倒置 + 无效重绘：GMF 音频任务 `GMF_TASK_PRIO=5` 绑核 0，低于 LVGL 刷新任务 `ESP_LV_ADAPTER_DEFAULT_TASK_PRIORITY=6`（不绑核，可落核 0），滑屏时 LVGL 大面积重绘抢占同核解码，I2S 供数不及时 → TX FIFO 欠载爆音；叠加 `ui.c` 的 `status_timer_cb` 每 300ms 无条件给 20 行全设背景色 + 重设状态栏文本，与 26MHz RGB 屏扫帧争抢 PSRAM 带宽 | `gmf_backend.c` 把 `GMF_TASK_PRIO` 5→8（高于 LVGL 6、低于 esp_timer/Wi-Fi 系统任务）；`ui.c` 增加 `s_last_current`/`s_last_status`/`s_last_status_col` 缓存，仅状态真变化时重绘对应行/标签，`generation` 变化时强制刷新 | 实时音频任务优先级必须高于 UI 刷新；UI 定时器只改真正变化的控件，避免制造无效重绘争抢 PSRAM |
+| 21 | W04 Step1 首次 `set-target` 缺 `board_manager` defaults；`esp_codec_dev` 1.6.2 与 GMF 冲突 | GMF 1.2 需 `esp_codec_dev` 2.0.0-rc2；Step1 示例首次配置缺板级 defaults | 升级 `esp_codec_dev` 2.0.0-rc2 并适配 BSP；重命名旧 `build/` 后重配置 | 升级 GMF 时同步核对 `esp_codec_dev` 版本；`set-target` 异常先查 `build/` 残留与 defaults 是否齐全 |
+| 22 | SD 卡（E 盘）音频文件过多，W02/W03 遗留与 W04 混排导致扫描编号错乱 | 历次测试素材未清理，根目录堆积 38 个音频 | 按清单删 15 个遗留，根目录只留 W04 的 20 个有效音频（`01`~`20`，WAV/MP3 交错），`bad/` 保留 3 个坏文件供 T3 | 每阶段测试前先清理 SD 根目录，只保留本阶段所需素材，避免扫描编号与预期不符 |
+| 23 | VS Code Monitor 占用 COM7 无法接管，且串口是实时流无法回看已输出的历史日志 | COM7 只能被一个程序打开；串口无历史缓冲，测试结束后日志已滚过 | 新增 `tools/serial_logger.py` + `serial_logger.bat`：退出 VS Code Monitor 后后台打开 COM7，实时回显 + 逐行落盘 `tests/w04/serial_*.txt`，测完助手直接读文件核验 | 需助手分析串口日志时用采集脚本落盘替代手动粘贴；COM7 冲突先关 Monitor（`Ctrl+]` 或点终端垃圾桶，勿按 `Ctrl+C`） |
+
+## 五、可复用的定位手法
 
 - **固件是否编进新代码**：`strings build/player.bin | grep -F "<关键字符串>"`，先区分「没编进去」还是「没烧进去」。
 - **栈死机/卡死定位**：抓串口 `MEPC` / `PC` 地址，用 `riscv32-esp-elf-addr2line -e build/player.elf -f -C -i <addr>` 反查到函数与源码行（#9 即由此定位到 `lv_inv_area`）。
