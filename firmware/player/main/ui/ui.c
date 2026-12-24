@@ -17,6 +17,9 @@ static lv_obj_t *s_status_label = NULL;
 static lv_obj_t *s_list = NULL;
 static lv_obj_t *s_rows[AUDIO_MAX_TRACKS];
 static uint32_t s_last_gen = 0xFFFFFFFFu;
+static int      s_last_current = -2;   /* 上次高亮行，-2 表示强制刷新 */
+static char     s_last_status[96] = "";
+static uint32_t s_last_status_col = 0xFFFFFFFFu;
 static audio_snapshot_t s_snap;
 
 /* 曲目行点击：按列表下标播放 */
@@ -111,15 +114,19 @@ static void status_timer_cb(lv_timer_t *t)
     if (s_snap.generation != s_last_gen) {
         s_last_gen = s_snap.generation;
         rebuild_list(&s_snap);
+        s_last_current = -2;   /* 列表重建后强制刷新一次高亮 */
     }
 
-    /* 当前曲目高亮 */
-    for (int i = 0; i < AUDIO_MAX_TRACKS; i++) {
-        if (!s_rows[i]) {
-            continue;
+    /* 当前曲目高亮：仅当 current 变化时改旧行与新行两处，
+       避免每 300ms 无条件刷 20 行产生大面积无效重绘（滑屏时与音频抢 PSRAM 带宽） */
+    if (s_snap.current != s_last_current) {
+        if (s_last_current >= 0 && s_last_current < AUDIO_MAX_TRACKS && s_rows[s_last_current]) {
+            lv_obj_set_style_bg_color(s_rows[s_last_current], lv_color_hex(COL_BTN), 0);
         }
-        uint32_t col = (i == s_snap.current) ? COL_BTN_ACTIVE : COL_BTN;
-        lv_obj_set_style_bg_color(s_rows[i], lv_color_hex(col), 0);
+        if (s_snap.current >= 0 && s_snap.current < AUDIO_MAX_TRACKS && s_rows[s_snap.current]) {
+            lv_obj_set_style_bg_color(s_rows[s_snap.current], lv_color_hex(COL_BTN_ACTIVE), 0);
+        }
+        s_last_current = s_snap.current;
     }
 
     if (!s_status_label) {
@@ -148,8 +155,13 @@ static void status_timer_cb(lv_timer_t *t)
         }
         snprintf(buf, sizeof(buf), "%s   Vol: %d%%", st, s_snap.volume);
     }
-    lv_label_set_text(s_status_label, buf);
-    lv_obj_set_style_text_color(s_status_label, lv_color_hex(col), 0);
+    /* 状态栏内容与颜色均无变化时不触发重绘 */
+    if (strcmp(buf, s_last_status) != 0 || col != s_last_status_col) {
+        snprintf(s_last_status, sizeof(s_last_status), "%s", buf);
+        s_last_status_col = col;
+        lv_label_set_text(s_status_label, buf);
+        lv_obj_set_style_text_color(s_status_label, lv_color_hex(col), 0);
+    }
 }
 
 void ui_init(void)

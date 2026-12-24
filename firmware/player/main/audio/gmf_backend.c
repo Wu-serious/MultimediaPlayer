@@ -17,7 +17,10 @@
 #include "gmf_loader_setup_defaults.h"
 
 #define GMF_TASK_STACK  8192
-#define GMF_TASK_PRIO   5
+/* 优先级必须高于 LVGL 刷新任务（6）：滑动画面时 LVGL 大范围重绘会抢占
+   同核解码任务，导致 I2S 供数不及时、TX FIFO 欠载产生爆音/杂音。
+   提到 8 后音频解码优先于 UI 刷新，同时仍低于 esp_timer/Wi-Fi 等系统任务。 */
+#define GMF_TASK_PRIO   8
 #define GMF_TASK_CORE   0
 
 /* 常驻 GMF 资源：pool / task / pipeline 只在 init 时创建一次，
