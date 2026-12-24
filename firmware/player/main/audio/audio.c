@@ -248,22 +248,8 @@ static void audio_task(void *arg)
         return;
     }
 
-    /* GMF io_codec_dev 只写 PCM，不负责 open codec：此处按 GMF 输出格式打开一次 */
-    esp_codec_dev_sample_info_t fs = {
-        .sample_rate     = CONFIG_GMF_AUDIO_EFFECT_RATE_CVT_DEST_RATE,
-        .bits_per_sample = CONFIG_GMF_AUDIO_EFFECT_BIT_CVT_DEST_BITS,
-        .channel         = CONFIG_GMF_AUDIO_EFFECT_CH_CVT_DEST_CH,
-        .channel_mask    = 0,
-    };
-    if (esp_codec_dev_open(s_spk, &fs) != ESP_CODEC_DEV_OK) {
-        printf("[AUDIO] codec open failed\r\n");
-        snap_set_state(AUDIO_STATE_ERROR, -1, "codec open failed");
-        vTaskDelete(NULL);
-        return;
-    }
-    esp_codec_dev_set_out_vol(s_spk, snap_get_volume());
-    printf("[AUDIO] codec opened: rate=%d bits=%d out_ch=%d vol=%d\r\n",
-           (int)fs.sample_rate, (int)fs.bits_per_sample, (int)fs.channel, snap_get_volume());
+    /* W04：codec/PA 电源由 gmf_backend 随管线 run/stop 精确开关（关 PA 消除空闲底噪），
+       此处不 open，上电 PA 保持关闭。 */
 
     /* 初次挂载 SD 卡、扫描并过滤 WAV/MP3、建立 ID */
     rescan_storage();

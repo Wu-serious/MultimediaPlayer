@@ -24,7 +24,10 @@ extern "C" {
  *  @{
  */
 
-#define BSP_AUDIO_DEFAULT_SAMPLE_RATE     (48000)
+/* W04：与 GMF rate_cvt 目标 CONFIG_GMF_AUDIO_EFFECT_RATE_CVT_DEST_RATE=44100 对齐。
+   若 BSP 初始化用 48000Hz 会先把 APLL 锁在 24576000Hz，esp_codec_dev_open 重配到
+   44100Hz 时 APLL 已被占用无法改频（22579200Hz），导致 MCLK jitter 35% → 播放噪声。 */
+#define BSP_AUDIO_DEFAULT_SAMPLE_RATE     (44100)
 #define BSP_AUDIO_DEFAULT_BITS_PER_SAMPLE (16)
 #define BSP_AUDIO_DEFAULT_CHANNELS        (2)
 

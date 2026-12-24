@@ -4,6 +4,7 @@
 #include <string.h>
 #include "freertos/FreeRTOS.h"
 #include "esp_heap_caps.h"
+#include "sdkconfig.h"
 
 #include "bsp/esp32_s31_korvo.h"
 #include "esp_gmf_element.h"
@@ -37,6 +38,45 @@ static bool     s_user_stopping = false; /* 主动 stop，抑制由此产生的 
 static uint32_t s_min_free_heap = UINT32_MAX;
 static uint32_t s_error_count = 0;
 
+/* W04 PA 电源门控：ES8389 PA 常开会放大空闲 I2S 总线模拟底噪，
+   DAC mute / 音量 / pause 均压不住（只静音数字寄存器，PA 仍使能）。
+   用 esp_codec_dev_open/close 控制 PA：仅管线 run 期间打开，
+   停止/暂停/播完/出错时 close（disable_when_closed 默认 true →
+   es8389_dac_enable(false) → es8389_pa_power(ES_PA_DISABLE)）。
+   close 必须在 stop 之后、open 必须在 run 之前，故放在本模块统一管理。 */
+static bool s_codec_opened = false;
+static int  s_volume = 55;
+
+static void codec_power(bool on)
+{
+    if (!s_spk) {
+        return;
+    }
+    if (on) {
+        if (!s_codec_opened) {
+            esp_codec_dev_sample_info_t fs = {
+                .sample_rate     = CONFIG_GMF_AUDIO_EFFECT_RATE_CVT_DEST_RATE,
+                .bits_per_sample = CONFIG_GMF_AUDIO_EFFECT_BIT_CVT_DEST_BITS,
+                .channel         = CONFIG_GMF_AUDIO_EFFECT_CH_CVT_DEST_CH,
+                .channel_mask    = 0,
+            };
+            if (esp_codec_dev_open(s_spk, &fs) == ESP_CODEC_DEV_OK) {
+                s_codec_opened = true;
+                esp_codec_dev_set_out_vol(s_spk, s_volume);
+                printf("[AUDIO] codec open: PA on vol=%d\r\n", s_volume);
+            } else {
+                printf("[AUDIO] codec open failed\r\n");
+            }
+        }
+    } else {
+        if (s_codec_opened) {
+            esp_codec_dev_close(s_spk);
+            s_codec_opened = false;
+            printf("[AUDIO] codec close: PA off\r\n");
+        }
+    }
+}
+
 static void sample_heap(void)
 {
     uint32_t h = (uint32_t)esp_get_minimum_free_heap_size();
@@ -57,18 +97,21 @@ static esp_gmf_err_t gmf_event_handler(esp_gmf_event_pkt_t *event, void *ctx)
     int sub = event->sub;
     if (sub == ESP_GMF_EVENT_STATE_FINISHED) {
         s_active = false;
+        codec_power(false);
         if (s_cb) {
             s_cb(GMF_EVT_FINISHED, s_track_index, s_cb_ctx);
         }
     } else if (sub == ESP_GMF_EVENT_STATE_ERROR) {
         s_active = false;
         s_error_count++;
+        codec_power(false);
         printf("[AUDIO] GMF pipeline ERROR (err_cnt=%lu)\r\n", (unsigned long)s_error_count);
         if (s_cb) {
             s_cb(GMF_EVT_ERROR, s_track_index, s_cb_ctx);
         }
     } else if (sub == ESP_GMF_EVENT_STATE_STOPPED && !s_user_stopping) {
         s_active = false;
+        codec_power(false);
         if (s_cb) {
             s_cb(GMF_EVT_FINISHED, s_track_index, s_cb_ctx);
         }
@@ -125,14 +168,20 @@ esp_err_t gmf_backend_play(const char *path, int track_index)
         return ESP_ERR_INVALID_STATE;
     }
 
-    /* 切歌前先停掉旧流并复位，确保不残留上一首的缓冲/解码状态（W04 T2） */
+    /* 切歌前先停掉旧流（仅 active 时），随后无条件复位管线。
+       自然播完 FINISHED 后 s_active 已置 false，但各 element 仍停在 FINISHED 状态；
+       若不 reset，loading_jobs 会因子元素非 INITIALIZED 返回 NOT_READY 而不注册 job，
+       随后 pipeline_run 无 job 可跑直至 Run timeout（-3）。
+       reset 会把 task/in/out 与所有 element 状态复位到 INITIALIZED 并清 job_mask，
+       故每首开播前都必须执行，而不只在 s_active 时（W04 T2 连续播放）。 */
     if (s_active) {
         s_user_stopping = true;
         esp_gmf_pipeline_stop(s_pipe);
         s_user_stopping = false;
-        esp_gmf_pipeline_reset(s_pipe);
         s_active = false;
     }
+    esp_gmf_pipeline_reset(s_pipe);
+    codec_power(false);   /* 停流后关 PA，等新流就绪再打开 */
 
     s_track_index = track_index;
 
@@ -153,12 +202,14 @@ esp_err_t gmf_backend_play(const char *path, int track_index)
 
     esp_gmf_pipeline_set_in_uri(s_pipe, path);
     esp_gmf_pipeline_loading_jobs(s_pipe);
+    codec_power(true);   /* run 前开 PA，保证第一帧 PCM 到来时 codec 已就绪 */
     s_active = true;
     ret = esp_gmf_pipeline_run(s_pipe);
     sample_heap();
     if (ret != ESP_GMF_ERR_OK) {
         printf("[AUDIO] gmf pipeline run failed: %d\r\n", ret);
         s_active = false;
+        codec_power(false);
         return ESP_FAIL;
     }
     return ESP_OK;
@@ -167,7 +218,9 @@ esp_err_t gmf_backend_play(const char *path, int track_index)
 esp_err_t gmf_backend_pause(void)
 {
     if (s_pipe && s_active) {
-        return esp_gmf_pipeline_pause(s_pipe);
+        esp_gmf_err_t ret = esp_gmf_pipeline_pause(s_pipe);
+        codec_power(false);   /* 暂停时关 PA，消除空闲底噪 */
+        return ret;
     }
     return ESP_OK;
 }
@@ -175,6 +228,7 @@ esp_err_t gmf_backend_pause(void)
 esp_err_t gmf_backend_resume(void)
 {
     if (s_pipe && s_active) {
+        codec_power(true);    /* 恢复前开 PA */
         return esp_gmf_pipeline_resume(s_pipe);
     }
     return ESP_OK;
@@ -188,14 +242,17 @@ esp_err_t gmf_backend_stop(void)
         s_user_stopping = false;
         esp_gmf_pipeline_reset(s_pipe);
         s_active = false;
+        codec_power(false);
         return ret;
     }
+    codec_power(false);
     return ESP_OK;
 }
 
 void gmf_backend_set_volume(int vol)
 {
-    if (s_spk) {
+    s_volume = vol;
+    if (s_spk && s_codec_opened) {
         esp_codec_dev_set_out_vol(s_spk, vol);
     }
 }

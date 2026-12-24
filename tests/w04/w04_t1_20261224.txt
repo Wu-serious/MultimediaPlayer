@@ -1,0 +1,727 @@
+D: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=01_C4_262Hz.wav size=264644
+[SD] id=2 name=02_alarm.mp3 size=36018
+[SD] id=3 name=03_D4_294Hz.wav size=264644
+[SD] id=4 name=04_ff_44100hz.mp3 size=231725
+[SD] id=5 name=05_E4_330Hz.wav size=264644
+[SD] id=6 name=06_alarm.mp3 size=36018
+[SD] id=7 name=07_F4_349Hz.wav size=264644
+[SD] id=8 name=08_ff_44100hz.mp3 size=231725
+[SD] id=9 name=09_G4_392Hz.wav size=264644
+[SD] id=10 name=10_alarm.mp3 size=36018
+[SD] id=11 name=11_A4_440Hz.wav size=264644
+[SD] id=12 name=12_ff_44100hz.mp3 size=231725
+[SD] id=13 name=13_B4_494Hz.wav size=264644
+[SD] id=14 name=14_alarm.mp3 size=36018
+[SD] id=15 name=15_C5_523Hz.wav size=264644
+[SD] id=16 name=16_ff_44100hz.mp3 size=231725
+[SD] id=17 name=17_D5_587Hz.wav size=264644
+[SD] id=18 name=18_alarm.mp3 size=36018
+[SD] id=19 name=19_E5_659Hz.wav size=264644
+[SD] id=20 name=20_ff_44100hz.mp3 size=231725
+[SD] scan done: 20 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=20 message=ok
+I (1630) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] cmd=5 arg=0 total=1
+I (5378) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cabe4, run:0]
+W (5378) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (5381) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (5386) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (5405) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (5408) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (5625) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+I (5631) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/01_C4_262Hz.wav
+I (5632) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (5634) ESP_GMF_TASK: One times job is complete, del[wk:0x502cabe4, ctx:0x502ca414, label:aud_dec_open]
+I (5643) ESP_GMF_PORT: ACQ IN, new self payload:0x502cabe4, port:0x502caa20, el:0x502ca414-aud_dec
+I (5652) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (5657) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb0c4, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (5667) ESP_GMF_TASK: One times job is complete, del[wk:0x502cbd4c, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (5676) ESP_GMF_TASK: One times job is complete, del[wk:0x502cc1b4, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=1 file=01_C4_262Hz.wav
+[AUDIO] STAT state=1 track=1 vol=55 min_heap=11847328 err_cnt=0
+I (8651) ESP_GMF_FILE: No more data, ret: 0
+I (8656) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac20, job:0x502ca414-aud_dec_proc]
+I (8656) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cbd24, job:0x502ca51c-aud_ch_cvt_proc]
+I (8665) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cbd74, job:0x502ca66c-aud_bit_cvt_proc]
+I (8675) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cc1dc, job:0x502ca7b8-aud_rate_cvt_proc]
+I (8685) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (8692) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (8698) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (8705) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_close]
+I (8713) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (8722) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac58, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (8732) ESP_GMF_TASK: One times job is complete, del[wk:0x502cbd24, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (8759) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (8759) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=1
+[AUDIO] cmd=5 arg=2 total=2
+I (9550) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (9550) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (9553) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (9558) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (9567) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (9576) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (9799) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+I (9805) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/03_D4_294Hz.wav
+I (9808) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (9808) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (9818) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (9823) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (9832) ESP_GMF_TASK: One times job is complete, del[wk:0x502cbd34, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (9842) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=3 file=03_D4_294Hz.wav
+[AUDIO] STAT state=1 track=3 vol=55 min_heap=11847328 err_cnt=0
+I (12813) ESP_GMF_FILE: No more data, ret: 0
+I (12818) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac44, job:0x502ca414-aud_dec_proc]
+I (12819) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cc1b4, job:0x502ca51c-aud_ch_cvt_proc]
+I (12827) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cbd74, job:0x502ca66c-aud_bit_cvt_proc]
+I (12838) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caed8, job:0x502ca7b8-aud_rate_cvt_proc]
+I (12848) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (12855) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (12861) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (12866) ESP_GMF_TASK: One times job is complete, del[wk:0x502cc1b4, ctx:0x502ca414, label:aud_dec_close]
+I (12876) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (12885) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac48, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (12898) ESP_GMF_TASK: One times job is complete, del[wk:0x502cbd3c, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (12930) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (12931) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=3
+[AUDIO] cmd=5 arg=1 total=3
+I (13929) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (13929) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (13932) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (13937) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (13946) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (13955) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (14182) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+I (14188) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/02_alarm.mp3
+I (14191) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (14191) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (14201) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (14206) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (14215) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (14223) ESP_GMF_TASK: One times job is complete, del[wk:0x502cbd34, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (14232) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=2 file=02_alarm.mp3
+I (17170) ESP_GMF_FILE: No more data, ret: 0
+I (17199) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac44, job:0x502ca414-aud_dec_proc]
+I (17199) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cc1b4, job:0x502ca51c-aud_ch_cvt_proc]
+I (17208) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cbd74, job:0x502ca66c-aud_bit_cvt_proc]
+I (17218) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caed8, job:0x502ca7b8-aud_rate_cvt_proc]
+I (17228) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (17236) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 36018/36018
+I (17241) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 525436/0
+I (17247) ESP_GMF_TASK: One times job is complete, del[wk:0x502cc1b4, ctx:0x502ca414, label:aud_dec_close]
+I (17256) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (17266) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (17275) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] cmd=4 arg=0 total=4
+[AUDIO] codec close: PA off
+I (17303) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (17303) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] vol=45
+[AUDIO] EOF id=2
+[AUDIO] cmd=4 arg=0 total=5
+[AUDIO] vol=35
+[AUDIO] STAT state=0 track=2 vol=35 min_heap=11814688 err_cnt=0
+[AUDIO] cmd=5 arg=3 total=6
+I (18928) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac28, run:0]
+W (18928) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (18930) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (18936) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (18945) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (18954) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (19167) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (19173) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/04_ff_44100hz.mp3
+I (19176) ESP_GMF_FILE: File size: 231725 byte, file position: 0
+I (19177) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_open]
+I (19186) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (19192) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (19205) ESP_GMF_TASK: One times job is complete, del[wk:0x502caf04, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (19214) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=4 file=04_ff_44100hz.mp3
+[AUDIO] cmd=4 arg=0 total=7
+[AUDIO] vol=25
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=3 arg=0 total=8
+[AUDIO] vol=35
+[AUDIO] STAT state=1 track=4 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=4 vol=35 min_heap=11810000 err_cnt=0
+I (41315) ESP_GMF_FILE: No more data, ret: 0
+I (41337) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac50, job:0x502ca414-aud_dec_proc]
+I (41337) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caecc, job:0x502ca51c-aud_ch_cvt_proc]
+I (41346) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf44, job:0x502ca66c-aud_bit_cvt_proc]
+I (41356) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf84, job:0x502ca7b8-aud_rate_cvt_proc]
+I (41367) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (41374) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 231725/231725
+I (41380) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 3903364/0
+I (41385) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_close]
+I (41398) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac50, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (41405) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (41417) ESP_GMF_TASK: One times job is complete, del[wk:0x502caed0, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (41441) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (41441) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=4
+[AUDIO] STAT state=0 track=4 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=4 total=9
+I (45648) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (45648) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (45651) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (45656) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (45665) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (45675) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (45893) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (45905) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/05_E4_330Hz.wav
+I (45919) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (45919) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (45924) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (45929) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (45938) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (45948) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=5 file=05_E4_330Hz.wav
+[AUDIO] STAT state=1 track=5 vol=35 min_heap=11810000 err_cnt=0
+I (48923) ESP_GMF_FILE: No more data, ret: 0
+I (48928) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (48928) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (48937) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caef8, job:0x502ca66c-aud_bit_cvt_proc]
+I (48947) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (48957) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (48965) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (48970) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (48976) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (48985) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (48995) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (49005) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (49032) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (49032) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=5
+[AUDIO] cmd=5 arg=5 total=10
+I (50258) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (50258) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (50261) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (50267) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (50275) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (50286) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (50504) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (50510) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/06_alarm.mp3
+I (50512) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (50513) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (50523) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (50530) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (50537) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (50547) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=6 file=06_alarm.mp3
+I (53494) ESP_GMF_FILE: No more data, ret: 0
+I (53523) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (53523) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (53532) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caef8, job:0x502ca66c-aud_bit_cvt_proc]
+I (53542) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (53552) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (53560) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 36018/36018
+I (53565) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 525436/0
+I (53571) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (53580) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (53590) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (53599) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (53626) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (53626) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=6
+[AUDIO] cmd=5 arg=6 total=11
+I (53922) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (53922) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (53925) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (53930) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (53939) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (53949) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (54171) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (54177) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/07_F4_349Hz.wav
+I (54179) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (54180) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (54190) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (54195) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (54205) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (54214) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=7 file=07_F4_349Hz.wav
+[AUDIO] STAT state=1 track=7 vol=35 min_heap=11810000 err_cnt=0
+I (57186) ESP_GMF_FILE: No more data, ret: 0
+I (57191) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (57191) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (57200) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (57210) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (57220) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (57228) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (57233) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (57239) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (57248) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (57258) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (57268) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (57295) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (57295) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=7
+[AUDIO] cmd=5 arg=7 total=12
+I (57806) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac28, run:0]
+W (57807) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (57809) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (57815) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (57824) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (57833) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (58053) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (58059) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/08_ff_44100hz.mp3
+I (58061) ESP_GMF_FILE: File size: 231725 byte, file position: 0
+I (58062) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_open]
+I (58072) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (58078) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (58087) ESP_GMF_TASK: One times job is complete, del[wk:0x502caec8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (58096) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=8 file=08_ff_44100hz.mp3
+[AUDIO] STAT state=1 track=8 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=8 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=8 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=8 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=8 vol=35 min_heap=11810000 err_cnt=0
+I (80281) ESP_GMF_FILE: No more data, ret: 0
+I (80308) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac50, job:0x502ca414-aud_dec_proc]
+I (80309) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caecc, job:0x502ca51c-aud_ch_cvt_proc]
+I (80317) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf08, job:0x502ca66c-aud_bit_cvt_proc]
+I (80328) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf48, job:0x502ca7b8-aud_rate_cvt_proc]
+I (80338) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (80345) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 231725/231725
+I (80351) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 3903364/0
+I (80357) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (80366) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (80376) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac50, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (80385) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (80412) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (80412) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=8
+[AUDIO] cmd=5 arg=8 total=13
+I (83641) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (83641) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (83644) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (83650) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (83658) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (83668) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (83890) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (83897) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/09_G4_392Hz.wav
+I (83899) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (83900) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (83910) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (83915) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (83924) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (83934) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=9 file=09_G4_392Hz.wav
+[AUDIO] STAT state=1 track=9 vol=35 min_heap=11810000 err_cnt=0
+I (86905) ESP_GMF_FILE: No more data, ret: 0
+I (86910) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (86910) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (86919) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (86929) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (86940) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (86947) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (86953) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (86958) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (86967) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (86977) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (86987) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (87014) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (87014) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=9
+[AUDIO] cmd=5 arg=9 total=14
+I (87383) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (87383) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (87386) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (87392) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (87400) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (87410) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (87638) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (87648) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/10_alarm.mp3
+I (87650) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (87651) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (87661) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (87667) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (87675) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (87684) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=10 file=10_alarm.mp3
+I (90634) ESP_GMF_FILE: No more data, ret: 0
+I (90653) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (90653) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (90662) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (90672) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (90683) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (90690) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 36018/36018
+I (90696) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 525436/0
+I (90701) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (90710) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (90720) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (90730) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (90757) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (90757) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=10
+[AUDIO] STAT state=0 track=10 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=10 total=15
+I (91172) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (91172) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (91175) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (91181) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (91189) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (91199) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (91422) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (91428) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/11_A4_440Hz.wav
+I (91430) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (91431) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (91441) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (91446) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (91455) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (91465) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=11 file=11_A4_440Hz.wav
+I (94436) ESP_GMF_FILE: No more data, ret: 0
+I (94441) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (94441) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (94450) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (94460) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (94471) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (94478) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (94484) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (94489) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (94499) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (94508) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (94521) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (94553) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (94553) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=11
+[AUDIO] STAT state=0 track=11 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=11 total=16
+I (99954) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac28, run:0]
+W (99955) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (99957) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (99963) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (99971) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (99981) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (100192) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (100198) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/12_ff_44100hz.mp3
+I (100201) ESP_GMF_FILE: File size: 231725 byte, file position: 0
+I (100202) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_open]
+I (100212) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (100218) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (100231) ESP_GMF_TASK: One times job is complete, del[wk:0x502caec8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (100241) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=12 file=12_ff_44100hz.mp3
+[AUDIO] STAT state=1 track=12 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=12 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=12 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=12 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=12 vol=35 min_heap=11810000 err_cnt=0
+I (122436) ESP_GMF_FILE: No more data, ret: 0
+I (122499) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac50, job:0x502ca414-aud_dec_proc]
+I (122500) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (122512) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf08, job:0x502ca66c-aud_bit_cvt_proc]
+I (122520) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf48, job:0x502ca7b8-aud_rate_cvt_proc]
+I (122533) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (122539) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 231725/231725
+I (122545) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 3903364/0
+I (122550) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (122560) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (122568) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac50, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (122577) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (122611) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (122611) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=12
+[AUDIO] cmd=5 arg=12 total=17
+I (124361) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (124362) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (124365) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (124370) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (124379) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (124389) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (124610) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (124617) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/13_B4_494Hz.wav
+I (124619) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (124620) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (124630) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (124635) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (124645) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (124654) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=13 file=13_B4_494Hz.wav
+I (127626) ESP_GMF_FILE: No more data, ret: 0
+I (127631) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (127631) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (127640) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (127651) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (127661) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (127668) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (127674) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (127680) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (127689) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (127699) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (127709) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (127736) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (127736) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=13
+[AUDIO] STAT state=0 track=13 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=14 total=18
+I (128213) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (128213) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (128216) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (128224) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (128231) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (128240) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (128451) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (128457) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/15_C5_523Hz.wav
+I (128482) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (128482) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+[AUDIO] PLAY id=15 file=15_C5_523Hz.wav
+I (128487) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (128495) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (128505) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (128515) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+I (131488) ESP_GMF_FILE: No more data, ret: 0
+I (131494) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (131494) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (131503) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caef8, job:0x502ca66c-aud_bit_cvt_proc]
+I (131513) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (131523) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (131531) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (131537) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (131542) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (131552) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (131561) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (131571) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (131598) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (131598) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=15
+[AUDIO] cmd=5 arg=13 total=19
+I (132014) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (132014) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (132017) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (132022) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (132031) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (132041) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (132265) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (132271) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/14_alarm.mp3
+I (132274) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (132274) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (132284) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (132291) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (132299) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (132308) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=14 file=14_alarm.mp3
+[AUDIO] STAT state=1 track=14 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=15 total=20
+I (135016) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 32768/36018
+I (135016) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 479420/0
+I (135017) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (135026) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (135036) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (135045) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+I (135055) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (135066) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] codec close: PA off
+I (135097) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac28, run:0]
+W (135097) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (135103) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (135108) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (135117) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (135127) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (135335) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (135342) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/16_ff_44100hz.mp3
+I (135344) ESP_GMF_FILE: File size: 231725 byte, file position: 0
+I (135345) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_open]
+I (135355) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (135383) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (135383) ESP_GMF_TASK: One times job is complete, del[wk:0x502caec8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (135391) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=16 file=16_ff_44100hz.mp3
+[AUDIO] STAT state=1 track=16 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=16 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=16 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=16 vol=35 min_heap=11810000 err_cnt=0
+I (157493) ESP_GMF_FILE: No more data, ret: 0
+I (157515) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac50, job:0x502ca414-aud_dec_proc]
+I (157515) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (157524) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf08, job:0x502ca66c-aud_bit_cvt_proc]
+I (157535) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf48, job:0x502ca7b8-aud_rate_cvt_proc]
+I (157545) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (157553) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 231725/231725
+I (157558) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 3903364/0
+I (157566) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (157574) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (157583) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac50, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (157593) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (157620) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (157620) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=16
+[AUDIO] STAT state=0 track=16 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] cmd=5 arg=16 total=21
+I (159996) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (159996) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (159999) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (160004) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (160013) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (160023) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (160230) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (160236) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/17_D5_587Hz.wav
+I (160239) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (160240) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (160250) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (160255) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (160272) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (160278) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=17 file=17_D5_587Hz.wav
+I (163249) ESP_GMF_FILE: No more data, ret: 0
+I (163266) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (163272) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (163278) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (163288) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (163298) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (163306) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (163312) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (163317) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (163327) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (163336) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (163346) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (163373) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (163373) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=17
+[AUDIO] cmd=5 arg=17 total=22
+I (163662) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (163663) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (163665) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (163671) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (163680) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (163690) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (163916) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (163922) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/18_alarm.mp3
+I (163925) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (163925) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (163935) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (163942) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (163950) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (163960) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=18 file=18_alarm.mp3
+[AUDIO] STAT state=1 track=18 vol=35 min_heap=11810000 err_cnt=0
+I (166905) ESP_GMF_FILE: No more data, ret: 0
+I (166928) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (166928) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (166937) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (166947) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (166958) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (166965) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 36018/36018
+I (166971) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 525436/0
+I (166976) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (166986) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (166995) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (167005) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (167032) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (167032) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=18
+[AUDIO] cmd=5 arg=18 total=23
+I (167129) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac08, run:0]
+W (167129) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (167132) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (167137) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (167146) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (167156) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (167378) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (167384) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/19_E5_659Hz.wav
+I (167387) ESP_GMF_FILE: File size: 264644 byte, file position: 0
+I (167388) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca414, label:aud_dec_open]
+I (167398) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (167403) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (167412) ESP_GMF_TASK: One times job is complete, del[wk:0x502caeb8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (167422) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=19 file=19_E5_659Hz.wav
+[AUDIO] STAT state=1 track=19 vol=35 min_heap=11810000 err_cnt=0
+I (170402) ESP_GMF_FILE: No more data, ret: 0
+I (170407) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac30, job:0x502ca414-aud_dec_proc]
+I (170407) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (170416) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caeb8, job:0x502ca66c-aud_bit_cvt_proc]
+I (170426) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf38, job:0x502ca7b8-aud_rate_cvt_proc]
+I (170437) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (170444) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 264644/264644
+I (170450) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 529200/0
+I (170456) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (170466) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac08, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (170478) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac30, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (170485) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (170512) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (170512) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=19
+[AUDIO] cmd=5 arg=19 total=24
+I (170828) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac28, run:0]
+W (170828) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (170831) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (170836) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (170845) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (170855) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (171070) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=35
+I (171085) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/20_ff_44100hz.mp3
+I (171088) ESP_GMF_FILE: File size: 231725 byte, file position: 0
+I (171089) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca414, label:aud_dec_open]
+I (171099) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (171105) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_open]
+I (171113) ESP_GMF_TASK: One times job is complete, del[wk:0x502caec8, ctx:0x502ca66c, label:aud_bit_cvt_open]
+I (171123) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca7b8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=20 file=20_ff_44100hz.mp3
+[AUDIO] STAT state=1 track=20 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=20 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=20 vol=35 min_heap=11810000 err_cnt=0
+[AUDIO] STAT state=1 track=20 vol=35 min_heap=11810000 err_cnt=0
+I (193227) ESP_GMF_FILE: No more data, ret: 0
+I (193254) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cac50, job:0x502ca414-aud_dec_proc]
+I (193254) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502cf2c4, job:0x502ca51c-aud_ch_cvt_proc]
+I (193265) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf08, job:0x502ca66c-aud_bit_cvt_proc]
+I (193277) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f01f260-0x2f01f260, wk:0x502caf48, job:0x502ca7b8-aud_rate_cvt_proc]
+I (193284) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f01f260-TSK_0x2f01f260]
+I (193292) ESP_GMF_FILE: CLose, 0x502ca90c, pos = 231725/231725
+I (193297) ESP_GMF_CODEC_DEV: CLose, 0x502caa60, pos = 3903364/0
+I (193303) ESP_GMF_TASK: One times job is complete, del[wk:0x502cf2c4, ctx:0x502ca414, label:aud_dec_close]
+I (193312) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac28, ctx:0x502ca51c, label:aud_ch_cvt_close]
+I (193322) ESP_GMF_TASK: One times job is complete, del[wk:0x502cac50, ctx:0x502ca66c, label:aud_bit_cvt_close]
+I (193332) ESP_GMF_TASK: One times job is complete, del[wk:0x502caea8, ctx:0x502ca7b8, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (193359) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+I (193359) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f01f260-0x2f01f260, wk:0, run:0]
+[AUDIO] EOF id=20
+[AUDIO] STAT state=0 track=20 vol=35 min_heap=11810000 err_cnt=0

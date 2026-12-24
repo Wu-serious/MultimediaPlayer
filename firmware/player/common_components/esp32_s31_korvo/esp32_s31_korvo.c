@@ -19,6 +19,7 @@
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "driver/i2s_std.h"
+#include "driver/i2s_tdm.h"
 #include "driver/sdmmc_host.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_cam_ctlr_dvp.h"
@@ -209,13 +210,37 @@ static esp_err_t bsp_i2c_init(void)
     return ESP_OK;
 }
 
-static i2s_std_config_t bsp_audio_default_i2s_config(void)
+/* W04：对齐官方 esp32_s31_korvo_1 board_peripherals.yaml 的 i2s_audio_out 配置：
+   APLL 时钟源（44100×256 精确分频，无 MCLK 抖动）+ TDM 2-slot 16bit +
+   mclk=-1（ES8389 用 BCLK 作时钟，与 sys_cfg.no_mclk=true 一致）。
+   旧版 STD 模式 + 40MHz 晶振源导致 esp_codec_dev 2.0 I2S_RECONFIG 后
+   BCLK/WS 抖动，播放时音频叠加噪声。 */
+static i2s_tdm_config_t bsp_audio_default_i2s_config(void)
 {
-    i2s_std_config_t config = {
-        .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(BSP_AUDIO_DEFAULT_SAMPLE_RATE),
-        .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(BSP_AUDIO_DEFAULT_BITS_PER_SAMPLE, I2S_SLOT_MODE_STEREO),
+    i2s_tdm_config_t config = {
+        .clk_cfg = {
+            .sample_rate_hz = BSP_AUDIO_DEFAULT_SAMPLE_RATE,
+            .clk_src = I2S_CLK_SRC_APLL,
+            .ext_clk_freq_hz = 0,
+            .mclk_multiple = I2S_MCLK_MULTIPLE_256,
+            .bclk_div = 8,
+        },
+        .slot_cfg = {
+            .data_bit_width = I2S_DATA_BIT_WIDTH_16BIT,
+            .slot_bit_width = I2S_SLOT_BIT_WIDTH_AUTO,
+            .slot_mode = I2S_SLOT_MODE_STEREO,
+            .slot_mask = I2S_TDM_SLOT0 | I2S_TDM_SLOT1,
+            .ws_width = 16,
+            .ws_pol = false,
+            .bit_shift = true,
+            .left_align = false,
+            .big_endian = false,
+            .bit_order_lsb = false,
+            .skip_mask = false,
+            .total_slot = 2,
+        },
         .gpio_cfg = {
-            .mclk = BSP_AUDIO_I2S_MCLK,
+            .mclk = -1,
             .bclk = BSP_AUDIO_I2S_SCLK,
             .ws = BSP_AUDIO_I2S_LRCLK,
             .dout = BSP_AUDIO_I2S_SDOUT,
@@ -232,6 +257,7 @@ static i2s_std_config_t bsp_audio_default_i2s_config(void)
 
 esp_err_t bsp_audio_init(const i2s_std_config_t *i2s_config)
 {
+    (void)i2s_config;   /* W04 固定采用官方 TDM/APLL 配置 */
     if (s_audio_data_if) {
         return ESP_OK;
     }
@@ -241,20 +267,23 @@ esp_err_t bsp_audio_init(const i2s_std_config_t *i2s_config)
     ESP_RETURN_ON_ERROR(i2s_new_channel(&chan_cfg, &s_audio_tx_chan, &s_audio_rx_chan),
                         TAG, "create I2S channels failed");
 
-    i2s_std_config_t default_config = bsp_audio_default_i2s_config();
-    const i2s_std_config_t *active_config = i2s_config ? i2s_config : &default_config;
+    i2s_tdm_config_t active_config = bsp_audio_default_i2s_config();
 
-    ESP_RETURN_ON_ERROR(i2s_channel_init_std_mode(s_audio_tx_chan, active_config),
-                        TAG, "init I2S TX std mode failed");
-    ESP_RETURN_ON_ERROR(i2s_channel_init_std_mode(s_audio_rx_chan, active_config),
-                        TAG, "init I2S RX std mode failed");
+    ESP_RETURN_ON_ERROR(i2s_channel_init_tdm_mode(s_audio_tx_chan, &active_config),
+                        TAG, "init I2S TX tdm mode failed");
+    ESP_RETURN_ON_ERROR(i2s_channel_init_tdm_mode(s_audio_rx_chan, &active_config),
+                        TAG, "init I2S RX tdm mode failed");
     ESP_RETURN_ON_ERROR(i2s_channel_enable(s_audio_tx_chan), TAG, "enable I2S TX failed");
     ESP_RETURN_ON_ERROR(i2s_channel_enable(s_audio_rx_chan), TAG, "enable I2S RX failed");
 
+    /* W04：esp_codec_dev 2.0 在 open 时按 output fs 重配 I2S，时钟源取自此字段；
+       不设则默认 40MHz XTAL，无法整除 44100*256=11.2896MHz（MCLK jitter 91% → 播放噪声）。
+       必须显式传 APLL，与 BSP TDM 初始化及 Step1 官方板级配置一致。 */
     audio_codec_i2s_cfg_t i2s_data_cfg = {
         .port = I2S_NUM_0,
         .tx_handle = s_audio_tx_chan,
         .rx_handle = s_audio_rx_chan,
+        .clk_src = I2S_CLK_SRC_APLL,
     };
     s_audio_data_if = audio_codec_new_i2s_data(&i2s_data_cfg);
     ESP_RETURN_ON_FALSE(s_audio_data_if, ESP_FAIL, TAG, "create audio I2S data interface failed");
