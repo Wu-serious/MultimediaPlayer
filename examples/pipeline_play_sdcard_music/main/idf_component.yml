@@ -1,0 +1,23 @@
+# 从 ESP 组件仓库拉取正式版；已去掉官方仓库内的 override_path
+# （那些 ../../../../ 相对路径只在 esp-gmf 源码树里有效，独立工程不存在）
+dependencies:
+  idf:
+    version: ">=6.1.0"
+  espressif/gmf_core:
+    version: "~1.2"
+  espressif/gmf_io:
+    version: "~1.2"
+  espressif/gmf_audio:
+    version: "~1.2"
+  espressif/esp_asrc:
+    version: "~1.2"
+  espressif/gmf_ai_audio:
+    version: "~1.2"
+  espressif/gmf_video:
+    version: "~1.2"
+  espressif/gmf_misc:
+    version: "~1.2"
+  espressif/gmf_loader:
+    version: "~1.2"
+  espressif/esp_board_manager:
+    version: "~1.0.0-beta1"
