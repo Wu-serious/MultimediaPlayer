@@ -52,13 +52,24 @@ bool sd_store_is_mounted(void)
     return s_mounted;
 }
 
-static bool has_wav_ext(const char *name)
+static bool has_ext(const char *name, const char *ext)
 {
     size_t len = strlen(name);
-    if (len < 4) {
+    size_t elen = strlen(ext);
+    if (len < elen) {
         return false;
     }
-    return strcasecmp(name + len - 4, ".wav") == 0;
+    return strcasecmp(name + len - elen, ext) == 0;
+}
+
+static bool has_wav_ext(const char *name)
+{
+    return has_ext(name, ".wav");
+}
+
+static bool has_media_ext(const char *name)
+{
+    return has_wav_ext(name) || has_ext(name, ".mp3");
 }
 
 static int cmp_name(const void *a, const void *b)
@@ -68,7 +79,7 @@ static int cmp_name(const void *a, const void *b)
     return strcasecmp(fa->name, fb->name);
 }
 
-int sd_store_scan_wav(sd_file_t *out, int max_files)
+static int scan_files(sd_file_t *out, int max_files, bool media)
 {
     if (!s_mounted || !out || max_files <= 0) {
         return 0;
@@ -86,7 +97,8 @@ int sd_store_scan_wav(sd_file_t *out, int max_files)
         if (ent->d_name[0] == '.') {
             continue;
         }
-        if (!has_wav_ext(ent->d_name)) {
+        bool match = media ? has_media_ext(ent->d_name) : has_wav_ext(ent->d_name);
+        if (!match) {
             continue;
         }
         if (strlen(ent->d_name) >= SD_STORE_NAME_LEN) {
@@ -94,7 +106,7 @@ int sd_store_scan_wav(sd_file_t *out, int max_files)
             continue;
         }
         if (count >= max_files) {
-            printf("[SD] too many wav files, only first %d kept\r\n", max_files);
+            printf("[SD] too many files, only first %d kept\r\n", max_files);
             break;
         }
 
@@ -123,6 +135,16 @@ int sd_store_scan_wav(sd_file_t *out, int max_files)
     for (int i = 0; i < count; i++) {
         printf("[SD] id=%d name=%s size=%lu\r\n", i + 1, out[i].name, (unsigned long)out[i].size);
     }
-    printf("[SD] scan done: %d wav file(s)\r\n", count);
+    printf("[SD] scan done: %d %s file(s)\r\n", count, media ? "audio" : "wav");
     return count;
+}
+
+int sd_store_scan_wav(sd_file_t *out, int max_files)
+{
+    return scan_files(out, max_files, false);
+}
+
+int sd_store_scan_media(sd_file_t *out, int max_files)
+{
+    return scan_files(out, max_files, true);
 }

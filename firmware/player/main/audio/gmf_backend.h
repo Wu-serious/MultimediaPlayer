@@ -1,0 +1,45 @@
+#ifndef __GMF_BACKEND_H__
+#define __GMF_BACKEND_H__
+
+#include <stdbool.h>
+#include <stdint.h>
+#include "esp_err.h"
+#include "esp_codec_dev.h"
+
+/* W04 GMF 播放后端：封装 GMF 管线（io_file -> aud_dec -> ... -> io_codec_dev），
+   复用 BSP 提供的 esp_codec_dev_handle_t 与 sd_store 挂载的 /sdcard。
+   UI/命令队列/状态机/快照仍在 audio.c（audio_engine），本模块只负责音频管线。 */
+
+typedef enum {
+    GMF_EVT_FINISHED = 0,   /* 当前曲目自然播完 */
+    GMF_EVT_ERROR,          /* 管线报错（坏文件/解码失败等） */
+} gmf_evt_t;
+
+typedef void (*gmf_event_cb_t)(gmf_evt_t evt, int track_index, void *ctx);
+
+/* 初始化 GMF 元素池与常驻任务；需在 SD 卡挂载、codec handle 就绪后调用。
+   cb 在 GMF 任务上下文触发，实现方应只做 QueueSend 之类轻量操作。 */
+esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *ctx);
+
+/* 播放指定完整路径（如 /sdcard/01_C4_262Hz.wav 或 /sdcard/foo.mp3）。
+   若已有管线在跑，先 stop + reset 再按 URI 重配解码器、重新装载 job、run。
+   track_index 仅用于事件回调透传。 */
+esp_err_t gmf_backend_play(const char *path, int track_index);
+
+/* 暂停 / 恢复（作用于常驻 GMF 任务） */
+esp_err_t gmf_backend_pause(void);
+esp_err_t gmf_backend_resume(void);
+
+/* 停止当前管线（不销毁常驻池/任务），供 RESCAN / 切歌前调用 */
+esp_err_t gmf_backend_stop(void);
+
+/* 设置输出音量（0~100） */
+void gmf_backend_set_volume(int vol);
+
+/* 返回运行期间采样到的最小空闲堆（字节） */
+uint32_t gmf_backend_min_free_heap(void);
+
+/* 返回累计 GMF 错误/欠载事件次数 */
+uint32_t gmf_backend_error_count(void);
+
+#endif

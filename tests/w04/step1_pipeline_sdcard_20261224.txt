@@ -1,0 +1,103 @@
+I (872) spi_flash: detected chip: generic
+I (875) spi_flash: flash io: qio
+I (878) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (884) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (891) oct_psram: psram CS IO is dedicated
+I (895) coexist: coex firmware version: a830d28
+I (899) coexist: coexist rom version cdcf52b
+I (903) main_task: Started on CPU0
+I (914) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (915) main_task: Calling app_main()
+I (917) PLAY_SDCARD_MUSIC: Func:app_main, Line:88, MEM Total:17212515 Bytes, Inter:437883 Bytes, Dram:437883 Bytes
+
+I (927) PLAY_SDCARD_MUSIC: [ 1 ] Mount sdcard
+I (932) DEV_POWER_CTRL_SUB_GPIO: Initializing GPIO power control: gpio_sd_power
+I (939) PERIPH_GPIO: Initialize success, pin: 39, set the default level: 0
+I (945) DEV_POWER_CTRL_SUB_GPIO: GPIO power control initialized successfully
+I (952) DEV_POWER_CTRL: Power control device initialized successfully, sub_type: gpio
+I (959) BOARD_DEVICE: Device sdcard_power_ctrl config found: 0x40119558 (size: 28)
+I (967) DEV_POWER_CTRL_SUB_GPIO: GPIO power control: ON, level: 0 for device: fs_sdcard
+I (974) DEV_FS_FAT_SUB_SDMMC: LDO power control is not used
+I (980) DEV_FS_FAT_SUB_SDMMC: slot_config: cd=-1, wp=-1, clk=24, cmd=25, d0=20, d1=21, d2=22, d3=23, d4=-1, d5=-1, d6=-1, d7=-1, width=4, flags=0x1
+I (993) SD_HOST: src_freq_hz: 400000000
+Name: SDABC
+Type: SDHC
+Speed: 40.00 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+I (1173) DEV_FS_FAT: Filesystem mounted, base path: /sdcard
+I (1179) BOARD_MANAGER: Device fs_sdcard initialized
+I (1184) PERIPH_I2S: I2S[0] TDM,  TX, ws: 4, bclk: 3, dout: 5, din: 6
+I (1189) PERIPH_I2S: I2S[0] initialize success: 0x50001a84
+I (1195) DEV_AUDIO_CODEC: DAC is ENABLED
+I (1199) PERIPH_GPIO: Initialize success, pin: 7, set the default level: 0
+I (1205) BOARD_PERIPH: Peripheral gpio_pa_control config found: 0x40119750 (size: 40)
+I (1213) PERIPH_I2C: I2C master bus initialized successfully
+I (1227) ES8389: Work in Slave mode
+I (1227) ES8389: Clock source: BCLK PIN
+I (1227) ES8389: Reference signal: Enabled
+I (1228) DEV_AUDIO_CODEC: Successfully initialized codec: audio_dac
+I (1234) DEV_AUDIO_CODEC: Create esp_codec_dev success, dev:0x2f07d220, chip:es8389
+I (1242) BOARD_MANAGER: Device audio_dac initialized
+I (1246) BOARD_DEVICE: Device handle audio_dac found, Handle: 0x2f07b61c TO: 0x2f07b61c
+W (1254) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (1260) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (1265) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (1274) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (1283) I2S_RECONFIG: Reconfig active TX: yes enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (1293) I2S_HW: TDM TX: 44100Hz data/slot=16/16b ws=16 slots=2 mask=0x3 mclk=256x bdiv=8
+I (1301) I2S_HW: I2S channel info: port=0 role=MASTER dir=TX mode=TDM enabled=0 sclk=22579193Hz mclk=11289596Hz bclk=1411200Hz dma=5760B
+I (1320) ADEV_CODEC: Opened Output codec device, current map is 0x21
+I (1320) PLAY_SDCARD_MUSIC: [ 2 ] Register all the elements and set audio information to play codec device
+I (1329) PLAY_SDCARD_MUSIC: [ 3 ] Create audio pipeline
+I (1333) PLAY_SDCARD_MUSIC: [ 3.1 ] Set audio url to play: /sdcard/test.mp3
+I (1340) PLAY_SDCARD_MUSIC: [ 3.2 ] Create gmf task, bind task to pipeline and load linked element jobs
+I (1349) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07d850-0x2f07d850, wk:0, run:0]
+I (1356) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07d850-0x2f07d850, wk:0x5000331c, run:0]
+I (1365) PLAY_SDCARD_MUSIC: [ 3.3 ] Create event group and listen to pipeline events
+I (1372) PLAY_SDCARD_MUSIC: [ 4 ] Start audio_pipeline
+I (1377) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/test.mp3
+I (1382) PLAY_SDCARD_MUSIC: [ 5 ] Wait stop event and stop all the pipeline
+I (1384) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (1394) PLAY_SDCARD_MUSIC: CB: RECV Pipeline EVT: el: NULL-0x50002b0c, type: 2000, sub: ESP_GMF_EVENT_STATE_OPENING, payload: 0, size: 0, 0x2f07ea48
+I (1407) ESP_GMF_TASK: One times job is complete, del[wk:0x5000331c, ctx:0x50002b50, label:aud_dec_open]
+I (1417) ESP_GMF_PORT: ACQ IN, new self payload:0x5000331c, port:0x5000315c, el:0x50002b50-aud_dec
+I (1426) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (1431) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (1440) ESP_GMF_TASK: One times job is complete, del[wk:0x50003804, ctx:0x50002c58, label:aud_ch_cvt_open]
+I (1448) ESP_GMF_TASK: One times job is complete, del[wk:0x5000406c, ctx:0x50002da8, label:aud_bit_cvt_open]
+I (1457) PLAY_SDCARD_MUSIC: CB: RECV Pipeline EVT: el: aud_rate_cvt-0x50002ef4, type: 3000, sub: ESP_GMF_EVENT_STATE_INITIALIZED, payload: 0x2f07e880, size: 16, 0x2f07ea48
+I (1472) PLAY_SDCARD_MUSIC: CB: RECV Pipeline EVT: el: aud_rate_cvt-0x50002ef4, type: 2000, sub: ESP_GMF_EVENT_STATE_RUNNING, payload: 0, size: 0, 0x2f07ea48
+I (1486) ESP_GMF_TASK: One times job is complete, del[wk:0x50003804, ctx:0x50002ef4, label:aud_rate_cvt_open]
+I (4426) ESP_GMF_FILE: No more data, ret: 0
+I (4454) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f07d850-0x2f07d850, wk:0x50003358, job:0x50002b50-aud_dec_proc]
+I (4454) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f07d850-0x2f07d850, wk:0x50004044, job:0x50002c58-aud_ch_cvt_proc]
+I (4463) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f07d850-0x2f07d850, wk:0x50004094, job:0x50002da8-aud_bit_cvt_proc]
+I (4473) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f07d850-0x2f07d850, wk:0x500040d4, job:0x50002ef4-aud_rate_cvt_proc]
+I (4483) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f07d850-TSK_0x2f07d850]
+I (4491) ESP_GMF_FILE: CLose, 0x50003048, pos = 36018/36018
+I (4496) ESP_GMF_CODEC_DEV: CLose, 0x5000319c, pos = 525436/0
+I (4501) ESP_GMF_TASK: One times job is complete, del[wk:0x50004428, ctx:0x50002b50, label:aud_dec_close]
+I (4511) ESP_GMF_TASK: One times job is complete, del[wk:0x50003804, ctx:0x50002c58, label:aud_ch_cvt_close]
+I (4520) ESP_GMF_TASK: One times job is complete, del[wk:0x50003340, ctx:0x50002da8, label:aud_bit_cvt_close]
+I (4530) ESP_GMF_TASK: One times job is complete, del[wk:0x50003368, ctx:0x50002ef4, label:aud_rate_cvt_close]
+I (4539) PLAY_SDCARD_MUSIC: CB: RECV Pipeline EVT: el: NULL-0x50002b0c, type: 2000, sub: ESP_GMF_EVENT_STATE_FINISHED, payload: 0, size: 0, 0x2f07ea48
+I (4553) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07d850-0x2f07d850, wk:0, run:0]
+I (4560) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07d850-0x2f07d850, wk:0, run:0]
+I (4568) PLAY_SDCARD_MUSIC: [ 6 ] Destroy all the resources
+W (4573) GMF_SETUP_AUD_CODEC: Unregistering default decoder
+I (5151) ES8389: Codec hardware closed
+I (5151) BOARD_DEVICE: Device audio_dac config found: 0x401192bc (size: 408)
+I (5152) PERIPH_I2C: I2C master bus deinitialized successfully
+I (5156) BOARD_MANAGER: Device audio_dac deinitialized
+I (5161) BOARD_DEVICE: Device fs_sdcard config found: 0x401190d0 (size: 84)
+I (5167) DEV_FS_FAT: Sub device 'sdmmc' deinitialized successfully
+I (5173) BOARD_DEVICE: Device sdcard_power_ctrl config found: 0x40119558 (size: 28)
+I (5181) BOARD_DEVICE: Device sdcard_power_ctrl config found: 0x40119558 (size: 28)
+I (5188) DEV_POWER_CTRL_SUB_GPIO: GPIO peripheral deinitialized successfully
+I (5195) DEV_POWER_CTRL: Power control device deinitialized successfully, sub_type: gpio
+I (5202) BOARD_MANAGER: Device fs_sdcard deinitialized
+I (5207) PLAY_SDCARD_MUSIC: Func:app_main, Line:154, MEM Total:17211511 Bytes, Inter:436879 Bytes, Dram:436879 Bytes
+
+I (5218) main_task: Returned from app_main()

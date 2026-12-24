@@ -45,6 +45,12 @@
 | `board_manager` 依赖图 | `esp_codec_dev` / `esp_lcd_touch` include 路径齐全（全新 build 后修复） |
 | 固件关键字符串 | `PLAY_SDCARD_MUSIC`、`io_file`、`/sdcard/test.mp3`、`esp_gmf_io_file_init` 均已编入 |
 
+## 实测结果（2026-12-24）
+
+- **通过**：用户拷 `test.mp3` 烧录后实测有声音，日志见 `tests/w04/step1_pipeline_sdcard_20261224.txt`，对照表见 `tests/w04/step1_result.md`。
+- 关键点：SD 卡挂载成功、`chip:es8389` 输出创建成功、`File size: 36018 byte` → 4 个 element job 完成 → `ESP_GMF_CODEC_DEV: CLose, pos = 525436/0` → `ESP_GMF_EVENT_STATE_FINISHED` → 资源释放并 `Returned from app_main()`；无 ERROR / underrun / panic / 重启。
+- 堆：`ESP_GMF_MEM_SHOW` 内部空闲堆 437,883 → 436,879 B（差值 1,004 B，释放干净）；本示例未做运行中最小堆周期采样，留待第 2 步主工程补 `esp_get_minimum_free_heap_size()` 与欠载计数。
+
 ## 备注：本机编译环境注意事项
 
 - 命令行 `idf.py build` 默认并行度高，Windows 上 cc1/ninja 偶发挂起（CPU 归零、长时间无 .o 产出）。处理办法：结束残留 `cc1`/`riscv32-esp-elf-gcc`/`ninja` 进程后，直接进 `build/` 用 `ninja -j 2`（收尾阶段 `-j 1`）增量续编，ccache 命中可加速。

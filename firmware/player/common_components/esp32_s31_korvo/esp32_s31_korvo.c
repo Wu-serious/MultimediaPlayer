@@ -263,8 +263,8 @@ esp_err_t bsp_audio_init(const i2s_std_config_t *i2s_config)
     return ESP_OK;
 }
 
+/* W04：esp_codec_dev 2.0 由 dev_type 决定 DAC/ADC，不再需要 codec_mode 参数 */
 static esp_codec_dev_handle_t bsp_audio_codec_init(esp_codec_dev_type_t dev_type,
-                                                   esp_codec_dec_work_mode_t codec_mode,
                                                    int16_t pa_pin)
 {
     esp_err_t ret = bsp_i2c_init();
@@ -282,10 +282,12 @@ static esp_codec_dev_handle_t bsp_audio_codec_init(esp_codec_dev_type_t dev_type
     const audio_codec_gpio_if_t *gpio_if = audio_codec_new_gpio();
     ESP_RETURN_ON_FALSE(gpio_if, NULL, TAG, "create codec GPIO interface failed");
 
+    /* W04：esp_codec_dev 2.0 的 audio_codec_i2c_cfg_t 去掉 port 字段，
+       只保留 addr / bus_handle / clock_speed_hz（S31 板降低 I2C 速率保证 codec 访问可靠） */
     audio_codec_i2c_cfg_t i2c_cfg = {
-        .port = I2C_NUM_0,
         .addr = ES8389_CODEC_DEFAULT_ADDR,
         .bus_handle = s_i2c_bus,
+        .clock_speed_hz = 10000,
     };
     const audio_codec_ctrl_if_t *ctrl_if = audio_codec_new_i2c_ctrl(&i2c_cfg);
     ESP_RETURN_ON_FALSE(ctrl_if, NULL, TAG, "create codec I2C control interface failed");
@@ -295,19 +297,31 @@ static esp_codec_dev_handle_t bsp_audio_codec_init(esp_codec_dev_type_t dev_type
         .codec_dac_voltage = 3.3f,
     };
 
+    /* W04：esp_codec_dev 2.0.0-rc2 将 es8389_codec_cfg_t 由扁平字段改为
+       sys_cfg / adc_cfg / dac_cfg / pa_cfg 子结构，语义与 1.6.2 一一对应：
+       master_mode=false -> sys_cfg.is_master=false；
+       use_mclk=false -> sys_cfg.no_mclk=true（ES8389 用 BCLK 时钟）；
+       no_dac_ref=false -> dac_cfg.ref_enable=true；
+       pa_pin / pa_reverted=false / hw_gain -> pa_cfg。 */
     es8389_codec_cfg_t es8389_cfg = {
         .ctrl_if = ctrl_if,
         .gpio_if = gpio_if,
-        .codec_mode = codec_mode,
-        .pa_pin = pa_pin,
-        .pa_reverted = false,
-        .master_mode = false,
-        .use_mclk = false,
-        .digital_mic = false,
-        .invert_mclk = false,
-        .invert_sclk = false,
-        .hw_gain = gain,
-        .no_dac_ref = false,
+        .sys_cfg = {
+            .is_master = false,
+            .no_mclk = true,
+        },
+        .adc_cfg = {
+            .digital_mic = false,
+            .label = "FL,FR,RE",
+        },
+        .dac_cfg = {
+            .ref_enable = true,
+        },
+        .pa_cfg = {
+            .pa_pin = pa_pin,
+            .pa_active_low = false,
+            .hw_gain = gain,
+        },
     };
     const audio_codec_if_t *codec_if = es8389_codec_new(&es8389_cfg);
     ESP_RETURN_ON_FALSE(codec_if, NULL, TAG, "create ES8389 codec interface failed");
@@ -323,12 +337,12 @@ static esp_codec_dev_handle_t bsp_audio_codec_init(esp_codec_dev_type_t dev_type
 
 esp_codec_dev_handle_t bsp_audio_codec_speaker_init(void)
 {
-    return bsp_audio_codec_init(ESP_CODEC_DEV_TYPE_OUT, ESP_CODEC_DEV_WORK_MODE_DAC, BSP_AUDIO_PA_CTRL);
+    return bsp_audio_codec_init(ESP_CODEC_DEV_TYPE_OUT, BSP_AUDIO_PA_CTRL);
 }
 
 esp_codec_dev_handle_t bsp_audio_codec_microphone_init(void)
 {
-    return bsp_audio_codec_init(ESP_CODEC_DEV_TYPE_IN, ESP_CODEC_DEV_WORK_MODE_ADC, GPIO_NUM_NC);
+    return bsp_audio_codec_init(ESP_CODEC_DEV_TYPE_IN, GPIO_NUM_NC);
 }
 
 /* ==========================================================================

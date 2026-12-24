@@ -53,8 +53,10 @@ dependencies:
     public: true
 
   # ---- 音频编解码器抽象：ES8389 的 read/write 接口 ----
+  # W04 升级到 2.0.0-rc2 以满足 GMF 1.2（gmf_io/gmf_loader 要求 ~2.0.0-beta1）；
+  # bsp_audio_codec_init 的 es8389_codec_cfg_t 已同步适配新结构。
   esp_codec_dev:
-    version: "^1.5.9"
+    version: "~2.0.0-beta1"
     public: true
 
   # ---- WS2812 灯珠驱动 ----

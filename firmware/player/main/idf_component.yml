@@ -1,6 +1,7 @@
-# main 组件依赖 —— 最小骨架
+# main 组件依赖
 # 只声明 BSP 的本地路径依赖；LVGL / adapter / 触摸等由 BSP 的
 # idf_component.yml 传递引入，不需要在这里重复写。
+# W04 起加入 GMF 1.2 音频管线（固定 ~1.2，esp_codec_dev 2.0.0-rc2 由 BSP 传递）。
 version: "0.1.0"
 
 dependencies:
@@ -8,3 +9,15 @@ dependencies:
     version: ">=6.1.0"
   esp32_s31_korvo:
     path: "../common_components/esp32_s31_korvo"
+  espressif/gmf_core:
+    version: "~1.2"
+  espressif/gmf_io:
+    version: "~1.2"
+  espressif/gmf_audio:
+    version: "~1.2"
+  espressif/gmf_loader:
+    version: "~1.2"
+  espressif/esp_audio_codec:
+    version: "~2.7"
+  espressif/esp_asrc:
+    version: "~1.2"

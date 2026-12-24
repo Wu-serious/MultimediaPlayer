@@ -75,7 +75,7 @@ static void rebuild_list(const audio_snapshot_t *s)
     }
     if (s->track_count <= 0) {
         lv_obj_t *lab = lv_label_create(s_list);
-        lv_label_set_text(lab, "No WAV files in SD card root");
+        lv_label_set_text(lab, "No WAV/MP3 files in SD card root");
         lv_obj_set_style_text_font(lab, &lv_font_montserrat_18, 0);
         lv_obj_set_style_text_color(lab, lv_color_hex(COL_WARN), 0);
         return;
@@ -134,7 +134,7 @@ static void status_timer_cb(lv_timer_t *t)
         snprintf(buf, sizeof(buf), "NO SD CARD");
         col = COL_WARN;
     } else if (s_snap.track_count <= 0) {
-        snprintf(buf, sizeof(buf), "NO WAV FILES");
+        snprintf(buf, sizeof(buf), "NO AUDIO FILES");
         col = COL_WARN;
     } else if (s_snap.state == AUDIO_STATE_ERROR) {
         snprintf(buf, sizeof(buf), "ERROR: %s", s_snap.message);
@@ -165,7 +165,7 @@ void ui_init(void)
 
     /* 顶部标题 */
     lv_obj_t *title = lv_label_create(scr);
-    lv_label_set_text(title, "Media Player - SD WAV");
+    lv_label_set_text(title, "Media Player - SD WAV/MP3");
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 8);
     lv_obj_set_style_text_font(title, &lv_font_montserrat_32, 0);
     lv_obj_set_style_text_color(title, lv_color_hex(COL_TEXT), 0);

@@ -4,11 +4,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* W03：SD 卡 WAV 播放器
-   - 扫描 /sdcard 根目录 .wav，按文件名排序，ID = 下标 + 1
-   - 分块读取 WAV PCM（16bit，1/2 声道，8k~48k）解码为立体声送 ES8389
-   - 统一状态：STOPPED / PLAYING / PAUSED / ERROR，UI 通过命令队列控制 */
-#define AUDIO_MAX_TRACKS     16
+/* W04：SD 卡 WAV/MP3 播放器（audio_engine）
+   - 扫描 /sdcard 根目录 .wav 与 .mp3，按文件名排序，ID = 下标 + 1
+   - 底层经 gmf_backend（GMF 管线）统一解码 MP3/WAV 送 ES8389
+   - 统一状态：STOPPED / PLAYING / PAUSED / ERROR，UI 通过命令队列控制
+   - 对外 API 与 W03 保持一致，UI 无需改动 */
+#define AUDIO_MAX_TRACKS     32      /* W04：支持 20+ 个有效文件 */
 #define AUDIO_TRACK_NAME_MAX 48
 
 /* UI 发给音频任务的命令 */
