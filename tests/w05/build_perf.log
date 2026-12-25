@@ -1,0 +1,18 @@
+[1/9] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\desktop\Graduation\MultimediaPlayer\firmware\player\build\bootloader && C:\Espressif\tools\python\v6.1\venv\Scripts\python.exe C:/esp/v6.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x2000 D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5a80 bytes. 0x580 bytes (6%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio.c.obj
+[5/9] Linking C static library esp-idf\main\libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+[7/9] Linking CXX executable player.elf
+[8/9] Generating binary image from built executable
+esptool v5.6.0
+Creating ESP32-S31 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S31 image.
+Generated D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/player.bin
+[9/9] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\desktop\Graduation\MultimediaPlayer\firmware\player\build && C:\Espressif\tools\python\v6.1\venv\Scripts\python.exe C:/esp/v6.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/partition_table/partition-table.bin D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/player.bin"
+player.bin binary size 0x2da850 bytes. Smallest app partition is 0x400000 bytes. 0x1257b0 bytes (29%) free.

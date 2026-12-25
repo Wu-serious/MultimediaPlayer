@@ -1,0 +1,629 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T14:23:56
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=50210020 size=b681ch (747548) map
+I (236) esp_image: segment 1: paddr=000d6844 vaddr=2f000000 size=097d4h ( 38868) load
+I (245) esp_image: segment 2: paddr=000e0020 vaddr=50000020 size=20a9e0h (2140640) map
+I (577) esp_image: segment 3: paddr=002eaa08 vaddr=2f0097d4 size=09ec8h ( 40648) load
+I (586) esp_image: segment 4: paddr=002f48d8 vaddr=2f013700 size=05fe4h ( 24548) load
+I (597) boot: Loaded app from partition at offset 0x20000
+I (598) boot: Disabling RNG early entropy source...
+I (609) oct_psram: vendor id    : 0x0d (AP)
+I (609) oct_psram: Latency      : 0x01 (Fixed)
+I (609) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (610) oct_psram: dev id       : 0x03 (generation 4)
+I (615) oct_psram: density      : 0x05 (128 Mbit)
+I (619) oct_psram: good-die     : 0x06 (Pass)
+I (623) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (628) oct_psram: BurstType    : 0x00 ( Wrap)
+I (632) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (636) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (641) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (646) oct_psram: DriveStrength: 0x00 (1/1)
+I (650) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (843) mmu_psram: .rodata xip on psram
+I (953) mmu_psram: .text xip on psram
+I (953) oct_psram: psram CS IO is dedicated
+I (954) cpu_start: Multicore app
+I (963) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (964) cpu_start: Pro cpu start user code
+I (964) cpu_start: cpu freq: 320000000 Hz
+I (966) app_init: Application information:
+I (969) app_init: Project name:     player
+I (973) app_init: App version:      v0.2.0-1-gfaacac4-dirty
+I (979) app_init: Compile time:     Dec 24 2026 21:19:32
+I (984) app_init: ELF file SHA256:  30e1f105b...
+I (988) app_init: ESP-IDF:          v6.1
+I (992) efuse_init: Min chip rev:     v0.0
+I (995) efuse_init: Max chip rev:     v0.99 
+I (999) efuse_init: Chip rev:         v0.0
+I (1003) heap_init: Initializing. RAM available for dynamic allocation:
+I (1010) heap_init: At 2F01CDC0 len 0005E1F0 (376 KiB): RAM
+I (1015) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1020) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1026) esp_psram: Adding pool of 13501K of PSRAM memory to heap allocator
+I (1032) esp_psram: Adding pool of 21K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1043) esp_psram: Adding pool of 37K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1055) spi_flash: detected chip: generic
+I (1058) spi_flash: flash io: qio
+I (1062) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1068) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1074) oct_psram: psram CS IO is dedicated
+I (1078) coexist: coex firmware version: a830d28
+I (1083) coexist: coexist rom version cdcf52b
+I (1087) main_task: Started on CPU0
+I (1090) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1098) main_task: Calling app_main()
+I (1101) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1129) S31-Korvo: RGB LCD initialized
+I (1129) esp_lvgl:adapter: Decoder initialized successfully
+I (1129) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1134) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1138) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1144) esp_lvgl:bridge: Initializing hardware resources
+I (1149) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1155) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1161) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1167) S31-Korvo: GT1151 touch initialized
+W (1171) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1180) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1189) esp_lvgl:adapter: LVGL task started successfully
+I (1193) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1216) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1217) S31-Korvo: Audio I2S initialized
+I (1218) main_task: Returned from app_main()
+I (1458) ES8389: Work in Slave mode
+I (1465) ES8389: Clock source: BCLK PIN
+I (1475) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1478) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1478) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1486) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=1 file=ai_wo_hai_shi_ta.mp3 pos=33s vol=25
+I (1612) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f04450c-0x2f04450c, wk:0, run:0]
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=11805144 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=11805144 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=11805144 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] cmd=5 arg=3 total=1
+I (19902) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f04450c-0x2f04450c, wk:0x502cb564, run:0]
+W (19902) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (19905) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (19910) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (19919) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (19928) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (20132) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (20138) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch03.mp3
+I (20143) ESP_GMF_FILE: File size: 694707 byte, file position: 0
+I (20143) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb564, ctx:0x502cad94, label:aud_dec_open]
+I (20151) ESP_GMF_PORT: ACQ IN, new self payload:0x502cb564, port:0x502cb3a0, el:0x502cad94-aud_dec
+[AUDIO] PLAY id=4 file=bk01_ch03.mp3 sec=0/0 ch=3/5 book=bk01
+I (20160) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (20171) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (20179) ESP_GMF_TASK: One times job is complete, del[wk:0x502cba44, ctx:0x502cae9c, label:aud_ch_cvt_open]
+I (20188) ESP_GMF_TASK: One times job is complete, del[wk:0x502cc2ac, ctx:0x502cafec, label:aud_bit_cvt_open]
+I (20197) ESP_GMF_TASK: One times job is complete, del[wk:0x502cc3f0, ctx:0x502cb138, label:aud_rate_cvt_open]
+[AUDIO] PERF play id=4 total=413ms pre=5ms idx=102ms gmf=236ms
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11706864 err_cnt=0 pos=1s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11706864 err_cnt=0 pos=6s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11706864 err_cnt=0 pos=11s dur=66s ch=3/5 sleep=0s
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=50210020 size=b681ch (747548) map
+I (236) esp_image: segment 1: paddr=000d6844 vaddr=2f000000 size=097d4h ( 38868) load
+I (245) esp_image: segment 2: paddr=000e0020 vaddr=50000020 size=20a9e0h (2140640) map
+I (577) esp_image: segment 3: paddr=002eaa08 vaddr=2f0097d4 size=09ec8h ( 40648) load
+I (586) esp_image: segment 4: paddr=002f48d8 vaddr=2f013700 size=05fe4h ( 24548) load
+I (597) boot: Loaded app from partition at offset 0x20000
+I (598) boot: Disabling RNG early entropy source...
+I (609) oct_psram: vendor id    : 0x0d (AP)
+I (609) oct_psram: Latency      : 0x01 (Fixed)
+I (609) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (610) oct_psram: dev id       : 0x03 (generation 4)
+I (615) oct_psram: density      : 0x05 (128 Mbit)
+I (619) oct_psram: good-die     : 0x06 (Pass)
+I (623) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (628) oct_psram: BurstType    : 0x00 ( Wrap)
+I (632) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (636) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (641) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (646) oct_psram: DriveStrength: 0x00 (1/1)
+I (650) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (843) mmu_psram: .rodata xip on psram
+I (953) mmu_psram: .text xip on psram
+I (953) oct_psram: psram CS IO is dedicated
+I (954) cpu_start: Multicore app
+I (963) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (964) cpu_start: Pro cpu start user code
+I (964) cpu_start: cpu freq: 320000000 Hz
+I (966) app_init: Application information:
+I (969) app_init: Project name:     player
+I (973) app_init: App version:      v0.2.0-1-gfaacac4-dirty
+I (979) app_init: Compile time:     Dec 24 2026 21:19:32
+I (984) app_init: ELF file SHA256:  30e1f105b...
+I (988) app_init: ESP-IDF:          v6.1
+I (992) efuse_init: Min chip rev:     v0.0
+I (995) efuse_init: Max chip rev:     v0.99 
+I (999) efuse_init: Chip rev:         v0.0
+I (1003) heap_init: Initializing. RAM available for dynamic allocation:
+I (1010) heap_init: At 2F01CDC0 len 0005E1F0 (376 KiB): RAM
+I (1015) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1020) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1026) esp_psram: Adding pool of 13501K of PSRAM memory to heap allocator
+I (1032) esp_psram: Adding pool of 21K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1043) esp_psram: Adding pool of 37K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1055) spi_flash: detected chip: generic
+I (1058) spi_flash: flash io: qio
+I (1062) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1068) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1074) oct_psram: psram CS IO is dedicated
+I (1078) coexist: coex firmware version: a830d28
+I (1083) coexist: coexist rom version cdcf52b
+I (1087) main_task: Started on CPU0
+I (1090) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1098) main_task: Calling app_main()
+I (1101) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1129) S31-Korvo: RGB LCD initialized
+I (1129) esp_lvgl:adapter: Decoder initialized successfully
+I (1129) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1134) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1138) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1144) esp_lvgl:bridge: Initializing hardware resources
+I (1149) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1155) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1161) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1167) S31-Korvo: GT1151 touch initialized
+W (1171) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1180) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1189) esp_lvgl:adapter: LVGL task started successfully
+I (1193) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1216) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1217) S31-Korvo: Audio I2S initialized
+I (1218) main_task: Returned from app_main()
+I (1458) ES8389: Work in Slave mode
+I (1465) ES8389: Clock source: BCLK PIN
+I (1475) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1478) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1478) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1486) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=4 file=bk01_ch03.mp3 pos=10s vol=25
+I (1612) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f04450c-0x2f04450c, wk:0, run:0]
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] cmd=0 arg=0 total=1
+[AUDIO] SEEK id=4 target=10s byte=98486 dur=66s
+[AUDIO] seek start_byte=98486 set_pos=0
+I (4412) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f04450c-0x2f04450c, wk:0x502cb564, run:0]
+W (4417) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (4423) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (4428) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (4437) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (4446) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (4650) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (4656) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch03.mp3
+I (4660) ESP_GMF_FILE: File size: 694707 byte, file position: 98486
+I (4661) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb564, ctx:0x502cad94, label:aud_dec_open]
+I (4668) ESP_GMF_PORT: ACQ IN, new self payload:0x502cf9c8, port:0x502cb3a0, el:0x502cad94-aud_dec
+I (4678) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (4682) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (4691) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb804, ctx:0x502cae9c, label:aud_ch_cvt_open]
+I (4700) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb854, ctx:0x502cafec, label:aud_bit_cvt_open]
+I (4709) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb8d4, ctx:0x502cb138, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=4 file=bk01_ch03.mp3 sec=10/66 ch=3/5 book=bk01
+[AUDIO] PERF play id=4 total=412ms pre=5ms idx=95ms gmf=244ms
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715848 err_cnt=0 pos=12s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715848 err_cnt=0 pos=17s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715688 err_cnt=0 pos=22s dur=66s ch=3/5 sleep=0s
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=50210020 size=b681ch (747548) map
+I (236) esp_image: segment 1: paddr=000d6844 vaddr=2f000000 size=097d4h ( 38868) load
+I (245) esp_image: segment 2: paddr=000e0020 vaddr=50000020 size=20a9e0h (2140640) map
+I (577) esp_image: segment 3: paddr=002eaa08 vaddr=2f0097d4 size=09ec8h ( 40648) load
+I (586) esp_image: segment 4: paddr=002f48d8 vaddr=2f013700 size=05fe4h ( 24548) load
+I (597) boot: Loaded app from partition at offset 0x20000
+I (598) boot: Disabling RNG early entropy source...
+I (609) oct_psram: vendor id    : 0x0d (AP)
+I (609) oct_psram: Latency      : 0x01 (Fixed)
+I (609) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (610) oct_psram: dev id       : 0x03 (generation 4)
+I (615) oct_psram: density      : 0x05 (128 Mbit)
+I (619) oct_psram: good-die     : 0x06 (Pass)
+I (623) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (628) oct_psram: BurstType    : 0x00 ( Wrap)
+I (632) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (636) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (641) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (646) oct_psram: DriveStrength: 0x00 (1/1)
+I (650) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (843) mmu_psram: .rodata xip on psram
+I (953) mmu_psram: .text xip on psram
+I (953) oct_psram: psram CS IO is dedicated
+I (954) cpu_start: Multicore app
+I (963) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (964) cpu_start: Pro cpu start user code
+I (964) cpu_start: cpu freq: 320000000 Hz
+I (966) app_init: Application information:
+I (969) app_init: Project name:     player
+I (973) app_init: App version:      v0.2.0-1-gfaacac4-dirty
+I (979) app_init: Compile time:     Dec 24 2026 21:19:32
+I (984) app_init: ELF file SHA256:  30e1f105b...
+I (988) app_init: ESP-IDF:          v6.1
+I (992) efuse_init: Min chip rev:     v0.0
+I (995) efuse_init: Max chip rev:     v0.99 
+I (999) efuse_init: Chip rev:         v0.0
+I (1003) heap_init: Initializing. RAM available for dynamic allocation:
+I (1010) heap_init: At 2F01CDC0 len 0005E1F0 (376 KiB): RAM
+I (1015) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1020) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1026) esp_psram: Adding pool of 13501K of PSRAM memory to heap allocator
+I (1032) esp_psram: Adding pool of 21K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1043) esp_psram: Adding pool of 37K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1055) spi_flash: detected chip: generic
+I (1058) spi_flash: flash io: qio
+I (1062) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1068) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1074) oct_psram: psram CS IO is dedicated
+I (1078) coexist: coex firmware version: a830d28
+I (1083) coexist: coexist rom version cdcf52b
+I (1087) main_task: Started on CPU0
+I (1090) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1098) main_task: Calling app_main()
+I (1101) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1129) S31-Korvo: RGB LCD initialized
+I (1129) esp_lvgl:adapter: Decoder initialized successfully
+I (1129) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1134) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1138) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1144) esp_lvgl:bridge: Initializing hardware resources
+I (1149) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1155) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1161) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1167) S31-Korvo: GT1151 touch initialized
+W (1171) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1180) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1189) esp_lvgl:adapter: LVGL task started successfully
+I (1193) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1216) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1217) S31-Korvo: Audio I2S initialized
+I (1218) main_task: Returned from app_main()
+I (1458) ES8389: Work in Slave mode
+I (1465) ES8389: Clock source: BCLK PIN
+I (1475) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1478) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1478) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1486) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=4 file=bk01_ch03.mp3 pos=20s vol=25
+I (1613) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0444f4-0x2f0444f4, wk:0, run:0]
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] cmd=0 arg=0 total=1
+[AUDIO] SEEK id=4 target=20s byte=206524 dur=66s
+[AUDIO] seek start_byte=206524 set_pos=0
+I (6003) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0444f4-0x2f0444f4, wk:0x502cb564, run:0]
+W (6008) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (6013) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (6019) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (6027) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (6037) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (6239) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (6245) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch03.mp3
+I (6249) ESP_GMF_FILE: File size: 694707 byte, file position: 206524
+I (6250) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb564, ctx:0x502cad94, label:aud_dec_open]
+I (6258) ESP_GMF_PORT: ACQ IN, new self payload:0x502cf9c8, port:0x502cb3a0, el:0x502cad94-aud_dec
+I (6267) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (6272) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (6280) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb804, ctx:0x502cae9c, label:aud_ch_cvt_open]
+I (6289) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb854, ctx:0x502cafec, label:aud_bit_cvt_open]
+I (6298) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb8d4, ctx:0x502cb138, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=4 file=bk01_ch03.mp3 sec=20/66 ch=3/5 book=bk01
+[AUDIO] PERF play id=4 total=412ms pre=5ms idx=96ms gmf=243ms
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11716192 err_cnt=0 pos=20s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715696 err_cnt=0 pos=25s dur=66s ch=3/5 sleep=0s
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=50210020 size=b681ch (747548) map
+I (236) esp_image: segment 1: paddr=000d6844 vaddr=2f000000 size=097d4h ( 38868) load
+I (245) esp_image: segment 2: paddr=000e0020 vaddr=50000020 size=20a9e0h (2140640) map
+I (577) esp_image: segment 3: paddr=002eaa08 vaddr=2f0097d4 size=09ec8h ( 40648) load
+I (586) esp_image: segment 4: paddr=002f48d8 vaddr=2f013700 size=05fe4h ( 24548) load
+I (597) boot: Loaded app from partition at offset 0x20000
+I (598) boot: Disabling RNG early entropy source...
+I (609) oct_psram: vendor id    : 0x0d (AP)
+I (609) oct_psram: Latency      : 0x01 (Fixed)
+I (609) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (610) oct_psram: dev id       : 0x03 (generation 4)
+I (615) oct_psram: density      : 0x05 (128 Mbit)
+I (619) oct_psram: good-die     : 0x06 (Pass)
+I (623) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (628) oct_psram: BurstType    : 0x00 ( Wrap)
+I (632) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (636) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (641) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (646) oct_psram: DriveStrength: 0x00 (1/1)
+I (650) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (843) mmu_psram: .rodata xip on psram
+I (953) mmu_psram: .text xip on psram
+I (953) oct_psram: psram CS IO is dedicated
+I (954) cpu_start: Multicore app
+I (963) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (964) cpu_start: Pro cpu start user code
+I (964) cpu_start: cpu freq: 320000000 Hz
+I (966) app_init: Application information:
+I (969) app_init: Project name:     player
+I (973) app_init: App version:      v0.2.0-1-gfaacac4-dirty
+I (979) app_init: Compile time:     Dec 24 2026 21:19:32
+I (984) app_init: ELF file SHA256:  30e1f105b...
+I (988) app_init: ESP-IDF:          v6.1
+I (992) efuse_init: Min chip rev:     v0.0
+I (995) efuse_init: Max chip rev:     v0.99 
+I (999) efuse_init: Chip rev:         v0.0
+I (1003) heap_init: Initializing. RAM available for dynamic allocation:
+I (1010) heap_init: At 2F01CDC0 len 0005E1F0 (376 KiB): RAM
+I (1015) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1020) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1026) esp_psram: Adding pool of 13501K of PSRAM memory to heap allocator
+I (1032) esp_psram: Adding pool of 21K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1043) esp_psram: Adding pool of 37K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1055) spi_flash: detected chip: generic
+I (1058) spi_flash: flash io: qio
+I (1062) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1068) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1074) oct_psram: psram CS IO is dedicated
+I (1078) coexist: coex firmware version: a830d28
+I (1083) coexist: coexist rom version cdcf52b
+I (1087) main_task: Started on CPU0
+I (1090) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1098) main_task: Calling app_main()
+I (1101) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1129) S31-Korvo: RGB LCD initialized
+I (1129) esp_lvgl:adapter: Decoder initialized successfully
+I (1129) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1134) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1138) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1144) esp_lvgl:bridge: Initializing hardware resources
+I (1149) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1155) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1161) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1167) S31-Korvo: GT1151 touch initialized
+W (1171) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1180) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1189) esp_lvgl:adapter: LVGL task started successfully
+I (1193) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1216) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1217) S31-Korvo: Audio I2S initialized
+I (1218) main_task: Returned from app_main()
+I (1458) ES8389: Work in Slave mode
+I (1465) ES8389: Clock source: BCLK PIN
+I (1475) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1478) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1478) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1486) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=4 file=bk01_ch03.mp3 pos=25s vol=25
+I (1612) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0429bc-0x2f0429bc, wk:0, run:0]
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] cmd=0 arg=0 total=1
+[AUDIO] SEEK id=4 target=25s byte=255250 dur=66s
+[AUDIO] seek start_byte=255250 set_pos=0
+I (3107) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0429bc-0x2f0429bc, wk:0x502cb564, run:0]
+W (3112) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (3117) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (3123) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (3131) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (3141) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (3343) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (3349) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch03.mp3
+I (3353) ESP_GMF_FILE: File size: 694707 byte, file position: 255250
+I (3354) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb564, ctx:0x502cad94, label:aud_dec_open]
+I (3362) ESP_GMF_PORT: ACQ IN, new self payload:0x502cf9c8, port:0x502cb3a0, el:0x502cad94-aud_dec
+I (3371) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (3376) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (3384) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb804, ctx:0x502cae9c, label:aud_ch_cvt_open]
+I (3393) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb854, ctx:0x502cafec, label:aud_bit_cvt_open]
+I (3402) ESP_GMF_TASK: One times job is complete, del[wk:0x502cb8d4, ctx:0x502cb138, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=4 file=bk01_ch03.mp3 sec=25/66 ch=3/5 book=bk01
+[AUDIO] PERF play id=4 total=413ms pre=5ms idx=96ms gmf=243ms
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11716000 err_cnt=0 pos=28s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715880 err_cnt=0 pos=33s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=1 track=4 vol=25 min_heap=11715880 err_cnt=0 pos=38s dur=66s ch=3/5 sleep=0s

@@ -1,0 +1,5 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T14:04:58
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=11805144 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=11805144 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+# [logger] PORT LOST: ClearCommError failed (PermissionError(13, '拒绝访问。', None, 5)) -> reconnecting #1
+# [logger] RECONNECT FAILED, stopped
