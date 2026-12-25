@@ -120,12 +120,12 @@ I (1692) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1698) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1702) BT_AUD_A2D_SRC: A2DP source initialized
 I (1707) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1719) main_task: Returned from app_main()
 I (1760) ES8389: Work in Slave mode
 I (1767) ES8389: Clock source: BCLK PIN
 I (1777) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1780) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1780) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (1788) SD_HOST: src_freq_hz: 500000000
@@ -135,23 +135,23 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
-[SD] id=2 name=bk01_ch01.mp3 size=231569
-[SD] id=3 name=bk01_ch02.mp3 size=463138
-[SD] id=4 name=bk01_ch03.mp3 size=694707
-[SD] id=5 name=bk01_ch04.mp3 size=231569
-[SD] id=6 name=bk01_ch05.mp3 size=463138
-[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
-[SD] id=8 name=mai_en_li.mp3 size=4614609
-[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
-[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
-[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
-[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
-[SD] scan done: 12 audio file(s)
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
-[AUDIO] RESUME bookmark: id=9 file=pu_tong_peng_you.mp3 pos=294s vol=25
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=9 file=pu_tong_peng_you.mp3 pos=294s vol=25
 I (1915) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b64c-0x2f05b64c, wk:0, run:0]
-[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
-[AUDIO] STAT state=0 track=0 vol=25 min_heap=10709832 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10709832 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
 
