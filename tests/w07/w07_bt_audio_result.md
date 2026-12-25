@@ -106,5 +106,5 @@ W07 T1～T3 正式验收后，针对实测暴露的边界问题继续修复并�
 | 蓝牙拥塞自毁流 | `cc6ffb9` | `bt_audio_a2dp_src.c` 欠帧补发无上限，瞬间 `ESP_FAIL`（`overflow: 28`）即主动 `SUSPEND` 并销毁 stream，后续报 `gmf play failed`；限制单次追赶补帧上限，瞬时失败只丢当前包保流，不再一次失败销毁整条流 | 上述日志连续切歌无 `gmf play failed`、无因拥塞触发 `SUSPEND`；用户确认切到《小曾姑娘》及连续切下一首正常 |
 | 蓝牙设备名变 `(unknown)` | `cc6ffb9` / `54b41f9` | 同一 MAC 的异步扫描残包 `name=`（空名、`rssi=0 cod=0`）覆盖已有名称；`device_collect` 改为非空名才更新、非 0 信号才更新并过滤全 0 MAC；补 `BDNAME` 解析与 `ESP_BT_GAP_READ_REMOTE_NAME_EVT` 转发，对无名经典设备调 `esp_bt_gap_read_remote_name()` 主动查名；仍无名兜底显示 `Unknown-<MAC尾号>` | `serial_20261225_201408_w07_name_fix.txt`、`serial_20261225_202833_w07_name_query.txt`：`iKF-Air Clip²` 名称保持稳定；用户确认「这次没有发现unknown了」 |
 
-- 回归期间无黑屏、无看门狗/重启、无 `gmf decode error`；已补排障条目 `docs/troubleshooting.md` #34/#35。
+- 回归期间无黑屏、无看门狗/重启、无 `gmf decode error`；已归档排障条目 `docs/troubleshooting.md` #29～#36（W07 问题全覆盖，含 #36 对端停流冻结）。
 - 最终 `main` 与 `origin/main` 同步至 `76ab553`，工作区验证日志已归档。
