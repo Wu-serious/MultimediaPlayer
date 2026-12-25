@@ -23,6 +23,8 @@ static int      s_last_current = -2;   /* 上次高亮行，-2 表示强制刷�
 static char     s_last_status[96] = "";
 static uint32_t s_last_status_col = 0xFFFFFFFFu;
 static char     s_last_info[128] = "";
+static lv_obj_t *s_loop_lab = NULL;      /* 循环模式按钮文字 */
+static int      s_last_repeat_mode = -1;
 static audio_snapshot_t s_snap;
 
 /* W07：蓝牙测试页（简单页面，仅用于验证扫描/连接；W8 前会重做完整 UI） */
@@ -55,6 +57,13 @@ static void btn_arg_event_cb(lv_event_t *e)
     audio_cmd_t cmd = (audio_cmd_t)(packed >> 16);
     int arg = (int)(packed & 0xFFFF);
     audio_send_cmd_arg(cmd, arg);
+}
+
+/* 循环模式切换：连续播放(LOOP: ALL) <-> 单曲循环(LOOP: ONE) */
+static void repeat_btn_cb(lv_event_t *e)
+{
+    (void)e;
+    audio_send_cmd(AUDIO_CMD_CYCLE_MODE);
 }
 
 /* W06：睡眠定时开关（未设 -> 设 2 分钟；已设 -> 取消） */
@@ -317,6 +326,12 @@ static void status_timer_cb(lv_timer_t *t)
         }
     }
 
+    /* 循环模式按钮文字：仅在模式变化时更新 */
+    if (s_loop_lab && s_snap.repeat_mode != s_last_repeat_mode) {
+        s_last_repeat_mode = s_snap.repeat_mode;
+        lv_label_set_text(s_loop_lab, s_snap.repeat_mode == 1 ? "LOOP: ONE" : "LOOP: ALL");
+    }
+
     if (!s_status_label) {
         return;
     }
@@ -413,11 +428,23 @@ void ui_init(void)
     lv_obj_set_flex_flow(s_list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(s_list, LV_DIR_VER);
 
-    /* 第一行按钮（W05）：章节切换与 10 秒定位 */
-    create_button(scr, "PREV CH", 28, 344, 180, 38, AUDIO_CMD_CH_PREV);
-    create_button(scr, "NEXT CH", 216, 344, 180, 38, AUDIO_CMD_CH_NEXT);
-    create_button_arg(scr, "-10s", 404, 344, 180, 38, AUDIO_CMD_SEEK_BACK, 10);
-    create_button_arg(scr, "+10s", 592, 344, 180, 38, AUDIO_CMD_SEEK_FWD, 10);
+    /* 第一行按钮（W05/W07）：章节切换、10 秒定位与循环模式切换（与第二行 5 列对齐） */
+    create_button(scr, "PREV CH", 28, 344, 142, 38, AUDIO_CMD_CH_PREV);
+    create_button(scr, "NEXT CH", 178, 344, 142, 38, AUDIO_CMD_CH_NEXT);
+    create_button_arg(scr, "-10s", 328, 344, 142, 38, AUDIO_CMD_SEEK_BACK, 10);
+    create_button_arg(scr, "+10s", 478, 344, 142, 38, AUDIO_CMD_SEEK_FWD, 10);
+
+    lv_obj_t *loop_btn = lv_btn_create(scr);
+    lv_obj_set_pos(loop_btn, 628, 344);
+    lv_obj_set_size(loop_btn, 142, 38);
+    lv_obj_set_style_bg_color(loop_btn, lv_color_hex(COL_BTN), 0);
+    lv_obj_set_style_bg_opa(loop_btn, LV_OPA_COVER, 0);
+    s_loop_lab = lv_label_create(loop_btn);
+    lv_label_set_text(s_loop_lab, "LOOP: ALL");
+    lv_obj_center(s_loop_lab);
+    lv_obj_set_style_text_font(s_loop_lab, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(s_loop_lab, lv_color_hex(COL_BTN_TEXT), 0);
+    lv_obj_add_event_cb(loop_btn, repeat_btn_cb, LV_EVENT_CLICKED, NULL);
 
     /* 第二行按钮：播放/暂停、音量、重扫、睡眠定时开关（W06） */
     create_button(scr, "PLAY/PAUSE", 28, 390, 142, 38, AUDIO_CMD_TOGGLE);

@@ -31,6 +31,7 @@ typedef enum {
     /* W06：睡眠定时 */
     AUDIO_CMD_SLEEP_SET,    /* 设置睡眠定时（arg = 分钟，默认 2） */
     AUDIO_CMD_SLEEP_CANCEL, /* 取消睡眠定时 */
+    AUDIO_CMD_CYCLE_MODE,   /* 循环模式切换：连续播放(列表循环) <-> 单曲循环 */
     /* W07：蓝牙路由内部命令（仅 bt_ctrl 回调投递，不对外由 UI 发送） */
     AUDIO_PRIV_BT_CONNECTED = 100,
     AUDIO_PRIV_BT_DISCONNECTED,
@@ -62,6 +63,7 @@ typedef struct {
     char          book[AUDIO_BOOK_NAME_MAX]; /* 当前书名（单曲为 "SINGLE"） */
     int           sleep_left_sec; /* 睡眠定时剩余秒，0=未设 */
     bool          bt_out;         /* W07：当前音频输出路由在蓝牙耳机（true）还是扬声器（false） */
+    int           repeat_mode;    /* 循环模式：0=连续播放(音乐列表循环/书内连播)，1=单曲循环 */
 } audio_snapshot_t;
 
 /* 初始化音频任务与命令队列（在 app_main 中调用一次，需在 ui_init 之后） */

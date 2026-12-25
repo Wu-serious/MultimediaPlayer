@@ -439,6 +439,7 @@ static TickType_t     s_last_save_tick = 0; /* 上次进度保存时刻 */
 
 /* W06：睡眠定时截止 tick（0=未设） */
 static TickType_t     s_sleep_deadline = 0;
+static int            s_repeat_mode = 0;     /* 0=连续播放(列表循环)，1=单曲循环 */
 
 /* W06：开机恢复书签（rescan 后从 NVS 读取） */
 static int            s_resume_idx = -1;
@@ -986,20 +987,39 @@ static void audio_task(void *arg)
                     s_pos_base_sec = mp3_index_duration_sec(&s_idx_cache[cur]);
                 }
                 save_progress_now();
-                /* W05：书内非末章自然播完 → 自动连播下一章；末章停止不越界 */
-                if (evt.track >= 0 && evt.track < s_snap.track_count
-                    && s_ch_cnt[evt.track] > 1 && s_ch_no[evt.track] < s_ch_cnt[evt.track]) {
-                    printf("[AUDIO] AUTO NEXT CHAPTER (book=%s ch=%d/%d)\r\n",
-                           s_book[evt.track], s_ch_no[evt.track], s_ch_cnt[evt.track]);
-                    start_track(evt.track + 1, 0);
-                } else {
-                    if (evt.track >= 0 && evt.track < s_snap.track_count
-                        && s_ch_cnt[evt.track] > 1
-                        && s_ch_no[evt.track] == s_ch_cnt[evt.track]) {
+                /* 连播策略（受循环模式控制）：
+                 * - 单曲循环 repeat_mode==1：当前曲目/章节播完重播自身；
+                 * - 连续播放 repeat_mode==0：听书非末章连下一章、末章 BOOK END 停；普通音乐跳书内章节自动下一首并循环。 */
+                if (s_repeat_mode == 1 && evt.track >= 0 && evt.track < s_snap.track_count) {
+                    printf("[AUDIO] REPEAT ONE id=%d\r\n", evt.track + 1);
+                    start_track(evt.track, 0);
+                } else if (evt.track >= 0 && evt.track < s_snap.track_count
+                    && s_ch_cnt[evt.track] > 1) {
+                    if (s_ch_no[evt.track] < s_ch_cnt[evt.track]) {
+                        printf("[AUDIO] AUTO NEXT CHAPTER (book=%s ch=%d/%d)\r\n",
+                               s_book[evt.track], s_ch_no[evt.track], s_ch_cnt[evt.track]);
+                        start_track(evt.track + 1, 0);
+                    } else {
                         printf("[AUDIO] BOOK END: last chapter id=%d, no invalid access\r\n",
                                evt.track + 1);
+                        snap_set_state(AUDIO_STATE_STOPPED, evt.track, "");
                     }
-                    snap_set_state(AUDIO_STATE_STOPPED, evt.track, "");
+                } else {
+                    int next_music = -1;
+                    for (int step = 1; step <= s_snap.track_count; step++) {
+                        int cand = (evt.track + step) % s_snap.track_count;
+                        if (s_ch_cnt[cand] <= 1) {
+                            next_music = cand;
+                            break;
+                        }
+                    }
+                    if (next_music >= 0) {
+                        printf("[AUDIO] AUTO NEXT MUSIC id=%d -> id=%d (music loop)\r\n",
+                               evt.track + 1, next_music + 1);
+                        start_track(next_music, 0);
+                    } else {
+                        snap_set_state(AUDIO_STATE_STOPPED, evt.track, "");
+                    }
                 }
             } else if (evt.evt == GMF_EVT_ERROR) {
                 printf("[AUDIO] wav error: id=%d reason=gmf decode error\r\n", evt.track + 1);
@@ -1174,6 +1194,14 @@ static void audio_task(void *arg)
             s_snap.sleep_left_sec = 0;
             portEXIT_CRITICAL(&s_lock);
             printf("[AUDIO] SLEEP CANCEL\r\n");
+            break;
+        case AUDIO_CMD_CYCLE_MODE:
+            s_repeat_mode = (s_repeat_mode == 0) ? 1 : 0;
+            portENTER_CRITICAL(&s_lock);
+            s_snap.repeat_mode = s_repeat_mode;
+            portEXIT_CRITICAL(&s_lock);
+            printf("[AUDIO] CYCLE MODE -> %s\r\n",
+                   s_repeat_mode == 1 ? "SINGLE (repeat one)" : "ALL (continuous list loop)");
             break;
         /* W07：耳机连接 -> 切蓝牙输出；若正在播放则从当前位置无缝切到蓝牙管线 */
         case AUDIO_PRIV_BT_CONNECTED: {
