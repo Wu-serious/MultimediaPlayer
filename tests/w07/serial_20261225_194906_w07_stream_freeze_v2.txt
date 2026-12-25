@@ -1,0 +1,881 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T19:49:06
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db93ch (899388) map
+I (259) esp_image: segment 1: paddr=000fb964 vaddr=2f000000 size=046b4h ( 18100) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d4f60h (2969440) map
+I (725) esp_image: segment 3: paddr=003d4f88 vaddr=2f0046b4 size=17118h ( 94488) load
+I (743) esp_image: segment 4: paddr=003ec0a8 vaddr=2f01b800 size=069f0h ( 27120) load
+I (757) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (768) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (768) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (774) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (796) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1008) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1163) oct_psram: psram CS IO is dedicated
+I (1163) cpu_start: Multicore app
+I (1173) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1173) cpu_start: Pro cpu start user code
+I (1173) cpu_start: cpu freq: 320000000 Hz
+I (1175) app_init: Application information:
+I (1179) app_init: Project name:     player
+I (1183) app_init: App version:      v0.3.0-5-gc7d7ad1-dirty
+I (1189) app_init: Compile time:     Dec 25 2026 19:38:39
+I (1194) app_init: ELF file SHA256:  8154a0871...
+I (1198) app_init: ESP-IDF:          v6.1
+I (1202) efuse_init: Min chip rev:     v0.0
+I (1206) efuse_init: Max chip rev:     v0.99 
+I (1210) efuse_init: Chip rev:         v0.0
+I (1214) heap_init: Initializing. RAM available for dynamic allocation:
+I (1220) heap_init: At 2F026360 len 00054C50 (339 KiB): RAM
+I (1225) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1231) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1236) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1243) esp_psram: Adding pool of 44K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1254) esp_psram: Adding pool of 17K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1265) spi_flash: detected chip: generic
+I (1269) spi_flash: flash io: qio
+I (1272) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1278) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1285) oct_psram: psram CS IO is dedicated
+I (1289) coexist: coex firmware version: a830d28
+I (1293) coexist: coexist rom version cdcf52b
+I (1298) main_task: Started on CPU0
+I (1301) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1309) main_task: Calling app_main()
+I (1312) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1340) S31-Korvo: RGB LCD initialized
+I (1340) esp_lvgl:adapter: Decoder initialized successfully
+I (1340) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1345) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1349) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1355) esp_lvgl:bridge: Initializing hardware resources
+I (1360) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1367) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1372) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1378) S31-Korvo: GT1151 touch initialized
+W (1382) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1391) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1400) esp_lvgl:adapter: LVGL task started successfully
+I (1404) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1423) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1423) S31-Korvo: Audio I2S initialized
+I (1424) BTDM_INIT: BTDM version [39ed4dc]
+W (1428) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1441) BREDR_INIT: BT controller compile version [beae498]
+I (1515) BTDM_INIT: BTDM controller init OK
+I (1515) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1516) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1525) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1595) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1597) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1598) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1608) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1617) BT_OSI: config_save, err_code: 0x2
+
+I (1688) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1689) BT_AUD_AVRC_CT: CT init success
+W (1689) BT_BTC: A2DP Enable with AVRC
+W (1691) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1701) BT_AUD_HOST_BDROID: GAP event: 10
+I (1703) BT_AUD_HOST_BDROID: GAP event: 10
+I (1707) BT_AUD_HOST_BDROID: GAP event: 10
+I (1711) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1716) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1722) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1726) BT_AUD_A2D_SRC: A2DP source initialized
+I (1731) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1743) main_task: Returned from app_main()
+I (1783) ES8389: Work in Slave mode
+I (1790) ES8389: Clock source: BCLK PIN
+I (1800) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1803) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1803) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1811) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=12 file=zhao_zi_ji.mp3 pos=65s vol=20
+I (1937) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b9e8-0x2f05b9e8, wk:0, run:0]
+I (1943) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10686236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (47346) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+W (47346) BT_HCI: hcif link supv_to changed: hdl 0x801, supv_to 12800
+I (47347) BT_AUD_HOST_BDROID: GAP event: 16
+E (47359) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (47359) OLM_LMP: opcode:47
+
+E (47571) BT_BTM: tBTM_SEC_DEV:0x502dc3fc rs_disc_pending=0
+
+W (48007) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x6 dev_find 1
+I (48007) BT_AUD_HOST_BDROID: GAP event: 17
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10683636 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] SCAN start
+I (55135) BT_AUD_HOST_BDROID: Starting classic discovery
+I (55136) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (55153) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (55353) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (55361) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (55562) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (55573) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (55753) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (55763) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (55923) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (55933) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (56093) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (56103) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (56263) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (56273) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (56473) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (56482) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (56483) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+W (56499) BT_APPL: reset flags
+I (56502) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+W (56752) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+I (56752) BT_AUD_HOST_BDROID: GAP event: 16
+E (56755) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (56755) OLM_LMP: opcode:47
+
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10671156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (57534) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (57592) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+I (57619) BT_AUD_HOST_BDROID: Authentication successful: iKF-Air Clip²
+I (57619) BT_AUD_HOST_BDROID: 0d be 1a 3c 2b ea
+I (57635) BT_AUD_HOST_BDROID: GAP event: 21
+I (57693) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+I (57693) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+W (57719) BT_APPL: new conn_srvc id:18, app_id:0
+I (57719) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (57720) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (57731) BT_AUD_A2D_SRC: A2DP source media start
+[BT] media_start ret=ESP_OK
+I (57738) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+I (57743) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+W (57755) BT_APPL: new conn_srvc id:18, app_id:1
+I (57787) BT_LOG: bta_av_link_role_ok hndl:x41 role:0 conn_audio:x1 bits:1 features:x864b
+
+I (57787) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (57789) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (57794) BT_AUD_CLASSIC_STREAM: stream new 0x502dd8d0
+I (57799) BT_AUD_A2D_SRC: Created A2DP src send task in SPIRAM
+I (57805) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (57810) BT_AUD_A2D_SRC: A2DP Source: 44100Hz, 0.86 frames/20ms, max batch 1
+[BT] STREAM state=0 dir=2 profile=1 ctx=4
+[BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+[BT] STREAM state=1 dir=2 profile=1 ctx=4
+[AUDIO] cmd=100 arg=0 total=1
+[AUDIO] BT connected -> switch to headset
+[AUDIO] route -> BT
+E (57838) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+I (57963) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-79 cod=0x2e410c
+W (58765) BT_APPL: bta_av_proc_meta_cmd unhandled RC vendor PDU: 0x20
+I (58842) BT_AUD_AVRC_CT: CT conn_state evt: state 1, [0d:be:1a:3c:2b:ea]
+I (58842) BT_AUD_AVRC_CT: CT remote features evt: remote_features 587
+I (58848) BT_AUD_AVRC_CT: CT get rn capabilities rsp evt: count 3, bitmask 0x2042
+I (58850) BT_AUD_AVRC_CT: CT: register volume change notification
+I (58856) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+W (59779) BT_L2CAP: L2CAP - unknown CID: 0x0044
+I (60076) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-78 cod=0x2a410c
+I (60134) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+I (60374) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+I (60377) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-77 cod=0x2a410c
+I (60468) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-77 cod=0x2a410c
+I (60996) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (61057) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (61118) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (61437) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-85 cod=0x2e410c
+I (61500) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-80 cod=0x2a410c
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10659400 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (62058) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+I (62697) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+I (63978) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+[AUDIO] cmd=5 arg=8 total=2
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502db814 in=0x502dbecc set_ret=0 uri=/sdcard/pu_tong_peng_you.mp3 path=0x2f049574
+I (64185) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502ddc14, run:0]
+I (64194) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/pu_tong_peng_you.mp3
+I (64200) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (64202) ESP_GMF_FILE: File size: 4706544 byte, file position: 0
+I (64211) ESP_GMF_TASK: One times job is complete, del[wk:0x502ddc14, ctx:0x502db858, label:aud_dec_open]
+I (64221) ESP_GMF_PORT: ACQ IN, new self payload:0x502ddc14, port:0x502dbfe0, el:0x502db858-aud_dec
+I (64229) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (64230) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (64242) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (64251) ESP_GMF_TASK: One times job is complete, del[wk:0x502df534, ctx:0x502db960, label:aud_ch_cvt_open]
+I (64259) ESP_GMF_TASK: One times job is complete, del[wk:0x502df584, ctx:0x502dbab0, label:aud_bit_cvt_open]
+I (64268) ESP_GMF_TASK: One times job is complete, del[wk:0x502df534, ctx:0x502dbbfc, label:aud_rate_cvt_open]
+I (64279) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (64285) ESP_GMF_TASK: One times job is complete, del[wk:0x502df584, ctx:0x502dbd50, label:aud_enc_open]
+I (64323) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=9 file=pu_tong_peng_you.mp3 sec=0/0 ch=1/1 book=SINGLE
+I (64552) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-76 cod=0x2a410c
+I (64872) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (65279) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+[AUDIO] PERF play id=9 total=1331ms pre=5ms idx=1146ms gmf=19ms
+I (65833) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (65902) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+I (66354) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-77 cod=0x2a410c
+I (66531) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (67094) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (67204) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (67935) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (67936) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=3s dur=294s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=9s dur=294s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=14s dur=294s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=19s dur=294s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=24s dur=294s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=29s dur=294s ch=1/1 sleep=0s
+[AUDIO] cmd=0 arg=0 total=3
+I (94897) ESP_GMF_TASK: Pause task, [TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502df644, job:0x502dbd50-aud_enc_proc],st:ESP_GMF_EVENT_STATE_RUNNING
+[AUDIO] pause id=9 pos=30s
+[AUDIO] STAT state=2 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=30s dur=294s ch=1/1 sleep=0s
+[AUDIO] cmd=0 arg=0 total=4
+I (99710) ESP_GMF_TASK: Resume task, [TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502df644, job:0x502dbd50-aud_enc_proc]
+[AUDIO] resume id=9
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=33s dur=294s ch=1/1 sleep=0s
+W (106721) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x13 dev_find 1
+W (106721) BT_L2CAP: L2CAP - no LCB for L2CA_SetAclPriority
+W (106721) BT_L2CAP: WARNING L2CA_SetFlushTimeout No lcb for bd_addr [...;3c2bea]
+W (106729) BT_APPL: bta_av_str_stopped status 0
+E (106733) BT_APPL: bta_dm_pm_sniff BTM_SetPowerMode() returns ERROR status=7
+W (106740) BT_AVCT: ccb 0 not allocated
+W (106743) BT_AVCT: ccb 0 not allocated
+I (106747) BT_AUD_HOST_BDROID: GAP event: 17
+E (106751) BT_APPL: warning : no command pending, ignore ack
+I (106756) BT_AUD_A2D_SRC: A2DP audio state: Suspended (source)
+[BT] STREAM state=2 dir=2 profile=1 ctx=4
+I (106769) ESP_GMF_FILE: CLose, 0x502dbecc, pos = 617984/4706544
+I (106771) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd944, ctx:0x502db858, label:aud_dec_close]
+I (106781) ESP_GMF_TASK: One times job is complete, del[wk:0x502df300, ctx:0x502db960, label:aud_ch_cvt_close]
+I (106791) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4e4, ctx:0x502dbab0, label:aud_bit_cvt_close]
+I (106800) ESP_GMF_TASK: One times job is complete, del[wk:0x502df6c0, ctx:0x502dbbfc, label:aud_rate_cvt_close]
+I (106810) ESP_GMF_TASK: One times job is complete, del[wk:0x502ddc38, ctx:0x502dbd50, label:aud_enc_close]
+I (106820) BT_AUD_A2D_SRC: A2DP source stop timer
+[BT] STREAM state=3 dir=2 profile=1 ctx=4
+I (106828) BT_AUD_CLASSIC_STREAM: stream release 0x502dd8d0
+I (106833) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (106841) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+I (106851) BT_AUD_AVRC_CT: CT conn_state evt: state 0, [0d:be:1a:3c:2b:ea]
+I (106824) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+I (106865) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] cmd=102 arg=0 total=5
+[AUDIO] BT disconnect pause id=9 pos=37s
+[AUDIO] route -> SPEAKER
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=2 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=37s dur=294s ch=1/1 sleep=0s
+W (109953) BT_HCI: hcif conn complete: hdl 0x802, st 0x0
+W (109953) BT_HCI: hcif link supv_to changed: hdl 0x802, supv_to 12800
+I (109953) BT_AUD_HOST_BDROID: GAP event: 16
+E (109955) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (109962) OLM_LMP: opcode:47
+
+E (110187) BT_BTM: tBTM_SEC_DEV:0x502dc3fc rs_disc_pending=0
+
+W (110187) BT_APPL: [0]: state:1, info:x0, avoid_rs 0
+I (110537) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (110569) BT_AUD_AVRC_CT: CT conn_state evt: state 1, [0d:be:1a:3c:2b:ea]
+I (110569) BT_AUD_AVRC_CT: CT remote features evt: remote_features 587
+I (110573) BT_AUD_AVRC_CT: CT get rn capabilities rsp evt: count 3, bitmask 0x2042
+I (110578) BT_AUD_AVRC_CT: CT: register volume change notification
+I (111555) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+I (111558) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+W (111565) BT_APPL: new conn_srvc id:18, app_id:0
+I (111565) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (111567) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (111579) BT_AUD_A2D_SRC: A2DP source media start
+[BT] media_start ret=ESP_OK
+I (111586) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+W (111592) BT_APPL: new conn_srvc id:18, app_id:1
+I (111629) BT_LOG: bta_av_link_role_ok hndl:x41 role:0 conn_audio:x1 bits:1 features:x864b
+
+I (111629) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (111631) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (111637) BT_AUD_CLASSIC_STREAM: stream new 0x502dc364
+I (111642) BT_AUD_A2D_SRC: Created A2DP src send task in SPIRAM
+I (111648) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (111653) BT_AUD_A2D_SRC: A2DP Source: 48000Hz, 0.94 frames/20ms, max batch 1
+[BT] STREAM state=0 dir=2 profile=1 ctx=4
+[BT] A2DP codec type=541278529 sr=48000 ch=0x3 bits=16
+[BT] STREAM state=1 dir=2 profile=1 ctx=4
+[AUDIO] cmd=100 arg=0 total=7
+[AUDIO] BT connected -> switch to headset
+[AUDIO] route -> BT
+I (111681) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (111687) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (111723) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+W (113614) BT_L2CAP: L2CAP - unknown CID: 0x0042
+[AUDIO] STAT state=2 track=9 vol=20 min_heap=10429572 err_cnt=0 pos=37s dur=294s ch=1/1 sleep=0s
+[AUDIO] cmd=0 arg=0 total=8
+[AUDIO] restart after stop id=9 pos=37s
+[AUDIO] SEEK id=9 target=37s byte=591736 dur=294s
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502db814 in=0x502dbecc set_ret=0 uri=/sdcard/pu_tong_peng_you.mp3 path=0x2f049574
+[AUDIO] seek start_byte=591736 set_pos=0
+I (114774) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502df544, run:0]
+I (114783) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/pu_tong_peng_you.mp3
+I (114789) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (114791) ESP_GMF_FILE: File size: 4706544 byte, file position: 591736
+I (114801) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (114802) ESP_GMF_TASK: One times job is complete, del[wk:0x502df544, ctx:0x502db858, label:aud_dec_open]
+[AUDIO] set BT vol=20 ret=ESP_OK
+I (114818) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (114827) ESP_GMF_TASK: One times job is complete, del[wk:0x502df544, ctx:0x502db960, label:aud_ch_cvt_open]
+I (114835) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4dc, ctx:0x502dbab0, label:aud_bit_cvt_open]
+I (114873) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+I (114916) ESP_GMF_TASK: One times job is complete, del[wk:0x502df544, ctx:0x502dbbfc, label:aud_rate_cvt_open]
+I (114923) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (114923) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4dc, ctx:0x502dbd50, label:aud_enc_open]
+[AUDIO] PLAY id=9 file=pu_tong_peng_you.mp3 sec=37/294 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=9 total=214ms pre=5ms idx=0ms gmf=29ms
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10411740 err_cnt=0 pos=41s dur=294s ch=1/1 sleep=0s
+[AUDIO] cmd=7 arg=0 total=9
+[AUDIO] CHAPTER step dir=1 id=9 -> id=10
+I (125102) ESP_GMF_FILE: CLose, 0x502dbecc, pos = 761720/4706544
+I (125102) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db858, label:aud_dec_close]
+I (125106) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd934, ctx:0x502db960, label:aud_ch_cvt_close]
+I (125115) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502dbab0, label:aud_bit_cvt_close]
+I (125125) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6bc, ctx:0x502dbbfc, label:aud_rate_cvt_close]
+I (125135) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6fc, ctx:0x502dbd50, label:aud_enc_close]
+I (125145) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+I (125152) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502db814 in=0x502dbecc set_ret=0 uri=/sdcard/te_bie_de_ren .mp3 path=0x2f049574
+I (125175) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502dbe14, run:0]
+I (125184) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/te_bie_de_ren .mp3
+I (125190) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (125193) ESP_GMF_FILE: File size: 4146668 byte, file position: 0
+I (125202) ESP_GMF_TASK: One times job is complete, del[wk:0x502dbe14, ctx:0x502db858, label:aud_dec_open]
+I (125211) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (125212) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (125225) ESP_GMF_TASK: One times job is complete, del[wk:0x502dbe14, ctx:0x502db960, label:aud_ch_cvt_open]
+I (125233) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4f0, ctx:0x502dbab0, label:aud_bit_cvt_open]
+I (125243) ESP_GMF_TASK: One times job is complete, del[wk:0x502dbe14, ctx:0x502dbbfc, label:aud_rate_cvt_open]
+I (125253) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (125259) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4f0, ctx:0x502dbd50, label:aud_enc_open]
+I (125330) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=10 file=te_bie_de_ren .mp3 sec=0/0 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=10 total=1117ms pre=4ms idx=875ms gmf=91ms
+[AUDIO] STAT state=1 track=10 vol=20 min_heap=10340672 err_cnt=0 pos=1s dur=259s ch=1/1 sleep=0s
+E (131732) BT_L2CAP: l2cab is_cong_cback_context
+E (131771) BT_L2CAP: l2cab is_cong_cback_context
+E (131822) BT_L2CAP: l2cab is_cong_cback_context
+E (131862) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=10 vol=20 min_heap=10340672 err_cnt=0 pos=6s dur=259s ch=1/1 sleep=0s
+E (131910) BT_L2CAP: l2cab is_cong_cback_context
+E (131957) BT_L2CAP: l2cab is_cong_cback_context
+E (132004) BT_L2CAP: l2cab is_cong_cback_context
+E (132050) BT_L2CAP: l2cab is_cong_cback_context
+E (132100) BT_L2CAP: l2cab is_cong_cback_context
+E (132126) BT_L2CAP: l2cab is_cong_cback_context
+E (132162) BT_L2CAP: l2cab is_cong_cback_context
+E (132210) BT_L2CAP: l2cab is_cong_cback_context
+E (132257) BT_L2CAP: l2cab is_cong_cback_context
+E (132301) BT_L2CAP: l2cab is_cong_cback_context
+E (132350) BT_L2CAP: l2cab is_cong_cback_context
+E (132400) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] cmd=7 arg=0 total=10
+[AUDIO] CHAPTER step dir=1 id=10 -> id=11
+I (132421) ESP_GMF_FILE: CLose, 0x502dbecc, pos = 117248/4146668
+I (132421) ESP_GMF_TASK: One times job is complete, del[wk:0x502dbe14, ctx:0x502db858, label:aud_dec_close]
+I (132425) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db960, label:aud_ch_cvt_close]
+I (132435) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502dbab0, label:aud_bit_cvt_close]
+I (132445) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4f0, ctx:0x502dbbfc, label:aud_rate_cvt_close]
+E (132449) BT_L2CAP: l2cab is_cong_cback_context
+I (132459) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6d4, ctx:0x502dbd50, label:aud_enc_close]
+I (132468) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+I (132476) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502db814 in=0x502dbecc set_ret=0 uri=/sdcard/xiao_zheng_gu_niang.mp3 path=0x2f049574
+E (132497) BT_L2CAP: l2cab is_cong_cback_context
+I (132504) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502dddd8, run:0]
+I (132512) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/xiao_zheng_gu_niang.mp3
+I (132519) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (132522) ESP_GMF_FILE: File size: 14064591 byte, file position: 0
+I (132531) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db858, label:aud_dec_open]
+E (132534) BT_L2CAP: l2cab is_cong_cback_context
+I (132545) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (132545) ESP_ES_PARSER: The version of es_parser is v1.0.1
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=11 file=xiao_zheng_gu_niang.mp3 sec=0/0 ch=1/1 book=SINGLE
+E (132602) BT_L2CAP: l2cab is_cong_cback_context
+E (132627) BT_L2CAP: l2cab is_cong_cback_context
+I (132638) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+E (132671) BT_L2CAP: l2cab is_cong_cback_context
+E (132725) BT_L2CAP: l2cab is_cong_cback_context
+E (132762) BT_L2CAP: l2cab is_cong_cback_context
+E (132811) BT_L2CAP: l2cab is_cong_cback_context
+E (132856) BT_L2CAP: l2cab is_cong_cback_context
+E (132904) BT_L2CAP: l2cab is_cong_cback_context
+I (133163) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502db960, label:aud_ch_cvt_open]
+I (133163) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6d0, ctx:0x502dbab0, label:aud_bit_cvt_open]
+I (133242) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502dbbfc, label:aud_rate_cvt_open]
+I (133248) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (133248) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd790, ctx:0x502dbd50, label:aud_enc_open]
+E (136324) BT_L2CAP: l2cab is_cong_cback_context
+E (136664) BT_L2CAP: l2cab is_cong_cback_context
+E (136709) BT_L2CAP: l2cab is_cong_cback_context
+E (136827) BT_L2CAP: l2cab is_cong_cback_context
+E (136871) BT_L2CAP: l2cab is_cong_cback_context
+E (136916) BT_L2CAP: l2cab is_cong_cback_context
+E (136964) BT_L2CAP: l2cab is_cong_cback_context
+E (137010) BT_L2CAP: l2cab is_cong_cback_context
+E (137055) BT_L2CAP: l2cab is_cong_cback_context
+E (137102) BT_L2CAP: l2cab is_cong_cback_context
+E (137150) BT_L2CAP: l2cab is_cong_cback_context
+E (137200) BT_L2CAP: l2cab is_cong_cback_context
+E (137247) BT_L2CAP: l2cab is_cong_cback_context
+E (137288) BT_L2CAP: l2cab is_cong_cback_context
+E (137334) BT_L2CAP: l2cab is_cong_cback_context
+E (137379) BT_L2CAP: l2cab is_cong_cback_context
+E (137425) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] PERF play id=11 total=5047ms pre=4ms idx=4888ms gmf=107ms
+E (137471) BT_L2CAP: l2cab is_cong_cback_context
+E (137522) BT_L2CAP: l2cab is_cong_cback_context
+E (137585) BT_L2CAP: l2cab is_cong_cback_context
+E (137611) BT_L2CAP: l2cab is_cong_cback_context
+E (137657) BT_L2CAP: l2cab is_cong_cback_context
+E (137701) BT_L2CAP: l2cab is_cong_cback_context
+E (137750) BT_L2CAP: l2cab is_cong_cback_context
+E (137800) BT_L2CAP: l2cab is_cong_cback_context
+E (137849) BT_L2CAP: l2cab is_cong_cback_context
+E (137886) BT_L2CAP: l2cab is_cong_cback_context
+E (137920) BT_L2CAP: l2cab is_cong_cback_context
+E (137956) BT_L2CAP: l2cab is_cong_cback_context
+E (138026) BT_L2CAP: l2cab is_cong_cback_context
+E (138072) BT_L2CAP: l2cab is_cong_cback_context
+E (138131) BT_L2CAP: l2cab is_cong_cback_context
+E (138164) BT_L2CAP: l2cab is_cong_cback_context
+E (138214) BT_L2CAP: l2cab is_cong_cback_context
+E (138255) BT_L2CAP: l2cab is_cong_cback_context
+E (138302) BT_L2CAP: l2cab is_cong_cback_context
+E (138350) BT_L2CAP: l2cab is_cong_cback_context
+E (138400) BT_L2CAP: l2cab is_cong_cback_context
+E (138449) BT_L2CAP: l2cab is_cong_cback_context
+E (138486) BT_L2CAP: l2cab is_cong_cback_context
+E (138535) BT_L2CAP: l2cab is_cong_cback_context
+E (138580) BT_L2CAP: l2cab is_cong_cback_context
+E (138626) BT_L2CAP: l2cab is_cong_cback_context
+E (138672) BT_L2CAP: l2cab is_cong_cback_context
+E (138719) BT_L2CAP: l2cab is_cong_cback_context
+E (138769) BT_L2CAP: l2cab is_cong_cback_context
+E (138811) BT_L2CAP: l2cab is_cong_cback_context
+E (138869) BT_L2CAP: l2cab is_cong_cback_context
+E (138904) BT_L2CAP: l2cab is_cong_cback_context
+E (138951) BT_L2CAP: l2cab is_cong_cback_context
+E (139000) BT_L2CAP: l2cab is_cong_cback_context
+E (139050) BT_L2CAP: l2cab is_cong_cback_context
+E (139097) BT_L2CAP: l2cab is_cong_cback_context
+E (139136) BT_L2CAP: l2cab is_cong_cback_context
+E (139186) BT_L2CAP: l2cab is_cong_cback_context
+E (139230) BT_L2CAP: l2cab is_cong_cback_context
+E (139277) BT_L2CAP: l2cab is_cong_cback_context
+E (139321) BT_L2CAP: l2cab is_cong_cback_context
+E (139374) BT_L2CAP: l2cab is_cong_cback_context
+E (139414) BT_L2CAP: l2cab is_cong_cback_context
+E (139461) BT_L2CAP: l2cab is_cong_cback_context
+E (139507) BT_L2CAP: l2cab is_cong_cback_context
+E (139554) BT_L2CAP: l2cab is_cong_cback_context
+E (139600) BT_L2CAP: l2cab is_cong_cback_context
+E (139650) BT_L2CAP: l2cab is_cong_cback_context
+E (139699) BT_L2CAP: l2cab is_cong_cback_context
+E (139737) BT_L2CAP: l2cab is_cong_cback_context
+E (139787) BT_L2CAP: l2cab is_cong_cback_context
+E (139830) BT_L2CAP: l2cab is_cong_cback_context
+E (139876) BT_L2CAP: l2cab is_cong_cback_context
+E (139924) BT_L2CAP: l2cab is_cong_cback_context
+E (139967) BT_L2CAP: l2cab is_cong_cback_context
+E (140020) BT_L2CAP: l2cab is_cong_cback_context
+E (140061) BT_L2CAP: l2cab is_cong_cback_context
+E (140107) BT_L2CAP: l2cab is_cong_cback_context
+E (140159) BT_L2CAP: l2cab is_cong_cback_context
+E (140201) BT_L2CAP: l2cab is_cong_cback_context
+E (140251) BT_L2CAP: l2cab is_cong_cback_context
+E (140299) BT_L2CAP: l2cab is_cong_cback_context
+E (140347) BT_L2CAP: l2cab is_cong_cback_context
+E (140384) BT_L2CAP: l2cab is_cong_cback_context
+E (140430) BT_L2CAP: l2cab is_cong_cback_context
+E (140475) BT_L2CAP: l2cab is_cong_cback_context
+E (140530) BT_L2CAP: l2cab is_cong_cback_context
+E (140569) BT_L2CAP: l2cab is_cong_cback_context
+E (140612) BT_L2CAP: l2cab is_cong_cback_context
+E (140659) BT_L2CAP: l2cab is_cong_cback_context
+E (140708) BT_L2CAP: l2cab is_cong_cback_context
+E (140750) BT_L2CAP: l2cab is_cong_cback_context
+E (140800) BT_L2CAP: l2cab is_cong_cback_context
+E (140865) BT_L2CAP: l2cab is_cong_cback_context
+E (140901) BT_L2CAP: l2cab is_cong_cback_context
+E (140932) BT_L2CAP: l2cab is_cong_cback_context
+E (140980) BT_L2CAP: l2cab is_cong_cback_context
+E (141026) BT_L2CAP: l2cab is_cong_cback_context
+E (141074) BT_L2CAP: l2cab is_cong_cback_context
+E (141146) BT_L2CAP: l2cab is_cong_cback_context
+E (141201) BT_L2CAP: l2cab is_cong_cback_context
+E (141252) BT_L2CAP: l2cab is_cong_cback_context
+E (141281) BT_L2CAP: l2cab is_cong_cback_context
+E (141332) BT_L2CAP: l2cab is_cong_cback_context
+E (141355) BT_L2CAP: l2cab is_cong_cback_context
+E (141424) BT_L2CAP: l2cab is_cong_cback_context
+E (141464) BT_L2CAP: l2cab is_cong_cback_context
+E (141486) BT_L2CAP: l2cab is_cong_cback_context
+E (141534) BT_L2CAP: l2cab is_cong_cback_context
+E (141579) BT_L2CAP: l2cab is_cong_cback_context
+E (141626) BT_L2CAP: l2cab is_cong_cback_context
+E (141672) BT_L2CAP: l2cab is_cong_cback_context
+E (141719) BT_L2CAP: l2cab is_cong_cback_context
+E (141765) BT_L2CAP: l2cab is_cong_cback_context
+E (141810) BT_L2CAP: l2cab is_cong_cback_context
+E (141856) BT_L2CAP: l2cab is_cong_cback_context
+E (141902) BT_L2CAP: l2cab is_cong_cback_context
+E (141950) BT_L2CAP: l2cab is_cong_cback_context
+E (142001) BT_L2CAP: l2cab is_cong_cback_context
+E (142050) BT_L2CAP: l2cab is_cong_cback_context
+E (142086) BT_L2CAP: l2cab is_cong_cback_context
+E (142135) BT_L2CAP: l2cab is_cong_cback_context
+E (142177) BT_L2CAP: l2cab is_cong_cback_context
+E (142225) BT_L2CAP: l2cab is_cong_cback_context
+E (142270) BT_L2CAP: l2cab is_cong_cback_context
+E (142317) BT_L2CAP: l2cab is_cong_cback_context
+E (142362) BT_L2CAP: l2cab is_cong_cback_context
+E (142410) BT_L2CAP: l2cab is_cong_cback_context
+E (142456) BT_L2CAP: l2cab is_cong_cback_context
+E (142501) BT_L2CAP: l2cab is_cong_cback_context
+E (142525) BT_L2CAP: l2cab is_cong_cback_context
+E (142601) BT_L2CAP: l2cab is_cong_cback_context
+E (142647) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=11 vol=20 min_heap=10269828 err_cnt=0 pos=10s dur=295s ch=1/1 sleep=0s
+E (142700) BT_L2CAP: l2cab is_cong_cback_context
+E (142731) BT_L2CAP: l2cab is_cong_cback_context
+E (142779) BT_L2CAP: l2cab is_cong_cback_context
+E (142801) BT_L2CAP: l2cab is_cong_cback_context
+E (142859) BT_L2CAP: l2cab is_cong_cback_context
+E (142899) BT_L2CAP: l2cab is_cong_cback_context
+E (142946) BT_L2CAP: l2cab is_cong_cback_context
+E (142985) BT_L2CAP: l2cab is_cong_cback_context
+E (143055) BT_L2CAP: l2cab is_cong_cback_context
+E (143085) BT_L2CAP: l2cab is_cong_cback_context
+E (143150) BT_L2CAP: l2cab is_cong_cback_context
+E (143200) BT_L2CAP: l2cab is_cong_cback_context
+E (143236) BT_L2CAP: l2cab is_cong_cback_context
+E (143285) BT_L2CAP: l2cab is_cong_cback_context
+E (143330) BT_L2CAP: l2cab is_cong_cback_context
+E (143379) BT_L2CAP: l2cab is_cong_cback_context
+E (143424) BT_L2CAP: l2cab is_cong_cback_context
+E (143469) BT_L2CAP: l2cab is_cong_cback_context
+E (143516) BT_L2CAP: l2cab is_cong_cback_context
+E (143561) BT_L2CAP: l2cab is_cong_cback_context
+E (143607) BT_L2CAP: l2cab is_cong_cback_context
+E (143655) BT_L2CAP: l2cab is_cong_cback_context
+E (143700) BT_L2CAP: l2cab is_cong_cback_context
+E (143750) BT_L2CAP: l2cab is_cong_cback_context
+E (143800) BT_L2CAP: l2cab is_cong_cback_context
+E (143847) BT_L2CAP: l2cab is_cong_cback_context
+E (143885) BT_L2CAP: l2cab is_cong_cback_context
+E (143934) BT_L2CAP: l2cab is_cong_cback_context
+E (143979) BT_L2CAP: l2cab is_cong_cback_context
+E (144021) BT_L2CAP: l2cab is_cong_cback_context
+E (144070) BT_L2CAP: l2cab is_cong_cback_context
+E (144114) BT_L2CAP: l2cab is_cong_cback_context
+E (144161) BT_L2CAP: l2cab is_cong_cback_context
+E (144206) BT_L2CAP: l2cab is_cong_cback_context
+E (144252) BT_L2CAP: l2cab is_cong_cback_context
+E (144300) BT_L2CAP: l2cab is_cong_cback_context
+E (144351) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] cmd=7 arg=0 total=11
+[AUDIO] CHAPTER step dir=1 id=11 -> id=12
+E (144399) BT_L2CAP: l2cab is_cong_cback_context
+I (144401) ESP_GMF_FILE: CLose, 0x502dbecc, pos = 2701312/14064591
+I (144401) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502db858, label:aud_dec_close]
+I (144409) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db960, label:aud_ch_cvt_close]
+I (144419) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd934, ctx:0x502dbab0, label:aud_bit_cvt_close]
+I (144429) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6d4, ctx:0x502dbbfc, label:aud_rate_cvt_close]
+E (144436) BT_L2CAP: l2cab is_cong_cback_context
+I (144443) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd714, ctx:0x502dbd50, label:aud_enc_close]
+I (144453) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+I (144460) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502db814 in=0x502dbecc set_ret=0 uri=/sdcard/zhao_zi_ji.mp3 path=0x2f049574
+I (144483) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0x502dddd8, run:0]
+E (144484) BT_L2CAP: l2cab is_cong_cback_context
+I (144496) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/zhao_zi_ji.mp3
+I (144502) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (144505) ESP_GMF_FILE: File size: 5582583 byte, file position: 0
+I (144513) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db858, label:aud_dec_open]
+I (144523) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (144523) ESP_ES_PARSER: The version of es_parser is v1.0.1
+E (144534) BT_L2CAP: l2cab is_cong_cback_context
+I (144542) ESP_GMF_TASK: One times job is complete, del[wk:0x502df8ac, ctx:0x502db960, label:aud_ch_cvt_open]
+I (144549) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff1c, ctx:0x502dbab0, label:aud_bit_cvt_open]
+E (144576) BT_L2CAP: l2cab is_cong_cback_context
+E (144622) BT_L2CAP: l2cab is_cong_cback_context
+I (144633) ESP_GMF_TASK: One times job is complete, del[wk:0x502df8ac, ctx:0x502dbbfc, label:aud_rate_cvt_open]
+I (144635) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (144639) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6bc, ctx:0x502dbd50, label:aud_enc_open]
+E (144667) BT_L2CAP: l2cab is_cong_cback_context
+W (144720) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (144720) BT_AUD_A2D_SRC: Failed to send frame batch: ESP_FAIL, data_len: 256, MTU: 666
+E (144725) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] set BT vol=20 ret=ESP_OK
+I (144768) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+I (144809) BT_AUD_A2D_SRC: A2DP media suspend successfully.
+I (144809) BT_AUD_A2D_SRC: A2DP audio state: Suspended (source)
+[BT] STREAM state=2 dir=2 profile=1 ctx=4
+I (144815) ESP_GMF_FILE: CLose, 0x502dbecc, pos = 5120/5582583
+I (144818) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db858, label:aud_dec_close]
+I (144827) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd788, ctx:0x502db960, label:aud_ch_cvt_close]
+I (144837) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4c8, ctx:0x502dbab0, label:aud_bit_cvt_close]
+I (144847) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4f0, ctx:0x502dbbfc, label:aud_rate_cvt_close]
+I (144857) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd6d4, ctx:0x502dbd50, label:aud_enc_close]
+I (144866) BT_AUD_A2D_SRC: A2DP source stop timer
+[BT] STREAM state=3 dir=2 profile=1 ctx=4
+I (144874) BT_AUD_CLASSIC_STREAM: stream release 0x502dc364
+I (144880) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+I (144887) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dbe0-0x2f05dbe0, wk:0, run:0]
+[AUDIO] PLAY id=12 file=zhao_zi_ji.mp3 sec=0/0 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=12 total=1276ms pre=4ms idx=769ms gmf=104ms
+[AUDIO] cmd=102 arg=0 total=12
+[AUDIO] BT disconnect pause id=12 pos=0s
+[AUDIO] route -> SPEAKER
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=0s dur=348s ch=1/1 sleep=0s
+W (152006) BT_HCI: hci cmd send: sniff: hdl 0x802, intv(400 800)
+W (152049) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x24
+E (152049) BT_APPL: bta_dm_pm_btm_status hci_status=36
+I (152049) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=0s dur=348s ch=1/1 sleep=0s
+[AUDIO] cmd=0 arg=0 total=13
+[AUDIO] restart after stop id=12 pos=0s
+[AUDIO] uri dbg pipe=0x502db040 in=0x502db57c set_ret=0 uri=/sdcard/zhao_zi_ji.mp3 path=0x2f049574
+I (157794) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b9e8-0x2f05b9e8, wk:0x502dddd8, run:0]
+W (157802) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (157807) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (157813) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (157822) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (157831) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (158034) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=20
+I (158040) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/zhao_zi_ji.mp3
+I (158044) ESP_GMF_FILE: File size: 5582583 byte, file position: 0
+I (158044) ESP_GMF_TASK: One times job is complete, del[wk:0x502dddd8, ctx:0x502db084, label:aud_dec_open]
+I (158053) ESP_GMF_PORT: ACQ IN, new self payload:0x502dddd8, port:0x502db690, el:0x502db084-aud_dec
+[AUDIO] PLAY id=12 file=zhao_zi_ji.mp3 sec=0/348 ch=1/1 book=SINGLE
+I (158062) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (158074) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (158083) ESP_GMF_TASK: One times job is complete, del[wk:0x502dfab4, ctx:0x502db18c, label:aud_ch_cvt_open]
+I (158091) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc4f0, ctx:0x502db2dc, label:aud_bit_cvt_open]
+I (158100) ESP_GMF_TASK: One times job is complete, del[wk:0x502dfab4, ctx:0x502db428, label:aud_rate_cvt_open]
+[AUDIO] PERF play id=12 total=323ms pre=5ms idx=0ms gmf=246ms
+[AUDIO] STAT state=1 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=1s dur=348s ch=1/1 sleep=0s
+[AUDIO] cmd=0 arg=0 total=14
+I (161352) ESP_GMF_TASK: Pause task, [TSK_0x2f05b9e8-0x2f05b9e8, wk:0x502dd6fc, job:0x502db428-aud_rate_cvt_proc],st:ESP_GMF_EVENT_STATE_RUNNING
+[AUDIO] codec close: PA off
+[AUDIO] pause id=12 pos=3s
+W (164605) BT_HCI: hcif mode change: hdl 0x802, mode 2, intv 768, status 0x0
+I (164605) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+W (165304) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x0
+I (165304) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+W (166200) BT_HCI: hcif disc complete: hdl 0x802, rsn 0x13 dev_find 1
+E (166200) BT_APPL: bta_dm_pm_sniff BTM_SetPowerMode() returns ERROR status=7
+W (166202) BT_AVCT: ccb 0 not allocated
+W (166205) BT_AVCT: ccb 0 not allocated
+I (166209) BT_AUD_HOST_BDROID: GAP event: 17
+I (166213) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (166220) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+I (166230) BT_AUD_AVRC_CT: CT conn_state evt: state 0, [0d:be:1a:3c:2b:ea]
+[AUDIO] cmd=101 arg=0 total=15
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=20 min_heap=10268688 err_cnt=0 pos=3s dur=348s ch=1/1 sleep=0s

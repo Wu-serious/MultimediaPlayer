@@ -21,6 +21,7 @@
 typedef enum {
     BT_ROUTE_CONNECTED = 0,   /* A2DP SOURCE/MEDIA stream 已就绪，可推流 */
     BT_ROUTE_DISCONNECTED,    /* 耳机断开，应暂停并切回扬声器 */
+    BT_ROUTE_STREAM_STOPPED,  /* A2DP 媒体流被对端停止（如耳机触控暂停/入盒先发 suspend），ACL 尚未断开 */
 } bt_route_evt_t;
 
 typedef void (*bt_route_cb_t)(bt_route_evt_t evt, void *ctx);

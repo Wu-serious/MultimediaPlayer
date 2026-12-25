@@ -47,9 +47,15 @@ static bool addr_eq(const uint8_t *a, const uint8_t *b)
     return memcmp(a, b, 6) == 0;
 }
 
-/* 按 MAC 去重：已存在则更新名称与 RSSI，否则追加 */
+/* 按 MAC 去重：已存在则更新名称与 RSSI，否则追加。
+   注意：协议栈分多次上报同一设备（远端名称请求异步返回），后续空名/rssi=0 残包
+   不得覆盖已学到的非空名称，否则界面名称会退化为 (unknown)。 */
 static void device_collect(const uint8_t addr[6], const char *name, int32_t rssi)
 {
+    static const uint8_t zero_bda[6] = {0};
+    if (!addr || memcmp(addr, zero_bda, 6) == 0) {
+        return;
+    }
     portENTER_CRITICAL(&s_mux);
     int slot = -1;
     for (int i = 0; i < s_snap.dev_count; i++) {
@@ -60,11 +66,17 @@ static void device_collect(const uint8_t addr[6], const char *name, int32_t rssi
     }
     if (slot < 0 && s_snap.dev_count < BT_MAX_DEVICES) {
         slot = s_snap.dev_count++;
+        s_snap.devs[slot].name[0] = '\0';
+        s_snap.devs[slot].rssi = rssi;
     }
     if (slot >= 0) {
         memcpy(s_snap.devs[slot].addr, addr, 6);
-        snprintf(s_snap.devs[slot].name, BT_DEV_NAME_LEN, "%s", name ? name : "");
-        s_snap.devs[slot].rssi = rssi;
+        if (name && name[0] != '\0') {
+            snprintf(s_snap.devs[slot].name, BT_DEV_NAME_LEN, "%s", name);
+        }
+        if (rssi != 0) {
+            s_snap.devs[slot].rssi = rssi;
+        }
         s_snap.generation++;
     }
     portEXIT_CRITICAL(&s_mux);
@@ -173,6 +185,11 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
                 }
                 s_a2dp_stream = NULL;
                 s_a2dp_codec_valid = false;
+                /* 对端主动停流时 ACL 可能尚未断开（晚十几秒才断），通知 audio 立即冻结进度防 pos 空走；
+                   STOPPED 每次停流只到一次（RELEASED 随后紧跟且走断连分支兜底），仅在 STOPPED 投递避免重复。 */
+                if (st->state == ESP_BT_AUDIO_STREAM_STATE_STOPPED && s_route_cb) {
+                    s_route_cb(BT_ROUTE_STREAM_STOPPED, s_route_ctx);
+                }
             }
             /* STARTED 时通知 audio 层切到蓝牙输出；DISCONNECTED 分支处理断连 */
             if (st->state == ESP_BT_AUDIO_STREAM_STATE_STARTED && s_route_cb) {

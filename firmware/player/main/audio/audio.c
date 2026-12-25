@@ -225,6 +225,10 @@ static bool mp3_index_build(const char *path, mp3_index_t *idx)
         }
         offs[count++] = (uint32_t)pos;
         pos += flen;
+        /* W07：按需建索引时定期让出 CPU/SD 总线，避免饿死蓝牙供流任务 */
+        if ((count & 0xFF) == 0) {
+            vTaskDelay(1);
+        }
     }
     free(buf);
     fclose(fp);
@@ -265,6 +269,91 @@ static int mp3_index_duration_sec(const mp3_index_t *idx)
         return 0;
     }
     return (int)((float)idx->count * idx->frame_dur);
+}
+
+/* W07：轻量时长估算（毫秒级，仅读文件头 64KB），避免首播同步全文件建索引造成数秒卡顿。
+   优先读首帧内 Xing/Info 头的精确帧数；无 VBR 头时按首帧码率 CBR 估算。 */
+static int mp3_fast_duration_sec(const char *path)
+{
+    if (!path) {
+        return 0;
+    }
+    FILE *fp = fopen(path, "rb");
+    if (!fp) {
+        return 0;
+    }
+    long fsize = 0;
+    if (fseek(fp, 0, SEEK_END) != 0 || (fsize = ftell(fp)) <= 0) {
+        fclose(fp);
+        return 0;
+    }
+    uint8_t id3[10] = {0};
+    long start = 0;
+    if (fseek(fp, 0, SEEK_SET) == 0 && fread(id3, 1, sizeof(id3), fp) == sizeof(id3)) {
+        if (id3[0] == 'I' && id3[1] == 'D' && id3[2] == '3') {
+            start = 10 + ((id3[6] & 0x7F) << 21) + ((id3[7] & 0x7F) << 14)
+                      + ((id3[8] & 0x7F) << 7) + (id3[9] & 0x7F);
+        }
+    }
+    const size_t BUF_SZ = 65536;
+    uint8_t *buf = (uint8_t *)heap_caps_malloc(BUF_SZ, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!buf) {
+        buf = (uint8_t *)malloc(BUF_SZ);
+    }
+    if (!buf) {
+        fclose(fp);
+        return 0;
+    }
+    long avail = fsize - start;
+    if (avail <= 4) {
+        free(buf);
+        fclose(fp);
+        return 0;
+    }
+    size_t rd_sz = (avail < (long)BUF_SZ) ? (size_t)avail : BUF_SZ;
+    if (fseek(fp, start, SEEK_SET) != 0) {
+        free(buf);
+        fclose(fp);
+        return 0;
+    }
+    rd_sz = fread(buf, 1, rd_sz, fp);
+    fclose(fp);
+
+    int dur = 0;
+    for (size_t i = 0; i + 4 < rd_sz; i++) {
+        int flen = 0, sr = 0, br = 0;
+        float fdur = 0.0f;
+        if (!mp3_parse_frame(buf + i, &flen, &fdur, &sr, &br)) {
+            continue;
+        }
+        /* 在帧头后 64 字节内查找 Xing/Info 标签 */
+        size_t lim = (i + 64 < rd_sz) ? i + 64 : rd_sz - 4;
+        bool found_vbr = false;
+        for (size_t j = i + 4; j < lim; j++) {
+            if (memcmp(buf + j, "Xing", 4) == 0 || memcmp(buf + j, "Info", 4) == 0) {
+                if (j + 12 <= rd_sz) {
+                    uint32_t flags = ((uint32_t)buf[j + 4] << 24) | ((uint32_t)buf[j + 5] << 16)
+                                   | ((uint32_t)buf[j + 6] << 8) | (uint32_t)buf[j + 7];
+                    if (flags & 0x01) {
+                        uint32_t frames = ((uint32_t)buf[j + 8] << 24) | ((uint32_t)buf[j + 9] << 16)
+                                        | ((uint32_t)buf[j + 10] << 8) | (uint32_t)buf[j + 11];
+                        if (frames > 0) {
+                            dur = (int)((float)frames * fdur);
+                            found_vbr = true;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        if (!found_vbr && br > 0) {
+            long audio_bytes = fsize - (start + (long)i);
+            dur = (int)((double)audio_bytes * 8.0 / ((double)br * 1000.0));
+        }
+        break;
+    }
+    free(buf);
+    return dur;
 }
 
 /* ---- NVS 进度存储 ---- */
@@ -712,8 +801,15 @@ static void on_bt_route(bt_route_evt_t evt, void *ctx)
     if (!s_cmd_q) {
         return;
     }
+    audio_cmd_t cmd;
+    switch (evt) {
+    case BT_ROUTE_CONNECTED:       cmd = AUDIO_PRIV_BT_CONNECTED; break;
+    case BT_ROUTE_DISCONNECTED:    cmd = AUDIO_PRIV_BT_DISCONNECTED; break;
+    case BT_ROUTE_STREAM_STOPPED:  cmd = AUDIO_PRIV_BT_STREAM_STOPPED; break;
+    default:                       return;
+    }
     audio_msg_t m = {
-        .cmd = (evt == BT_ROUTE_CONNECTED) ? AUDIO_PRIV_BT_CONNECTED : AUDIO_PRIV_BT_DISCONNECTED,
+        .cmd = (uint8_t)cmd,
         .arg = 0,
     };
     (void)xQueueSend(s_cmd_q, &m, 0);
@@ -807,6 +903,10 @@ static void start_track(int index, int start_sec)
             start_byte = mp3_index_time_to_byte(idx, start_sec);
         }
         idx_ms = perf_ms() - t0;
+    } else if (is_mp3) {
+        /* W07：首播/未建索引时不做全文件扫描（14MB 实测耗时 4.9s 会导致切歌无声延时、进度跳到 05~06s），
+           改为毫秒级首帧估算时长；帧索引留待用户首次 seek 或断点定位时按需建立。 */
+        dur = mp3_fast_duration_sec(path);
     } else if (!is_mp3) {
         /* WAV：从头信息估算时长（WAV 不支持 GMF 精确 seek） */
         FILE *fp = fopen(path, "rb");
@@ -854,20 +954,6 @@ static void start_track(int index, int start_sec)
     printf("[AUDIO] PLAY id=%d file=%s sec=%d/%d ch=%d/%d book=%s\r\n",
            index + 1, snap.names[index], start_sec, dur,
            s_ch_no[index], s_ch_cnt[index], s_book[index]);
-
-    /* 首次从 0 秒播放该 MP3：声音已启动后再建索引（补时长、供后续定位），
-       之后切回/定位直接命中缓存，不再扫卡 */
-    if (is_mp3 && !idx && start_sec == 0) {
-        uint32_t t0 = perf_ms();
-        if (mp3_index_build(path, &s_idx_cache[index])) {
-            s_idx_ready[index] = true;
-            dur = mp3_index_duration_sec(&s_idx_cache[index]);
-            snap_set_runtime(current_pos_sec(), dur, s_ch_no[index], s_ch_cnt[index],
-                             s_book[index],
-                             s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
-        }
-        idx_ms = perf_ms() - t0;
-    }
 
     printf("[AUDIO] PERF play id=%d total=%lums pre=%lums idx=%lums gmf=%lums\r\n",
            index + 1,
@@ -1219,8 +1305,12 @@ static void audio_task(void *arg)
             }
             break;
         }
-        /* W07：耳机断连 -> 停蓝牙管线，暂停并保存进度，切回扬声器但不自动外放（T3）；幂等 */
+        /* W07：耳机断连或对端停流释放 A2DP stream（ACL 未断） -> 停蓝牙管线，冻结保存进度置暂停，
+           并切回扬声器路由但不自动外放（T3）。流释放后必须离开 BT 路由，否则重连前用户切歌/播放
+           会因 no A2DP stream 报 gmf play failed。幂等：重复消息因 st 已为 PAUSED 且路由已是 SPEAKER 无副作用。 */
+        case AUDIO_PRIV_BT_STREAM_STOPPED:
         case AUDIO_PRIV_BT_DISCONNECTED: {
+            bool was_bt_route = (gmf_backend_get_route() == GMF_OUT_BT);
             gmf_backend_stop_bt_sync();
             if (st == AUDIO_STATE_PLAYING) {
                 save_progress_now();
@@ -1229,7 +1319,9 @@ static void audio_task(void *arg)
                 printf("[AUDIO] BT disconnect pause id=%d pos=%ds\r\n",
                        s_track + 1, s_pos_base_sec);
             }
-            gmf_backend_set_route(GMF_OUT_SPEAKER);
+            if (was_bt_route) {
+                gmf_backend_set_route(GMF_OUT_SPEAKER);
+            }
             portENTER_CRITICAL(&s_lock);
             s_snap.bt_out = false;
             portEXIT_CRITICAL(&s_lock);

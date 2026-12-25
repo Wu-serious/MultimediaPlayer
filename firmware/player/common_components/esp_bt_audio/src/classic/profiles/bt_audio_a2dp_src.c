@@ -698,6 +698,16 @@ static void a2dp_src_send_data(bt_audio_classic_stream_t *stream)
     }
 
     uint32_t remaining = calc_frames_to_send(a2dp_src->tick, a2dp_src->frames_per_tick, a2dp_src->sent_frames);
+    /* W07 fix: 供流短暂停顿后限制追赶补发量（最多 2 个 tick + 1 个 batch），
+       超出部分视为过期音频直接跳过并同步 sent_frames/rtp_ts，
+       避免一次性猛灌底层导致 TX 队列 overflow（实测 overflow 28 会触发自毁 SUSPEND）。 */
+    uint32_t max_catchup = (uint32_t)(a2dp_src->frames_per_tick * 2.0f) + a2dp_src->max_batch_size + 1;
+    if (remaining > max_catchup) {
+        uint32_t skip = remaining - max_catchup;
+        a2dp_src->sent_frames += skip;
+        a2dp_src->rtp_ts += a2dp_src->samples_per_frame * (uint32_t)skip;
+        remaining = max_catchup;
+    }
     uint32_t cur_sent = 0;
 
     while (remaining > 0) {
@@ -736,9 +746,23 @@ static void a2dp_src_send_data(bt_audio_classic_stream_t *stream)
             a2dp_src->rtp_ts += a2dp_src->samples_per_frame * (uint32_t)collected;
             ret = ESP_OK;
         } else {
-            ESP_LOGW(TAG, "Failed to send frame batch: %s, data_len: %zu, MTU: %d", esp_err_to_name(ret), data_size, a2dp_src->audio_mtu);
-            a2dp_src->media_state = A2DP_MEDIA_STATE_ERROR;
-            esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_SUSPEND);
+            /* W07 fix: ESP_FAIL 多因 L2CAP 瞬时拥塞/底层 TX 队列瞬时满（overflow）。
+               原实现一次失败即置 ERROR 并主动 SUSPEND，进而释放整条 stream 导致播放中断；
+               现改为仅丢弃当前这一批并推进 RTP/已发计数，保持 A2DP STARTED 下一拍继续发送；
+               真正的物理断连由 ACL 断开回调统一处理。 */
+            static uint32_t s_drop_log_cnt = 0;
+            if ((s_drop_log_cnt++ % 50) == 0) {
+                ESP_LOGW(TAG, "Drop congested batch (%lu): %s, data_len: %zu (keep stream alive)",
+                         (unsigned long)s_drop_log_cnt, esp_err_to_name(ret), data_size);
+            }
+            a2dp_src->rtp_ts += a2dp_src->samples_per_frame * (uint32_t)collected;
+            cur_sent += collected;
+            ret = ESP_OK;
+            remaining -= collected;
+            for (int i = 0; i < collected; i++) {
+                esp_a2d_audio_buff_free(frames[i]);
+            }
+            break;
         }
 
         for (int i = 0; i < collected; i++) {

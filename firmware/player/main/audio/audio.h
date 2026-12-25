@@ -35,6 +35,7 @@ typedef enum {
     /* W07：蓝牙路由内部命令（仅 bt_ctrl 回调投递，不对外由 UI 发送） */
     AUDIO_PRIV_BT_CONNECTED = 100,
     AUDIO_PRIV_BT_DISCONNECTED,
+    AUDIO_PRIV_BT_STREAM_STOPPED,  /* BT 媒体流被对端停止/释放（ACL 未断）：冻结进度置暂停并切回扬声器（不外放） */
 } audio_cmd_t;
 
 typedef enum {

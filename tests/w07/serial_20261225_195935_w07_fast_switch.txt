@@ -1,0 +1,2878 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T19:59:35
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db93ch (899388) map
+I (259) esp_image: segment 1: paddr=000fb964 vaddr=2f000000 size=046b4h ( 18100) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d5160h (2969952) map
+I (725) esp_image: segment 3: paddr=003d5188 vaddr=2f0046b4 size=17118h ( 94488) load
+I (744) esp_image: segment 4: paddr=003ec2a8 vaddr=2f01b800 size=069f0h ( 27120) load
+I (757) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (768) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (769) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (774) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (796) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1009) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1163) oct_psram: psram CS IO is dedicated
+I (1163) cpu_start: Multicore app
+I (1173) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1173) cpu_start: Pro cpu start user code
+I (1173) cpu_start: cpu freq: 320000000 Hz
+I (1175) app_init: Application information:
+I (1179) app_init: Project name:     player
+I (1183) app_init: App version:      v0.3.0-5-gc7d7ad1-dirty
+I (1189) app_init: Compile time:     Dec 25 2026 19:38:39
+I (1194) app_init: ELF file SHA256:  a99f6e2c8...
+I (1198) app_init: ESP-IDF:          v6.1
+I (1202) efuse_init: Min chip rev:     v0.0
+I (1206) efuse_init: Max chip rev:     v0.99 
+I (1210) efuse_init: Chip rev:         v0.0
+I (1214) heap_init: Initializing. RAM available for dynamic allocation:
+I (1220) heap_init: At 2F026370 len 00054C40 (339 KiB): RAM
+I (1225) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1231) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1236) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1243) esp_psram: Adding pool of 43K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1254) esp_psram: Adding pool of 17K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1265) spi_flash: detected chip: generic
+I (1269) spi_flash: flash io: qio
+I (1272) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1279) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1285) oct_psram: psram CS IO is dedicated
+I (1289) coexist: coex firmware version: a830d28
+I (1293) coexist: coexist rom version cdcf52b
+I (1298) main_task: Started on CPU0
+I (1301) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1309) main_task: Calling app_main()
+I (1312) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1340) S31-Korvo: RGB LCD initialized
+I (1340) esp_lvgl:adapter: Decoder initialized successfully
+I (1340) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1345) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1349) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1355) esp_lvgl:bridge: Initializing hardware resources
+I (1360) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1367) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1372) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1378) S31-Korvo: GT1151 touch initialized
+W (1382) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1391) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1400) esp_lvgl:adapter: LVGL task started successfully
+I (1404) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1423) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1423) S31-Korvo: Audio I2S initialized
+I (1424) BTDM_INIT: BTDM version [39ed4dc]
+W (1428) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1442) BREDR_INIT: BT controller compile version [beae498]
+I (1514) BTDM_INIT: BTDM controller init OK
+I (1514) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1514) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1523) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1594) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1595) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1597) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1607) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1615) BT_OSI: config_save, err_code: 0x2
+
+I (1687) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1687) BT_AUD_AVRC_CT: CT init success
+W (1687) BT_BTC: A2DP Enable with AVRC
+W (1689) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1699) BT_AUD_HOST_BDROID: GAP event: 10
+I (1702) BT_AUD_HOST_BDROID: GAP event: 10
+I (1706) BT_AUD_HOST_BDROID: GAP event: 10
+I (1710) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1715) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1720) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1725) BT_AUD_A2D_SRC: A2DP source initialized
+I (1729) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1742) main_task: Returned from app_main()
+I (1784) ES8389: Work in Slave mode
+I (1791) ES8389: Clock source: BCLK PIN
+I (1801) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1804) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1804) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1812) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=12 file=zhao_zi_ji.mp3 pos=3s vol=20
+I (1939) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05ba48-0x2f05ba48, wk:0, run:0]
+I (1945) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10685672 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (526714) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+W (526715) BT_HCI: hcif link supv_to changed: hdl 0x801, supv_to 12800
+E (526716) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (526719) OLM_LMP: opcode:47
+
+I (526723) BT_AUD_HOST_BDROID: GAP event: 16
+E (526943) BT_BTM: tBTM_SEC_DEV:0x502dc5fc rs_disc_pending=0
+
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10683072 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (527331) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x6 dev_find 1
+I (527331) BT_AUD_HOST_BDROID: GAP event: 17
+[BT] SCAN start
+I (531234) BT_AUD_HOST_BDROID: Starting classic discovery
+I (531235) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (531360) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (531370) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (531570) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (531580) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (531760) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10679416 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (531970) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (531980) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (532180) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (532190) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (532390) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-52 cod=0x240404
+I (532400) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-52 cod=0x240404
+I (532499) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+I (532600) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (532610) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (532800) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (532810) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (532820) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (533020) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-67 cod=0x240404
+I (533030) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-66 cod=0x240404
+I (533230) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (533240) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (533391) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+I (533421) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (533591) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (533601) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (533671) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (533691) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (533701) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (533881) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (533891) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (533903) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-80 cod=0x2e410c
+I (533946) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-80 cod=0x2a410c
+I (534071) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (534081) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (534281) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (534291) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (534491) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (534501) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (534661) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (534671) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (534851) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (534861) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (535041) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-65 cod=0x240404
+I (535051) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-65 cod=0x240404
+I (535231) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-66 cod=0x240404
+I (535241) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-66 cod=0x240404
+I (535344) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-81 cod=0x2e410c
+I (535396) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-79 cod=0x2a410c
+I (535421) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (535431) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (535611) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (535821) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (535831) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (536012) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (536022) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (536091) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (536101) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (536341) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (536351) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (536511) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (536521) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (536532) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (536614) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-81 cod=0x2e410c
+I (536701) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (536711) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677780 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (537081) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (537235) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-80 cod=0x2e410c
+I (537271) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537281) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537461) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537471) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537636) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+I (537671) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (537681) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537841) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (537851) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (537887) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-84 cod=0x2e410c
+I (538011) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538021) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538086) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538371) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538381) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538556) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-80 cod=0x2a410c
+I (538642) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (538649) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-82 cod=0x2e410c
+I (538655) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538812) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (538822) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (539002) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (539012) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (539129) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (539172) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (539182) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (539382) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (539392) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (539592) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (539602) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (539803) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (539813) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (539935) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (540003) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (540213) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (540248) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-81 cod=0x2a410c
+I (540383) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (540391) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (540573) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (540582) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (540752) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (541052) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (541062) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (541215) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+I (541242) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (541252) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (541452) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (541462) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (541632) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-62 cod=0x240404
+I (541812) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (541822) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677232 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (541982) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (541992) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-61 cod=0x240404
+I (542080) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-82 cod=0x2e410c
+I (542172) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (542182) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-60 cod=0x240404
+I (542383) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (542393) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-59 cod=0x240404
+I (542486) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (542573) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (542581) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-81 cod=0x2e410c
+I (542626) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (542743) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (542753) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (542953) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (542963) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (543037) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (543163) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (543173) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (543382) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-85 cod=0x2e410c
+I (543443) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (543453) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (543518) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (543634) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (543643) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (544014) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (544024) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (544034) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (545676) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=0 cod=0x000000
+I (545677) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10677184 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] SCAN start
+I (572462) BT_AUD_HOST_BDROID: Starting classic discovery
+I (572463) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (572630) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (572640) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (572800) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (572810) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (572875) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-78 cod=0x2a410c
+I (572990) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (573000) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-57 cod=0x240404
+I (573180) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-56 cod=0x240404
+I (573190) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+I (573196) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-77 cod=0x2a410c
+I (573390) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+I (573400) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+I (573580) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (573590) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (573675) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (573676) BT_APPL: reset flags
+I (573679) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (573756) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-75 cod=0x2a410c
+W (573831) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+I (573832) BT_AUD_HOST_BDROID: GAP event: 16
+E (573835) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (573835) OLM_LMP: opcode:47
+
+I (574102) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-85 cod=0x2e410c
+I (574217) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (574518) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-81 cod=0x2a410c
+I (574549) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-73 cod=0x2a410c
+I (574668) BT_AUD_HOST_BDROID: Authentication successful: iKF-Air Clip²
+I (574668) BT_AUD_HOST_BDROID: 0d be 1a 3c 2b ea
+I (574669) BT_AUD_HOST_BDROID: GAP event: 21
+I (574726) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+I (574727) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+W (574752) BT_APPL: new conn_srvc id:18, app_id:0
+I (574753) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (574753) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (574764) BT_AUD_A2D_SRC: A2DP source media start
+[BT] media_start ret=ESP_OK
+I (574772) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+W (574778) BT_APPL: new conn_srvc id:18, app_id:1
+I (574818) BT_LOG: bta_av_link_role_ok hndl:x41 role:0 conn_audio:x1 bits:1 features:x864b
+
+I (574818) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (574820) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (574825) BT_AUD_CLASSIC_STREAM: stream new 0x502de084
+I (574830) BT_AUD_A2D_SRC: Created A2DP src send task in SPIRAM
+I (574836) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (574842) BT_AUD_A2D_SRC: A2DP Source: 44100Hz, 0.86 frames/20ms, max batch 1
+[BT] STREAM state=0 dir=2 profile=1 ctx=4
+[BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+[BT] STREAM state=1 dir=2 profile=1 ctx=4
+[AUDIO] cmd=100 arg=0 total=1
+[AUDIO] BT connected -> switch to headset
+[AUDIO] route -> BT
+E (574870) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+I (575079) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (575140) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-74 cod=0x2a410c
+I (575480) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (575781) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+W (575800) BT_APPL: bta_av_proc_meta_cmd unhandled RC vendor PDU: 0x20
+I (575824) BT_AUD_AVRC_CT: CT conn_state evt: state 1, [0d:be:1a:3c:2b:ea]
+I (575824) BT_AUD_AVRC_CT: CT remote features evt: remote_features 587
+I (575829) BT_AUD_AVRC_CT: CT get rn capabilities rsp evt: count 3, bitmask 0x2042
+I (575833) BT_AUD_AVRC_CT: CT: register volume change notification
+I (576156) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-84 cod=0x2a410c
+I (576631) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-84 cod=0x2a410c
+W (576815) BT_L2CAP: L2CAP - unknown CID: 0x0044
+[AUDIO] STAT state=0 track=0 vol=20 min_heap=10658204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (577341) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (577722) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+I (577823) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (577934) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-84 cod=0x2e410c
+I (578344) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (578894) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (579316) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-80 cod=0x2a410c
+I (579495) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+[AUDIO] cmd=5 arg=8 total=2
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502dba14 in=0x502dc0cc set_ret=0 uri=/sdcard/pu_tong_peng_you.mp3 path=0x2f049574
+I (580255) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0x502df584, run:0]
+I (580263) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/pu_tong_peng_you.mp3
+I (580270) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (580272) ESP_GMF_FILE: File size: 4706544 byte, file position: 0
+I (580281) ESP_GMF_TASK: One times job is complete, del[wk:0x502df584, ctx:0x502dba58, label:aud_dec_open]
+I (580291) ESP_GMF_PORT: ACQ IN, new self payload:0x502df584, port:0x502dc1e0, el:0x502dba58-aud_dec
+I (580300) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (580300) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (580312) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (580322) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff48, ctx:0x502dbb60, label:aud_ch_cvt_open]
+I (580329) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dbcb0, label:aud_bit_cvt_open]
+I (580339) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff48, ctx:0x502dbdfc, label:aud_rate_cvt_open]
+I (580349) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (580356) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dbf50, label:aud_enc_open]
+I (580423) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=9 file=pu_tong_peng_you.mp3 sec=0/294 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=9 total=232ms pre=4ms idx=0ms gmf=20ms
+I (581346) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (581867) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (582127) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-82 cod=0x2a410c
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10531012 err_cnt=0 pos=1s dur=294s ch=1/1 sleep=0s
+I (582618) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (583046) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-78 cod=0x2e410c
+I (583069) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (583230) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+I (583780) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+I (583898) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-79 cod=0x2a410c
+I (584001) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (584032) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (584151) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (584316) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-84 cod=0x2e410c
+W (585260) BT_HCI: opcode=0x0419, status= 09: Conn Limit Exceeded
+I (585261) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (585266) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=0 cod=0x000000
+I (585277) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=1 track=9 vol=20 min_heap=10529780 err_cnt=0 pos=6s dur=294s ch=1/1 sleep=0s
+[AUDIO] cmd=7 arg=0 total=3
+[AUDIO] CHAPTER step dir=1 id=9 -> id=10
+I (591010) ESP_GMF_FILE: CLose, 0x502dc0cc, pos = 179200/4706544
+I (591011) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff70, ctx:0x502dba58, label:aud_dec_close]
+I (591014) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dbb60, label:aud_ch_cvt_close]
+I (591024) ESP_GMF_TASK: One times job is complete, del[wk:0x502dffc0, ctx:0x502dbcb0, label:aud_bit_cvt_close]
+I (591034) ESP_GMF_TASK: One times job is complete, del[wk:0x502df5a8, ctx:0x502dbdfc, label:aud_rate_cvt_close]
+I (591044) ESP_GMF_TASK: One times job is complete, del[wk:0x502df5e8, ctx:0x502dbf50, label:aud_enc_close]
+I (591053) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+I (591061) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502dba14 in=0x502dc0cc set_ret=0 uri=/sdcard/te_bie_de_ren .mp3 path=0x2f049574
+I (591084) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0x502dff98, run:0]
+I (591093) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/te_bie_de_ren .mp3
+I (591099) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (591101) ESP_GMF_FILE: File size: 4146668 byte, file position: 0
+I (591110) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dba58, label:aud_dec_open]
+I (591120) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (591120) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (591134) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dbb60, label:aud_ch_cvt_open]
+I (591142) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce54, ctx:0x502dbcb0, label:aud_bit_cvt_open]
+I (591193) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff98, ctx:0x502dbdfc, label:aud_rate_cvt_open]
+I (591194) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (591199) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce54, ctx:0x502dbf50, label:aud_enc_open]
+I (591273) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=10 file=te_bie_de_ren .mp3 sec=0/259 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=10 total=328ms pre=3ms idx=0ms gmf=98ms
+[AUDIO] STAT state=1 track=10 vol=20 min_heap=10449440 err_cnt=0 pos=1s dur=259s ch=1/1 sleep=0s
+[AUDIO] cmd=7 arg=0 total=4
+[AUDIO] CHAPTER step dir=1 id=10 -> id=11
+I (594830) ESP_GMF_FILE: CLose, 0x502dc0cc, pos = 61440/4146668
+I (594830) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce44, ctx:0x502dba58, label:aud_dec_close]
+I (594834) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd084, ctx:0x502dbb60, label:aud_ch_cvt_close]
+I (594844) ESP_GMF_TASK: One times job is complete, del[wk:0x502dffc0, ctx:0x502dbcb0, label:aud_bit_cvt_close]
+I (594854) ESP_GMF_TASK: One times job is complete, del[wk:0x502df8c4, ctx:0x502dbdfc, label:aud_rate_cvt_close]
+I (594863) ESP_GMF_TASK: One times job is complete, del[wk:0x502df904, ctx:0x502dbf50, label:aud_enc_close]
+I (594873) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+I (594881) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502dba14 in=0x502dc0cc set_ret=0 uri=/sdcard/xiao_zheng_gu_niang.mp3 path=0x2f049574
+I (594904) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0x502dff70, run:0]
+I (594913) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/xiao_zheng_gu_niang.mp3
+I (594919) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (594922) ESP_GMF_FILE: File size: 14064591 byte, file position: 0
+I (594931) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff70, ctx:0x502dba58, label:aud_dec_open]
+I (594940) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (594941) ESP_ES_PARSER: The version of es_parser is v1.0.1
+[AUDIO] set BT vol=20 ret=ESP_OK
+[AUDIO] PLAY id=11 file=xiao_zheng_gu_niang.mp3 sec=0/295 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=11 total=163ms pre=3ms idx=0ms gmf=90ms
+I (594972) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+I (595534) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff70, ctx:0x502dbb60, label:aud_ch_cvt_open]
+I (595534) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce54, ctx:0x502dbcb0, label:aud_bit_cvt_open]
+I (595542) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff70, ctx:0x502dbdfc, label:aud_rate_cvt_open]
+I (595553) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (595559) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce54, ctx:0x502dbf50, label:aud_enc_open]
+[AUDIO] STAT state=1 track=11 vol=20 min_heap=10443852 err_cnt=0 pos=3s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=11 vol=20 min_heap=10443852 err_cnt=0 pos=8s dur=295s ch=1/1 sleep=0s
+W (607650) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x13 dev_find 1
+W (607650) BT_L2CAP: L2CAP - no LCB for L2CA_SetAclPriority
+W (607650) BT_L2CAP: WARNING L2CA_SetFlushTimeout No lcb for bd_addr [...;3c2bea]
+W (607657) BT_APPL: bta_av_str_stopped status 0
+E (607661) BT_APPL: bta_dm_pm_sniff BTM_SetPowerMode() returns ERROR status=7
+W (607668) BT_AVCT: ccb 0 not allocated
+W (607672) BT_AVCT: ccb 0 not allocated
+I (607675) BT_AUD_HOST_BDROID: GAP event: 17
+E (607679) BT_APPL: warning : no command pending, ignore ack
+I (607685) BT_AUD_A2D_SRC: A2DP audio state: Suspended (source)
+[BT] STREAM state=2 dir=2 profile=1 ctx=4
+I (607695) ESP_GMF_FILE: CLose, 0x502dc0cc, pos = 2737664/14064591
+I (607700) ESP_GMF_TASK: One times job is complete, del[wk:0x502dff70, ctx:0x502dba58, label:aud_dec_close]
+I (607710) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dbb60, label:aud_ch_cvt_close]
+I (607719) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc9fc, ctx:0x502dbcb0, label:aud_bit_cvt_close]
+I (607729) ESP_GMF_TASK: One times job is complete, del[wk:0x502dd084, ctx:0x502dbdfc, label:aud_rate_cvt_close]
+I (607739) ESP_GMF_TASK: One times job is complete, del[wk:0x502dffc0, ctx:0x502dbf50, label:aud_enc_close]
+I (607748) BT_AUD_A2D_SRC: A2DP source stop timer
+[BT] STREAM state=3 dir=2 profile=1 ctx=4
+I (607757) BT_AUD_CLASSIC_STREAM: stream release 0x502de084
+I (607762) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (607770) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+I (607780) BT_AUD_AVRC_CT: CT conn_state evt: state 0, [0d:be:1a:3c:2b:ea]
+I (607753) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+I (607794) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] cmd=102 arg=0 total=5
+[AUDIO] BT disconnect pause id=11 pos=12s
+[AUDIO] route -> SPEAKER
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=2 track=11 vol=20 min_heap=10443852 err_cnt=0 pos=12s dur=295s ch=1/1 sleep=0s
+W (612459) BT_HCI: hcif conn complete: hdl 0x802, st 0x0
+W (612459) BT_HCI: hcif link supv_to changed: hdl 0x802, supv_to 12800
+I (612459) BT_AUD_HOST_BDROID: GAP event: 16
+E (612461) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (612468) OLM_LMP: opcode:47
+
+E (612689) BT_BTM: tBTM_SEC_DEV:0x502dc5fc rs_disc_pending=0
+
+W (612689) BT_APPL: [0]: state:1, info:x0, avoid_rs 0
+I (612937) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (612961) BT_AUD_AVRC_CT: CT conn_state evt: state 1, [0d:be:1a:3c:2b:ea]
+I (612962) BT_AUD_AVRC_CT: CT remote features evt: remote_features 587
+I (612966) BT_AUD_AVRC_CT: CT get rn capabilities rsp evt: count 3, bitmask 0x2042
+I (612970) BT_AUD_AVRC_CT: CT: register volume change notification
+[AUDIO] STAT state=2 track=11 vol=20 min_heap=10443852 err_cnt=0 pos=12s dur=295s ch=1/1 sleep=0s
+I (613953) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+I (613956) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+W (613964) BT_APPL: new conn_srvc id:18, app_id:0
+I (613964) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (613966) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (613977) BT_AUD_A2D_SRC: A2DP source media start
+[BT] media_start ret=ESP_OK
+I (613984) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+W (613990) BT_APPL: new conn_srvc id:18, app_id:1
+I (614044) BT_LOG: bta_av_link_role_ok hndl:x41 role:0 conn_audio:x1 bits:1 features:x864b
+
+I (614044) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (614046) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (614052) BT_AUD_CLASSIC_STREAM: stream new 0x502dfae4
+I (614057) BT_AUD_A2D_SRC: Created A2DP src send task in SPIRAM
+I (614062) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (614068) BT_AUD_A2D_SRC: A2DP Source: 48000Hz, 0.94 frames/20ms, max batch 1
+[BT] STREAM state=0 dir=2 profile=1 ctx=4
+[BT] A2DP codec type=541278529 sr=48000 ch=0x3 bits=16
+[BT] STREAM state=1 dir=2 profile=1 ctx=4
+[AUDIO] cmd=100 arg=0 total=7
+[AUDIO] BT connected -> switch to headset
+[AUDIO] route -> BT
+I (614096) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (614102) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (614112) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+W (614497) BT_APPL: bta_av_proc_meta_cmd unhandled RC vendor PDU: 0x20
+W (616516) BT_L2CAP: L2CAP - unknown CID: 0x0042
+[AUDIO] cmd=0 arg=0 total=8
+[AUDIO] restart after stop id=11 pos=12s
+[AUDIO] SEEK id=11 target=12s byte=2714910 dur=295s
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502dba14 in=0x502dc0cc set_ret=0 uri=/sdcard/xiao_zheng_gu_niang.mp3 path=0x2f049574
+[AUDIO] seek start_byte=2714910 set_pos=0
+I (618988) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0x502dcd60, run:0]
+I (618996) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/xiao_zheng_gu_niang.mp3
+I (619003) BT_AUD_AVRC_CT: CT: Set volume to 20 (app range 0-100)
+I (619005) ESP_GMF_FILE: File size: 14064591 byte, file position: 2714910
+I (619015) BT_AUD_AVRC_CT: CT: Converted volume 20 -> 25 (AVRCP range 0-127)
+I (619016) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dba58, label:aud_dec_open]
+[AUDIO] set BT vol=20 ret=ESP_OK
+I (619032) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (619041) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dbb60, label:aud_ch_cvt_open]
+I (619049) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbcb0, label:aud_bit_cvt_open]
+I (619090) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 25
+I (619131) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dbdfc, label:aud_rate_cvt_open]
+I (619137) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (619137) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbf50, label:aud_enc_open]
+[AUDIO] PLAY id=11 file=xiao_zheng_gu_niang.mp3 sec=12/295 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=11 total=1731ms pre=4ms idx=1530ms gmf=29ms
+[AUDIO] STAT state=1 track=11 vol=20 min_heap=10437948 err_cnt=0 pos=13s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=11 vol=20 min_heap=10433828 err_cnt=0 pos=19s dur=295s ch=1/1 sleep=0s
+[AUDIO] cmd=3 arg=0 total=9
+I (626689) BT_AUD_AVRC_CT: CT: Set volume to 30 (app range 0-100)
+I (626689) BT_AUD_AVRC_CT: CT: Converted volume 30 -> 38 (AVRCP range 0-127)
+[AUDIO] set BT vol=30 ret=ESP_OK
+[AUDIO] vol=30
+I (626701) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 38
+[AUDIO] cmd=7 arg=0 total=10
+[AUDIO] CHAPTER step dir=1 id=11 -> id=12
+I (628256) ESP_GMF_FILE: CLose, 0x502dc0cc, pos = 3096862/14064591
+I (628257) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dba58, label:aud_dec_close]
+I (628260) ESP_GMF_TASK: One times job is complete, del[wk:0x502dca20, ctx:0x502dbb60, label:aud_ch_cvt_close]
+I (628270) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc84c, ctx:0x502dbcb0, label:aud_bit_cvt_close]
+I (628280) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbdfc, label:aud_rate_cvt_close]
+I (628290) ESP_GMF_TASK: One times job is complete, del[wk:0x502dde48, ctx:0x502dbf50, label:aud_enc_close]
+I (628299) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+I (628307) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=48000 ch=0x3 bits=16 ret=0
+[AUDIO] uri dbg pipe=0x502dba14 in=0x502dc0cc set_ret=0 uri=/sdcard/zhao_zi_ji.mp3 path=0x2f049574
+I (628330) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0x502dc014, run:0]
+I (628338) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/zhao_zi_ji.mp3
+I (628344) BT_AUD_AVRC_CT: CT: Set volume to 30 (app range 0-100)
+I (628347) ESP_GMF_FILE: File size: 5582583 byte, file position: 0
+I (628356) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc014, ctx:0x502dba58, label:aud_dec_open]
+I (628365) BT_AUD_AVRC_CT: CT: Converted volume 30 -> 38 (AVRCP range 0-127)
+I (628366) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (628380) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc014, ctx:0x502dbb60, label:aud_ch_cvt_open]
+I (628387) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbcb0, label:aud_bit_cvt_open]
+I (628470) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc014, ctx:0x502dbdfc, label:aud_rate_cvt_open]
+I (628471) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (628476) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbf50, label:aud_enc_open]
+I (628537) BT_AUD_AVRC_CT: CT set absolute volume rsp evt: volume 38
+[AUDIO] set BT vol=30 ret=ESP_OK
+[AUDIO] PLAY id=12 file=zhao_zi_ji.mp3 sec=0/348 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=12 total=562ms pre=3ms idx=0ms gmf=98ms
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=4s dur=348s ch=1/1 sleep=0s
+E (635741) BT_L2CAP: l2cab is_cong_cback_context
+E (635857) BT_L2CAP: l2cab is_cong_cback_context
+E (635906) BT_L2CAP: l2cab is_cong_cback_context
+E (635972) BT_L2CAP: l2cab is_cong_cback_context
+E (636020) BT_L2CAP: l2cab is_cong_cback_context
+E (636065) BT_L2CAP: l2cab is_cong_cback_context
+E (636110) BT_L2CAP: l2cab is_cong_cback_context
+E (636158) BT_L2CAP: l2cab is_cong_cback_context
+E (636203) BT_L2CAP: l2cab is_cong_cback_context
+E (636265) BT_L2CAP: l2cab is_cong_cback_context
+E (636281) BT_L2CAP: l2cab is_cong_cback_context
+E (636318) BT_L2CAP: l2cab is_cong_cback_context
+E (636366) BT_L2CAP: l2cab is_cong_cback_context
+E (636411) BT_L2CAP: l2cab is_cong_cback_context
+E (636458) BT_L2CAP: l2cab is_cong_cback_context
+E (636526) BT_L2CAP: l2cab is_cong_cback_context
+E (636571) BT_L2CAP: l2cab is_cong_cback_context
+E (636592) BT_L2CAP: l2cab is_cong_cback_context
+E (636642) BT_L2CAP: l2cab is_cong_cback_context
+E (636706) BT_L2CAP: l2cab is_cong_cback_context
+E (636732) BT_L2CAP: l2cab is_cong_cback_context
+E (636777) BT_L2CAP: l2cab is_cong_cback_context
+E (636823) BT_L2CAP: l2cab is_cong_cback_context
+E (636888) BT_L2CAP: l2cab is_cong_cback_context
+E (636917) BT_L2CAP: l2cab is_cong_cback_context
+E (636962) BT_L2CAP: l2cab is_cong_cback_context
+E (637013) BT_L2CAP: l2cab is_cong_cback_context
+E (637053) BT_L2CAP: l2cab is_cong_cback_context
+E (637103) BT_L2CAP: l2cab is_cong_cback_context
+E (637147) BT_L2CAP: l2cab is_cong_cback_context
+E (637193) BT_L2CAP: l2cab is_cong_cback_context
+E (637238) BT_L2CAP: l2cab is_cong_cback_context
+E (637286) BT_L2CAP: l2cab is_cong_cback_context
+E (637357) BT_L2CAP: l2cab is_cong_cback_context
+E (637402) BT_L2CAP: l2cab is_cong_cback_context
+E (637447) BT_L2CAP: l2cab is_cong_cback_context
+E (637470) BT_L2CAP: l2cab is_cong_cback_context
+E (637517) BT_L2CAP: l2cab is_cong_cback_context
+E (637561) BT_L2CAP: l2cab is_cong_cback_context
+E (637607) BT_L2CAP: l2cab is_cong_cback_context
+E (637640) BT_L2CAP: l2cab is_cong_cback_context
+E (637678) BT_L2CAP: l2cab is_cong_cback_context
+E (637725) BT_L2CAP: l2cab is_cong_cback_context
+E (637771) BT_L2CAP: l2cab is_cong_cback_context
+E (637816) BT_L2CAP: l2cab is_cong_cback_context
+E (637861) BT_L2CAP: l2cab is_cong_cback_context
+E (637932) BT_L2CAP: l2cab is_cong_cback_context
+E (637985) BT_L2CAP: l2cab is_cong_cback_context
+E (638025) BT_L2CAP: l2cab is_cong_cback_context
+E (638070) BT_L2CAP: l2cab is_cong_cback_context
+E (638117) BT_L2CAP: l2cab is_cong_cback_context
+E (638163) BT_L2CAP: l2cab is_cong_cback_context
+E (638210) BT_L2CAP: l2cab is_cong_cback_context
+E (638265) BT_L2CAP: l2cab is_cong_cback_context
+E (638302) BT_L2CAP: l2cab is_cong_cback_context
+E (638347) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=9s dur=348s ch=1/1 sleep=0s
+E (638393) BT_L2CAP: l2cab is_cong_cback_context
+E (638440) BT_L2CAP: l2cab is_cong_cback_context
+E (638486) BT_L2CAP: l2cab is_cong_cback_context
+E (638531) BT_L2CAP: l2cab is_cong_cback_context
+E (638577) BT_L2CAP: l2cab is_cong_cback_context
+E (638638) BT_L2CAP: l2cab is_cong_cback_context
+E (638670) BT_L2CAP: l2cab is_cong_cback_context
+E (638716) BT_L2CAP: l2cab is_cong_cback_context
+E (638765) BT_L2CAP: l2cab is_cong_cback_context
+E (638808) BT_L2CAP: l2cab is_cong_cback_context
+E (638855) BT_L2CAP: l2cab is_cong_cback_context
+E (638901) BT_L2CAP: l2cab is_cong_cback_context
+E (638947) BT_L2CAP: l2cab is_cong_cback_context
+E (639011) BT_L2CAP: l2cab is_cong_cback_context
+E (639040) BT_L2CAP: l2cab is_cong_cback_context
+E (639088) BT_L2CAP: l2cab is_cong_cback_context
+E (639140) BT_L2CAP: l2cab is_cong_cback_context
+E (639178) BT_L2CAP: l2cab is_cong_cback_context
+E (639226) BT_L2CAP: l2cab is_cong_cback_context
+E (639271) BT_L2CAP: l2cab is_cong_cback_context
+E (639317) BT_L2CAP: l2cab is_cong_cback_context
+E (639363) BT_L2CAP: l2cab is_cong_cback_context
+E (639410) BT_L2CAP: l2cab is_cong_cback_context
+E (639455) BT_L2CAP: l2cab is_cong_cback_context
+E (639515) BT_L2CAP: l2cab is_cong_cback_context
+E (639548) BT_L2CAP: l2cab is_cong_cback_context
+E (639592) BT_L2CAP: l2cab is_cong_cback_context
+E (639638) BT_L2CAP: l2cab is_cong_cback_context
+E (639686) BT_L2CAP: l2cab is_cong_cback_context
+E (639733) BT_L2CAP: l2cab is_cong_cback_context
+E (639778) BT_L2CAP: l2cab is_cong_cback_context
+E (639823) BT_L2CAP: l2cab is_cong_cback_context
+E (639887) BT_L2CAP: l2cab is_cong_cback_context
+E (639916) BT_L2CAP: l2cab is_cong_cback_context
+E (639963) BT_L2CAP: l2cab is_cong_cback_context
+E (640015) BT_L2CAP: l2cab is_cong_cback_context
+E (640057) BT_L2CAP: l2cab is_cong_cback_context
+E (640103) BT_L2CAP: l2cab is_cong_cback_context
+E (640148) BT_L2CAP: l2cab is_cong_cback_context
+E (640195) BT_L2CAP: l2cab is_cong_cback_context
+E (640241) BT_L2CAP: l2cab is_cong_cback_context
+E (640286) BT_L2CAP: l2cab is_cong_cback_context
+E (640332) BT_L2CAP: l2cab is_cong_cback_context
+E (640391) BT_L2CAP: l2cab is_cong_cback_context
+E (640426) BT_L2CAP: l2cab is_cong_cback_context
+E (640473) BT_L2CAP: l2cab is_cong_cback_context
+E (640531) BT_L2CAP: l2cab is_cong_cback_context
+E (640563) BT_L2CAP: l2cab is_cong_cback_context
+E (640610) BT_L2CAP: l2cab is_cong_cback_context
+E (640655) BT_L2CAP: l2cab is_cong_cback_context
+E (640702) BT_L2CAP: l2cab is_cong_cback_context
+E (640766) BT_L2CAP: l2cab is_cong_cback_context
+E (640793) BT_L2CAP: l2cab is_cong_cback_context
+E (640840) BT_L2CAP: l2cab is_cong_cback_context
+E (640890) BT_L2CAP: l2cab is_cong_cback_context
+E (640933) BT_L2CAP: l2cab is_cong_cback_context
+E (640981) BT_L2CAP: l2cab is_cong_cback_context
+E (641026) BT_L2CAP: l2cab is_cong_cback_context
+E (641070) BT_L2CAP: l2cab is_cong_cback_context
+E (641117) BT_L2CAP: l2cab is_cong_cback_context
+E (641162) BT_L2CAP: l2cab is_cong_cback_context
+E (641210) BT_L2CAP: l2cab is_cong_cback_context
+E (641263) BT_L2CAP: l2cab is_cong_cback_context
+E (641305) BT_L2CAP: l2cab is_cong_cback_context
+E (641348) BT_L2CAP: l2cab is_cong_cback_context
+E (641395) BT_L2CAP: l2cab is_cong_cback_context
+E (641441) BT_L2CAP: l2cab is_cong_cback_context
+E (641487) BT_L2CAP: l2cab is_cong_cback_context
+E (641533) BT_L2CAP: l2cab is_cong_cback_context
+E (641580) BT_L2CAP: l2cab is_cong_cback_context
+E (641642) BT_L2CAP: l2cab is_cong_cback_context
+E (641672) BT_L2CAP: l2cab is_cong_cback_context
+E (641717) BT_L2CAP: l2cab is_cong_cback_context
+E (641765) BT_L2CAP: l2cab is_cong_cback_context
+E (641818) BT_L2CAP: l2cab is_cong_cback_context
+E (641858) BT_L2CAP: l2cab is_cong_cback_context
+E (641902) BT_L2CAP: l2cab is_cong_cback_context
+E (641948) BT_L2CAP: l2cab is_cong_cback_context
+E (642013) BT_L2CAP: l2cab is_cong_cback_context
+E (642043) BT_L2CAP: l2cab is_cong_cback_context
+E (642090) BT_L2CAP: l2cab is_cong_cback_context
+E (642140) BT_L2CAP: l2cab is_cong_cback_context
+E (642181) BT_L2CAP: l2cab is_cong_cback_context
+E (642228) BT_L2CAP: l2cab is_cong_cback_context
+E (642275) BT_L2CAP: l2cab is_cong_cback_context
+E (642318) BT_L2CAP: l2cab is_cong_cback_context
+E (642365) BT_L2CAP: l2cab is_cong_cback_context
+E (642413) BT_L2CAP: l2cab is_cong_cback_context
+E (642462) BT_L2CAP: l2cab is_cong_cback_context
+E (642516) BT_L2CAP: l2cab is_cong_cback_context
+E (642551) BT_L2CAP: l2cab is_cong_cback_context
+E (642598) BT_L2CAP: l2cab is_cong_cback_context
+E (642645) BT_L2CAP: l2cab is_cong_cback_context
+E (642688) BT_L2CAP: l2cab is_cong_cback_context
+E (642738) BT_L2CAP: l2cab is_cong_cback_context
+E (642783) BT_L2CAP: l2cab is_cong_cback_context
+E (642831) BT_L2CAP: l2cab is_cong_cback_context
+E (642890) BT_L2CAP: l2cab is_cong_cback_context
+E (642921) BT_L2CAP: l2cab is_cong_cback_context
+E (642967) BT_L2CAP: l2cab is_cong_cback_context
+E (643017) BT_L2CAP: l2cab is_cong_cback_context
+E (643061) BT_L2CAP: l2cab is_cong_cback_context
+E (643108) BT_L2CAP: l2cab is_cong_cback_context
+E (643148) BT_L2CAP: l2cab is_cong_cback_context
+E (643185) BT_L2CAP: l2cab is_cong_cback_context
+E (643221) BT_L2CAP: l2cab is_cong_cback_context
+E (643268) BT_L2CAP: l2cab is_cong_cback_context
+E (643313) BT_L2CAP: l2cab is_cong_cback_context
+E (643360) BT_L2CAP: l2cab is_cong_cback_context
+E (643406) BT_L2CAP: l2cab is_cong_cback_context
+E (643476) BT_L2CAP: l2cab is_cong_cback_context
+E (643526) BT_L2CAP: l2cab is_cong_cback_context
+E (643570) BT_L2CAP: l2cab is_cong_cback_context
+E (643612) BT_L2CAP: l2cab is_cong_cback_context
+E (643658) BT_L2CAP: l2cab is_cong_cback_context
+E (643705) BT_L2CAP: l2cab is_cong_cback_context
+W (643755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (643755) BT_AUD_A2D_SRC: Drop congested batch (1): ESP_FAIL, data_len: 246 (keep stream alive)
+E (643765) BT_L2CAP: l2cab is_cong_cback_context
+E (643798) BT_L2CAP: l2cab is_cong_cback_context
+E (643842) BT_L2CAP: l2cab is_cong_cback_context
+E (643867) BT_L2CAP: l2cab is_cong_cback_context
+E (643917) BT_L2CAP: l2cab is_cong_cback_context
+E (643960) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=15s dur=348s ch=1/1 sleep=0s
+E (644027) BT_L2CAP: l2cab is_cong_cback_context
+E (644073) BT_L2CAP: l2cab is_cong_cback_context
+W (644135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (644136) BT_L2CAP: l2cab is_cong_cback_context
+E (644166) BT_L2CAP: l2cab is_cong_cback_context
+E (644213) BT_L2CAP: l2cab is_cong_cback_context
+E (644266) BT_L2CAP: l2cab is_cong_cback_context
+E (644306) BT_L2CAP: l2cab is_cong_cback_context
+W (644355) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (644375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (644387) BT_L2CAP: l2cab is_cong_cback_context
+E (644402) BT_L2CAP: l2cab is_cong_cback_context
+E (644442) BT_L2CAP: l2cab is_cong_cback_context
+E (644490) BT_L2CAP: l2cab is_cong_cback_context
+E (644533) BT_L2CAP: l2cab is_cong_cback_context
+E (644565) BT_L2CAP: l2cab is_cong_cback_context
+E (644640) BT_L2CAP: l2cab is_cong_cback_context
+E (644673) BT_L2CAP: l2cab is_cong_cback_context
+E (644721) BT_L2CAP: l2cab is_cong_cback_context
+E (644766) BT_L2CAP: l2cab is_cong_cback_context
+E (644812) BT_L2CAP: l2cab is_cong_cback_context
+E (644857) BT_L2CAP: l2cab is_cong_cback_context
+E (644905) BT_L2CAP: l2cab is_cong_cback_context
+E (644950) BT_L2CAP: l2cab is_cong_cback_context
+W (644995) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (645012) BT_L2CAP: l2cab is_cong_cback_context
+E (645045) BT_L2CAP: l2cab is_cong_cback_context
+E (645092) BT_L2CAP: l2cab is_cong_cback_context
+E (645140) BT_L2CAP: l2cab is_cong_cback_context
+E (645180) BT_L2CAP: l2cab is_cong_cback_context
+E (645232) BT_L2CAP: l2cab is_cong_cback_context
+W (645275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (645277) BT_L2CAP: l2cab is_cong_cback_context
+E (645295) BT_L2CAP: l2cab is_cong_cback_context
+E (645342) BT_L2CAP: l2cab is_cong_cback_context
+E (645410) BT_L2CAP: l2cab is_cong_cback_context
+E (645460) BT_L2CAP: l2cab is_cong_cback_context
+W (645515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (645516) BT_L2CAP: l2cab is_cong_cback_context
+E (645550) BT_L2CAP: l2cab is_cong_cback_context
+E (645595) BT_L2CAP: l2cab is_cong_cback_context
+W (645655) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (645656) BT_L2CAP: l2cab is_cong_cback_context
+E (645690) BT_L2CAP: l2cab is_cong_cback_context
+E (645733) BT_L2CAP: l2cab is_cong_cback_context
+E (645780) BT_L2CAP: l2cab is_cong_cback_context
+E (645826) BT_L2CAP: l2cab is_cong_cback_context
+E (645888) BT_L2CAP: l2cab is_cong_cback_context
+E (645917) BT_L2CAP: l2cab is_cong_cback_context
+E (645967) BT_L2CAP: l2cab is_cong_cback_context
+E (646015) BT_L2CAP: l2cab is_cong_cback_context
+E (646056) BT_L2CAP: l2cab is_cong_cback_context
+E (646105) BT_L2CAP: l2cab is_cong_cback_context
+E (646150) BT_L2CAP: l2cab is_cong_cback_context
+E (646195) BT_L2CAP: l2cab is_cong_cback_context
+W (646235) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (646241) BT_L2CAP: l2cab is_cong_cback_context
+E (646286) BT_L2CAP: l2cab is_cong_cback_context
+E (646335) BT_L2CAP: l2cab is_cong_cback_context
+E (646391) BT_L2CAP: l2cab is_cong_cback_context
+E (646427) BT_L2CAP: l2cab is_cong_cback_context
+E (646471) BT_L2CAP: l2cab is_cong_cback_context
+W (646515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (646522) BT_L2CAP: l2cab is_cong_cback_context
+E (646563) BT_L2CAP: l2cab is_cong_cback_context
+E (646607) BT_L2CAP: l2cab is_cong_cback_context
+E (646655) BT_L2CAP: l2cab is_cong_cback_context
+E (646703) BT_L2CAP: l2cab is_cong_cback_context
+W (646755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (646765) BT_L2CAP: l2cab is_cong_cback_context
+E (646801) BT_L2CAP: l2cab is_cong_cback_context
+E (646840) BT_L2CAP: l2cab is_cong_cback_context
+E (646891) BT_L2CAP: l2cab is_cong_cback_context
+W (646935) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (646945) BT_L2CAP: l2cab is_cong_cback_context
+E (646977) BT_L2CAP: l2cab is_cong_cback_context
+E (647023) BT_L2CAP: l2cab is_cong_cback_context
+E (647070) BT_L2CAP: l2cab is_cong_cback_context
+E (647116) BT_L2CAP: l2cab is_cong_cback_context
+E (647163) BT_L2CAP: l2cab is_cong_cback_context
+E (647210) BT_L2CAP: l2cab is_cong_cback_context
+W (647255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (647266) BT_L2CAP: l2cab is_cong_cback_context
+E (647302) BT_L2CAP: l2cab is_cong_cback_context
+E (647347) BT_L2CAP: l2cab is_cong_cback_context
+E (647395) BT_L2CAP: l2cab is_cong_cback_context
+E (647438) BT_L2CAP: l2cab is_cong_cback_context
+E (647485) BT_L2CAP: l2cab is_cong_cback_context
+E (647531) BT_L2CAP: l2cab is_cong_cback_context
+W (647575) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (647577) BT_L2CAP: l2cab is_cong_cback_context
+E (647640) BT_L2CAP: l2cab is_cong_cback_context
+E (647671) BT_L2CAP: l2cab is_cong_cback_context
+E (647715) BT_L2CAP: l2cab is_cong_cback_context
+E (647765) BT_L2CAP: l2cab is_cong_cback_context
+E (647807) BT_L2CAP: l2cab is_cong_cback_context
+E (647855) BT_L2CAP: l2cab is_cong_cback_context
+W (647895) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (647900) BT_L2CAP: l2cab is_cong_cback_context
+E (647946) BT_L2CAP: l2cab is_cong_cback_context
+W (648015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (648021) BT_L2CAP: l2cab is_cong_cback_context
+E (648037) BT_L2CAP: l2cab is_cong_cback_context
+E (648083) BT_L2CAP: l2cab is_cong_cback_context
+E (648141) BT_L2CAP: l2cab is_cong_cback_context
+E (648177) BT_L2CAP: l2cab is_cong_cback_context
+E (648226) BT_L2CAP: l2cab is_cong_cback_context
+E (648270) BT_L2CAP: l2cab is_cong_cback_context
+E (648315) BT_L2CAP: l2cab is_cong_cback_context
+E (648360) BT_L2CAP: l2cab is_cong_cback_context
+E (648407) BT_L2CAP: l2cab is_cong_cback_context
+W (648455) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (648457) BT_L2CAP: l2cab is_cong_cback_context
+W (648515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (648516) BT_L2CAP: l2cab is_cong_cback_context
+E (648570) BT_L2CAP: l2cab is_cong_cback_context
+E (648592) BT_L2CAP: l2cab is_cong_cback_context
+E (648638) BT_L2CAP: l2cab is_cong_cback_context
+E (648690) BT_L2CAP: l2cab is_cong_cback_context
+E (648728) BT_L2CAP: l2cab is_cong_cback_context
+E (648776) BT_L2CAP: l2cab is_cong_cback_context
+E (648821) BT_L2CAP: l2cab is_cong_cback_context
+E (648866) BT_L2CAP: l2cab is_cong_cback_context
+E (648913) BT_L2CAP: l2cab is_cong_cback_context
+E (648961) BT_L2CAP: l2cab is_cong_cback_context
+E (649015) BT_L2CAP: l2cab is_cong_cback_context
+E (649053) BT_L2CAP: l2cab is_cong_cback_context
+W (649095) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (649098) BT_L2CAP: l2cab is_cong_cback_context
+E (649145) BT_L2CAP: l2cab is_cong_cback_context
+E (649192) BT_L2CAP: l2cab is_cong_cback_context
+E (649240) BT_L2CAP: l2cab is_cong_cback_context
+E (649283) BT_L2CAP: l2cab is_cong_cback_context
+E (649328) BT_L2CAP: l2cab is_cong_cback_context
+W (649375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (649390) BT_L2CAP: l2cab is_cong_cback_context
+E (649422) BT_L2CAP: l2cab is_cong_cback_context
+E (649451) BT_L2CAP: l2cab is_cong_cback_context
+E (649512) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=20s dur=348s ch=1/1 sleep=0s
+E (649537) BT_L2CAP: l2cab is_cong_cback_context
+E (649583) BT_L2CAP: l2cab is_cong_cback_context
+E (649640) BT_L2CAP: l2cab is_cong_cback_context
+E (649677) BT_L2CAP: l2cab is_cong_cback_context
+E (649721) BT_L2CAP: l2cab is_cong_cback_context
+W (649775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (649790) BT_L2CAP: l2cab is_cong_cback_context
+W (649835) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (649838) BT_L2CAP: l2cab is_cong_cback_context
+E (649890) BT_L2CAP: l2cab is_cong_cback_context
+E (649928) BT_L2CAP: l2cab is_cong_cback_context
+E (649975) BT_L2CAP: l2cab is_cong_cback_context
+E (650021) BT_L2CAP: l2cab is_cong_cback_context
+E (650066) BT_L2CAP: l2cab is_cong_cback_context
+E (650112) BT_L2CAP: l2cab is_cong_cback_context
+W (650155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (650157) BT_L2CAP: l2cab is_cong_cback_context
+E (650202) BT_L2CAP: l2cab is_cong_cback_context
+E (650265) BT_L2CAP: l2cab is_cong_cback_context
+E (650298) BT_L2CAP: l2cab is_cong_cback_context
+E (650343) BT_L2CAP: l2cab is_cong_cback_context
+E (650391) BT_L2CAP: l2cab is_cong_cback_context
+E (650435) BT_L2CAP: l2cab is_cong_cback_context
+W (650475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (650515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (650517) BT_L2CAP: l2cab is_cong_cback_context
+E (650550) BT_L2CAP: l2cab is_cong_cback_context
+E (650598) BT_L2CAP: l2cab is_cong_cback_context
+E (650643) BT_L2CAP: l2cab is_cong_cback_context
+E (650691) BT_L2CAP: l2cab is_cong_cback_context
+E (650735) BT_L2CAP: l2cab is_cong_cback_context
+W (650775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (650795) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (650803) BT_L2CAP: l2cab is_cong_cback_context
+E (650850) BT_L2CAP: l2cab is_cong_cback_context
+E (650898) BT_L2CAP: l2cab is_cong_cback_context
+E (650943) BT_L2CAP: l2cab is_cong_cback_context
+E (650987) BT_L2CAP: l2cab is_cong_cback_context
+W (651035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (651036) BT_L2CAP: l2cab is_cong_cback_context
+E (651080) BT_L2CAP: l2cab is_cong_cback_context
+E (651138) BT_L2CAP: l2cab is_cong_cback_context
+E (651172) BT_L2CAP: l2cab is_cong_cback_context
+E (651218) BT_L2CAP: l2cab is_cong_cback_context
+E (651266) BT_L2CAP: l2cab is_cong_cback_context
+E (651311) BT_L2CAP: l2cab is_cong_cback_context
+W (651355) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (651357) BT_L2CAP: l2cab is_cong_cback_context
+E (651403) BT_L2CAP: l2cab is_cong_cback_context
+E (651437) BT_L2CAP: l2cab is_cong_cback_context
+E (651481) BT_L2CAP: l2cab is_cong_cback_context
+E (651521) BT_L2CAP: l2cab is_cong_cback_context
+E (651565) BT_L2CAP: l2cab is_cong_cback_context
+E (651613) BT_L2CAP: l2cab is_cong_cback_context
+E (651660) BT_L2CAP: l2cab is_cong_cback_context
+E (651703) BT_L2CAP: l2cab is_cong_cback_context
+W (651755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (651763) BT_L2CAP: l2cab is_cong_cback_context
+E (651817) BT_L2CAP: l2cab is_cong_cback_context
+E (651841) BT_L2CAP: l2cab is_cong_cback_context
+E (651891) BT_L2CAP: l2cab is_cong_cback_context
+E (651932) BT_L2CAP: l2cab is_cong_cback_context
+E (651981) BT_L2CAP: l2cab is_cong_cback_context
+W (652035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (652048) BT_L2CAP: l2cab is_cong_cback_context
+E (652077) BT_L2CAP: l2cab is_cong_cback_context
+E (652117) BT_L2CAP: l2cab is_cong_cback_context
+E (652166) BT_L2CAP: l2cab is_cong_cback_context
+E (652211) BT_L2CAP: l2cab is_cong_cback_context
+E (652266) BT_L2CAP: l2cab is_cong_cback_context
+E (652303) BT_L2CAP: l2cab is_cong_cback_context
+E (652350) BT_L2CAP: l2cab is_cong_cback_context
+W (652395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (652397) BT_L2CAP: l2cab is_cong_cback_context
+E (652442) BT_L2CAP: l2cab is_cong_cback_context
+E (652472) BT_L2CAP: l2cab is_cong_cback_context
+E (652535) BT_L2CAP: l2cab is_cong_cback_context
+E (652580) BT_L2CAP: l2cab is_cong_cback_context
+W (652635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (652640) BT_L2CAP: l2cab is_cong_cback_context
+E (652672) BT_L2CAP: l2cab is_cong_cback_context
+E (652718) BT_L2CAP: l2cab is_cong_cback_context
+E (652740) BT_L2CAP: l2cab is_cong_cback_context
+E (652787) BT_L2CAP: l2cab is_cong_cback_context
+E (652835) BT_L2CAP: l2cab is_cong_cback_context
+E (652910) BT_L2CAP: l2cab is_cong_cback_context
+E (652928) BT_L2CAP: l2cab is_cong_cback_context
+E (652973) BT_L2CAP: l2cab is_cong_cback_context
+E (653030) BT_L2CAP: l2cab is_cong_cback_context
+E (653065) BT_L2CAP: l2cab is_cong_cback_context
+E (653111) BT_L2CAP: l2cab is_cong_cback_context
+E (653157) BT_L2CAP: l2cab is_cong_cback_context
+E (653205) BT_L2CAP: l2cab is_cong_cback_context
+W (653255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (653266) BT_L2CAP: l2cab is_cong_cback_context
+W (653315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (653316) BT_L2CAP: l2cab is_cong_cback_context
+E (653342) BT_L2CAP: l2cab is_cong_cback_context
+E (653391) BT_L2CAP: l2cab is_cong_cback_context
+E (653436) BT_L2CAP: l2cab is_cong_cback_context
+E (653462) BT_L2CAP: l2cab is_cong_cback_context
+E (653516) BT_L2CAP: l2cab is_cong_cback_context
+E (653572) BT_L2CAP: l2cab is_cong_cback_context
+W (653635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (653636) BT_L2CAP: l2cab is_cong_cback_context
+E (653667) BT_L2CAP: l2cab is_cong_cback_context
+E (653698) BT_L2CAP: l2cab is_cong_cback_context
+E (653743) BT_L2CAP: l2cab is_cong_cback_context
+E (653783) BT_L2CAP: l2cab is_cong_cback_context
+E (653831) BT_L2CAP: l2cab is_cong_cback_context
+E (653895) BT_L2CAP: l2cab is_cong_cback_context
+E (653918) BT_L2CAP: l2cab is_cong_cback_context
+E (653967) BT_L2CAP: l2cab is_cong_cback_context
+E (654037) BT_L2CAP: l2cab is_cong_cback_context
+E (654068) BT_L2CAP: l2cab is_cong_cback_context
+E (654103) BT_L2CAP: l2cab is_cong_cback_context
+E (654151) BT_L2CAP: l2cab is_cong_cback_context
+E (654197) BT_L2CAP: l2cab is_cong_cback_context
+W (654255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (654261) BT_L2CAP: l2cab is_cong_cback_context
+E (654312) BT_L2CAP: l2cab is_cong_cback_context
+E (654358) BT_L2CAP: l2cab is_cong_cback_context
+E (654388) BT_L2CAP: l2cab is_cong_cback_context
+E (654448) BT_L2CAP: l2cab is_cong_cback_context
+W (654495) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (654511) BT_L2CAP: l2cab is_cong_cback_context
+E (654543) BT_L2CAP: l2cab is_cong_cback_context
+E (654588) BT_L2CAP: l2cab is_cong_cback_context
+W (654635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (654638) BT_L2CAP: l2cab is_cong_cback_context
+E (654680) BT_L2CAP: l2cab is_cong_cback_context
+E (654725) BT_L2CAP: l2cab is_cong_cback_context
+E (654772) BT_L2CAP: l2cab is_cong_cback_context
+E (654817) BT_L2CAP: l2cab is_cong_cback_context
+E (654862) BT_L2CAP: l2cab is_cong_cback_context
+E (654910) BT_L2CAP: l2cab is_cong_cback_context
+W (654955) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (654957) BT_L2CAP: l2cab is_cong_cback_context
+E (655015) BT_L2CAP: l2cab is_cong_cback_context
+E (655071) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=26s dur=348s ch=1/1 sleep=0s
+E (655095) BT_L2CAP: l2cab is_cong_cback_context
+E (655141) BT_L2CAP: l2cab is_cong_cback_context
+E (655186) BT_L2CAP: l2cab is_cong_cback_context
+E (655233) BT_L2CAP: l2cab is_cong_cback_context
+W (655275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (655278) BT_L2CAP: l2cab is_cong_cback_context
+E (655325) BT_L2CAP: l2cab is_cong_cback_context
+E (655387) BT_L2CAP: l2cab is_cong_cback_context
+E (655416) BT_L2CAP: l2cab is_cong_cback_context
+W (655475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (655486) BT_L2CAP: l2cab is_cong_cback_context
+E (655520) BT_L2CAP: l2cab is_cong_cback_context
+E (655556) BT_L2CAP: l2cab is_cong_cback_context
+W (655635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (655638) BT_L2CAP: l2cab is_cong_cback_context
+E (655668) BT_L2CAP: l2cab is_cong_cback_context
+E (655693) BT_L2CAP: l2cab is_cong_cback_context
+E (655738) BT_L2CAP: l2cab is_cong_cback_context
+E (655786) BT_L2CAP: l2cab is_cong_cback_context
+E (655832) BT_L2CAP: l2cab is_cong_cback_context
+E (655890) BT_L2CAP: l2cab is_cong_cback_context
+E (655923) BT_L2CAP: l2cab is_cong_cback_context
+E (655968) BT_L2CAP: l2cab is_cong_cback_context
+E (656016) BT_L2CAP: l2cab is_cong_cback_context
+E (656060) BT_L2CAP: l2cab is_cong_cback_context
+E (656108) BT_L2CAP: l2cab is_cong_cback_context
+W (656155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (656156) BT_L2CAP: l2cab is_cong_cback_context
+E (656202) BT_L2CAP: l2cab is_cong_cback_context
+E (656243) BT_L2CAP: l2cab is_cong_cback_context
+E (656291) BT_L2CAP: l2cab is_cong_cback_context
+E (656336) BT_L2CAP: l2cab is_cong_cback_context
+E (656390) BT_L2CAP: l2cab is_cong_cback_context
+E (656428) BT_L2CAP: l2cab is_cong_cback_context
+W (656475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (656477) BT_L2CAP: l2cab is_cong_cback_context
+E (656522) BT_L2CAP: l2cab is_cong_cback_context
+E (656567) BT_L2CAP: l2cab is_cong_cback_context
+E (656612) BT_L2CAP: l2cab is_cong_cback_context
+E (656648) BT_L2CAP: l2cab is_cong_cback_context
+E (656683) BT_L2CAP: l2cab is_cong_cback_context
+E (656728) BT_L2CAP: l2cab is_cong_cback_context
+E (656775) BT_L2CAP: l2cab is_cong_cback_context
+W (656835) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (656843) BT_L2CAP: l2cab is_cong_cback_context
+E (656890) BT_L2CAP: l2cab is_cong_cback_context
+E (656935) BT_L2CAP: l2cab is_cong_cback_context
+E (656967) BT_L2CAP: l2cab is_cong_cback_context
+E (657015) BT_L2CAP: l2cab is_cong_cback_context
+E (657052) BT_L2CAP: l2cab is_cong_cback_context
+E (657097) BT_L2CAP: l2cab is_cong_cback_context
+E (657148) BT_L2CAP: l2cab is_cong_cback_context
+E (657191) BT_L2CAP: l2cab is_cong_cback_context
+E (657235) BT_L2CAP: l2cab is_cong_cback_context
+E (657282) BT_L2CAP: l2cab is_cong_cback_context
+E (657328) BT_L2CAP: l2cab is_cong_cback_context
+W (657375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (657390) BT_L2CAP: l2cab is_cong_cback_context
+W (657435) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (657442) BT_L2CAP: l2cab is_cong_cback_context
+E (657488) BT_L2CAP: l2cab is_cong_cback_context
+E (657533) BT_L2CAP: l2cab is_cong_cback_context
+E (657580) BT_L2CAP: l2cab is_cong_cback_context
+W (657635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (657640) BT_L2CAP: l2cab is_cong_cback_context
+E (657673) BT_L2CAP: l2cab is_cong_cback_context
+E (657697) BT_L2CAP: l2cab is_cong_cback_context
+E (657738) BT_L2CAP: l2cab is_cong_cback_context
+E (657788) BT_L2CAP: l2cab is_cong_cback_context
+E (657835) BT_L2CAP: l2cab is_cong_cback_context
+E (657891) BT_L2CAP: l2cab is_cong_cback_context
+E (657952) BT_L2CAP: l2cab is_cong_cback_context
+E (657982) BT_L2CAP: l2cab is_cong_cback_context
+W (658035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (658046) BT_L2CAP: l2cab is_cong_cback_context
+E (658088) BT_L2CAP: l2cab is_cong_cback_context
+W (658135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (658135) BT_AUD_A2D_SRC: Drop congested batch (51): ESP_FAIL, data_len: 255 (keep stream alive)
+W (658155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (658162) BT_L2CAP: l2cab is_cong_cback_context
+E (658201) BT_L2CAP: l2cab is_cong_cback_context
+E (658265) BT_L2CAP: l2cab is_cong_cback_context
+E (658295) BT_L2CAP: l2cab is_cong_cback_context
+E (658327) BT_L2CAP: l2cab is_cong_cback_context
+E (658386) BT_L2CAP: l2cab is_cong_cback_context
+E (658432) BT_L2CAP: l2cab is_cong_cback_context
+W (658475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (658480) BT_L2CAP: l2cab is_cong_cback_context
+E (658525) BT_L2CAP: l2cab is_cong_cback_context
+E (658572) BT_L2CAP: l2cab is_cong_cback_context
+E (658616) BT_L2CAP: l2cab is_cong_cback_context
+E (658661) BT_L2CAP: l2cab is_cong_cback_context
+E (658708) BT_L2CAP: l2cab is_cong_cback_context
+W (658755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (658763) BT_L2CAP: l2cab is_cong_cback_context
+E (658801) BT_L2CAP: l2cab is_cong_cback_context
+E (658845) BT_L2CAP: l2cab is_cong_cback_context
+E (658893) BT_L2CAP: l2cab is_cong_cback_context
+E (658922) BT_L2CAP: l2cab is_cong_cback_context
+E (658962) BT_L2CAP: l2cab is_cong_cback_context
+E (659032) BT_L2CAP: l2cab is_cong_cback_context
+W (659075) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (659078) BT_L2CAP: l2cab is_cong_cback_context
+E (659140) BT_L2CAP: l2cab is_cong_cback_context
+E (659170) BT_L2CAP: l2cab is_cong_cback_context
+E (659213) BT_L2CAP: l2cab is_cong_cback_context
+E (659263) BT_L2CAP: l2cab is_cong_cback_context
+E (659306) BT_L2CAP: l2cab is_cong_cback_context
+E (659355) BT_L2CAP: l2cab is_cong_cback_context
+W (659395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (659400) BT_L2CAP: l2cab is_cong_cback_context
+E (659446) BT_L2CAP: l2cab is_cong_cback_context
+E (659491) BT_L2CAP: l2cab is_cong_cback_context
+E (659536) BT_L2CAP: l2cab is_cong_cback_context
+E (659583) BT_L2CAP: l2cab is_cong_cback_context
+W (659635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (659638) BT_L2CAP: l2cab is_cong_cback_context
+E (659676) BT_L2CAP: l2cab is_cong_cback_context
+E (659722) BT_L2CAP: l2cab is_cong_cback_context
+E (659768) BT_L2CAP: l2cab is_cong_cback_context
+E (659813) BT_L2CAP: l2cab is_cong_cback_context
+E (659858) BT_L2CAP: l2cab is_cong_cback_context
+E (659901) BT_L2CAP: l2cab is_cong_cback_context
+E (659928) BT_L2CAP: l2cab is_cong_cback_context
+E (659975) BT_L2CAP: l2cab is_cong_cback_context
+E (660021) BT_L2CAP: l2cab is_cong_cback_context
+E (660067) BT_L2CAP: l2cab is_cong_cback_context
+E (660112) BT_L2CAP: l2cab is_cong_cback_context
+E (660160) BT_L2CAP: l2cab is_cong_cback_context
+E (660203) BT_L2CAP: l2cab is_cong_cback_context
+E (660233) BT_L2CAP: l2cab is_cong_cback_context
+E (660272) BT_L2CAP: l2cab is_cong_cback_context
+E (660320) BT_L2CAP: l2cab is_cong_cback_context
+E (660367) BT_L2CAP: l2cab is_cong_cback_context
+E (660413) BT_L2CAP: l2cab is_cong_cback_context
+E (660458) BT_L2CAP: l2cab is_cong_cback_context
+W (660515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (660527) BT_L2CAP: l2cab is_cong_cback_context
+E (660573) BT_L2CAP: l2cab is_cong_cback_context
+W (660615) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (660617) BT_L2CAP: l2cab is_cong_cback_context
+E (660665) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=32s dur=348s ch=1/1 sleep=0s
+E (660712) BT_L2CAP: l2cab is_cong_cback_context
+E (660765) BT_L2CAP: l2cab is_cong_cback_context
+E (660781) BT_L2CAP: l2cab is_cong_cback_context
+E (660827) BT_L2CAP: l2cab is_cong_cback_context
+E (660887) BT_L2CAP: l2cab is_cong_cback_context
+E (660918) BT_L2CAP: l2cab is_cong_cback_context
+E (660965) BT_L2CAP: l2cab is_cong_cback_context
+W (661015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (661025) BT_L2CAP: l2cab is_cong_cback_context
+E (661057) BT_L2CAP: l2cab is_cong_cback_context
+W (661135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (661142) BT_L2CAP: l2cab is_cong_cback_context
+E (661172) BT_L2CAP: l2cab is_cong_cback_context
+E (661221) BT_L2CAP: l2cab is_cong_cback_context
+E (661265) BT_L2CAP: l2cab is_cong_cback_context
+E (661308) BT_L2CAP: l2cab is_cong_cback_context
+W (661355) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (661357) BT_L2CAP: l2cab is_cong_cback_context
+E (661403) BT_L2CAP: l2cab is_cong_cback_context
+E (661447) BT_L2CAP: l2cab is_cong_cback_context
+E (661470) BT_L2CAP: l2cab is_cong_cback_context
+E (661521) BT_L2CAP: l2cab is_cong_cback_context
+E (661587) BT_L2CAP: l2cab is_cong_cback_context
+W (661635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (661638) BT_L2CAP: l2cab is_cong_cback_context
+E (661678) BT_L2CAP: l2cab is_cong_cback_context
+E (661722) BT_L2CAP: l2cab is_cong_cback_context
+E (661771) BT_L2CAP: l2cab is_cong_cback_context
+E (661820) BT_L2CAP: l2cab is_cong_cback_context
+E (661862) BT_L2CAP: l2cab is_cong_cback_context
+E (661911) BT_L2CAP: l2cab is_cong_cback_context
+E (661952) BT_L2CAP: l2cab is_cong_cback_context
+W (661995) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (662015) BT_L2CAP: l2cab is_cong_cback_context
+E (662068) BT_L2CAP: l2cab is_cong_cback_context
+E (662092) BT_L2CAP: l2cab is_cong_cback_context
+W (662155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (662166) BT_L2CAP: l2cab is_cong_cback_context
+E (662208) BT_L2CAP: l2cab is_cong_cback_context
+E (662230) BT_L2CAP: l2cab is_cong_cback_context
+E (662291) BT_L2CAP: l2cab is_cong_cback_context
+E (662323) BT_L2CAP: l2cab is_cong_cback_context
+E (662386) BT_L2CAP: l2cab is_cong_cback_context
+E (662415) BT_L2CAP: l2cab is_cong_cback_context
+E (662462) BT_L2CAP: l2cab is_cong_cback_context
+W (662515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (662516) BT_L2CAP: l2cab is_cong_cback_context
+E (662553) BT_L2CAP: l2cab is_cong_cback_context
+E (662600) BT_L2CAP: l2cab is_cong_cback_context
+E (662647) BT_L2CAP: l2cab is_cong_cback_context
+E (662691) BT_L2CAP: l2cab is_cong_cback_context
+E (662738) BT_L2CAP: l2cab is_cong_cback_context
+E (662782) BT_L2CAP: l2cab is_cong_cback_context
+E (662831) BT_L2CAP: l2cab is_cong_cback_context
+W (662875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (662888) BT_L2CAP: l2cab is_cong_cback_context
+E (662921) BT_L2CAP: l2cab is_cong_cback_context
+E (662968) BT_L2CAP: l2cab is_cong_cback_context
+E (663015) BT_L2CAP: l2cab is_cong_cback_context
+E (663060) BT_L2CAP: l2cab is_cong_cback_context
+E (663105) BT_L2CAP: l2cab is_cong_cback_context
+E (663155) BT_L2CAP: l2cab is_cong_cback_context
+W (663195) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (663197) BT_L2CAP: l2cab is_cong_cback_context
+E (663243) BT_L2CAP: l2cab is_cong_cback_context
+E (663291) BT_L2CAP: l2cab is_cong_cback_context
+E (663336) BT_L2CAP: l2cab is_cong_cback_context
+E (663391) BT_L2CAP: l2cab is_cong_cback_context
+E (663427) BT_L2CAP: l2cab is_cong_cback_context
+E (663472) BT_L2CAP: l2cab is_cong_cback_context
+W (663515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (663522) BT_L2CAP: l2cab is_cong_cback_context
+E (663573) BT_L2CAP: l2cab is_cong_cback_context
+E (663613) BT_L2CAP: l2cab is_cong_cback_context
+W (663675) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (663685) BT_L2CAP: l2cab is_cong_cback_context
+E (663710) BT_L2CAP: l2cab is_cong_cback_context
+W (663775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (663777) BT_L2CAP: l2cab is_cong_cback_context
+E (663820) BT_L2CAP: l2cab is_cong_cback_context
+E (663867) BT_L2CAP: l2cab is_cong_cback_context
+E (663915) BT_L2CAP: l2cab is_cong_cback_context
+E (663960) BT_L2CAP: l2cab is_cong_cback_context
+E (664015) BT_L2CAP: l2cab is_cong_cback_context
+E (664052) BT_L2CAP: l2cab is_cong_cback_context
+E (664072) BT_L2CAP: l2cab is_cong_cback_context
+W (664135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (664146) BT_L2CAP: l2cab is_cong_cback_context
+E (664173) BT_L2CAP: l2cab is_cong_cback_context
+E (664213) BT_L2CAP: l2cab is_cong_cback_context
+E (664265) BT_L2CAP: l2cab is_cong_cback_context
+E (664305) BT_L2CAP: l2cab is_cong_cback_context
+E (664351) BT_L2CAP: l2cab is_cong_cback_context
+E (664398) BT_L2CAP: l2cab is_cong_cback_context
+E (664446) BT_L2CAP: l2cab is_cong_cback_context
+E (664492) BT_L2CAP: l2cab is_cong_cback_context
+W (664535) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (664537) BT_L2CAP: l2cab is_cong_cback_context
+E (664585) BT_L2CAP: l2cab is_cong_cback_context
+E (664640) BT_L2CAP: l2cab is_cong_cback_context
+E (664676) BT_L2CAP: l2cab is_cong_cback_context
+W (664735) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (664755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (664763) BT_L2CAP: l2cab is_cong_cback_context
+E (664777) BT_L2CAP: l2cab is_cong_cback_context
+E (664838) BT_L2CAP: l2cab is_cong_cback_context
+E (664862) BT_L2CAP: l2cab is_cong_cback_context
+E (664908) BT_L2CAP: l2cab is_cong_cback_context
+E (664951) BT_L2CAP: l2cab is_cong_cback_context
+E (665015) BT_L2CAP: l2cab is_cong_cback_context
+E (665047) BT_L2CAP: l2cab is_cong_cback_context
+E (665091) BT_L2CAP: l2cab is_cong_cback_context
+E (665142) BT_L2CAP: l2cab is_cong_cback_context
+E (665185) BT_L2CAP: l2cab is_cong_cback_context
+E (665230) BT_L2CAP: l2cab is_cong_cback_context
+E (665276) BT_L2CAP: l2cab is_cong_cback_context
+E (665323) BT_L2CAP: l2cab is_cong_cback_context
+E (665368) BT_L2CAP: l2cab is_cong_cback_context
+W (665415) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (665416) BT_L2CAP: l2cab is_cong_cback_context
+E (665462) BT_L2CAP: l2cab is_cong_cback_context
+E (665515) BT_L2CAP: l2cab is_cong_cback_context
+E (665551) BT_L2CAP: l2cab is_cong_cback_context
+E (665598) BT_L2CAP: l2cab is_cong_cback_context
+E (665646) BT_L2CAP: l2cab is_cong_cback_context
+E (665688) BT_L2CAP: l2cab is_cong_cback_context
+E (665735) BT_L2CAP: l2cab is_cong_cback_context
+W (665775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (665782) BT_L2CAP: l2cab is_cong_cback_context
+E (665826) BT_L2CAP: l2cab is_cong_cback_context
+E (665890) BT_L2CAP: l2cab is_cong_cback_context
+E (665917) BT_L2CAP: l2cab is_cong_cback_context
+E (665968) BT_L2CAP: l2cab is_cong_cback_context
+E (666015) BT_L2CAP: l2cab is_cong_cback_context
+W (666055) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (666058) BT_L2CAP: l2cab is_cong_cback_context
+W (666115) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (666135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (666140) BT_L2CAP: l2cab is_cong_cback_context
+E (666156) BT_L2CAP: l2cab is_cong_cback_context
+E (666183) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=37s dur=348s ch=1/1 sleep=0s
+E (666261) BT_L2CAP: l2cab is_cong_cback_context
+E (666288) BT_L2CAP: l2cab is_cong_cback_context
+E (666336) BT_L2CAP: l2cab is_cong_cback_context
+E (666390) BT_L2CAP: l2cab is_cong_cback_context
+E (666426) BT_L2CAP: l2cab is_cong_cback_context
+E (666471) BT_L2CAP: l2cab is_cong_cback_context
+E (666520) BT_L2CAP: l2cab is_cong_cback_context
+E (666565) BT_L2CAP: l2cab is_cong_cback_context
+E (666612) BT_L2CAP: l2cab is_cong_cback_context
+E (666657) BT_L2CAP: l2cab is_cong_cback_context
+E (666703) BT_L2CAP: l2cab is_cong_cback_context
+W (666755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (666765) BT_L2CAP: l2cab is_cong_cback_context
+E (666795) BT_L2CAP: l2cab is_cong_cback_context
+E (666840) BT_L2CAP: l2cab is_cong_cback_context
+E (666890) BT_L2CAP: l2cab is_cong_cback_context
+E (666932) BT_L2CAP: l2cab is_cong_cback_context
+E (666978) BT_L2CAP: l2cab is_cong_cback_context
+E (667023) BT_L2CAP: l2cab is_cong_cback_context
+E (667047) BT_L2CAP: l2cab is_cong_cback_context
+E (667093) BT_L2CAP: l2cab is_cong_cback_context
+E (667142) BT_L2CAP: l2cab is_cong_cback_context
+E (667187) BT_L2CAP: l2cab is_cong_cback_context
+E (667233) BT_L2CAP: l2cab is_cong_cback_context
+E (667271) BT_L2CAP: l2cab is_cong_cback_context
+E (667300) BT_L2CAP: l2cab is_cong_cback_context
+E (667348) BT_L2CAP: l2cab is_cong_cback_context
+E (667412) BT_L2CAP: l2cab is_cong_cback_context
+E (667438) BT_L2CAP: l2cab is_cong_cback_context
+W (667515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (667517) BT_L2CAP: l2cab is_cong_cback_context
+E (667556) BT_L2CAP: l2cab is_cong_cback_context
+E (667601) BT_L2CAP: l2cab is_cong_cback_context
+E (667646) BT_L2CAP: l2cab is_cong_cback_context
+E (667693) BT_L2CAP: l2cab is_cong_cback_context
+W (667735) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (667738) BT_L2CAP: l2cab is_cong_cback_context
+E (667785) BT_L2CAP: l2cab is_cong_cback_context
+E (667831) BT_L2CAP: l2cab is_cong_cback_context
+E (667890) BT_L2CAP: l2cab is_cong_cback_context
+E (667926) BT_L2CAP: l2cab is_cong_cback_context
+E (667970) BT_L2CAP: l2cab is_cong_cback_context
+W (668015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668017) BT_L2CAP: l2cab is_cong_cback_context
+E (668062) BT_L2CAP: l2cab is_cong_cback_context
+E (668106) BT_L2CAP: l2cab is_cong_cback_context
+E (668153) BT_L2CAP: l2cab is_cong_cback_context
+E (668200) BT_L2CAP: l2cab is_cong_cback_context
+W (668255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668271) BT_L2CAP: l2cab is_cong_cback_context
+E (668292) BT_L2CAP: l2cab is_cong_cback_context
+E (668337) BT_L2CAP: l2cab is_cong_cback_context
+E (668391) BT_L2CAP: l2cab is_cong_cback_context
+E (668430) BT_L2CAP: l2cab is_cong_cback_context
+E (668478) BT_L2CAP: l2cab is_cong_cback_context
+W (668535) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668546) BT_L2CAP: l2cab is_cong_cback_context
+E (668590) BT_L2CAP: l2cab is_cong_cback_context
+W (668635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668640) BT_L2CAP: l2cab is_cong_cback_context
+E (668688) BT_L2CAP: l2cab is_cong_cback_context
+E (668727) BT_L2CAP: l2cab is_cong_cback_context
+E (668773) BT_L2CAP: l2cab is_cong_cback_context
+W (668835) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668845) BT_L2CAP: l2cab is_cong_cback_context
+E (668892) BT_L2CAP: l2cab is_cong_cback_context
+E (668933) BT_L2CAP: l2cab is_cong_cback_context
+W (668975) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (668981) BT_L2CAP: l2cab is_cong_cback_context
+E (669028) BT_L2CAP: l2cab is_cong_cback_context
+E (669073) BT_L2CAP: l2cab is_cong_cback_context
+E (669118) BT_L2CAP: l2cab is_cong_cback_context
+E (669166) BT_L2CAP: l2cab is_cong_cback_context
+E (669211) BT_L2CAP: l2cab is_cong_cback_context
+E (669240) BT_L2CAP: l2cab is_cong_cback_context
+E (669280) BT_L2CAP: l2cab is_cong_cback_context
+E (669328) BT_L2CAP: l2cab is_cong_cback_context
+E (669388) BT_L2CAP: l2cab is_cong_cback_context
+E (669420) BT_L2CAP: l2cab is_cong_cback_context
+E (669466) BT_L2CAP: l2cab is_cong_cback_context
+E (669513) BT_L2CAP: l2cab is_cong_cback_context
+W (669555) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (669556) BT_L2CAP: l2cab is_cong_cback_context
+E (669602) BT_L2CAP: l2cab is_cong_cback_context
+E (669650) BT_L2CAP: l2cab is_cong_cback_context
+E (669693) BT_L2CAP: l2cab is_cong_cback_context
+E (669741) BT_L2CAP: l2cab is_cong_cback_context
+E (669787) BT_L2CAP: l2cab is_cong_cback_context
+E (669833) BT_L2CAP: l2cab is_cong_cback_context
+W (669875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (669890) BT_L2CAP: l2cab is_cong_cback_context
+E (669927) BT_L2CAP: l2cab is_cong_cback_context
+E (669973) BT_L2CAP: l2cab is_cong_cback_context
+E (670021) BT_L2CAP: l2cab is_cong_cback_context
+E (670065) BT_L2CAP: l2cab is_cong_cback_context
+E (670087) BT_L2CAP: l2cab is_cong_cback_context
+E (670140) BT_L2CAP: l2cab is_cong_cback_context
+E (670185) BT_L2CAP: l2cab is_cong_cback_context
+E (670222) BT_L2CAP: l2cab is_cong_cback_context
+E (670272) BT_L2CAP: l2cab is_cong_cback_context
+W (670315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (670317) BT_L2CAP: l2cab is_cong_cback_context
+E (670363) BT_L2CAP: l2cab is_cong_cback_context
+E (670410) BT_L2CAP: l2cab is_cong_cback_context
+E (670452) BT_L2CAP: l2cab is_cong_cback_context
+E (670486) BT_L2CAP: l2cab is_cong_cback_context
+E (670526) BT_L2CAP: l2cab is_cong_cback_context
+E (670570) BT_L2CAP: l2cab is_cong_cback_context
+E (670616) BT_L2CAP: l2cab is_cong_cback_context
+E (670670) BT_L2CAP: l2cab is_cong_cback_context
+E (670730) BT_L2CAP: l2cab is_cong_cback_context
+W (670775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (670778) BT_L2CAP: l2cab is_cong_cback_context
+E (670823) BT_L2CAP: l2cab is_cong_cback_context
+E (670868) BT_L2CAP: l2cab is_cong_cback_context
+W (670915) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (670916) BT_L2CAP: l2cab is_cong_cback_context
+E (670961) BT_L2CAP: l2cab is_cong_cback_context
+E (671021) BT_L2CAP: l2cab is_cong_cback_context
+E (671055) BT_L2CAP: l2cab is_cong_cback_context
+E (671110) BT_L2CAP: l2cab is_cong_cback_context
+E (671146) BT_L2CAP: l2cab is_cong_cback_context
+[BT] SCAN start
+I (671161) BT_AUD_HOST_BDROID: Starting classic discovery
+W (671161) BT_APPL: [0]: state:1, info:x20, avoid_rs 0
+I (671163) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+W (671195) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (671215) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (671223) BT_L2CAP: l2cab is_cong_cback_context
+W (671275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (671282) BT_L2CAP: l2cab is_cong_cback_context
+E (671310) BT_L2CAP: l2cab is_cong_cback_context
+E (671357) BT_L2CAP: l2cab is_cong_cback_context
+I (671371) BT_AUD_HOST_BDROID: Scanned device: 00:00:00:00:00:00
+[BT] FOUND name= addr=00:00:00:00:00:00 rssi=0 cod=0x001f00
+I (671379) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-75 cod=0x2a410c
+E (671409) BT_L2CAP: l2cab is_cong_cback_context
+E (671451) BT_L2CAP: l2cab is_cong_cback_context
+E (671493) BT_L2CAP: l2cab is_cong_cback_context
+E (671538) BT_L2CAP: l2cab is_cong_cback_context
+E (671586) BT_L2CAP: l2cab is_cong_cback_context
+I (671592) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-75 cod=0x2a410c
+I (671626) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+E (671641) BT_L2CAP: l2cab is_cong_cback_context
+E (671681) BT_L2CAP: l2cab is_cong_cback_context
+E (671729) BT_L2CAP: l2cab is_cong_cback_context
+W (671775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (671781) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=43s dur=348s ch=1/1 sleep=0s
+E (671819) BT_L2CAP: l2cab is_cong_cback_context
+E (671863) BT_L2CAP: l2cab is_cong_cback_context
+I (671876) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+E (671909) BT_L2CAP: l2cab is_cong_cback_context
+E (671956) BT_L2CAP: l2cab is_cong_cback_context
+W (672015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (672019) BT_L2CAP: l2cab is_cong_cback_context
+E (672046) BT_L2CAP: l2cab is_cong_cback_context
+E (672106) BT_L2CAP: l2cab is_cong_cback_context
+E (672151) BT_L2CAP: l2cab is_cong_cback_context
+E (672186) BT_L2CAP: l2cab is_cong_cback_context
+E (672233) BT_L2CAP: l2cab is_cong_cback_context
+E (672283) BT_L2CAP: l2cab is_cong_cback_context
+W (672335) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (672349) BT_L2CAP: l2cab is_cong_cback_context
+W (672395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (672395) BT_AUD_A2D_SRC: Drop congested batch (101): ESP_FAIL, data_len: 239 (keep stream alive)
+E (672401) BT_L2CAP: l2cab is_cong_cback_context
+I (672424) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-79 cod=0x2a410c
+E (672431) BT_L2CAP: l2cab is_cong_cback_context
+E (672463) BT_L2CAP: l2cab is_cong_cback_context
+E (672521) BT_L2CAP: l2cab is_cong_cback_context
+E (672572) BT_L2CAP: l2cab is_cong_cback_context
+E (672602) BT_L2CAP: l2cab is_cong_cback_context
+I (672625) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+E (672657) BT_L2CAP: l2cab is_cong_cback_context
+E (672695) BT_L2CAP: l2cab is_cong_cback_context
+E (672740) BT_L2CAP: l2cab is_cong_cback_context
+E (672787) BT_L2CAP: l2cab is_cong_cback_context
+E (672832) BT_L2CAP: l2cab is_cong_cback_context
+W (672875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (672892) BT_L2CAP: l2cab is_cong_cback_context
+E (672920) BT_L2CAP: l2cab is_cong_cback_context
+E (672970) BT_L2CAP: l2cab is_cong_cback_context
+E (673022) BT_L2CAP: l2cab is_cong_cback_context
+E (673060) BT_L2CAP: l2cab is_cong_cback_context
+E (673107) BT_L2CAP: l2cab is_cong_cback_context
+W (673155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (673160) BT_L2CAP: l2cab is_cong_cback_context
+E (673200) BT_L2CAP: l2cab is_cong_cback_context
+E (673265) BT_L2CAP: l2cab is_cong_cback_context
+E (673300) BT_L2CAP: l2cab is_cong_cback_context
+E (673337) BT_L2CAP: l2cab is_cong_cback_context
+E (673392) BT_L2CAP: l2cab is_cong_cback_context
+E (673427) BT_L2CAP: l2cab is_cong_cback_context
+E (673465) BT_L2CAP: l2cab is_cong_cback_context
+W (673515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (673537) BT_L2CAP: l2cab is_cong_cback_context
+E (673572) BT_L2CAP: l2cab is_cong_cback_context
+E (673612) BT_L2CAP: l2cab is_cong_cback_context
+E (673672) BT_L2CAP: l2cab is_cong_cback_context
+E (673702) BT_L2CAP: l2cab is_cong_cback_context
+W (673755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (673767) BT_L2CAP: l2cab is_cong_cback_context
+E (673797) BT_L2CAP: l2cab is_cong_cback_context
+E (673858) BT_L2CAP: l2cab is_cong_cback_context
+E (673909) BT_L2CAP: l2cab is_cong_cback_context
+E (673951) BT_L2CAP: l2cab is_cong_cback_context
+E (673986) BT_L2CAP: l2cab is_cong_cback_context
+W (674035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (674039) BT_L2CAP: l2cab is_cong_cback_context
+E (674076) BT_L2CAP: l2cab is_cong_cback_context
+E (674109) BT_L2CAP: l2cab is_cong_cback_context
+E (674156) BT_L2CAP: l2cab is_cong_cback_context
+E (674213) BT_L2CAP: l2cab is_cong_cback_context
+E (674271) BT_L2CAP: l2cab is_cong_cback_context
+E (674306) BT_L2CAP: l2cab is_cong_cback_context
+E (674349) BT_L2CAP: l2cab is_cong_cback_context
+W (674395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (674399) BT_L2CAP: l2cab is_cong_cback_context
+E (674448) BT_L2CAP: l2cab is_cong_cback_context
+E (674491) BT_L2CAP: l2cab is_cong_cback_context
+E (674539) BT_L2CAP: l2cab is_cong_cback_context
+E (674583) BT_L2CAP: l2cab is_cong_cback_context
+W (674635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (674643) BT_L2CAP: l2cab is_cong_cback_context
+E (674676) BT_L2CAP: l2cab is_cong_cback_context
+E (674716) BT_L2CAP: l2cab is_cong_cback_context
+E (674771) BT_L2CAP: l2cab is_cong_cback_context
+E (674811) BT_L2CAP: l2cab is_cong_cback_context
+E (674859) BT_L2CAP: l2cab is_cong_cback_context
+E (674906) BT_L2CAP: l2cab is_cong_cback_context
+W (674955) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (674973) BT_L2CAP: l2cab is_cong_cback_context
+E (675013) BT_L2CAP: l2cab is_cong_cback_context
+E (675043) BT_L2CAP: l2cab is_cong_cback_context
+E (675086) BT_L2CAP: l2cab is_cong_cback_context
+I (675128) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-70 cod=0x2a410c
+W (675155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (675160) BT_L2CAP: l2cab is_cong_cback_context
+E (675202) BT_L2CAP: l2cab is_cong_cback_context
+E (675230) BT_L2CAP: l2cab is_cong_cback_context
+E (675285) BT_L2CAP: l2cab is_cong_cback_context
+E (675322) BT_L2CAP: l2cab is_cong_cback_context
+E (675367) BT_L2CAP: l2cab is_cong_cback_context
+E (675412) BT_L2CAP: l2cab is_cong_cback_context
+E (675465) BT_L2CAP: l2cab is_cong_cback_context
+I (675488) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-77 cod=0x2a410c
+W (675515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (675520) BT_L2CAP: l2cab is_cong_cback_context
+E (675552) BT_L2CAP: l2cab is_cong_cback_context
+E (675600) BT_L2CAP: l2cab is_cong_cback_context
+I (675625) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-70 cod=0x240404
+E (675651) BT_L2CAP: l2cab is_cong_cback_context
+E (675691) BT_L2CAP: l2cab is_cong_cback_context
+E (675731) BT_L2CAP: l2cab is_cong_cback_context
+E (675786) BT_L2CAP: l2cab is_cong_cback_context
+E (675829) BT_L2CAP: l2cab is_cong_cback_context
+W (675875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (675886) BT_L2CAP: l2cab is_cong_cback_context
+E (675921) BT_L2CAP: l2cab is_cong_cback_context
+E (675963) BT_L2CAP: l2cab is_cong_cback_context
+E (676011) BT_L2CAP: l2cab is_cong_cback_context
+E (676039) BT_L2CAP: l2cab is_cong_cback_context
+E (676079) BT_L2CAP: l2cab is_cong_cback_context
+E (676146) BT_L2CAP: l2cab is_cong_cback_context
+E (676183) BT_L2CAP: l2cab is_cong_cback_context
+E (676218) BT_L2CAP: l2cab is_cong_cback_context
+W (676275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (676291) BT_L2CAP: l2cab is_cong_cback_context
+E (676321) BT_L2CAP: l2cab is_cong_cback_context
+W (676375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (676395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (676402) BT_L2CAP: l2cab is_cong_cback_context
+I (676408) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-81 cod=0x2a410c
+E (676435) BT_L2CAP: l2cab is_cong_cback_context
+E (676482) BT_L2CAP: l2cab is_cong_cback_context
+E (676525) BT_L2CAP: l2cab is_cong_cback_context
+E (676552) BT_L2CAP: l2cab is_cong_cback_context
+E (676590) BT_L2CAP: l2cab is_cong_cback_context
+E (676645) BT_L2CAP: l2cab is_cong_cback_context
+E (676680) BT_L2CAP: l2cab is_cong_cback_context
+E (676722) BT_L2CAP: l2cab is_cong_cback_context
+E (676777) BT_L2CAP: l2cab is_cong_cback_context
+I (676820) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-82 cod=0x2a410c
+E (676842) BT_L2CAP: l2cab is_cong_cback_context
+W (676895) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (676897) BT_L2CAP: l2cab is_cong_cback_context
+E (676935) BT_L2CAP: l2cab is_cong_cback_context
+E (676967) BT_L2CAP: l2cab is_cong_cback_context
+E (677035) BT_L2CAP: l2cab is_cong_cback_context
+E (677075) BT_L2CAP: l2cab is_cong_cback_context
+E (677117) BT_L2CAP: l2cab is_cong_cback_context
+E (677165) BT_L2CAP: l2cab is_cong_cback_context
+E (677207) BT_L2CAP: l2cab is_cong_cback_context
+E (677242) BT_L2CAP: l2cab is_cong_cback_context
+W (677295) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (677307) BT_L2CAP: l2cab is_cong_cback_context
+E (677347) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=48s dur=348s ch=1/1 sleep=0s
+E (677402) BT_L2CAP: l2cab is_cong_cback_context
+E (677437) BT_L2CAP: l2cab is_cong_cback_context
+E (677485) BT_L2CAP: l2cab is_cong_cback_context
+W (677535) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (677540) BT_L2CAP: l2cab is_cong_cback_context
+E (677580) BT_L2CAP: l2cab is_cong_cback_context
+I (677623) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-85 cod=0x240404
+W (677635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (677637) BT_L2CAP: l2cab is_cong_cback_context
+E (677691) BT_L2CAP: l2cab is_cong_cback_context
+E (677723) BT_L2CAP: l2cab is_cong_cback_context
+E (677766) BT_L2CAP: l2cab is_cong_cback_context
+I (677771) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-77 cod=0x2e410c
+E (677809) BT_L2CAP: l2cab is_cong_cback_context
+E (677851) BT_L2CAP: l2cab is_cong_cback_context
+E (677906) BT_L2CAP: l2cab is_cong_cback_context
+E (677943) BT_L2CAP: l2cab is_cong_cback_context
+E (677991) BT_L2CAP: l2cab is_cong_cback_context
+E (678041) BT_L2CAP: l2cab is_cong_cback_context
+E (678081) BT_L2CAP: l2cab is_cong_cback_context
+I (678124) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-69 cod=0x240404
+W (678135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (678140) BT_L2CAP: l2cab is_cong_cback_context
+E (678170) BT_L2CAP: l2cab is_cong_cback_context
+E (678220) BT_L2CAP: l2cab is_cong_cback_context
+E (678275) BT_L2CAP: l2cab is_cong_cback_context
+I (678283) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-76 cod=0x2e410c
+W (678315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (678337) BT_L2CAP: l2cab is_cong_cback_context
+E (678395) BT_L2CAP: l2cab is_cong_cback_context
+E (678427) BT_L2CAP: l2cab is_cong_cback_context
+E (678472) BT_L2CAP: l2cab is_cong_cback_context
+W (678515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (678525) BT_L2CAP: l2cab is_cong_cback_context
+E (678557) BT_L2CAP: l2cab is_cong_cback_context
+E (678590) BT_L2CAP: l2cab is_cong_cback_context
+E (678655) BT_L2CAP: l2cab is_cong_cback_context
+E (678700) BT_L2CAP: l2cab is_cong_cback_context
+W (678755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (678767) BT_L2CAP: l2cab is_cong_cback_context
+E (678800) BT_L2CAP: l2cab is_cong_cback_context
+E (678830) BT_L2CAP: l2cab is_cong_cback_context
+I (678843) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name= addr=98:bd:80:ce:e0:95 rssi=-81 cod=0x2e410c
+E (678860) BT_L2CAP: l2cab is_cong_cback_context
+E (678907) BT_L2CAP: l2cab is_cong_cback_context
+E (678976) BT_L2CAP: l2cab is_cong_cback_context
+E (679019) BT_L2CAP: l2cab is_cong_cback_context
+E (679051) BT_L2CAP: l2cab is_cong_cback_context
+E (679091) BT_L2CAP: l2cab is_cong_cback_context
+E (679149) BT_L2CAP: l2cab is_cong_cback_context
+E (679183) BT_L2CAP: l2cab is_cong_cback_context
+W (679235) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (679236) BT_L2CAP: l2cab is_cong_cback_context
+E (679281) BT_L2CAP: l2cab is_cong_cback_context
+E (679321) BT_L2CAP: l2cab is_cong_cback_context
+E (679369) BT_L2CAP: l2cab is_cong_cback_context
+E (679413) BT_L2CAP: l2cab is_cong_cback_context
+E (679463) BT_L2CAP: l2cab is_cong_cback_context
+W (679515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (679516) BT_L2CAP: l2cab is_cong_cback_context
+E (679553) BT_L2CAP: l2cab is_cong_cback_context
+E (679603) BT_L2CAP: l2cab is_cong_cback_context
+E (679653) BT_L2CAP: l2cab is_cong_cback_context
+E (679686) BT_L2CAP: l2cab is_cong_cback_context
+E (679726) BT_L2CAP: l2cab is_cong_cback_context
+E (679769) BT_L2CAP: l2cab is_cong_cback_context
+E (679803) BT_L2CAP: l2cab is_cong_cback_context
+W (679875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (679891) BT_L2CAP: l2cab is_cong_cback_context
+E (679921) BT_L2CAP: l2cab is_cong_cback_context
+E (679963) BT_L2CAP: l2cab is_cong_cback_context
+E (680013) BT_L2CAP: l2cab is_cong_cback_context
+E (680039) BT_L2CAP: l2cab is_cong_cback_context
+E (680083) BT_L2CAP: l2cab is_cong_cback_context
+E (680141) BT_L2CAP: l2cab is_cong_cback_context
+E (680173) BT_L2CAP: l2cab is_cong_cback_context
+E (680221) BT_L2CAP: l2cab is_cong_cback_context
+E (680281) BT_L2CAP: l2cab is_cong_cback_context
+E (680309) BT_L2CAP: l2cab is_cong_cback_context
+E (680356) BT_L2CAP: l2cab is_cong_cback_context
+E (680409) BT_L2CAP: l2cab is_cong_cback_context
+E (680449) BT_L2CAP: l2cab is_cong_cback_context
+I (680452) BT_AUD_HOST_BDROID: Scanned device: 98:bd:80:ce:e0:95
+[BT] FOUND name=DESKTOP-HNJTV01 addr=98:bd:80:ce:e0:95 rssi=-82 cod=0x2e410c
+W (680495) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (680511) BT_L2CAP: l2cab is_cong_cback_context
+E (680539) BT_L2CAP: l2cab is_cong_cback_context
+E (680588) BT_L2CAP: l2cab is_cong_cback_context
+E (680646) BT_L2CAP: l2cab is_cong_cback_context
+E (680681) BT_L2CAP: l2cab is_cong_cback_context
+E (680721) BT_L2CAP: l2cab is_cong_cback_context
+W (680775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (680776) BT_L2CAP: l2cab is_cong_cback_context
+E (680819) BT_L2CAP: l2cab is_cong_cback_context
+E (680861) BT_L2CAP: l2cab is_cong_cback_context
+E (680911) BT_L2CAP: l2cab is_cong_cback_context
+E (680956) BT_L2CAP: l2cab is_cong_cback_context
+W (681015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (681016) BT_L2CAP: l2cab is_cong_cback_context
+E (681043) BT_L2CAP: l2cab is_cong_cback_context
+E (681113) BT_L2CAP: l2cab is_cong_cback_context
+W (681155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (681161) BT_L2CAP: l2cab is_cong_cback_context
+E (681211) BT_L2CAP: l2cab is_cong_cback_context
+E (681241) BT_L2CAP: l2cab is_cong_cback_context
+E (681286) BT_L2CAP: l2cab is_cong_cback_context
+E (681349) BT_L2CAP: l2cab is_cong_cback_context
+W (681395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (681401) BT_L2CAP: l2cab is_cong_cback_context
+E (681433) BT_L2CAP: l2cab is_cong_cback_context
+E (681483) BT_L2CAP: l2cab is_cong_cback_context
+E (681547) BT_L2CAP: l2cab is_cong_cback_context
+E (681580) BT_L2CAP: l2cab is_cong_cback_context
+W (681635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (681640) BT_L2CAP: l2cab is_cong_cback_context
+E (681667) BT_L2CAP: l2cab is_cong_cback_context
+E (681712) BT_L2CAP: l2cab is_cong_cback_context
+E (681767) BT_L2CAP: l2cab is_cong_cback_context
+E (681805) BT_L2CAP: l2cab is_cong_cback_context
+E (681850) BT_L2CAP: l2cab is_cong_cback_context
+E (681907) BT_L2CAP: l2cab is_cong_cback_context
+E (681942) BT_L2CAP: l2cab is_cong_cback_context
+E (681987) BT_L2CAP: l2cab is_cong_cback_context
+W (682035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (682042) BT_L2CAP: l2cab is_cong_cback_context
+E (682080) BT_L2CAP: l2cab is_cong_cback_context
+W (682135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (682145) BT_L2CAP: l2cab is_cong_cback_context
+E (682177) BT_L2CAP: l2cab is_cong_cback_context
+E (682217) BT_L2CAP: l2cab is_cong_cback_context
+E (682272) BT_L2CAP: l2cab is_cong_cback_context
+E (682310) BT_L2CAP: l2cab is_cong_cback_context
+E (682357) BT_L2CAP: l2cab is_cong_cback_context
+E (682407) BT_L2CAP: l2cab is_cong_cback_context
+E (682450) BT_L2CAP: l2cab is_cong_cback_context
+E (682512) BT_L2CAP: l2cab is_cong_cback_context
+E (682545) BT_L2CAP: l2cab is_cong_cback_context
+E (682587) BT_L2CAP: l2cab is_cong_cback_context
+W (682635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (682645) BT_L2CAP: l2cab is_cong_cback_context
+E (682677) BT_L2CAP: l2cab is_cong_cback_context
+E (682725) BT_L2CAP: l2cab is_cong_cback_context
+W (682775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (682782) BT_L2CAP: l2cab is_cong_cback_context
+E (682838) BT_L2CAP: l2cab is_cong_cback_context
+E (682869) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=54s dur=348s ch=1/1 sleep=0s
+E (682913) BT_L2CAP: l2cab is_cong_cback_context
+E (682951) BT_L2CAP: l2cab is_cong_cback_context
+E (683013) BT_L2CAP: l2cab is_cong_cback_context
+E (683043) BT_L2CAP: l2cab is_cong_cback_context
+W (683095) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (683096) BT_L2CAP: l2cab is_cong_cback_context
+E (683148) BT_L2CAP: l2cab is_cong_cback_context
+E (683181) BT_L2CAP: l2cab is_cong_cback_context
+E (683233) BT_L2CAP: l2cab is_cong_cback_context
+E (683281) BT_L2CAP: l2cab is_cong_cback_context
+E (683309) BT_L2CAP: l2cab is_cong_cback_context
+E (683343) BT_L2CAP: l2cab is_cong_cback_context
+I (683381) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+E (683412) BT_L2CAP: l2cab is_cong_cback_context
+E (683457) BT_L2CAP: l2cab is_cong_cback_context
+E (683512) BT_L2CAP: l2cab is_cong_cback_context
+E (683545) BT_L2CAP: l2cab is_cong_cback_context
+E (683572) BT_L2CAP: l2cab is_cong_cback_context
+W (683635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (683637) BT_L2CAP: l2cab is_cong_cback_context
+E (683670) BT_L2CAP: l2cab is_cong_cback_context
+E (683715) BT_L2CAP: l2cab is_cong_cback_context
+E (683772) BT_L2CAP: l2cab is_cong_cback_context
+E (683802) BT_L2CAP: l2cab is_cong_cback_context
+E (683850) BT_L2CAP: l2cab is_cong_cback_context
+E (683907) BT_L2CAP: l2cab is_cong_cback_context
+E (683942) BT_L2CAP: l2cab is_cong_cback_context
+W (683962) BT_HCI: opcode=0x0419, status= 09: Conn Limit Exceeded
+W (683962) BT_HCI: opcode=0x0419, status= 09: Conn Limit Exceeded
+I (683963) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (683973) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=0 cod=0x000000
+I (683984) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+W (683995) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (684015) BT_L2CAP: l2cab is_cong_cback_context
+E (684051) BT_L2CAP: l2cab is_cong_cback_context
+E (684110) BT_L2CAP: l2cab is_cong_cback_context
+E (684145) BT_L2CAP: l2cab is_cong_cback_context
+E (684187) BT_L2CAP: l2cab is_cong_cback_context
+E (684235) BT_L2CAP: l2cab is_cong_cback_context
+W (684275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (684280) BT_L2CAP: l2cab is_cong_cback_context
+E (684327) BT_L2CAP: l2cab is_cong_cback_context
+W (684375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (684390) BT_L2CAP: l2cab is_cong_cback_context
+E (684420) BT_L2CAP: l2cab is_cong_cback_context
+E (684466) BT_L2CAP: l2cab is_cong_cback_context
+E (684513) BT_L2CAP: l2cab is_cong_cback_context
+E (684558) BT_L2CAP: l2cab is_cong_cback_context
+E (684602) BT_L2CAP: l2cab is_cong_cback_context
+E (684650) BT_L2CAP: l2cab is_cong_cback_context
+W (684695) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (684696) BT_L2CAP: l2cab is_cong_cback_context
+E (684740) BT_L2CAP: l2cab is_cong_cback_context
+E (684785) BT_L2CAP: l2cab is_cong_cback_context
+E (684833) BT_L2CAP: l2cab is_cong_cback_context
+E (684890) BT_L2CAP: l2cab is_cong_cback_context
+E (684923) BT_L2CAP: l2cab is_cong_cback_context
+E (684970) BT_L2CAP: l2cab is_cong_cback_context
+W (685015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (685018) BT_L2CAP: l2cab is_cong_cback_context
+E (685063) BT_L2CAP: l2cab is_cong_cback_context
+E (685110) BT_L2CAP: l2cab is_cong_cback_context
+E (685155) BT_L2CAP: l2cab is_cong_cback_context
+E (685198) BT_L2CAP: l2cab is_cong_cback_context
+W (685255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (685271) BT_L2CAP: l2cab is_cong_cback_context
+W (685315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (685316) BT_L2CAP: l2cab is_cong_cback_context
+E (685390) BT_L2CAP: l2cab is_cong_cback_context
+E (685408) BT_L2CAP: l2cab is_cong_cback_context
+E (685437) BT_L2CAP: l2cab is_cong_cback_context
+E (685476) BT_L2CAP: l2cab is_cong_cback_context
+E (685546) BT_L2CAP: l2cab is_cong_cback_context
+E (685591) BT_L2CAP: l2cab is_cong_cback_context
+W (685635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (685640) BT_L2CAP: l2cab is_cong_cback_context
+E (685683) BT_L2CAP: l2cab is_cong_cback_context
+E (685731) BT_L2CAP: l2cab is_cong_cback_context
+E (685775) BT_L2CAP: l2cab is_cong_cback_context
+E (685797) BT_L2CAP: l2cab is_cong_cback_context
+E (685843) BT_L2CAP: l2cab is_cong_cback_context
+E (685893) BT_L2CAP: l2cab is_cong_cback_context
+E (685937) BT_L2CAP: l2cab is_cong_cback_context
+E (685982) BT_L2CAP: l2cab is_cong_cback_context
+E (686028) BT_L2CAP: l2cab is_cong_cback_context
+E (686075) BT_L2CAP: l2cab is_cong_cback_context
+W (686135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (686137) BT_L2CAP: l2cab is_cong_cback_context
+E (686167) BT_L2CAP: l2cab is_cong_cback_context
+E (686215) BT_L2CAP: l2cab is_cong_cback_context
+E (686265) BT_L2CAP: l2cab is_cong_cback_context
+E (686306) BT_L2CAP: l2cab is_cong_cback_context
+E (686353) BT_L2CAP: l2cab is_cong_cback_context
+E (686398) BT_L2CAP: l2cab is_cong_cback_context
+E (686445) BT_L2CAP: l2cab is_cong_cback_context
+W (686495) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (686515) BT_L2CAP: l2cab is_cong_cback_context
+W (686555) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (686560) BT_L2CAP: l2cab is_cong_cback_context
+E (686591) BT_L2CAP: l2cab is_cong_cback_context
+E (686663) BT_L2CAP: l2cab is_cong_cback_context
+E (686676) BT_L2CAP: l2cab is_cong_cback_context
+E (686721) BT_L2CAP: l2cab is_cong_cback_context
+E (686767) BT_L2CAP: l2cab is_cong_cback_context
+E (686815) BT_L2CAP: l2cab is_cong_cback_context
+E (686862) BT_L2CAP: l2cab is_cong_cback_context
+E (686910) BT_L2CAP: l2cab is_cong_cback_context
+E (686935) BT_L2CAP: l2cab is_cong_cback_context
+E (687015) BT_L2CAP: l2cab is_cong_cback_context
+E (687043) BT_L2CAP: l2cab is_cong_cback_context
+E (687091) BT_L2CAP: l2cab is_cong_cback_context
+W (687135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (687141) BT_L2CAP: l2cab is_cong_cback_context
+E (687183) BT_L2CAP: l2cab is_cong_cback_context
+E (687228) BT_L2CAP: l2cab is_cong_cback_context
+E (687272) BT_L2CAP: l2cab is_cong_cback_context
+E (687318) BT_L2CAP: l2cab is_cong_cback_context
+E (687366) BT_L2CAP: l2cab is_cong_cback_context
+E (687397) BT_L2CAP: l2cab is_cong_cback_context
+E (687435) BT_L2CAP: l2cab is_cong_cback_context
+W (687495) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (687495) BT_AUD_A2D_SRC: Drop congested batch (151): ESP_FAIL, data_len: 257 (keep stream alive)
+E (687515) BT_L2CAP: l2cab is_cong_cback_context
+E (687552) BT_L2CAP: l2cab is_cong_cback_context
+E (687571) BT_L2CAP: l2cab is_cong_cback_context
+E (687618) BT_L2CAP: l2cab is_cong_cback_context
+E (687665) BT_L2CAP: l2cab is_cong_cback_context
+E (687732) BT_L2CAP: l2cab is_cong_cback_context
+W (687775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (687780) BT_L2CAP: l2cab is_cong_cback_context
+E (687825) BT_L2CAP: l2cab is_cong_cback_context
+W (687875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (687886) BT_L2CAP: l2cab is_cong_cback_context
+E (687938) BT_L2CAP: l2cab is_cong_cback_context
+E (687962) BT_L2CAP: l2cab is_cong_cback_context
+E (688013) BT_L2CAP: l2cab is_cong_cback_context
+E (688055) BT_L2CAP: l2cab is_cong_cback_context
+E (688101) BT_L2CAP: l2cab is_cong_cback_context
+E (688147) BT_L2CAP: l2cab is_cong_cback_context
+E (688192) BT_L2CAP: l2cab is_cong_cback_context
+W (688235) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (688238) BT_L2CAP: l2cab is_cong_cback_context
+E (688282) BT_L2CAP: l2cab is_cong_cback_context
+E (688328) BT_L2CAP: l2cab is_cong_cback_context
+E (688388) BT_L2CAP: l2cab is_cong_cback_context
+E (688422) BT_L2CAP: l2cab is_cong_cback_context
+W (688475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=59s dur=348s ch=1/1 sleep=0s
+E (688491) BT_L2CAP: l2cab is_cong_cback_context
+E (688520) BT_L2CAP: l2cab is_cong_cback_context
+E (688560) BT_L2CAP: l2cab is_cong_cback_context
+E (688605) BT_L2CAP: l2cab is_cong_cback_context
+E (688650) BT_L2CAP: l2cab is_cong_cback_context
+W (688715) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (688722) BT_L2CAP: l2cab is_cong_cback_context
+E (688768) BT_L2CAP: l2cab is_cong_cback_context
+E (688811) BT_L2CAP: l2cab is_cong_cback_context
+E (688833) BT_L2CAP: l2cab is_cong_cback_context
+E (688888) BT_L2CAP: l2cab is_cong_cback_context
+E (688926) BT_L2CAP: l2cab is_cong_cback_context
+E (688971) BT_L2CAP: l2cab is_cong_cback_context
+E (689020) BT_L2CAP: l2cab is_cong_cback_context
+E (689063) BT_L2CAP: l2cab is_cong_cback_context
+E (689108) BT_L2CAP: l2cab is_cong_cback_context
+W (689155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (689157) BT_L2CAP: l2cab is_cong_cback_context
+E (689221) BT_L2CAP: l2cab is_cong_cback_context
+E (689265) BT_L2CAP: l2cab is_cong_cback_context
+E (689292) BT_L2CAP: l2cab is_cong_cback_context
+E (689341) BT_L2CAP: l2cab is_cong_cback_context
+E (689390) BT_L2CAP: l2cab is_cong_cback_context
+E (689433) BT_L2CAP: l2cab is_cong_cback_context
+W (689475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (689480) BT_L2CAP: l2cab is_cong_cback_context
+E (689525) BT_L2CAP: l2cab is_cong_cback_context
+E (689570) BT_L2CAP: l2cab is_cong_cback_context
+E (689612) BT_L2CAP: l2cab is_cong_cback_context
+E (689661) BT_L2CAP: l2cab is_cong_cback_context
+E (689706) BT_L2CAP: l2cab is_cong_cback_context
+W (689755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (689765) BT_L2CAP: l2cab is_cong_cback_context
+E (689781) BT_L2CAP: l2cab is_cong_cback_context
+E (689821) BT_L2CAP: l2cab is_cong_cback_context
+E (689868) BT_L2CAP: l2cab is_cong_cback_context
+E (689915) BT_L2CAP: l2cab is_cong_cback_context
+E (689961) BT_L2CAP: l2cab is_cong_cback_context
+E (690028) BT_L2CAP: l2cab is_cong_cback_context
+E (690075) BT_L2CAP: l2cab is_cong_cback_context
+E (690098) BT_L2CAP: l2cab is_cong_cback_context
+E (690143) BT_L2CAP: l2cab is_cong_cback_context
+E (690191) BT_L2CAP: l2cab is_cong_cback_context
+E (690235) BT_L2CAP: l2cab is_cong_cback_context
+E (690282) BT_L2CAP: l2cab is_cong_cback_context
+E (690327) BT_L2CAP: l2cab is_cong_cback_context
+W (690375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (690390) BT_L2CAP: l2cab is_cong_cback_context
+E (690420) BT_L2CAP: l2cab is_cong_cback_context
+E (690466) BT_L2CAP: l2cab is_cong_cback_context
+E (690523) BT_L2CAP: l2cab is_cong_cback_context
+E (690560) BT_L2CAP: l2cab is_cong_cback_context
+E (690602) BT_L2CAP: l2cab is_cong_cback_context
+E (690650) BT_L2CAP: l2cab is_cong_cback_context
+W (690695) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (690696) BT_L2CAP: l2cab is_cong_cback_context
+E (690743) BT_L2CAP: l2cab is_cong_cback_context
+W (690795) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (690810) BT_L2CAP: l2cab is_cong_cback_context
+E (690857) BT_L2CAP: l2cab is_cong_cback_context
+E (690903) BT_L2CAP: l2cab is_cong_cback_context
+E (690947) BT_L2CAP: l2cab is_cong_cback_context
+E (690992) BT_L2CAP: l2cab is_cong_cback_context
+W (691035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (691040) BT_L2CAP: l2cab is_cong_cback_context
+E (691086) BT_L2CAP: l2cab is_cong_cback_context
+E (691140) BT_L2CAP: l2cab is_cong_cback_context
+E (691176) BT_L2CAP: l2cab is_cong_cback_context
+E (691223) BT_L2CAP: l2cab is_cong_cback_context
+E (691270) BT_L2CAP: l2cab is_cong_cback_context
+E (691315) BT_L2CAP: l2cab is_cong_cback_context
+W (691355) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (691361) BT_L2CAP: l2cab is_cong_cback_context
+E (691408) BT_L2CAP: l2cab is_cong_cback_context
+E (691452) BT_L2CAP: l2cab is_cong_cback_context
+W (691515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (691518) BT_L2CAP: l2cab is_cong_cback_context
+E (691548) BT_L2CAP: l2cab is_cong_cback_context
+E (691590) BT_L2CAP: l2cab is_cong_cback_context
+E (691640) BT_L2CAP: l2cab is_cong_cback_context
+E (691681) BT_L2CAP: l2cab is_cong_cback_context
+E (691705) BT_L2CAP: l2cab is_cong_cback_context
+E (691773) BT_L2CAP: l2cab is_cong_cback_context
+E (691797) BT_L2CAP: l2cab is_cong_cback_context
+E (691865) BT_L2CAP: l2cab is_cong_cback_context
+E (691911) BT_L2CAP: l2cab is_cong_cback_context
+W (691955) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (691958) BT_L2CAP: l2cab is_cong_cback_context
+W (692015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (692016) BT_L2CAP: l2cab is_cong_cback_context
+E (692053) BT_L2CAP: l2cab is_cong_cback_context
+E (692096) BT_L2CAP: l2cab is_cong_cback_context
+E (692145) BT_L2CAP: l2cab is_cong_cback_context
+E (692187) BT_L2CAP: l2cab is_cong_cback_context
+E (692235) BT_L2CAP: l2cab is_cong_cback_context
+E (692280) BT_L2CAP: l2cab is_cong_cback_context
+E (692325) BT_L2CAP: l2cab is_cong_cback_context
+W (692375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (692390) BT_L2CAP: l2cab is_cong_cback_context
+E (692415) BT_L2CAP: l2cab is_cong_cback_context
+E (692462) BT_L2CAP: l2cab is_cong_cback_context
+E (692517) BT_L2CAP: l2cab is_cong_cback_context
+E (692553) BT_L2CAP: l2cab is_cong_cback_context
+E (692600) BT_L2CAP: l2cab is_cong_cback_context
+E (692648) BT_L2CAP: l2cab is_cong_cback_context
+E (692671) BT_L2CAP: l2cab is_cong_cback_context
+E (692740) BT_L2CAP: l2cab is_cong_cback_context
+E (692785) BT_L2CAP: l2cab is_cong_cback_context
+E (692832) BT_L2CAP: l2cab is_cong_cback_context
+W (692875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (692890) BT_L2CAP: l2cab is_cong_cback_context
+E (692921) BT_L2CAP: l2cab is_cong_cback_context
+E (692967) BT_L2CAP: l2cab is_cong_cback_context
+E (693015) BT_L2CAP: l2cab is_cong_cback_context
+E (693060) BT_L2CAP: l2cab is_cong_cback_context
+E (693108) BT_L2CAP: l2cab is_cong_cback_context
+E (693153) BT_L2CAP: l2cab is_cong_cback_context
+W (693195) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (693198) BT_L2CAP: l2cab is_cong_cback_context
+E (693243) BT_L2CAP: l2cab is_cong_cback_context
+E (693290) BT_L2CAP: l2cab is_cong_cback_context
+W (693335) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (693336) BT_L2CAP: l2cab is_cong_cback_context
+E (693403) BT_L2CAP: l2cab is_cong_cback_context
+E (693426) BT_L2CAP: l2cab is_cong_cback_context
+W (693495) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (693512) BT_L2CAP: l2cab is_cong_cback_context
+E (693526) BT_L2CAP: l2cab is_cong_cback_context
+E (693566) BT_L2CAP: l2cab is_cong_cback_context
+E (693611) BT_L2CAP: l2cab is_cong_cback_context
+E (693658) BT_L2CAP: l2cab is_cong_cback_context
+E (693703) BT_L2CAP: l2cab is_cong_cback_context
+E (693766) BT_L2CAP: l2cab is_cong_cback_context
+E (693795) BT_L2CAP: l2cab is_cong_cback_context
+E (693838) BT_L2CAP: l2cab is_cong_cback_context
+E (693890) BT_L2CAP: l2cab is_cong_cback_context
+E (693935) BT_L2CAP: l2cab is_cong_cback_context
+W (693975) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (693978) BT_L2CAP: l2cab is_cong_cback_context
+E (694027) BT_L2CAP: l2cab is_cong_cback_context
+E (694070) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=65s dur=348s ch=1/1 sleep=0s
+W (694135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (694140) BT_L2CAP: l2cab is_cong_cback_context
+E (694185) BT_L2CAP: l2cab is_cong_cback_context
+E (694231) BT_L2CAP: l2cab is_cong_cback_context
+W (694275) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (694278) BT_L2CAP: l2cab is_cong_cback_context
+E (694328) BT_L2CAP: l2cab is_cong_cback_context
+E (694387) BT_L2CAP: l2cab is_cong_cback_context
+E (694406) BT_L2CAP: l2cab is_cong_cback_context
+E (694438) BT_L2CAP: l2cab is_cong_cback_context
+E (694482) BT_L2CAP: l2cab is_cong_cback_context
+E (694531) BT_L2CAP: l2cab is_cong_cback_context
+E (694573) BT_L2CAP: l2cab is_cong_cback_context
+W (694635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (694636) BT_L2CAP: l2cab is_cong_cback_context
+E (694667) BT_L2CAP: l2cab is_cong_cback_context
+E (694713) BT_L2CAP: l2cab is_cong_cback_context
+E (694763) BT_L2CAP: l2cab is_cong_cback_context
+E (694806) BT_L2CAP: l2cab is_cong_cback_context
+E (694852) BT_L2CAP: l2cab is_cong_cback_context
+E (694897) BT_L2CAP: l2cab is_cong_cback_context
+E (694941) BT_L2CAP: l2cab is_cong_cback_context
+E (694987) BT_L2CAP: l2cab is_cong_cback_context
+E (695033) BT_L2CAP: l2cab is_cong_cback_context
+E (695081) BT_L2CAP: l2cab is_cong_cback_context
+W (695135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (695141) BT_L2CAP: l2cab is_cong_cback_context
+E (695171) BT_L2CAP: l2cab is_cong_cback_context
+E (695220) BT_L2CAP: l2cab is_cong_cback_context
+E (695263) BT_L2CAP: l2cab is_cong_cback_context
+E (695310) BT_L2CAP: l2cab is_cong_cback_context
+E (695356) BT_L2CAP: l2cab is_cong_cback_context
+E (695401) BT_L2CAP: l2cab is_cong_cback_context
+E (695447) BT_L2CAP: l2cab is_cong_cback_context
+E (695492) BT_L2CAP: l2cab is_cong_cback_context
+W (695535) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (695540) BT_L2CAP: l2cab is_cong_cback_context
+W (695595) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (695607) BT_L2CAP: l2cab is_cong_cback_context
+E (695638) BT_L2CAP: l2cab is_cong_cback_context
+E (695676) BT_L2CAP: l2cab is_cong_cback_context
+E (695723) BT_L2CAP: l2cab is_cong_cback_context
+E (695771) BT_L2CAP: l2cab is_cong_cback_context
+E (695817) BT_L2CAP: l2cab is_cong_cback_context
+E (695838) BT_L2CAP: l2cab is_cong_cback_context
+E (695890) BT_L2CAP: l2cab is_cong_cback_context
+E (695956) BT_L2CAP: l2cab is_cong_cback_context
+W (696015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (696017) BT_L2CAP: l2cab is_cong_cback_context
+E (696045) BT_L2CAP: l2cab is_cong_cback_context
+E (696090) BT_L2CAP: l2cab is_cong_cback_context
+E (696116) BT_L2CAP: l2cab is_cong_cback_context
+E (696160) BT_L2CAP: l2cab is_cong_cback_context
+E (696207) BT_L2CAP: l2cab is_cong_cback_context
+E (696275) BT_L2CAP: l2cab is_cong_cback_context
+E (696321) BT_L2CAP: l2cab is_cong_cback_context
+E (696353) BT_L2CAP: l2cab is_cong_cback_context
+E (696390) BT_L2CAP: l2cab is_cong_cback_context
+W (696455) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (696456) BT_L2CAP: l2cab is_cong_cback_context
+E (696515) BT_L2CAP: l2cab is_cong_cback_context
+E (696550) BT_L2CAP: l2cab is_cong_cback_context
+E (696596) BT_L2CAP: l2cab is_cong_cback_context
+E (696650) BT_L2CAP: l2cab is_cong_cback_context
+E (696688) BT_L2CAP: l2cab is_cong_cback_context
+E (696731) BT_L2CAP: l2cab is_cong_cback_context
+W (696775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (696778) BT_L2CAP: l2cab is_cong_cback_context
+E (696826) BT_L2CAP: l2cab is_cong_cback_context
+W (696875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (696891) BT_L2CAP: l2cab is_cong_cback_context
+E (696917) BT_L2CAP: l2cab is_cong_cback_context
+E (696965) BT_L2CAP: l2cab is_cong_cback_context
+E (697015) BT_L2CAP: l2cab is_cong_cback_context
+E (697056) BT_L2CAP: l2cab is_cong_cback_context
+E (697102) BT_L2CAP: l2cab is_cong_cback_context
+E (697151) BT_L2CAP: l2cab is_cong_cback_context
+E (697193) BT_L2CAP: l2cab is_cong_cback_context
+E (697240) BT_L2CAP: l2cab is_cong_cback_context
+E (697287) BT_L2CAP: l2cab is_cong_cback_context
+E (697332) BT_L2CAP: l2cab is_cong_cback_context
+W (697375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (697388) BT_L2CAP: l2cab is_cong_cback_context
+E (697423) BT_L2CAP: l2cab is_cong_cback_context
+W (697475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (697478) BT_L2CAP: l2cab is_cong_cback_context
+E (697516) BT_L2CAP: l2cab is_cong_cback_context
+E (697562) BT_L2CAP: l2cab is_cong_cback_context
+E (697611) BT_L2CAP: l2cab is_cong_cback_context
+E (697656) BT_L2CAP: l2cab is_cong_cback_context
+E (697702) BT_L2CAP: l2cab is_cong_cback_context
+W (697755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (697765) BT_L2CAP: l2cab is_cong_cback_context
+E (697792) BT_L2CAP: l2cab is_cong_cback_context
+E (697840) BT_L2CAP: l2cab is_cong_cback_context
+E (697888) BT_L2CAP: l2cab is_cong_cback_context
+E (697931) BT_L2CAP: l2cab is_cong_cback_context
+E (697978) BT_L2CAP: l2cab is_cong_cback_context
+E (698023) BT_L2CAP: l2cab is_cong_cback_context
+E (698070) BT_L2CAP: l2cab is_cong_cback_context
+E (698115) BT_L2CAP: l2cab is_cong_cback_context
+W (698155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (698173) BT_L2CAP: l2cab is_cong_cback_context
+E (698207) BT_L2CAP: l2cab is_cong_cback_context
+E (698265) BT_L2CAP: l2cab is_cong_cback_context
+E (698301) BT_L2CAP: l2cab is_cong_cback_context
+E (698345) BT_L2CAP: l2cab is_cong_cback_context
+E (698391) BT_L2CAP: l2cab is_cong_cback_context
+W (698435) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (698436) BT_L2CAP: l2cab is_cong_cback_context
+E (698485) BT_L2CAP: l2cab is_cong_cback_context
+E (698527) BT_L2CAP: l2cab is_cong_cback_context
+E (698575) BT_L2CAP: l2cab is_cong_cback_context
+W (698635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (698636) BT_L2CAP: l2cab is_cong_cback_context
+E (698667) BT_L2CAP: l2cab is_cong_cback_context
+E (698712) BT_L2CAP: l2cab is_cong_cback_context
+E (698765) BT_L2CAP: l2cab is_cong_cback_context
+E (698803) BT_L2CAP: l2cab is_cong_cback_context
+E (698850) BT_L2CAP: l2cab is_cong_cback_context
+E (698887) BT_L2CAP: l2cab is_cong_cback_context
+E (698943) BT_L2CAP: l2cab is_cong_cback_context
+E (698990) BT_L2CAP: l2cab is_cong_cback_context
+E (699033) BT_L2CAP: l2cab is_cong_cback_context
+W (699075) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (699080) BT_L2CAP: l2cab is_cong_cback_context
+E (699147) BT_L2CAP: l2cab is_cong_cback_context
+E (699168) BT_L2CAP: l2cab is_cong_cback_context
+E (699217) BT_L2CAP: l2cab is_cong_cback_context
+E (699263) BT_L2CAP: l2cab is_cong_cback_context
+E (699308) BT_L2CAP: l2cab is_cong_cback_context
+W (699355) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (699356) BT_L2CAP: l2cab is_cong_cback_context
+E (699400) BT_L2CAP: l2cab is_cong_cback_context
+E (699457) BT_L2CAP: l2cab is_cong_cback_context
+E (699491) BT_L2CAP: l2cab is_cong_cback_context
+E (699535) BT_L2CAP: l2cab is_cong_cback_context
+E (699583) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=70s dur=348s ch=1/1 sleep=0s
+W (699635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (699640) BT_L2CAP: l2cab is_cong_cback_context
+E (699675) BT_L2CAP: l2cab is_cong_cback_context
+E (699723) BT_L2CAP: l2cab is_cong_cback_context
+E (699768) BT_L2CAP: l2cab is_cong_cback_context
+E (699811) BT_L2CAP: l2cab is_cong_cback_context
+E (699857) BT_L2CAP: l2cab is_cong_cback_context
+W (699915) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (699927) BT_L2CAP: l2cab is_cong_cback_context
+E (699948) BT_L2CAP: l2cab is_cong_cback_context
+E (700011) BT_L2CAP: l2cab is_cong_cback_context
+E (700041) BT_L2CAP: l2cab is_cong_cback_context
+E (700087) BT_L2CAP: l2cab is_cong_cback_context
+E (700140) BT_L2CAP: l2cab is_cong_cback_context
+E (700178) BT_L2CAP: l2cab is_cong_cback_context
+E (700225) BT_L2CAP: l2cab is_cong_cback_context
+E (700272) BT_L2CAP: l2cab is_cong_cback_context
+W (700315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (700317) BT_L2CAP: l2cab is_cong_cback_context
+E (700365) BT_L2CAP: l2cab is_cong_cback_context
+E (700408) BT_L2CAP: l2cab is_cong_cback_context
+E (700453) BT_L2CAP: l2cab is_cong_cback_context
+E (700513) BT_L2CAP: l2cab is_cong_cback_context
+E (700546) BT_L2CAP: l2cab is_cong_cback_context
+E (700591) BT_L2CAP: l2cab is_cong_cback_context
+W (700635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (700640) BT_L2CAP: l2cab is_cong_cback_context
+E (700668) BT_L2CAP: l2cab is_cong_cback_context
+E (700707) BT_L2CAP: l2cab is_cong_cback_context
+E (700768) BT_L2CAP: l2cab is_cong_cback_context
+E (700797) BT_L2CAP: l2cab is_cong_cback_context
+E (700845) BT_L2CAP: l2cab is_cong_cback_context
+E (700890) BT_L2CAP: l2cab is_cong_cback_context
+E (700936) BT_L2CAP: l2cab is_cong_cback_context
+E (700982) BT_L2CAP: l2cab is_cong_cback_context
+E (701027) BT_L2CAP: l2cab is_cong_cback_context
+E (701075) BT_L2CAP: l2cab is_cong_cback_context
+E (701117) BT_L2CAP: l2cab is_cong_cback_context
+E (701165) BT_L2CAP: l2cab is_cong_cback_context
+E (701211) BT_L2CAP: l2cab is_cong_cback_context
+W (701255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (701265) BT_L2CAP: l2cab is_cong_cback_context
+E (701305) BT_L2CAP: l2cab is_cong_cback_context
+E (701350) BT_L2CAP: l2cab is_cong_cback_context
+E (701397) BT_L2CAP: l2cab is_cong_cback_context
+E (701441) BT_L2CAP: l2cab is_cong_cback_context
+E (701488) BT_L2CAP: l2cab is_cong_cback_context
+E (701532) BT_L2CAP: l2cab is_cong_cback_context
+W (701575) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (701577) BT_L2CAP: l2cab is_cong_cback_context
+W (701635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (701641) BT_L2CAP: l2cab is_cong_cback_context
+E (701670) BT_L2CAP: l2cab is_cong_cback_context
+E (701718) BT_L2CAP: l2cab is_cong_cback_context
+E (701763) BT_L2CAP: l2cab is_cong_cback_context
+E (701807) BT_L2CAP: l2cab is_cong_cback_context
+W (701875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (701892) BT_L2CAP: l2cab is_cong_cback_context
+E (701923) BT_L2CAP: l2cab is_cong_cback_context
+E (701943) BT_L2CAP: l2cab is_cong_cback_context
+E (702028) BT_L2CAP: l2cab is_cong_cback_context
+E (702043) BT_L2CAP: l2cab is_cong_cback_context
+E (702082) BT_L2CAP: l2cab is_cong_cback_context
+E (702138) BT_L2CAP: l2cab is_cong_cback_context
+E (702173) BT_L2CAP: l2cab is_cong_cback_context
+E (702220) BT_L2CAP: l2cab is_cong_cback_context
+E (702268) BT_L2CAP: l2cab is_cong_cback_context
+W (702315) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (702336) BT_L2CAP: l2cab is_cong_cback_context
+E (702392) BT_L2CAP: l2cab is_cong_cback_context
+E (702427) BT_L2CAP: l2cab is_cong_cback_context
+E (702472) BT_L2CAP: l2cab is_cong_cback_context
+W (702515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (702515) BT_AUD_A2D_SRC: Drop congested batch (201): ESP_FAIL, data_len: 231 (keep stream alive)
+E (702518) BT_L2CAP: l2cab is_cong_cback_context
+E (702565) BT_L2CAP: l2cab is_cong_cback_context
+E (702610) BT_L2CAP: l2cab is_cong_cback_context
+E (702655) BT_L2CAP: l2cab is_cong_cback_context
+E (702702) BT_L2CAP: l2cab is_cong_cback_context
+W (702755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (702763) BT_L2CAP: l2cab is_cong_cback_context
+E (702793) BT_L2CAP: l2cab is_cong_cback_context
+E (702840) BT_L2CAP: l2cab is_cong_cback_context
+E (702888) BT_L2CAP: l2cab is_cong_cback_context
+E (702932) BT_L2CAP: l2cab is_cong_cback_context
+E (702980) BT_L2CAP: l2cab is_cong_cback_context
+E (703023) BT_L2CAP: l2cab is_cong_cback_context
+E (703068) BT_L2CAP: l2cab is_cong_cback_context
+E (703113) BT_L2CAP: l2cab is_cong_cback_context
+W (703155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (703161) BT_L2CAP: l2cab is_cong_cback_context
+E (703207) BT_L2CAP: l2cab is_cong_cback_context
+W (703255) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (703265) BT_L2CAP: l2cab is_cong_cback_context
+E (703316) BT_L2CAP: l2cab is_cong_cback_context
+E (703345) BT_L2CAP: l2cab is_cong_cback_context
+E (703390) BT_L2CAP: l2cab is_cong_cback_context
+E (703437) BT_L2CAP: l2cab is_cong_cback_context
+E (703481) BT_L2CAP: l2cab is_cong_cback_context
+E (703526) BT_L2CAP: l2cab is_cong_cback_context
+E (703575) BT_L2CAP: l2cab is_cong_cback_context
+W (703635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (703636) BT_L2CAP: l2cab is_cong_cback_context
+E (703667) BT_L2CAP: l2cab is_cong_cback_context
+E (703716) BT_L2CAP: l2cab is_cong_cback_context
+E (703766) BT_L2CAP: l2cab is_cong_cback_context
+E (703802) BT_L2CAP: l2cab is_cong_cback_context
+E (703850) BT_L2CAP: l2cab is_cong_cback_context
+W (703895) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (703898) BT_L2CAP: l2cab is_cong_cback_context
+E (703948) BT_L2CAP: l2cab is_cong_cback_context
+E (704011) BT_L2CAP: l2cab is_cong_cback_context
+E (704032) BT_L2CAP: l2cab is_cong_cback_context
+E (704080) BT_L2CAP: l2cab is_cong_cback_context
+W (704135) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (704140) BT_L2CAP: l2cab is_cong_cback_context
+E (704168) BT_L2CAP: l2cab is_cong_cback_context
+E (704216) BT_L2CAP: l2cab is_cong_cback_context
+E (704265) BT_L2CAP: l2cab is_cong_cback_context
+E (704310) BT_L2CAP: l2cab is_cong_cback_context
+W (704375) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (704390) BT_L2CAP: l2cab is_cong_cback_context
+E (704405) BT_L2CAP: l2cab is_cong_cback_context
+E (704443) BT_L2CAP: l2cab is_cong_cback_context
+W (704515) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (704516) BT_L2CAP: l2cab is_cong_cback_context
+E (704558) BT_L2CAP: l2cab is_cong_cback_context
+E (704605) BT_L2CAP: l2cab is_cong_cback_context
+E (704638) BT_L2CAP: l2cab is_cong_cback_context
+E (704673) BT_L2CAP: l2cab is_cong_cback_context
+E (704720) BT_L2CAP: l2cab is_cong_cback_context
+E (704766) BT_L2CAP: l2cab is_cong_cback_context
+E (704812) BT_L2CAP: l2cab is_cong_cback_context
+W (704875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (704890) BT_L2CAP: l2cab is_cong_cback_context
+E (704927) BT_L2CAP: l2cab is_cong_cback_context
+E (704973) BT_L2CAP: l2cab is_cong_cback_context
+E (705018) BT_L2CAP: l2cab is_cong_cback_context
+E (705062) BT_L2CAP: l2cab is_cong_cback_context
+E (705108) BT_L2CAP: l2cab is_cong_cback_context
+W (705155) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (705156) BT_L2CAP: l2cab is_cong_cback_context
+E (705185) BT_L2CAP: l2cab is_cong_cback_context
+[AUDIO] STAT state=1 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=76s dur=348s ch=1/1 sleep=0s
+E (705226) BT_L2CAP: l2cab is_cong_cback_context
+E (705290) BT_L2CAP: l2cab is_cong_cback_context
+E (705316) BT_L2CAP: l2cab is_cong_cback_context
+E (705363) BT_L2CAP: l2cab is_cong_cback_context
+E (705415) BT_L2CAP: l2cab is_cong_cback_context
+W (705475) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (705488) BT_L2CAP: l2cab is_cong_cback_context
+E (705520) BT_L2CAP: l2cab is_cong_cback_context
+E (705568) BT_L2CAP: l2cab is_cong_cback_context
+E (705596) BT_L2CAP: l2cab is_cong_cback_context
+E (705637) BT_L2CAP: l2cab is_cong_cback_context
+E (705687) BT_L2CAP: l2cab is_cong_cback_context
+E (705738) BT_L2CAP: l2cab is_cong_cback_context
+W (705795) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (705798) BT_L2CAP: l2cab is_cong_cback_context
+E (705841) BT_L2CAP: l2cab is_cong_cback_context
+E (705892) BT_L2CAP: l2cab is_cong_cback_context
+E (705911) BT_L2CAP: l2cab is_cong_cback_context
+E (705957) BT_L2CAP: l2cab is_cong_cback_context
+E (706002) BT_L2CAP: l2cab is_cong_cback_context
+E (706050) BT_L2CAP: l2cab is_cong_cback_context
+W (706115) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (706120) BT_L2CAP: l2cab is_cong_cback_context
+E (706165) BT_L2CAP: l2cab is_cong_cback_context
+E (706190) BT_L2CAP: l2cab is_cong_cback_context
+E (706237) BT_L2CAP: l2cab is_cong_cback_context
+E (706288) BT_L2CAP: l2cab is_cong_cback_context
+E (706337) BT_L2CAP: l2cab is_cong_cback_context
+E (706370) BT_L2CAP: l2cab is_cong_cback_context
+E (706416) BT_L2CAP: l2cab is_cong_cback_context
+E (706466) BT_L2CAP: l2cab is_cong_cback_context
+E (706508) BT_L2CAP: l2cab is_cong_cback_context
+E (706555) BT_L2CAP: l2cab is_cong_cback_context
+E (706600) BT_L2CAP: l2cab is_cong_cback_context
+E (706645) BT_L2CAP: l2cab is_cong_cback_context
+E (706691) BT_L2CAP: l2cab is_cong_cback_context
+W (706735) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (706737) BT_L2CAP: l2cab is_cong_cback_context
+E (706785) BT_L2CAP: l2cab is_cong_cback_context
+E (706831) BT_L2CAP: l2cab is_cong_cback_context
+E (706887) BT_L2CAP: l2cab is_cong_cback_context
+E (706933) BT_L2CAP: l2cab is_cong_cback_context
+E (706966) BT_L2CAP: l2cab is_cong_cback_context
+W (707015) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (707035) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (707037) BT_L2CAP: l2cab is_cong_cback_context
+E (707065) BT_L2CAP: l2cab is_cong_cback_context
+E (707103) BT_L2CAP: l2cab is_cong_cback_context
+E (707186) BT_L2CAP: l2cab is_cong_cback_context
+E (707201) BT_L2CAP: l2cab is_cong_cback_context
+E (707242) BT_L2CAP: l2cab is_cong_cback_context
+E (707287) BT_L2CAP: l2cab is_cong_cback_context
+E (707337) BT_L2CAP: l2cab is_cong_cback_context
+W (707395) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (707402) BT_L2CAP: l2cab is_cong_cback_context
+E (707447) BT_L2CAP: l2cab is_cong_cback_context
+E (707468) BT_L2CAP: l2cab is_cong_cback_context
+E (707517) BT_L2CAP: l2cab is_cong_cback_context
+E (707587) BT_L2CAP: l2cab is_cong_cback_context
+E (707617) BT_L2CAP: l2cab is_cong_cback_context
+E (707655) BT_L2CAP: l2cab is_cong_cback_context
+E (707700) BT_L2CAP: l2cab is_cong_cback_context
+E (707745) BT_L2CAP: l2cab is_cong_cback_context
+E (707791) BT_L2CAP: l2cab is_cong_cback_context
+E (707812) BT_L2CAP: l2cab is_cong_cback_context
+E (707883) BT_L2CAP: l2cab is_cong_cback_context
+E (707931) BT_L2CAP: l2cab is_cong_cback_context
+W (707975) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (707982) BT_L2CAP: l2cab is_cong_cback_context
+E (708030) BT_L2CAP: l2cab is_cong_cback_context
+E (708067) BT_L2CAP: l2cab is_cong_cback_context
+E (708120) BT_L2CAP: l2cab is_cong_cback_context
+E (708158) BT_L2CAP: l2cab is_cong_cback_context
+E (708206) BT_L2CAP: l2cab is_cong_cback_context
+E (708252) BT_L2CAP: l2cab is_cong_cback_context
+W (708295) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (708298) BT_L2CAP: l2cab is_cong_cback_context
+E (708345) BT_L2CAP: l2cab is_cong_cback_context
+E (708390) BT_L2CAP: l2cab is_cong_cback_context
+E (708453) BT_L2CAP: l2cab is_cong_cback_context
+E (708485) BT_L2CAP: l2cab is_cong_cback_context
+E (708532) BT_L2CAP: l2cab is_cong_cback_context
+W (708575) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (708582) BT_L2CAP: l2cab is_cong_cback_context
+W (708635) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+E (708652) BT_L2CAP: l2cab is_cong_cback_context
+E (708692) BT_L2CAP: l2cab is_cong_cback_context
+W (708755) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708775) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708795) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708815) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708835) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708855) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708875) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708882) BT_HCI: hcif disc complete: hdl 0x802, rsn 0x13 dev_find 1
+W (708883) BT_L2CAP: L2CAP - no LCB for L2CA_SetAclPriority
+W (708883) BT_L2CAP: WARNING L2CA_SetFlushTimeout No lcb for bd_addr [...;3c2bea]
+W (708890) BT_APPL: bta_av_str_stopped status 0
+E (708894) BT_APPL: bta_dm_pm_sniff BTM_SetPowerMode() returns ERROR status=7
+W (708895) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+W (708901) BT_AVCT: ccb 0 not allocated
+W (708912) BT_AVCT: ccb 0 not allocated
+W (708915) BT_APPL: btc_a2dp_source_enqueue_audio_frame audio tx queue overflow: 28
+I (708901) BT_AUD_HOST_BDROID: GAP event: 17
+E (708927) BT_APPL: warning : no command pending, ignore ack
+I (708933) BT_AUD_A2D_SRC: A2DP audio state: Suspended (source)
+[BT] STREAM state=2 dir=2 profile=1 ctx=4
+I (708947) ESP_GMF_FILE: CLose, 0x502dc0cc, pos = 1291776/5582583
+I (708948) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc014, ctx:0x502dba58, label:aud_dec_close]
+I (708957) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd60, ctx:0x502dbb60, label:aud_ch_cvt_close]
+I (708967) ESP_GMF_TASK: One times job is complete, del[wk:0x502dca20, ctx:0x502dbcb0, label:aud_bit_cvt_close]
+I (708977) ESP_GMF_TASK: One times job is complete, del[wk:0x502dffc0, ctx:0x502dbdfc, label:aud_rate_cvt_close]
+I (708987) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc588, ctx:0x502dbf50, label:aud_enc_close]
+I (708996) BT_AUD_A2D_SRC: A2DP source stop timer
+[BT] STREAM state=3 dir=2 profile=1 ctx=4
+I (709004) BT_AUD_CLASSIC_STREAM: stream release 0x502dfae4
+I (709010) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (709017) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+I (709027) BT_AUD_AVRC_CT: CT conn_state evt: state 0, [0d:be:1a:3c:2b:ea]
+I (709000) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+I (709041) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05dc18-0x2f05dc18, wk:0, run:0]
+[AUDIO] cmd=102 arg=0 total=11
+[AUDIO] BT disconnect pause id=12 pos=80s
+[AUDIO] route -> SPEAKER
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] cmd=101 arg=0 total=12
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
+[AUDIO] STAT state=2 track=12 vol=30 min_heap=10363584 err_cnt=0 pos=80s dur=348s ch=1/1 sleep=0s
