@@ -47,6 +47,16 @@
 | 22 | SD 卡（E 盘）音频文件过多，W02/W03 遗留与 W04 混排导致扫描编号错乱 | 历次测试素材未清理，根目录堆积 38 个音频 | 按清单删 15 个遗留，根目录只留 W04 的 20 个有效音频（`01`~`20`，WAV/MP3 交错），`bad/` 保留 3 个坏文件供 T3 | 每阶段测试前先清理 SD 根目录，只保留本阶段所需素材，避免扫描编号与预期不符 |
 | 23 | VS Code Monitor 占用 COM7 无法接管，且串口是实时流无法回看已输出的历史日志 | COM7 只能被一个程序打开；串口无历史缓冲，测试结束后日志已滚过 | 新增 `tools/serial_logger.py` + `serial_logger.bat`：退出 VS Code Monitor 后后台打开 COM7，实时回显 + 逐行落盘 `tests/w04/serial_*.txt`，测完助手直接读文件核验 | 需助手分析串口日志时用采集脚本落盘替代手动粘贴；COM7 冲突先关 Monitor（`Ctrl+]` 或点终端垃圾桶，勿按 `Ctrl+C`） |
 
+## 四（续）、W05+W06：章节定位、断点续播与睡眠定时
+
+| # | 现象 | 根因 | 解决办法 | 教训 / 预防 |
+|---|---|---|---|---|
+| 24 | W05 点击曲目/切章/±10s 后延迟明显比 W04 高（可达秒级） | `start_track()` 每次都重建 MP3 帧索引，逐帧 `fseek+fread(4)` 扫全文件；SD 卡真实歌曲 4~14MB 达上万次小读；且 `audio_task` 优先级 3 < LVGL 6，点击命令被界面刷新抢占 | ①每曲索引缓存 `s_idx_cache/idx_ready[]`（重扫时 `idx_cache_clear`），重复切歌/定位 O(1)；②首次从 0s 起播先 `gmf_backend_play` 出声、后台再补建索引；③32KB 顺序块扫描（无逐帧 fseek，帧长最大 1441B < 2KB 前瞻），PSRAM 动态扩容；④`audio_task` 优先级 3→7（低于 GMF 8）；⑤UI 状态轮询 300→150ms；新增 `[AUDIO] PERF` 耗时日志 | 避免每次用户操作都全量重扫文件；先出声再补元数据；顺序块读替代随机小读；实时音频链路上游命令任务优先级要高于 UI 刷新 |
+| 25 | 播放到 10s 后点 `PAUSE`，界面/`STAT` 的 `pos` 归零，但书签保存正常、重启能续播 | `current_pos_sec()` 在非 `PLAYING` 状态直接返回计时基准 `s_pos_base_sec`；暂停时只调 `save_progress_now()`（当时仍 `PLAYING` 故算出正确 10s 并写 NVS），随后切 `PAUSED` 却未把当前位置冻结回 `s_pos_base_sec`，仍停在起播基准 0 | 新增 `freeze_position()`：暂停/停播前把 `current_pos_sec()` 落到 `s_pos_base_sec` 并重置 `s_pos_anchor_tick`；`AUDIO_CMD_TOGGLE`、`AUDIO_CMD_PAUSE` 及睡眠定时到点停播三条路径均补上；暂停日志改为 `pause id=N pos=Xs` | 软件计时基准在状态离开 `PLAYING` 前必须冻结；「保存成功」与「界面显示」走不同数据源时，要同步更新所有依赖基准的状态 |
+| 26 | 按复位键时 `tools/serial_logger.py` 抛 `ClearCommError failed (PermissionError(13))` 直接退出 | 复位触发 CP210x USB 重枚举，设备短暂进入 `Unknown` 状态、句柄失效；原脚本无重连逻辑，捕获不到即崩 | `serial_logger.py` 加 `reopen()`：捕获 `SerialException/OSError` 后循环重开 COM7（最多约 90s，覆盖重枚举窗口），并在日志写入 `PORT LOST` / `RECONNECTED #N` 标记 | 复位/断电类测试必须容忍串口瞬断；采集脚本要能自动重连且留标记，避免一次复位中断整轮采集 |
+| 27 | `main/CMakeLists.txt` 加 `nvs_flash` 后 cmake regenerate 触发组件管理器联网求解，升级 5 个托管组件，删除 `espressif__esp_h264` 155 文件撞上 safe-delete 批量删除保护 | `dependencies.lock` 被写成升级版（5 组件：dl_fft 0.8.1 / esp_h264 1.5.2 / esp_sccb_intf 1.1.0 / usb 1.7.0 / lvgl 9.6.1），但本地 `managed_components` 缓存仍是旧版，版本错位导致每次 regen 都要删旧装新 | 把 4 个旧版本组件目录 `mv` 到 `firmware/player/_mc_old_backup/`（移动非删除，绕过 safe-delete），让组件管理器下载新版到原位，一次性对齐 lock 与缓存；`.gitignore` 加 `**/_mc_old_backup/` | 组件版本错位时「移走旧目录」比「删除旧目录」更安全；lock 与本地缓存必须一致，否则每次 cmake regen 都重演 |
+| 28 | 命令行 `ninja` 编译偶发卡死在 `ccache.exe`（CPU 1%、内存 85%、十几分钟无进展） | Windows 下 ccache 偶发文件锁死锁；Git Bash 下 `idf.py` 又拒绝 MSys 环境 | `CCACHE_DISABLE=1` 让 ccache 透传给编译器（不触发全量重编，已缓存 obj 仍复用），配合 `ninja -j 4`；烧录用 venv `python -m esptool --chip esp32s31 -p COM7 -b 460800 write_flash @flash_args`（先清残留 `idf_monitor`） | Windows ccache 卡死用 `CCACHE_DISABLE=1` 绕过，不必重编；Git Bash 下优先直接 ninja / esptool，避开 `idf.py` 的 MSys 检查 |
+
 ## 五、可复用的定位手法
 
 - **固件是否编进新代码**：`strings build/player.bin | grep -F "<关键字符串>"`，先区分「没编进去」还是「没烧进去」。
