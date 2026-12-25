@@ -19,6 +19,7 @@ import datetime
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import serial
@@ -62,14 +63,49 @@ def main():
     print("[logger] press Ctrl+C to stop")
     sys.stdout.flush()
 
+    def reopen():
+        """按复位键时 CP210x 会重枚举，句柄短暂失效。等待并重新打开串口。"""
+        nonlocal ser
+        for _ in range(360):  # 最多等待约 90 秒（CP210x 复位重枚举可能较慢）
+            time.sleep(0.25)
+            try:
+                ser.close()
+            except Exception:
+                pass
+            try:
+                ser = serial.Serial(port=args.port, baudrate=args.baud, timeout=0.2)
+                return True
+            except (serial.SerialException, OSError):
+                continue
+        return False
+
     lines = 0
+    reconnects = 0
     with open(outpath, "w", encoding="utf-8", newline="\n") as f:
         f.write("# serial_logger: port=%s baud=%d started=%s\n" % (
             args.port, args.baud, datetime.datetime.now().isoformat(timespec="seconds")))
         f.flush()
         try:
             while True:
-                raw = ser.readline()
+                try:
+                    raw = ser.readline()
+                except (serial.SerialException, OSError) as e:
+                    reconnects += 1
+                    print("[logger] port lost (%s), reconnecting #%d ..." % (e, reconnects))
+                    f.write("# [logger] PORT LOST: %s -> reconnecting #%d\n" % (e, reconnects))
+                    f.flush()
+                    sys.stdout.flush()
+                    if reopen():
+                        print("[logger] reconnected #%d" % reconnects)
+                        f.write("# [logger] RECONNECTED #%d\n" % reconnects)
+                        f.flush()
+                        sys.stdout.flush()
+                    else:
+                        print("[logger] reconnect failed, giving up", file=sys.stderr)
+                        f.write("# [logger] RECONNECT FAILED, stopped\n")
+                        f.flush()
+                        break
+                    continue
                 if not raw:
                     continue
                 text = raw.decode("utf-8", errors="replace").rstrip("\r\n")
@@ -82,7 +118,10 @@ def main():
         except KeyboardInterrupt:
             pass
         finally:
-            ser.close()
+            try:
+                ser.close()
+            except Exception:
+                pass
 
     print("[logger] stopped: %d lines -> %s" % (lines, outpath))
     return 0

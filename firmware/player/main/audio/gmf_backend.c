@@ -8,6 +8,7 @@
 
 #include "bsp/esp32_s31_korvo.h"
 #include "esp_gmf_element.h"
+#include "esp_gmf_io.h"
 #include "esp_gmf_pipeline.h"
 #include "esp_gmf_pool.h"
 #include "esp_gmf_task.h"
@@ -167,6 +168,11 @@ esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *
 
 esp_err_t gmf_backend_play(const char *path, int track_index)
 {
+    return gmf_backend_play_from(path, track_index, 0);
+}
+
+esp_err_t gmf_backend_play_from(const char *path, int track_index, uint32_t start_byte)
+{
     if (!s_pipe || !path) {
         return ESP_ERR_INVALID_STATE;
     }
@@ -204,6 +210,16 @@ esp_err_t gmf_backend_play(const char *path, int track_index)
     }
 
     esp_gmf_pipeline_set_in_uri(s_pipe, path);
+    /* W05/W06：起始字节偏移必须在 reset（清零 pos）之后、run（触发 _file_open）之前设置。
+       _file_open 会读取 info.pos 并在 >0 时 fseek 到该位置，实现帧对齐的定位/续播。 */
+    if (start_byte > 0) {
+        esp_gmf_io_handle_t in_io = NULL;
+        if (esp_gmf_pipeline_get_in(s_pipe, &in_io) == ESP_GMF_ERR_OK && in_io) {
+            esp_gmf_err_t perr = esp_gmf_io_set_pos(in_io, start_byte);
+            printf("[AUDIO] seek start_byte=%lu set_pos=%d\r\n",
+                   (unsigned long)start_byte, (int)perr);
+        }
+    }
     esp_gmf_pipeline_loading_jobs(s_pipe);
     codec_power(true);   /* run 前开 PA，保证第一帧 PCM 到来时 codec 已就绪 */
     s_active = true;

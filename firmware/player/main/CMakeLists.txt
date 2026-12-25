@@ -7,4 +7,4 @@ idf_component_register(SRCS "main.c"
                     INCLUDE_DIRS "." "ui" "audio" "storage" "wav"
                     REQUIRES esp32_s31_korvo
                              gmf_core gmf_io gmf_audio gmf_loader
-                             esp_audio_codec esp_asrc)
+                             esp_audio_codec esp_asrc nvs_flash)

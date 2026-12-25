@@ -21,10 +21,15 @@ typedef void (*gmf_event_cb_t)(gmf_evt_t evt, int track_index, void *ctx);
    cb 在 GMF 任务上下文触发，实现方应只做 QueueSend 之类轻量操作。 */
 esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *ctx);
 
-/* 播放指定完整路径（如 /sdcard/01_C4_262Hz.wav 或 /sdcard/foo.mp3）。
+/* 播放指定完整路径（如 /sdcard/01_C4_262Hz.wav 或 /sdcard/foo.mp3），从文件开头。
    若已有管线在跑，先 stop + reset 再按 URI 重配解码器、重新装载 job、run。
    track_index 仅用于事件回调透传。 */
 esp_err_t gmf_backend_play(const char *path, int track_index);
+
+/* W05/W06：从指定字节偏移起播（用于 MP3 章内定位 / 断点续播）。
+   start_byte 须对齐到 MPEG 帧头；内部在 reset 之后、run 之前设置 in_io 的 pos，
+   由 _file_open 自动 fseek 到该位置。0 表示从头播放。 */
+esp_err_t gmf_backend_play_from(const char *path, int track_index, uint32_t start_byte);
 
 /* 暂停 / 恢复（作用于常驻 GMF 任务） */
 esp_err_t gmf_backend_pause(void);

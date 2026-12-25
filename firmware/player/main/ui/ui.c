@@ -14,12 +14,14 @@
 #define COL_BTN_TEXT   0xFFFFFF
 
 static lv_obj_t *s_status_label = NULL;
+static lv_obj_t *s_info_label = NULL;
 static lv_obj_t *s_list = NULL;
 static lv_obj_t *s_rows[AUDIO_MAX_TRACKS];
 static uint32_t s_last_gen = 0xFFFFFFFFu;
 static int      s_last_current = -2;   /* 上次高亮行，-2 表示强制刷新 */
 static char     s_last_status[96] = "";
 static uint32_t s_last_status_col = 0xFFFFFFFFu;
+static char     s_last_info[128] = "";
 static audio_snapshot_t s_snap;
 
 /* 曲目行点击：按列表下标播放 */
@@ -36,9 +38,30 @@ static void btn_event_cb(lv_event_t *e)
     audio_send_cmd(cmd);
 }
 
-static lv_obj_t *create_button(lv_obj_t *parent, const char *text,
-                               int32_t x, int32_t y, int32_t w, int32_t h,
-                               audio_cmd_t cmd)
+/* W05：带参数命令（定位秒数等），高 16 位存 cmd、低 16 位存 arg */
+static void btn_arg_event_cb(lv_event_t *e)
+{
+    intptr_t packed = (intptr_t)lv_event_get_user_data(e);
+    audio_cmd_t cmd = (audio_cmd_t)(packed >> 16);
+    int arg = (int)(packed & 0xFFFF);
+    audio_send_cmd_arg(cmd, arg);
+}
+
+/* W06：睡眠定时开关（未设 -> 设 2 分钟；已设 -> 取消） */
+static void sleep_btn_cb(lv_event_t *e)
+{
+    (void)e;
+    audio_snapshot_t s;
+    audio_get_snapshot(&s);
+    if (s.sleep_left_sec > 0) {
+        audio_send_cmd(AUDIO_CMD_SLEEP_CANCEL);
+    } else {
+        audio_send_cmd_arg(AUDIO_CMD_SLEEP_SET, 2);
+    }
+}
+
+static lv_obj_t *create_button_common(lv_obj_t *parent, const char *text,
+                                      int32_t x, int32_t y, int32_t w, int32_t h)
 {
     lv_obj_t *btn = lv_btn_create(parent);
     lv_obj_set_pos(btn, x, y);
@@ -51,8 +74,26 @@ static lv_obj_t *create_button(lv_obj_t *parent, const char *text,
     lv_obj_center(lab);
     lv_obj_set_style_text_font(lab, &lv_font_montserrat_18, 0);
     lv_obj_set_style_text_color(lab, lv_color_hex(COL_BTN_TEXT), 0);
+    return btn;
+}
 
+static lv_obj_t *create_button(lv_obj_t *parent, const char *text,
+                               int32_t x, int32_t y, int32_t w, int32_t h,
+                               audio_cmd_t cmd)
+{
+    lv_obj_t *btn = create_button_common(parent, text, x, y, w, h);
     lv_obj_add_event_cb(btn, btn_event_cb, LV_EVENT_CLICKED, (void *)(intptr_t)cmd);
+    return btn;
+}
+
+/* W05：带参数按钮（定位等），把 cmd/arg 打包进 user_data */
+static lv_obj_t *create_button_arg(lv_obj_t *parent, const char *text,
+                                   int32_t x, int32_t y, int32_t w, int32_t h,
+                                   audio_cmd_t cmd, int arg)
+{
+    lv_obj_t *btn = create_button_common(parent, text, x, y, w, h);
+    intptr_t packed = ((intptr_t)cmd << 16) | (intptr_t)(arg & 0xFFFF);
+    lv_obj_add_event_cb(btn, btn_arg_event_cb, LV_EVENT_CLICKED, (void *)packed);
     return btn;
 }
 
@@ -105,7 +146,7 @@ static void rebuild_list(const audio_snapshot_t *s)
     }
 }
 
-/* 每 300ms 读取播放器状态，刷新标题、列表高亮与状态栏 */
+/* 每 150ms 读取播放器状态，刷新标题、列表高亮与状态栏（仅内容变化时重绘） */
 static void status_timer_cb(lv_timer_t *t)
 {
     (void)t;
@@ -127,6 +168,34 @@ static void status_timer_cb(lv_timer_t *t)
             lv_obj_set_style_bg_color(s_rows[s_snap.current], lv_color_hex(COL_BTN_ACTIVE), 0);
         }
         s_last_current = s_snap.current;
+    }
+
+    /* W05/W06：播放信息行（进度 / 章节 / 书名 / 睡眠定时） */
+    if (s_info_label) {
+        char ibuf[128];
+        if (s_snap.track_count <= 0) {
+            ibuf[0] = '\0';
+        } else {
+            char pos_s[16], dur_s[16], sleep_s[24] = "";
+            int pos = s_snap.pos_sec;
+            int dur = s_snap.dur_sec;
+            snprintf(pos_s, sizeof(pos_s), "%02d:%02d", pos / 60, pos % 60);
+            if (dur > 0) {
+                snprintf(dur_s, sizeof(dur_s), "%02d:%02d", dur / 60, dur % 60);
+            } else {
+                snprintf(dur_s, sizeof(dur_s), "--:--");
+            }
+            if (s_snap.sleep_left_sec > 0) {
+                snprintf(sleep_s, sizeof(sleep_s), "  SLEEP %ds", s_snap.sleep_left_sec);
+            }
+            snprintf(ibuf, sizeof(ibuf), "pos %s / %s   ch %d/%d   %s%s",
+                     pos_s, dur_s, s_snap.chapter, s_snap.chapter_count,
+                     s_snap.book, sleep_s);
+        }
+        if (strcmp(ibuf, s_last_info) != 0) {
+            snprintf(s_last_info, sizeof(s_last_info), "%s", ibuf);
+            lv_label_set_text(s_info_label, ibuf);
+        }
     }
 
     if (!s_status_label) {
@@ -189,10 +258,17 @@ void ui_init(void)
     lv_obj_set_style_text_font(s_status_label, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(s_status_label, lv_color_hex(COL_TEXT), 0);
 
-    /* 曲目列表容器（超过 10 项时可上下滑动） */
+    /* 播放信息行（W05/W06）：进度 / 章节 / 书名 / 睡眠定时 */
+    s_info_label = lv_label_create(scr);
+    lv_label_set_text(s_info_label, "");
+    lv_obj_align(s_info_label, LV_ALIGN_TOP_MID, 0, 80);
+    lv_obj_set_style_text_font(s_info_label, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(s_info_label, lv_color_hex(COL_TEXT), 0);
+
+    /* 曲目列表容器（超过 7 项时可上下滑动） */
     s_list = lv_obj_create(scr);
-    lv_obj_set_pos(s_list, 28, 86);
-    lv_obj_set_size(s_list, 744, 336);
+    lv_obj_set_pos(s_list, 28, 108);
+    lv_obj_set_size(s_list, 744, 230);
     lv_obj_set_style_bg_opa(s_list, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_list, 0, 0);
     lv_obj_set_style_pad_all(s_list, 0, 0);
@@ -200,14 +276,32 @@ void ui_init(void)
     lv_obj_set_flex_flow(s_list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(s_list, LV_DIR_VER);
 
-    /* 底部控制按钮：PLAY/PAUSE、VOL-、VOL+、RESCAN */
-    create_button(scr, "PLAY/PAUSE", 70, 432, 180, 40, AUDIO_CMD_TOGGLE);
-    create_button(scr, "VOL -",      260, 432, 120, 40, AUDIO_CMD_VOL_DOWN);
-    create_button(scr, "VOL +",      390, 432, 120, 40, AUDIO_CMD_VOL_UP);
-    create_button(scr, "RESCAN",     520, 432, 180, 40, AUDIO_CMD_RESCAN);
+    /* 第一行按钮（W05）：章节切换与 10 秒定位 */
+    create_button(scr, "PREV CH", 28, 344, 180, 38, AUDIO_CMD_CH_PREV);
+    create_button(scr, "NEXT CH", 216, 344, 180, 38, AUDIO_CMD_CH_NEXT);
+    create_button_arg(scr, "-10s", 404, 344, 180, 38, AUDIO_CMD_SEEK_BACK, 10);
+    create_button_arg(scr, "+10s", 592, 344, 180, 38, AUDIO_CMD_SEEK_FWD, 10);
 
-    /* 定时刷新状态显示，并立即刷一次首屏 */
-    lv_timer_create(status_timer_cb, 300, NULL);
+    /* 第二行按钮：播放/暂停、音量、重扫、睡眠定时开关（W06） */
+    create_button(scr, "PLAY/PAUSE", 28, 390, 142, 38, AUDIO_CMD_TOGGLE);
+    create_button(scr, "VOL -", 178, 390, 142, 38, AUDIO_CMD_VOL_DOWN);
+    create_button(scr, "VOL +", 328, 390, 142, 38, AUDIO_CMD_VOL_UP);
+    create_button(scr, "RESCAN", 478, 390, 142, 38, AUDIO_CMD_RESCAN);
+
+    lv_obj_t *sleep_btn = lv_btn_create(scr);
+    lv_obj_set_pos(sleep_btn, 628, 390);
+    lv_obj_set_size(sleep_btn, 142, 38);
+    lv_obj_set_style_bg_color(sleep_btn, lv_color_hex(COL_BTN), 0);
+    lv_obj_set_style_bg_opa(sleep_btn, LV_OPA_COVER, 0);
+    lv_obj_t *sleep_lab = lv_label_create(sleep_btn);
+    lv_label_set_text(sleep_lab, "SLEEP 2m");
+    lv_obj_center(sleep_lab);
+    lv_obj_set_style_text_font(sleep_lab, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(sleep_lab, lv_color_hex(COL_BTN_TEXT), 0);
+    lv_obj_add_event_cb(sleep_btn, sleep_btn_cb, LV_EVENT_CLICKED, NULL);
+
+    /* 定时刷新状态显示（150ms，缩短点击后的界面反馈延迟），并立即刷一次首屏 */
+    lv_timer_create(status_timer_cb, 150, NULL);
     status_timer_cb(NULL);
 
     bsp_display_unlock();

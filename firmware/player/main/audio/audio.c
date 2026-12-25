@@ -9,12 +9,362 @@
 #include "freertos/queue.h"
 
 #include "bsp/esp32_s31_korvo.h"   /* 已包含 bsp/audio.h / bsp/sdcard.h */
+#include "esp_heap_caps.h"
+#include "nvs_flash.h"
+#include "nvs.h"
 #include "sd_store.h"
 #include "wav.h"
 #include "gmf_backend.h"
 
+/* =========================================================================
+   W05/W06 内联模块：MP3 帧索引 + NVS 进度存储
+   （并入 audio.c 以避免改动 CMakeLists.txt 触发组件管理器联网重配置）
+   ========================================================================= */
+
+#define MP3_INDEX_MAX_FRAMES 60000   /* 约 26 分钟 128kbps，内存 ~240 KB（PSRAM） */
+#define PROGRESS_SETTINGS_VER 1
+#define NVS_NAMESPACE "player"
+
+typedef struct {
+    uint32_t *offs;
+    int       count;
+    float     frame_dur;
+    uint32_t  file_size;
+    int       sample_rate;
+    int       bitrate_kbps;
+} mp3_index_t;
+
+static const int s_br_v1l3[16] = {
+    0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0
+};
+static const int s_br_v2l3[16] = {
+    0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0
+};
+static const int s_sr_v1[4] = {44100, 48000, 32000, 0};
+static const int s_sr_v2[4] = {22050, 24000, 16000, 0};
+static const int s_sr_v25[4] = {11025, 12000, 8000, 0};
+
+static bool mp3_parse_frame(const uint8_t h[4], int *frame_len, float *frame_dur,
+                            int *sample_rate, int *bitrate_kbps)
+{
+    if (h[0] != 0xFF || (h[1] & 0xE0) != 0xE0) {
+        return false;
+    }
+    int ver = (h[1] >> 3) & 0x03;
+    int layer = (h[1] >> 1) & 0x03;
+    int bri = (h[2] >> 4) & 0x0F;
+    int sri = (h[2] >> 2) & 0x03;
+    int pad = (h[2] >> 1) & 0x01;
+    if (ver == 1 || layer != 1 || bri == 0 || bri == 15 || sri == 3) {
+        return false;
+    }
+    int sr = (ver == 3) ? s_sr_v1[sri] : (ver == 2 ? s_sr_v2[sri] : s_sr_v25[sri]);
+    int br = (ver == 3) ? s_br_v1l3[bri] : s_br_v2l3[bri];
+    if (sr == 0 || br == 0) {
+        return false;
+    }
+    int spf = (ver == 3) ? 1152 : 576;
+    int len = ((ver == 3 ? 144 : 72) * br * 1000) / sr + pad;
+    if (len < 4) {
+        return false;
+    }
+    *frame_len = len;
+    *frame_dur = (float)spf / (float)sr;
+    *sample_rate = sr;
+    *bitrate_kbps = br;
+    return true;
+}
+
+#define MP3_SCAN_BUF 32768  /* 32KB 顺序块扫描：替代逐帧 fseek+fread(4) */
+
+static bool mp3_index_grow(uint32_t **offs, int *cap, int need)
+{
+    if (need <= *cap) {
+        return true;
+    }
+    int ncap = *cap ? (*cap * 2) : 1024;
+    while (ncap < need) {
+        ncap *= 2;
+    }
+    if (ncap > MP3_INDEX_MAX_FRAMES) {
+        ncap = MP3_INDEX_MAX_FRAMES;
+    }
+    if (need > ncap) {
+        return false;
+    }
+    uint32_t *no = (uint32_t *)heap_caps_realloc(*offs, (size_t)ncap * sizeof(uint32_t),
+                                                 MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!no) {
+        return false;
+    }
+    *offs = no;
+    *cap = ncap;
+    return true;
+}
+
+static bool mp3_index_build(const char *path, mp3_index_t *idx)
+{
+    if (!path || !idx) {
+        return false;
+    }
+    memset(idx, 0, sizeof(*idx));
+    FILE *fp = fopen(path, "rb");
+    if (!fp) {
+        return false;
+    }
+    long fsize = 0;
+    if (fseek(fp, 0, SEEK_END) != 0 || (fsize = ftell(fp)) <= 0) {
+        fclose(fp);
+        return false;
+    }
+    idx->file_size = (uint32_t)fsize;
+
+    uint8_t id3[10] = {0};
+    if (fseek(fp, 0, SEEK_SET) != 0 || fread(id3, 1, sizeof(id3), fp) != sizeof(id3)) {
+        fclose(fp);
+        return false;
+    }
+    long start = 0;
+    if (id3[0] == 'I' && id3[1] == 'D' && id3[2] == '3') {
+        start = 10 + ((id3[6] & 0x7F) << 21) + ((id3[7] & 0x7F) << 14)
+                  + ((id3[8] & 0x7F) << 7) + (id3[9] & 0x7F);
+        if (start >= fsize) {
+            fclose(fp);
+            return false;
+        }
+    }
+
+    uint8_t *buf = (uint8_t *)heap_caps_malloc(MP3_SCAN_BUF,
+                                               MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!buf) {
+        buf = (uint8_t *)malloc(MP3_SCAN_BUF);
+    }
+    if (!buf) {
+        fclose(fp);
+        return false;
+    }
+
+    uint32_t *offs = NULL;
+    int cap = 0, count = 0;
+    float dur = 0.0f;
+    int sr = 0, br = 0;
+    long pos = start;
+    long buf_off = start;
+    int buf_len = 0;
+    bool eof = false;
+
+    if (fseek(fp, start, SEEK_SET) != 0) {
+        free(buf);
+        fclose(fp);
+        return false;
+    }
+    buf_len = (int)fread(buf, 1, MP3_SCAN_BUF, fp);
+    if (buf_len < 4) {
+        free(buf);
+        fclose(fp);
+        return false;
+    }
+    if (buf_len < MP3_SCAN_BUF) {
+        eof = true;
+    }
+
+    while (pos + 4 <= fsize && count < MP3_INDEX_MAX_FRAMES) {
+        /* 保持至少 2KB 前瞻（大于单帧最大长度 ~1441B），帧跨块边界时无需回退 fseek */
+        if (!eof && (buf_off + buf_len - pos) < 2048) {
+            long consumed = pos - buf_off;
+            if (consumed > 0) {
+                if (consumed < buf_len) {
+                    memmove(buf, buf + consumed, (size_t)(buf_len - consumed));
+                    buf_off = pos;
+                    buf_len -= (int)consumed;
+                } else {
+                    buf_off = pos;
+                    buf_len = 0;
+                }
+            }
+            int n = (int)fread(buf + buf_len, 1, (size_t)(MP3_SCAN_BUF - buf_len), fp);
+            buf_len += n;
+            if (n <= 0) {
+                eof = true;
+            }
+        }
+        if (pos < buf_off || pos + 4 > buf_off + buf_len) {
+            if (pos > buf_off + buf_len && !eof) {
+                /* 理论不走到；防御：跳转后重填 */
+                if (fseek(fp, pos, SEEK_SET) != 0) {
+                    break;
+                }
+                buf_off = pos;
+                buf_len = (int)fread(buf, 1, MP3_SCAN_BUF, fp);
+                if (buf_len < 4) {
+                    break;
+                }
+                if (buf_len < MP3_SCAN_BUF) {
+                    eof = true;
+                }
+                continue;
+            }
+            break;
+        }
+        const uint8_t *h = buf + (pos - buf_off);
+        int flen = 0;
+        float fdur = 0.0f;
+        int fsr = 0, fbr = 0;
+        if (!mp3_parse_frame(h, &flen, &fdur, &fsr, &fbr)) {
+            pos++;
+            continue;
+        }
+        if (count == 0) {
+            sr = fsr;
+            br = fbr;
+            dur = fdur;
+        }
+        if (!mp3_index_grow(&offs, &cap, count + 1)) {
+            break;
+        }
+        offs[count++] = (uint32_t)pos;
+        pos += flen;
+    }
+    free(buf);
+    fclose(fp);
+    if (count == 0) {
+        free(offs);
+        return false;
+    }
+    idx->offs = offs;
+    idx->count = count;
+    idx->frame_dur = dur;
+    idx->sample_rate = sr;
+    idx->bitrate_kbps = br;
+    return true;
+}
+
+static void mp3_index_free(mp3_index_t *idx)
+{
+    if (!idx) return;
+    free(idx->offs);
+    memset(idx, 0, sizeof(*idx));
+}
+
+static uint32_t mp3_index_time_to_byte(const mp3_index_t *idx, int sec)
+{
+    if (!idx || !idx->offs || idx->count <= 0 || sec <= 0) {
+        return 0;
+    }
+    int frame = (int)((float)sec / idx->frame_dur);
+    if (frame >= idx->count) {
+        return idx->offs[idx->count - 1];
+    }
+    return idx->offs[frame];
+}
+
+static int mp3_index_duration_sec(const mp3_index_t *idx)
+{
+    if (!idx || idx->count <= 0) {
+        return 0;
+    }
+    return (int)((float)idx->count * idx->frame_dur);
+}
+
+/* ---- NVS 进度存储 ---- */
+static bool s_nvs_ready = false;
+
+static esp_err_t progress_store_init(void)
+{
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        printf("[NVS] erase & reinit\r\n");
+        ret = nvs_flash_erase();
+        if (ret == ESP_OK) {
+            ret = nvs_flash_init();
+        }
+    }
+    if (ret != ESP_OK) {
+        printf("[NVS] init failed: %s\r\n", esp_err_to_name(ret));
+        return ret;
+    }
+    s_nvs_ready = true;
+    return ESP_OK;
+}
+
+static esp_err_t progress_save(const char *name, int pos_sec, int volume)
+{
+    if (!s_nvs_ready || !name) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    nvs_handle_t h = 0;
+    esp_err_t ret = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &h);
+    if (ret != ESP_OK) {
+        return ret;
+    }
+    do {
+        ret = nvs_set_u32(h, "ver", PROGRESS_SETTINGS_VER);
+        if (ret != ESP_OK) break;
+        ret = nvs_set_str(h, "name", name);
+        if (ret != ESP_OK) break;
+        ret = nvs_set_u32(h, "pos", (uint32_t)(pos_sec > 0 ? pos_sec : 0));
+        if (ret != ESP_OK) break;
+        ret = nvs_set_i32(h, "vol", volume);
+        if (ret != ESP_OK) break;
+        ret = nvs_commit(h);
+    } while (0);
+    nvs_close(h);
+    return ret;
+}
+
+static bool progress_load(char *out_name, int out_name_sz, int *out_pos_sec, int *out_volume)
+{
+    if (!s_nvs_ready || !out_name || out_name_sz <= 0) {
+        return false;
+    }
+    nvs_handle_t h = 0;
+    if (nvs_open(NVS_NAMESPACE, NVS_READONLY, &h) != ESP_OK) {
+        return false;
+    }
+    uint32_t ver = 0;
+    bool ok = false;
+    if (nvs_get_u32(h, "ver", &ver) == ESP_OK && ver == PROGRESS_SETTINGS_VER) {
+        size_t len = (size_t)out_name_sz;
+        uint32_t pos = 0;
+        int32_t vol = 55;
+        if (nvs_get_str(h, "name", out_name, &len) == ESP_OK
+            && nvs_get_u32(h, "pos", &pos) == ESP_OK) {
+            if (nvs_get_i32(h, "vol", &vol) != ESP_OK) {
+                vol = 55;
+            }
+            if (out_pos_sec) *out_pos_sec = (int)pos;
+            if (out_volume) *out_volume = (int)vol;
+            ok = true;
+        }
+    } else {
+        printf("[NVS] version mismatch (ver=%lu, expect=%d), ignore old settings\r\n",
+               (unsigned long)ver, PROGRESS_SETTINGS_VER);
+    }
+    nvs_close(h);
+    return ok;
+}
+
+static void progress_clear(void)
+{
+    if (!s_nvs_ready) {
+        return;
+    }
+    nvs_handle_t h = 0;
+    if (nvs_open(NVS_NAMESPACE, NVS_READWRITE, &h) != ESP_OK) {
+        return;
+    }
+    nvs_erase_key(h, "name");
+    nvs_erase_key(h, "pos");
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+/* ========================================================================= */
+
 /* W04：audio_engine —— 保留 W03 的命令队列/状态机/快照/UI 接口，
-   底层播放交给 gmf_backend（GMF 管线统一解码 MP3/WAV -> ES8389）。 */
+   底层播放交给 gmf_backend（GMF 管线统一解码 MP3/WAV -> ES8389）。
+   W05：章节模型 + MP3 帧索引定位 + 首尾/末章边界。
+   W06：NVS 进度保存/续播 + 睡眠定时。 */
 
 #define VOL_DEFAULT      55        /* 0~100，与出厂示例一致 */
 #define VOL_STEP         10
@@ -23,6 +373,9 @@
 #define AUDIO_TASK_STACK 6144
 #define STAT_INTERVAL_MS 5000      /* 每 5 秒打印一次 STAT（含最小空闲堆） */
 #define POLL_TICK_MS     50        /* 主循环轮询间隔，兼顾命令响应与堆采样 */
+#define SAVE_INTERVAL_MS 5000      /* W06：进度保存周期（异常断电丢失 ≤ 此值） */
+#define SEEK_DEFAULT_SEC 10        /* 快进/快退默认步长 */
+#define SLEEP_DEFAULT_MIN 2        /* 睡眠定时默认分钟 */
 
 typedef struct {
     uint8_t cmd;
@@ -54,6 +407,39 @@ static esp_codec_dev_handle_t s_spk = NULL;
 /* 扫描结果暂存（仅音频任务访问） */
 static sd_file_t s_files[SD_STORE_MAX_FILES];
 static int       s_track = -1;     /* 当前曲目下标 */
+
+/* W05：章节归属表（下标对应 s_files[]） */
+static char s_book[AUDIO_MAX_TRACKS][AUDIO_BOOK_NAME_MAX];
+static int  s_ch_no[AUDIO_MAX_TRACKS];     /* 书内章序（1 起） */
+static int  s_ch_cnt[AUDIO_MAX_TRACKS];    /* 所在书章节总数 */
+
+/* W05/W06：每首 MP3 的帧索引缓存（切歌/定位复用，避免每次点击重建）。
+   按需分配，只存实际帧数（扩容倍增），典型 4 分钟歌曲约 30KB PSRAM。 */
+static mp3_index_t s_idx_cache[AUDIO_MAX_TRACKS];
+static bool        s_idx_ready[AUDIO_MAX_TRACKS];
+
+/* 释放全部缓存（仅音频任务调用；扫描/重扫前执行） */
+static void idx_cache_clear(void)
+{
+    for (int i = 0; i < AUDIO_MAX_TRACKS; i++) {
+        if (s_idx_ready[i]) {
+            mp3_index_free(&s_idx_cache[i]);
+            s_idx_ready[i] = false;
+        }
+    }
+}
+
+/* W05/W06：播放位置软件计时（GMF 运行时不更新 io->attr.pos） */
+static int            s_pos_base_sec = 0;   /* 起播/恢复时的起点秒数 */
+static TickType_t     s_pos_anchor_tick = 0;/* 起点时刻 */
+static TickType_t     s_last_save_tick = 0; /* 上次进度保存时刻 */
+
+/* W06：睡眠定时截止 tick（0=未设） */
+static TickType_t     s_sleep_deadline = 0;
+
+/* W06：开机恢复书签（rescan 后从 NVS 读取） */
+static int            s_resume_idx = -1;
+static int            s_resume_pos = 0;
 
 /* ---------------------------------------------------------------- 快照工具 */
 
@@ -100,6 +486,89 @@ static int snap_get_volume(void)
     return v;
 }
 
+static void snap_set_runtime(int pos_sec, int dur_sec, int chapter, int ch_cnt,
+                             const char *book, int sleep_left)
+{
+    portENTER_CRITICAL(&s_lock);
+    s_snap.pos_sec = pos_sec;
+    s_snap.dur_sec = dur_sec;
+    s_snap.chapter = chapter;
+    s_snap.chapter_count = ch_cnt;
+    snprintf(s_snap.book, sizeof(s_snap.book), "%s", book ? book : "SINGLE");
+    s_snap.sleep_left_sec = sleep_left;
+    portEXIT_CRITICAL(&s_lock);
+}
+
+/* ------------------------------------------------------------ 章节模型 */
+
+/* 大小写不敏感子串查找（newlib 无 strcasestr） */
+static const char *find_ci(const char *hay, const char *needle)
+{
+    size_t n = strlen(needle);
+    for (const char *p = hay; *p; p++) {
+        if (strncasecmp(p, needle, n) == 0) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
+/* 解析 <book>_ch<NN>.<ext> → book 名与章序；不符合格式的单曲归为 "SINGLE" */
+static void parse_book_chapter(const char *name, char *book, int book_sz, int *chapter)
+{
+    const char *p = find_ci(name, "_ch");
+    if (!p) {
+        snprintf(book, book_sz, "SINGLE");
+        *chapter = 1;
+        return;
+    }
+    size_t blen = (size_t)(p - name);
+    if (blen == 0 || blen >= (size_t)book_sz) {
+        snprintf(book, book_sz, "SINGLE");
+        *chapter = 1;
+        return;
+    }
+    memcpy(book, name, blen);
+    book[blen] = '\0';
+    const char *num = p + 3;
+    int ch = 0;
+    while (*num >= '0' && *num <= '9') {
+        ch = ch * 10 + (*num - '0');
+        num++;
+    }
+    *chapter = (ch > 0) ? ch : 1;
+}
+
+/* 扫描后建立每首曲目的书籍/章节归属（按文件名排序，同书天然聚在一起） */
+static void build_chapter_map(int count)
+{
+    for (int i = 0; i < count; i++) {
+        int ch = 1;
+        parse_book_chapter(s_files[i].name, s_book[i], sizeof(s_book[i]), &ch);
+        s_ch_no[i] = ch;
+        s_ch_cnt[i] = 1;
+    }
+    /* 同书范围内统计章节总数与章序的连续编号 */
+    for (int i = 0; i < count; ) {
+        int j = i + 1;
+        while (j < count && strcmp(s_book[j], s_book[i]) == 0) {
+            j++;
+        }
+        int n = j - i;
+        for (int k = i; k < j; k++) {
+            s_ch_cnt[k] = n;
+        }
+        /* 单曲书统一显示为 SINGLE、章 1/1 */
+        if (strcmp(s_book[i], "SINGLE") == 0) {
+            for (int k = i; k < j; k++) {
+                s_ch_no[k] = 1;
+                s_ch_cnt[k] = 1;
+            }
+        }
+        i = j;
+    }
+}
+
 /* ------------------------------------------------------------ SD 挂载与扫描 */
 
 static void rescan_storage(void)
@@ -110,6 +579,7 @@ static void rescan_storage(void)
 
     printf("[SD] rescan start\r\n");
     gmf_backend_stop();
+    idx_cache_clear();
     sd_store_unmount();
     esp_err_t ret = sd_store_mount();
 
@@ -122,6 +592,7 @@ static void rescan_storage(void)
     if (ret == ESP_OK && count > 0) {
         kept = count > AUDIO_MAX_TRACKS ? AUDIO_MAX_TRACKS : count;
     }
+    build_chapter_map(kept);
 
     portENTER_CRITICAL(&s_lock);
     s_snap.mount_ok = (ret == ESP_OK);
@@ -145,9 +616,37 @@ static void rescan_storage(void)
     portEXIT_CRITICAL(&s_lock);
 
     s_track = -1;
+    s_resume_idx = -1;
+    s_resume_pos = 0;
     printf("[SD] rescan done: mount_ok=%d tracks=%d message=%s\r\n",
            ret == ESP_OK ? 1 : 0, kept,
            ret != ESP_OK ? "no sd card" : (kept == 0 ? "no audio files" : "ok"));
+
+    /* W06：开机恢复书签（不自动播放，等用户按 PLAY 从书签续播） */
+    if (kept > 0) {
+        char bname[SD_STORE_NAME_LEN];
+        int bpos = 0, bvol = 55;
+        if (progress_load(bname, sizeof(bname), &bpos, &bvol)) {
+            for (int i = 0; i < kept; i++) {
+                if (strcasecmp(s_files[i].name, bname) == 0) {
+                    s_resume_idx = i;
+                    s_resume_pos = bpos;
+                    /* 恢复音量 */
+                    portENTER_CRITICAL(&s_lock);
+                    s_snap.volume = (bvol >= 0 && bvol <= 100) ? bvol : VOL_DEFAULT;
+                    portEXIT_CRITICAL(&s_lock);
+                    gmf_backend_set_volume(snap_get_volume());
+                    printf("[AUDIO] RESUME bookmark: id=%d file=%s pos=%ds vol=%d\r\n",
+                           i + 1, bname, bpos, snap_get_volume());
+                    break;
+                }
+            }
+            if (s_resume_idx < 0) {
+                printf("[AUDIO] stale bookmark cleared: file=%s\r\n", bname);
+                progress_clear();
+            }
+        }
+    }
 }
 
 /* ------------------------------------------------------------------ 播放 */
@@ -202,8 +701,51 @@ static void on_gmf_event(gmf_evt_t evt, int track_index, void *ctx)
     (void)xQueueSend(s_evt_q, &m, 0);
 }
 
-static void start_track(int index)
+/* 当前播放位置（秒）：软件计时，暂停时冻结在起点 */
+static int current_pos_sec(void)
 {
+    if (s_snap.state != AUDIO_STATE_PLAYING) {
+        return s_pos_base_sec;
+    }
+    uint32_t elapsed_ms = (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount() - s_pos_anchor_tick);
+    int sec = s_pos_base_sec + (int)(elapsed_ms / 1000);
+    if (s_snap.dur_sec > 0 && sec > s_snap.dur_sec) {
+        sec = s_snap.dur_sec;
+    }
+    return sec;
+}
+
+/* 冻结当前位置：暂停/停止前把软件计时基准落到 s_pos_base_sec，
+   否则 state 离开 PLAYING 后 current_pos_sec() 会回退到起播时的基准值（UI 显示 pos=0） */
+static void freeze_position(void)
+{
+    s_pos_base_sec = current_pos_sec();
+    s_pos_anchor_tick = xTaskGetTickCount();
+}
+
+/* W06：立即保存当前进度 */
+static void save_progress_now(void)
+{
+    if (s_track < 0 || s_track >= s_snap.track_count) {
+        return;
+    }
+    int pos = current_pos_sec();
+    esp_err_t ret = progress_save(s_files[s_track].name, pos, snap_get_volume());
+    s_last_save_tick = xTaskGetTickCount();
+    if (ret != ESP_OK) {
+        printf("[AUDIO] progress save failed: %s\r\n", esp_err_to_name(ret));
+    }
+}
+
+static inline uint32_t perf_ms(void)
+{
+    return (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount());
+}
+
+/* 起播指定曲目（可选从 start_sec 定位，仅 MP3 支持精确定位） */
+static void start_track(int index, int start_sec)
+{
+    uint32_t t_entry = perf_ms();
     audio_snapshot_t snap;
     audio_get_snapshot(&snap);
 
@@ -216,22 +758,170 @@ static void start_track(int index)
     char path[SD_STORE_NAME_LEN + 16];
     snprintf(path, sizeof(path), SD_STORE_MOUNT_POINT "/%s", snap.names[index]);
 
+    uint32_t t_pre0 = perf_ms();
     char err[32] = {0};
     if (!precheck_file(path, snap.names[index], err, sizeof(err))) {
         printf("[AUDIO] wav error: id=%d file=%s reason=%s\r\n", index + 1, snap.names[index], err);
         snap_set_state(AUDIO_STATE_ERROR, index, err);
         return;
     }
+    uint32_t pre_ms = perf_ms() - t_pre0;
 
-    if (gmf_backend_play(path, index) != ESP_OK) {
+    bool is_mp3 = has_ext(snap.names[index], ".mp3");
+    int dur = 0;
+    uint32_t start_byte = 0;
+    mp3_index_t *idx = NULL;
+    uint32_t idx_ms = 0;
+
+    if (is_mp3 && s_idx_ready[index]) {
+        idx = &s_idx_cache[index];          /* 缓存命中：O(1)，不读卡 */
+        dur = mp3_index_duration_sec(idx);
+        if (start_sec > 0) {
+            start_byte = mp3_index_time_to_byte(idx, start_sec);
+        }
+    } else if (is_mp3 && start_sec > 0) {
+        /* 需要非 0 定位起播：必须先有帧索引（仅首次会走到） */
+        uint32_t t0 = perf_ms();
+        if (mp3_index_build(path, &s_idx_cache[index])) {
+            s_idx_ready[index] = true;
+            idx = &s_idx_cache[index];
+            dur = mp3_index_duration_sec(idx);
+            start_byte = mp3_index_time_to_byte(idx, start_sec);
+        }
+        idx_ms = perf_ms() - t0;
+    } else if (!is_mp3) {
+        /* WAV：从头信息估算时长（WAV 不支持 GMF 精确 seek） */
+        FILE *fp = fopen(path, "rb");
+        if (fp) {
+            wav_info_t wi;
+            if (wav_parse(fp, &wi, err, sizeof(err)) == 0 && wi.sample_rate > 0) {
+                dur = (int)(wi.data_size / (wi.sample_rate * wi.channels * (wi.bits / 8)));
+            }
+            fclose(fp);
+        }
+    }
+
+    if (start_byte > 0) {
+        printf("[AUDIO] SEEK id=%d target=%ds byte=%lu dur=%ds\r\n",
+               index + 1, start_sec, (unsigned long)start_byte, dur);
+    }
+
+    /* 先启动 GMF 管线让声音尽快出来；首次从 0 秒播放不依赖索引 */
+    uint32_t t_gmf0 = perf_ms();
+    esp_err_t perr;
+    if (start_byte > 0) {
+        perr = gmf_backend_play_from(path, index, start_byte);
+    } else {
+        perr = gmf_backend_play(path, index);
+    }
+    uint32_t gmf_ms = perf_ms() - t_gmf0;
+    if (perr != ESP_OK) {
         snap_set_state(AUDIO_STATE_ERROR, index, "gmf play failed");
         return;
     }
 
     gmf_backend_set_volume(snap_get_volume());
     s_track = index;
+    s_pos_base_sec = start_sec;
+    s_pos_anchor_tick = xTaskGetTickCount();
+    s_last_save_tick = s_pos_anchor_tick;
+    /* 书签消费一次后清除，避免下次误续播 */
+    if (s_resume_idx == index) {
+        s_resume_idx = -1;
+        progress_clear();
+    }
     snap_set_state(AUDIO_STATE_PLAYING, index, "");
-    printf("[AUDIO] PLAY id=%d file=%s\r\n", index + 1, snap.names[index]);
+    snap_set_runtime(start_sec, dur, s_ch_no[index], s_ch_cnt[index], s_book[index],
+                     s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
+    printf("[AUDIO] PLAY id=%d file=%s sec=%d/%d ch=%d/%d book=%s\r\n",
+           index + 1, snap.names[index], start_sec, dur,
+           s_ch_no[index], s_ch_cnt[index], s_book[index]);
+
+    /* 首次从 0 秒播放该 MP3：声音已启动后再建索引（补时长、供后续定位），
+       之后切回/定位直接命中缓存，不再扫卡 */
+    if (is_mp3 && !idx && start_sec == 0) {
+        uint32_t t0 = perf_ms();
+        if (mp3_index_build(path, &s_idx_cache[index])) {
+            s_idx_ready[index] = true;
+            dur = mp3_index_duration_sec(&s_idx_cache[index]);
+            snap_set_runtime(current_pos_sec(), dur, s_ch_no[index], s_ch_cnt[index],
+                             s_book[index],
+                             s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
+        }
+        idx_ms = perf_ms() - t0;
+    }
+
+    printf("[AUDIO] PERF play id=%d total=%lums pre=%lums idx=%lums gmf=%lums\r\n",
+           index + 1,
+           (unsigned long)(perf_ms() - t_entry),
+           (unsigned long)pre_ms,
+           (unsigned long)idx_ms,
+           (unsigned long)gmf_ms);
+}
+
+/* 章内定位（快进/快退 delta_sec 秒） */
+static void seek_by(int delta_sec)
+{
+    if (s_track < 0 || s_snap.state == AUDIO_STATE_ERROR) {
+        printf("[AUDIO] seek ignored: no active track\r\n");
+        return;
+    }
+    if (s_track >= s_snap.track_count || !has_ext(s_files[s_track].name, ".mp3")) {
+        printf("[AUDIO] seek ignored: WAV or no index (MP3 only)\r\n");
+        return;
+    }
+    mp3_index_t *idx = NULL;
+    if (s_idx_ready[s_track]) {
+        idx = &s_idx_cache[s_track];        /* 缓存命中，不读卡 */
+    } else {
+        /* 首次定位但还没建好索引：补建一次（之后 start_track 直接复用） */
+        char path[SD_STORE_NAME_LEN + 16];
+        snprintf(path, sizeof(path), SD_STORE_MOUNT_POINT "/%.*s",
+                 SD_STORE_NAME_LEN - 1, s_files[s_track].name);
+        uint32_t t0 = perf_ms();
+        if (mp3_index_build(path, &s_idx_cache[s_track])) {
+            s_idx_ready[s_track] = true;
+            idx = &s_idx_cache[s_track];
+        }
+        printf("[AUDIO] PERF index_build(on_seek)=%lums\r\n",
+               (unsigned long)(perf_ms() - t0));
+    }
+    if (!idx) {
+        printf("[AUDIO] seek ignored: index build failed\r\n");
+        return;
+    }
+    int dur = mp3_index_duration_sec(idx);
+    int cur = current_pos_sec();
+    int target = cur + delta_sec;
+    if (target < 0)   target = 0;
+    if (dur > 0 && target >= dur) {
+        target = dur - 1;   /* 定位到末尾前 1 秒，避免立即 EOF */
+    }
+    printf("[AUDIO] SEEK_CMD from=%ds delta=%ds target=%ds\r\n", cur, delta_sec, target);
+    start_track(s_track, target);
+}
+
+/* 章节切换：书内 prev/next，首尾钳制不越界 */
+static void chapter_step(int dir)
+{
+    if (s_track < 0 || s_track >= s_snap.track_count) {
+        printf("[AUDIO] chapter step ignored: no active track\r\n");
+        return;
+    }
+    const char *book = s_book[s_track];
+    /* 找到当前书的下标范围 */
+    int lo = s_track, hi = s_track;
+    while (lo > 0 && strcmp(s_book[lo - 1], book) == 0) lo--;
+    while (hi + 1 < s_snap.track_count && strcmp(s_book[hi + 1], book) == 0) hi++;
+
+    int next = s_track + dir;
+    if (next < lo || next > hi) {
+        printf("[AUDIO] chapter boundary: book=%s ch=%d/%d dir=%d (no jump)\r\n",
+               book, s_ch_no[s_track], s_ch_cnt[s_track], dir);
+        return;
+    }
+    printf("[AUDIO] CHAPTER step dir=%d id=%d -> id=%d\r\n", dir, s_track + 1, next + 1);
+    start_track(next, 0);
 }
 
 /* ---------------------------------------------------------------- 主任务 */
@@ -250,6 +940,9 @@ static void audio_task(void *arg)
 
     /* W04：codec/PA 电源由 gmf_backend 随管线 run/stop 精确开关（关 PA 消除空闲底噪），
        此处不 open，上电 PA 保持关闭。 */
+
+    /* W06：初始化 NVS（开机恢复书签依赖） */
+    progress_store_init();
 
     /* 初次挂载 SD 卡、扫描并过滤 WAV/MP3、建立 ID */
     rescan_storage();
@@ -270,14 +963,65 @@ static void audio_task(void *arg)
         while (xQueueReceive(s_evt_q, &evt, 0) == pdTRUE) {
             if (evt.evt == GMF_EVT_FINISHED) {
                 printf("[AUDIO] EOF id=%d\r\n", evt.track + 1);
-                snap_set_state(AUDIO_STATE_STOPPED, evt.track, "");
+                /* 末位置保存（保存周期之外也保证退出/播完进度准确） */
+                int cur = s_track;
+                if (cur >= 0 && cur < AUDIO_MAX_TRACKS && s_idx_ready[cur]) {
+                    s_pos_base_sec = mp3_index_duration_sec(&s_idx_cache[cur]);
+                }
+                save_progress_now();
+                /* W05：书内非末章自然播完 → 自动连播下一章；末章停止不越界 */
+                if (evt.track >= 0 && evt.track < s_snap.track_count
+                    && s_ch_cnt[evt.track] > 1 && s_ch_no[evt.track] < s_ch_cnt[evt.track]) {
+                    printf("[AUDIO] AUTO NEXT CHAPTER (book=%s ch=%d/%d)\r\n",
+                           s_book[evt.track], s_ch_no[evt.track], s_ch_cnt[evt.track]);
+                    start_track(evt.track + 1, 0);
+                } else {
+                    if (evt.track >= 0 && evt.track < s_snap.track_count
+                        && s_ch_cnt[evt.track] > 1
+                        && s_ch_no[evt.track] == s_ch_cnt[evt.track]) {
+                        printf("[AUDIO] BOOK END: last chapter id=%d, no invalid access\r\n",
+                               evt.track + 1);
+                    }
+                    snap_set_state(AUDIO_STATE_STOPPED, evt.track, "");
+                }
             } else if (evt.evt == GMF_EVT_ERROR) {
                 printf("[AUDIO] wav error: id=%d reason=gmf decode error\r\n", evt.track + 1);
                 snap_set_state(AUDIO_STATE_ERROR, evt.track, "gmf decode error");
             }
         }
 
-        /* 2. 处理 UI 命令（带超时，便于周期采样最小空闲堆） */
+        /* 2. 周期任务：位置刷新、进度保存、睡眠定时 */
+        uint32_t now_ms = (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount());
+        int sleep_left = 0;
+        if (s_sleep_deadline > 0) {
+            int32_t left_ms = (int32_t)pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount());
+            if (left_ms <= 0) {
+                s_sleep_deadline = 0;
+                save_progress_now();
+                freeze_position();
+                gmf_backend_stop();
+                snap_set_state(AUDIO_STATE_STOPPED, s_track, "");
+                printf("[AUDIO] SLEEP TIMER fired, stop playback at pos=%ds\r\n", s_pos_base_sec);
+                sleep_left = 0;
+            } else {
+                sleep_left = (left_ms + 999) / 1000;
+            }
+        }
+        if (s_snap.state == AUDIO_STATE_PLAYING) {
+            if (now_ms - (uint32_t)pdTICKS_TO_MS(s_last_save_tick) >= SAVE_INTERVAL_MS) {
+                save_progress_now();
+            }
+        }
+        if (s_track >= 0 && s_track < s_snap.track_count) {
+            snap_set_runtime(current_pos_sec(), s_snap.dur_sec,
+                             s_ch_no[s_track], s_ch_cnt[s_track], s_book[s_track], sleep_left);
+        } else if (s_sleep_deadline > 0 || sleep_left != s_snap.sleep_left_sec) {
+            portENTER_CRITICAL(&s_lock);
+            s_snap.sleep_left_sec = sleep_left;
+            portEXIT_CRITICAL(&s_lock);
+        }
+
+        /* 3. 处理 UI 命令（带超时，便于周期采样最小空闲堆） */
         if (xQueueReceive(s_cmd_q, &msg, pdMS_TO_TICKS(POLL_TICK_MS)) != pdTRUE) {
             tick_ms += POLL_TICK_MS;
             (void)gmf_backend_min_free_heap();  /* 周期内采样最小堆 */
@@ -285,10 +1029,13 @@ static void audio_task(void *arg)
                 tick_ms = 0;
                 audio_snapshot_t snap;
                 audio_get_snapshot(&snap);
-                printf("[AUDIO] STAT state=%d track=%d vol=%d min_heap=%lu err_cnt=%lu\r\n",
+                printf("[AUDIO] STAT state=%d track=%d vol=%d min_heap=%lu err_cnt=%lu"
+                       " pos=%ds dur=%ds ch=%d/%d sleep=%ds\r\n",
                        (int)snap.state, s_track + 1, snap.volume,
                        (unsigned long)gmf_backend_min_free_heap(),
-                       (unsigned long)gmf_backend_error_count());
+                       (unsigned long)gmf_backend_error_count(),
+                       snap.pos_sec, snap.dur_sec, snap.chapter, snap.chapter_count,
+                       snap.sleep_left_sec);
             }
             continue;
         }
@@ -304,33 +1051,41 @@ static void audio_task(void *arg)
         switch ((audio_cmd_t)msg.cmd) {
         case AUDIO_CMD_TOGGLE:
             if (st == AUDIO_STATE_PLAYING) {
+                save_progress_now();
+                freeze_position();
                 gmf_backend_pause();
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
-                printf("[AUDIO] pause id=%d\r\n", s_track + 1);
+                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
             } else if (st == AUDIO_STATE_PAUSED) {
                 gmf_backend_resume();
+                s_pos_anchor_tick = xTaskGetTickCount();
                 snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
                 printf("[AUDIO] resume id=%d\r\n", s_track + 1);
             } else {
-                start_track(s_track >= 0 ? s_track : 0);
+                start_track(s_track >= 0 ? s_track : (s_resume_idx >= 0 ? s_resume_idx : 0),
+                            s_resume_idx >= 0 ? s_resume_pos : 0);
             }
             break;
         case AUDIO_CMD_PLAY:
             if (st == AUDIO_STATE_PAUSED) {
                 gmf_backend_resume();
+                s_pos_anchor_tick = xTaskGetTickCount();
                 snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
                 printf("[AUDIO] resume id=%d\r\n", s_track + 1);
             } else if (st == AUDIO_STATE_PLAYING) {
                 /* 已在播放，忽略 */
             } else {
-                start_track(s_track >= 0 ? s_track : 0);
+                start_track(s_track >= 0 ? s_track : (s_resume_idx >= 0 ? s_resume_idx : 0),
+                            s_resume_idx >= 0 ? s_resume_pos : 0);
             }
             break;
         case AUDIO_CMD_PAUSE:
             if (st == AUDIO_STATE_PLAYING) {
+                save_progress_now();
+                freeze_position();
                 gmf_backend_pause();
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
-                printf("[AUDIO] pause id=%d\r\n", s_track + 1);
+                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
             }
             break;
         case AUDIO_CMD_VOL_UP: {
@@ -346,11 +1101,39 @@ static void audio_task(void *arg)
             break;
         }
         case AUDIO_CMD_PLAY_INDEX:
-            start_track((int)msg.arg);
+            start_track((int)msg.arg, 0);
             break;
         case AUDIO_CMD_RESCAN:
             printf("[AUDIO] rescan requested\r\n");
             rescan_storage();
+            break;
+        case AUDIO_CMD_CH_NEXT:
+            chapter_step(+1);
+            break;
+        case AUDIO_CMD_CH_PREV:
+            chapter_step(-1);
+            break;
+        case AUDIO_CMD_SEEK_FWD:
+            seek_by(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC);
+            break;
+        case AUDIO_CMD_SEEK_BACK:
+            seek_by(-(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC));
+            break;
+        case AUDIO_CMD_SLEEP_SET: {
+            int mins = msg.arg > 0 ? (int)msg.arg : SLEEP_DEFAULT_MIN;
+            s_sleep_deadline = xTaskGetTickCount() + pdMS_TO_TICKS((TickType_t)mins * 60000);
+            portENTER_CRITICAL(&s_lock);
+            s_snap.sleep_left_sec = mins * 60;
+            portEXIT_CRITICAL(&s_lock);
+            printf("[AUDIO] SLEEP SET %d min (%ds)\r\n", mins, mins * 60);
+            break;
+        }
+        case AUDIO_CMD_SLEEP_CANCEL:
+            s_sleep_deadline = 0;
+            portENTER_CRITICAL(&s_lock);
+            s_snap.sleep_left_sec = 0;
+            portEXIT_CRITICAL(&s_lock);
+            printf("[AUDIO] SLEEP CANCEL\r\n");
             break;
         default:
             break;
@@ -366,6 +1149,15 @@ void audio_send_cmd(audio_cmd_t cmd)
         return;
     }
     audio_msg_t m = {.cmd = (uint8_t)cmd, .arg = 0};
+    (void)xQueueSend(s_cmd_q, &m, 0);
+}
+
+void audio_send_cmd_arg(audio_cmd_t cmd, int arg)
+{
+    if (!s_cmd_q) {
+        return;
+    }
+    audio_msg_t m = {.cmd = (uint8_t)cmd, .arg = (int16_t)arg};
     (void)xQueueSend(s_cmd_q, &m, 0);
 }
 
@@ -386,8 +1178,10 @@ void audio_init(void)
         printf("[AUDIO] create queue failed\r\n");
         return;
     }
-    /* 优先级 3 < LVGL 任务 6，避免抢占 UI 刷新 */
-    BaseType_t ok = xTaskCreate(audio_task, "audio_task", AUDIO_TASK_STACK, NULL, 3, NULL);
+    /* 优先级 7：高于 LVGL 刷新任务（6）、低于 GMF 解码（8）。
+       原优先级 3 时点击命令/章节切换会被界面渲染抢占，体感延迟明显；
+       提到 7 后命令先被处理，音频解码仍由 8 优先保障供数。 */
+    BaseType_t ok = xTaskCreate(audio_task, "audio_task", AUDIO_TASK_STACK, NULL, 7, NULL);
     if (ok != pdPASS) {
         printf("[AUDIO] create task failed\r\n");
     }
