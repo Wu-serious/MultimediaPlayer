@@ -12,7 +12,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "esp_bt.h"
+#include "esp_gap_bt_api.h"
 #include "esp_bt_audio.h"
 #include "esp_bt_audio_classic.h"
 #include "esp_bt_audio_defs.h"
@@ -26,6 +28,14 @@
 static bt_snapshot_t  s_snap;
 static portMUX_TYPE   s_mux = portMUX_INITIALIZER_UNLOCKED;
 static bool           s_inited = false;
+
+/* W07：无名远端设备名称主动查询记录（最多跟踪 16 个地址） */
+static struct {
+    bool      used;
+    uint8_t   bda[6];
+    uint8_t   tries;
+    TickType_t last_try;
+} s_name_req[16];
 
 /* W07：A2DP Source 媒体流（连接后由 media_start 产生，供 gmf io_bt 绑定） */
 static esp_bt_audio_stream_handle_t       s_a2dp_stream = NULL;
@@ -106,6 +116,41 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
                BT_TAG, d->name, addr, (long)d->rssi,
                (unsigned)d->disc_data.classic.cod);
         device_collect(d->addr, d->name, d->rssi);
+
+        /* W07：EIR 未携带名字的设备（远端名称异步返回时协议栈不回填到后续同名包），
+           主动发 Read Remote Name 查询一次；成功后组件回填 DEVICE_DISCOVERED 补全名称。
+           加 3s 间隔与最多 4 次尝试限制，避免扫描上报刷屏或高频冲突。 */
+        if (d->name[0] == '\0') {
+            TickType_t now = xTaskGetTickCount();
+            int slot = -1;
+            for (int i = 0; i < 16; i++) {
+                if (s_name_req[i].used && addr_eq(s_name_req[i].bda, d->addr)) {
+                    slot = i;
+                    break;
+                }
+            }
+            if (slot < 0) {
+                for (int i = 0; i < 16; i++) {
+                    if (!s_name_req[i].used) {
+                        slot = i;
+                        s_name_req[i].used = true;
+                        memcpy(s_name_req[i].bda, d->addr, 6);
+                        s_name_req[i].tries = 0;
+                        s_name_req[i].last_try = 0;
+                        break;
+                    }
+                }
+            }
+            if (slot >= 0 && s_name_req[slot].tries < 4 &&
+                (s_name_req[slot].last_try == 0 || now - s_name_req[slot].last_try >= pdMS_TO_TICKS(3000))) {
+                s_name_req[slot].last_try = now;
+                esp_err_t nr = esp_bt_gap_read_remote_name((uint8_t *)d->addr);
+                printf("%s READ NAME req addr=%s ret=%s\r\n", BT_TAG, addr, esp_err_to_name(nr));
+                if (nr == ESP_OK) {
+                    s_name_req[slot].tries++;
+                }
+            }
+        }
         break;
     }
     case ESP_BT_AUDIO_EVENT_CONNECTION_STATE_CHG: {

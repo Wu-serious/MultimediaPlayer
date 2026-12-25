@@ -889,6 +889,7 @@ static void filter_inquiry_scan_result(esp_bt_gap_cb_param_t *param)
     int32_t rssi = -129;
     uint8_t *eir = NULL;
     esp_bt_gap_dev_prop_t *p = NULL;
+    char bdname_prop[ESP_BT_GAP_MAX_BDNAME_LEN + 1] = {0};
     esp_bt_audio_event_device_discovered_t event_data = {0};
 
     ESP_LOGI(TAG, "Scanned device: %s", bda2str(param->disc_res.bda, bda_str, 18));
@@ -912,6 +913,13 @@ static void filter_inquiry_scan_result(esp_bt_gap_cb_param_t *param)
                 eir = (uint8_t *)(p->val);
                 break;
             case ESP_BT_GAP_DEV_PROP_BDNAME:
+                /* W07：兼容部分设备只通过 BDNAME 属性上报名字（EIR 无名称字段） */
+                if (p->val && p->len > 0) {
+                    int cplen = p->len < (int)sizeof(bdname_prop) - 1 ? p->len : (int)sizeof(bdname_prop) - 1;
+                    memcpy(bdname_prop, p->val, (size_t)cplen);
+                    bdname_prop[cplen] = '\0';
+                }
+                break;
             default:
                 break;
         }
@@ -922,6 +930,9 @@ static void filter_inquiry_scan_result(esp_bt_gap_cb_param_t *param)
                               &bdname_len)) {
             ESP_LOGD(TAG, "Found a target device, address %s, name %s", bda_str, event_data.name);
         }
+    }
+    if (event_data.name[0] == '\0' && bdname_prop[0] != '\0') {
+        snprintf(event_data.name, sizeof(event_data.name), "%s", bdname_prop);
     }
     bt_audio_evt_dispatch(ESP_BT_AUDIO_EVT_DST_USR, ESP_BT_AUDIO_EVENT_DEVICE_DISCOVERED, &event_data);
 }
@@ -1011,6 +1022,24 @@ static void bluedroid_host_gap_cb(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_par
                 pin_code[2] = '3';
                 pin_code[3] = '4';
                 esp_bt_gap_pin_reply(param->pin_req.bda, true, 4, pin_code);
+            }
+            break;
+        }
+        case ESP_BT_GAP_READ_REMOTE_NAME_EVT: {
+            /* W07：主动读取远端设备名称的结果回填为 DEVICE_DISCOVERED 事件，供上层补全无名条目 */
+            if (param->read_rmt_name.stat == ESP_BT_STATUS_SUCCESS &&
+                param->read_rmt_name.rmt_name[0] != '\0') {
+                esp_bt_audio_event_device_discovered_t event_data = {0};
+                memcpy(event_data.addr, param->read_rmt_name.bda, ESP_BD_ADDR_LEN);
+                event_data.tech = ESP_BT_AUDIO_TECH_CLASSIC;
+                size_t cplen = strnlen((const char *)param->read_rmt_name.rmt_name,
+                                       sizeof(event_data.name) - 1);
+                memcpy(event_data.name, param->read_rmt_name.rmt_name, cplen);
+                event_data.name[cplen] = '\0';
+                ESP_LOGI(TAG, "Remote name read OK: %s", event_data.name);
+                bt_audio_evt_dispatch(ESP_BT_AUDIO_EVT_DST_USR, ESP_BT_AUDIO_EVENT_DEVICE_DISCOVERED, &event_data);
+            } else {
+                ESP_LOGW(TAG, "Read remote name failed, status=%d", (int)param->read_rmt_name.stat);
             }
             break;
         }

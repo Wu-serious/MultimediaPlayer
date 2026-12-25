@@ -175,9 +175,16 @@ static void bt_rebuild_list(void)
         lv_obj_set_style_radius(row, 4, 0);
         lv_obj_set_style_pad_ver(row, 2, 0);
 
+        char name_disp[BT_DEV_NAME_LEN + 8];
+        if (d->name[0]) {
+            snprintf(name_disp, sizeof(name_disp), "%s", d->name);
+        } else {
+            /* 附近不广播名称的其他蓝牙设备（非耳机改名）：带 MAC 尾号便于区分 */
+            snprintf(name_disp, sizeof(name_disp), "Unknown-%02x%02x", d->addr[4], d->addr[5]);
+        }
         char txt[96];
         snprintf(txt, sizeof(txt), "%02d  %-24s  %02x:%02x:%02x:%02x:%02x:%02x  %lddBm",
-                 i + 1, d->name[0] ? d->name : "(unknown)",
+                 i + 1, name_disp,
                  d->addr[0], d->addr[1], d->addr[2], d->addr[3], d->addr[4], d->addr[5],
                  (long)d->rssi);
         lv_obj_t *lab = lv_label_create(row);
