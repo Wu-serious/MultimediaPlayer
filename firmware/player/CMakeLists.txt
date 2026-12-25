@@ -8,4 +8,9 @@ set(EXTRA_COMPONENT_DIRS
 )
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+# W07：IDF 6.1 bluedroid 的 bta_dm_act.c 在 -Werror 下触发
+# -Wstringop-truncation 误报（与 bt_audio 官方例程一致，关闭该告警）
+add_compile_options(-Wno-stringop-truncation)
+
 project(player)

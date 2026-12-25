@@ -1,0 +1,1348 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T18:04:53
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db72ch (898860) map
+I (259) esp_image: segment 1: paddr=000fb754 vaddr=2f000000 size=048c4h ( 18628) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d47e0h (2967520) map
+I (725) esp_image: segment 3: paddr=003d4808 vaddr=2f0048c4 size=16f08h ( 93960) load
+I (743) esp_image: segment 4: paddr=003eb718 vaddr=2f01b800 size=069e0h ( 27104) load
+I (756) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (768) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (768) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (774) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (795) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1008) mmu_psram: .rodata xip on psram
+I (1163) mmu_psram: .text xip on psram
+I (1163) oct_psram: psram CS IO is dedicated
+I (1164) cpu_start: Multicore app
+I (1173) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1174) cpu_start: Pro cpu start user code
+I (1174) cpu_start: cpu freq: 320000000 Hz
+I (1176) app_init: Application information:
+I (1180) app_init: Project name:     player
+I (1184) app_init: App version:      v0.3.0-2-g3cbfefa-dirty
+I (1189) app_init: Compile time:     Dec 25 2026 17:41:13
+I (1194) app_init: ELF file SHA256:  e06b1a52d...
+I (1199) app_init: ESP-IDF:          v6.1
+I (1202) efuse_init: Min chip rev:     v0.0
+I (1206) efuse_init: Max chip rev:     v0.99 
+I (1210) efuse_init: Chip rev:         v0.0
+I (1214) heap_init: Initializing. RAM available for dynamic allocation:
+I (1221) heap_init: At 2F026340 len 00054C70 (339 KiB): RAM
+I (1226) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1231) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1237) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1243) esp_psram: Adding pool of 46K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1255) esp_psram: Adding pool of 18K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1266) spi_flash: detected chip: generic
+I (1270) spi_flash: flash io: qio
+I (1273) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1279) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1285) oct_psram: psram CS IO is dedicated
+I (1290) coexist: coex firmware version: a830d28
+I (1294) coexist: coexist rom version cdcf52b
+I (1298) main_task: Started on CPU0
+I (1301) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1309) main_task: Calling app_main()
+I (1312) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1340) S31-Korvo: RGB LCD initialized
+I (1340) esp_lvgl:adapter: Decoder initialized successfully
+I (1340) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1345) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1349) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1355) esp_lvgl:bridge: Initializing hardware resources
+I (1360) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1366) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1372) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1378) S31-Korvo: GT1151 touch initialized
+W (1382) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1391) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1400) esp_lvgl:adapter: LVGL task started successfully
+I (1404) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1422) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1422) S31-Korvo: Audio I2S initialized
+I (1423) BTDM_INIT: BTDM version [39ed4dc]
+W (1427) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1445) BREDR_INIT: BT controller compile version [beae498]
+I (1509) BTDM_INIT: BTDM controller init OK
+I (1509) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1510) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1519) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1589) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1590) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1592) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1602) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1611) BT_OSI: config_save, err_code: 0x2
+
+I (1682) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+W (1683) BT_BTC: A2DP Enable without AVRC
+I (1683) BT_AUD_HOST_BDROID: GAP event: 10
+I (1685) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1690) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1695) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1700) BT_AUD_A2D_SRC: A2DP source initialized
+I (1705) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1717) main_task: Returned from app_main()
+I (1759) ES8389: Work in Slave mode
+I (1767) ES8389: Clock source: BCLK PIN
+I (1777) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1779) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1780) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1787) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=1 file=ai_wo_hai_shi_ta.mp3 pos=292s vol=25
+I (1915) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt) pipelines
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10698764 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (56222) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+W (56222) BT_HCI: hcif link supv_to changed: hdl 0x801, supv_to 12800
+E (56224) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (56226) OLM_LMP: opcode:47
+
+I (56230) BT_AUD_HOST_BDROID: GAP event: 16
+E (56450) BT_BTM: tBTM_SEC_DEV:0x502db6b8 rs_disc_pending=0
+
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10696164 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (56939) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x6 dev_find 1
+I (56940) BT_AUD_HOST_BDROID: GAP event: 17
+[BT] SCAN start
+I (61194) BT_AUD_HOST_BDROID: Starting classic discovery
+I (61195) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (61205) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (61241) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-66 cod=0x2a410c
+I (61295) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-51 cod=0x240404
+I (61305) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-49 cod=0x240404
+I (61395) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-49 cod=0x240404
+I (61405) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-49 cod=0x240404
+I (61732) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (61895) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+I (61905) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (62123) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-73 cod=0x2a410c
+I (62395) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+I (62405) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+[BT] CONNECT idx=0 name= addr=0d:be:1a:3c:2b:ea
+I (62815) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (62815) BT_APPL: reset flags
+I (62819) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (62895) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-47 cod=0x240404
+I (62905) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+W (63204) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+I (63204) BT_AUD_HOST_BDROID: GAP event: 16
+E (63207) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (63207) OLM_LMP: opcode:47
+
+I (63599) BT_AUD_HOST_BDROID: Authentication successful: iKF-Air Clip²
+I (63599) BT_AUD_HOST_BDROID: 0d be 1a 3c 2b ea
+I (63607) BT_AUD_HOST_BDROID: GAP event: 21
+I (63660) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+I (63661) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+W (63689) BT_APPL: new conn_srvc id:18, app_id:0
+I (63689) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (63690) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (63701) BT_AUD_A2D_SRC: A2DP source media start
+[BT] media_start ret=ESP_OK
+I (63708) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+W (63714) BT_APPL: new conn_srvc id:18, app_id:1
+I (63747) BT_LOG: bta_av_link_role_ok hndl:x41 role:0 conn_audio:x1 bits:1 features:x8400
+
+I (63747) BT_AUD_A2D_SRC: A2DP media start successfully.
+I (63749) BT_AUD_A2D_SRC: A2DP audio state: Started (source)
+I (63754) BT_AUD_CLASSIC_STREAM: stream new 0x502dcb78
+I (63759) BT_AUD_A2D_SRC: Created A2DP src send task in SPIRAM
+I (63765) BT_AUD_A2D_SRC: AAC MTU 666: send one frame per packet
+I (63770) BT_AUD_A2D_SRC: A2DP Source: 44100Hz, 0.86 frames/20ms, max batch 1
+[BT] STREAM state=0 dir=2 profile=1 ctx=4
+[BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+[BT] STREAM state=1 dir=2 profile=1 ctx=4
+[AUDIO] cmd=100 arg=0 total=1
+[AUDIO] BT connected -> switch to headset
+[AUDIO] route -> BT
+I (64014) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (64156) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (64657) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-44 cod=0x240404
+W (64715) BT_L2CAP: L2CAP - rcvd conn req for unknown PSM: 23
+I (64905) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-43 cod=0x240404
+I (65324) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+I (65375) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-66 cod=0x2a410c
+I (65405) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (65415) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+W (65761) BT_L2CAP: L2CAP - unknown CID: 0x0042
+I (65905) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-48 cod=0x240404
+I (65986) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+I (66406) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-49 cod=0x240404
+I (66457) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (66656) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10676968 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (67156) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-47 cod=0x240404
+I (67657) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-47 cod=0x240404
+I (68157) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-52 cod=0x240404
+I (68369) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+[AUDIO] cmd=5 arg=2 total=2
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+I (68901) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0x502dcd70, run:0]
+I (68905) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch02.mp3
+I (68906) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-51 cod=0x240404
+[AUDIO] PLAY id=3 file=bk01_ch02.mp3 sec=0/0 ch=2/5 book=bk01
+I (68926) ESP_GMF_FILE: File size: 463138 byte, file position: 0
+I (68934) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd70, ctx:0x502dab38, label:aud_dec_open]
+I (68943) ESP_GMF_PORT: ACQ IN, new self payload:0x502dcd70, port:0x502db2c0, el:0x502dab38-aud_dec
+I (68953) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (68958) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (68966) ESP_GMF_TASK: One times job is complete, del[wk:0x502de7d4, ctx:0x502dac40, label:aud_ch_cvt_open]
+I (68974) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdf8, ctx:0x502dad90, label:aud_bit_cvt_open]
+I (68984) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce60, ctx:0x502daedc, label:aud_rate_cvt_open]
+I (68994) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (69001) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdf8, ctx:0x502db030, label:aud_enc_open]
+I (69008) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+I (69269) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-68 cod=0x2a410c
+[AUDIO] PERF play id=3 total=376ms pre=5ms idx=320ms gmf=22ms
+I (69629) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-69 cod=0x2a410c
+I (71573) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name= addr=f8:54:f6:e1:06:45 rssi=-75 cod=0x2a410c
+[AUDIO] cmd=5 arg=0 total=3
+I (72238) ESP_GMF_FILE: CLose, 0x502db1ac, pos = 32768/463138
+I (72238) ESP_GMF_TASK: One times job is complete, del[wk:0x502de7fc, ctx:0x502dab38, label:aud_dec_close]
+I (72242) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcd94, ctx:0x502dac40, label:aud_ch_cvt_close]
+I (72252) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdbc, ctx:0x502dad90, label:aud_bit_cvt_close]
+I (72261) ESP_GMF_TASK: One times job is complete, del[wk:0x502df284, ctx:0x502daedc, label:aud_rate_cvt_close]
+I (72271) ESP_GMF_TASK: One times job is complete, del[wk:0x502df2c4, ctx:0x502db030, label:aud_enc_close]
+I (72281) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+I (72288) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+I (72302) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0x502dcdac, run:0]
+I (72310) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/ai_wo_hai_shi_ta.mp3
+[AUDIO] PLAY id=1 file=ai_wo_hai_shi_ta.mp3 sec=0/0 ch=1/1 book=SINGLE
+I (72320) ESP_GMF_FILE: File size: 4675081 byte, file position: 0
+I (72329) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdac, ctx:0x502dab38, label:aud_dec_open]
+I (72339) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (72344) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 2304, new: 4608
+I (72353) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdac, ctx:0x502dac40, label:aud_ch_cvt_open]
+I (72361) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce48, ctx:0x502dad90, label:aud_bit_cvt_open]
+I (72413) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcdac, ctx:0x502daedc, label:aud_rate_cvt_open]
+I (72414) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (72419) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce48, ctx:0x502db030, label:aud_enc_open]
+[AUDIO] PERF play id=1 total=1549ms pre=4ms idx=1435ms gmf=89ms
+W (73994) BT_HCI: opcode=0x0419, status= 09: Conn Limit Exceeded
+I (73995) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (74000) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=1 track=1 vol=25 min_heap=10412188 err_cnt=0 pos=1s dur=292s ch=1/1 sleep=0s
+[AUDIO] cmd=4 arg=0 total=4
+[AUDIO] vol=15
+[AUDIO] cmd=4 arg=0 total=5
+[AUDIO] vol=5
+W (79106) BT_L2CAP: L2CAP - unknown CID: 0x0043
+[AUDIO] cmd=4 arg=0 total=6
+[AUDIO] vol=0
+[AUDIO] STAT state=1 track=1 vol=0 min_heap=10412188 err_cnt=0 pos=7s dur=292s ch=1/1 sleep=0s
+[AUDIO] cmd=3 arg=0 total=7
+[AUDIO] vol=10
+[AUDIO] STAT state=1 track=1 vol=10 min_heap=10412188 err_cnt=0 pos=12s dur=292s ch=1/1 sleep=0s
+[AUDIO] cmd=4 arg=0 total=8
+[AUDIO] vol=0
+[AUDIO] cmd=4 arg=0 total=9
+[AUDIO] vol=0
+[AUDIO] cmd=4 arg=0 total=10
+[AUDIO] vol=0
+[AUDIO] STAT state=1 track=1 vol=0 min_heap=10412188 err_cnt=0 pos=18s dur=292s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=1 vol=0 min_heap=10412188 err_cnt=0 pos=23s dur=292s ch=1/1 sleep=0s
+[AUDIO] cmd=9 arg=10 total=11
+[AUDIO] SEEK_CMD from=25s delta=10s target=35s
+[AUDIO] SEEK id=1 target=35s byte=559753 dur=292s
+I (97600) ESP_GMF_FILE: CLose, 0x502db1ac, pos = 406528/4675081
+I (97600) ESP_GMF_TASK: One times job is complete, del[wk:0x502dea68, ctx:0x502dab38, label:aud_dec_close]
+I (97604) ESP_GMF_TASK: One times job is complete, del[wk:0x502dea08, ctx:0x502dac40, label:aud_ch_cvt_close]
+I (97614) ESP_GMF_TASK: One times job is complete, del[wk:0x502deec4, ctx:0x502dad90, label:aud_bit_cvt_close]
+I (97623) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce20, ctx:0x502daedc, label:aud_rate_cvt_close]
+I (97633) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce60, ctx:0x502db030, label:aud_enc_close]
+I (97643) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+I (97650) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] seek start_byte=559753 set_pos=0
+I (97668) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0x502db0f4, run:0]
+I (97676) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/ai_wo_hai_shi_ta.mp3
+[AUDIO] PLAY id=1 file=ai_wo_hai_shi_ta.mp3 sec=35/292 ch=1/1 book=SINGLE
+I (97685) ESP_GMF_FILE: File size: 4675081 byte, file position: 559753
+[AUDIO] PERF play id=1 total=125ms pre=3ms idx=0ms gmf=110ms
+I (97696) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502dab38, label:aud_dec_open]
+I (97711) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (97717) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502dac40, label:aud_ch_cvt_open]
+I (97725) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce30, ctx:0x502dad90, label:aud_bit_cvt_open]
+I (97776) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502daedc, label:aud_rate_cvt_open]
+I (97780) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (97781) ESP_GMF_TASK: One times job is complete, del[wk:0x502dcf08, ctx:0x502db030, label:aud_enc_open]
+[AUDIO] cmd=10 arg=10 total=12
+[AUDIO] SEEK_CMD from=37s delta=-10s target=27s
+[AUDIO] SEEK id=1 target=27s byte=431881 dur=292s
+I (100498) ESP_GMF_FILE: CLose, 0x502db1ac, pos = 605833/4675081
+I (100499) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502dab38, label:aud_dec_close]
+I (100502) ESP_GMF_TASK: One times job is complete, del[wk:0x502dea08, ctx:0x502dac40, label:aud_ch_cvt_close]
+I (100512) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc104, ctx:0x502dad90, label:aud_bit_cvt_close]
+I (100522) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc9b0, ctx:0x502daedc, label:aud_rate_cvt_close]
+I (100532) ESP_GMF_TASK: One times job is complete, del[wk:0x502dc9f0, ctx:0x502db030, label:aud_enc_close]
+I (100541) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+I (100549) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0, run:0]
+[AUDIO] BT enc reconfig type=541278529 sr=44100 ch=0x3 bits=16 ret=0
+[AUDIO] seek start_byte=431881 set_pos=0
+I (100566) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b85c-0x2f05b85c, wk:0x502db0f4, run:0]
+I (100575) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/ai_wo_hai_shi_ta.mp3
+[AUDIO] PLAY id=1 file=ai_wo_hai_shi_ta.mp3 sec=27/292 ch=1/1 book=SINGLE
+I (100584) ESP_GMF_FILE: File size: 4675081 byte, file position: 431881
+[AUDIO] PERF play id=1 total=111ms pre=3ms idx=0ms gmf=95ms
+I (100595) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502dab38, label:aud_dec_open]
+I (100610) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (100616) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502dac40, label:aud_ch_cvt_open]
+I (100624) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce20, ctx:0x502dad90, label:aud_bit_cvt_open]
+I (100676) ESP_GMF_TASK: One times job is complete, del[wk:0x502db0f4, ctx:0x502daedc, label:aud_rate_cvt_open]
+I (100680) ESP_GMF_AENC: Open, type:AAC, acquire in frame: 4096, out frame: 1736
+I (100681) ESP_GMF_TASK: One times job is complete, del[wk:0x502dce20, ctx:0x502db030, label:aud_enc_open]
+[AUDIO] STAT state=1 track=1 vol=0 min_heap=10412188 err_cnt=0 pos=28s dur=292s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=1 vol=0 min_heap=10412188 err_cnt=0 pos=34s dur=292s ch=1/1 sleep=0s
+[BT] DISCONNECT addr=0d:be:1a:3c:2b:ea
+I (108290) BT_AUD_A2D_SRC: A2DP Src: Disconnecting from peer: 0d:be:1a:3c:2b:ea
+W (108291) BT_APPL: bta_av_str_stopped status 0
+I (108295) BT_AUD_A2D_SRC: A2DP connection state: Disconnecting, addr[0d:be:1a:3c:2b:ea]
+E (108302) BT_APPL: warning : no command pending, ignore ack
+W (108317) BT_AUD_A2D_SRC: Failed to send frame batch: ESP_ERR_INVALID_STATE, data_len: 263, MTU: 666
+I (108317) BT_AUD_A2D_SRC: A2DP media suspend failed.
+[BT] STREAM state=2 dir=2 profile=1 ctx=4
+I (108326) BT_AUD_A2D_SRC: A2DP source stop timer
+[BT] STREAM state=3 dir=2 profile=1 ctx=4
+I (108333) BT_AUD_CLASSIC_STREAM: stream release 0x502dcb78
+Guru Meditation Error: Core  0 panic'ed (Interrupt wdt timeout on CPU0). 
+
+Core  0 register dump:
+MEPC    : 0x2f01662a  RA      : 0x2f016632  SP      : 0x2f05d750  GP      : 0x2f01c008  
+TP      : 0x2f05d980  T0      : 0x505f4ec8  T1      : 0x0000a7ee  T2      : 0x00000040  
+S0/FP   : 0x502d4860  S1      : 0x0000cdcd  A0      : 0x00000000  A1      : 0xb33fffff  
+A2      : 0x0000cdcd  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000001  A7      : 0x00000115  S2      : 0xffffffff  S3      : 0x0000007f  
+S4      : 0x1268df88  S5      : 0x0000001f  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x502dcee0  S9      : 0x2f05b874  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00004bc6  T4      : 0x00002000  T5      : 0x505f4ee0  T6      : 0x505f4ec8  
+MSTATUS : 0x00011881  MTVEC   : 0x2f000003  MCAUSE  : 0x00000018  MTVAL   : 0x00000000  
+MHARTID : 0x00000000  
+
+Stack memory:
+2f05d750: 0x502db3b8 0x00000000 0x502db3fc 0xfffffffe 0x00000000 0x502db3b8 0x502d4814 0x502d1f9c
+2f05d770: 0x2f05d7d0 0x502dcdf8 0x2f025c8c 0x00418935 0x00000000 0x502dcdf8 0x2f026000 0x2f002ea6
+2f05d790: 0x50318000 0x00000000 0x00010000 0x00000000 0x502db3dc 0x502dcdf8 0x502dcb78 0x500db9f4
+2f05d7b0: 0x2f05d7d0 0x502dcdf8 0x502db300 0x00000001 0x00000003 0x502db3b8 0x502db300 0x500daf2a
+2f05d7d0: 0x0000006b 0x00000000 0x502dcdf8 0x502d3ad0 0x0001a29e 0x502dcdf8 0x502db300 0x501a5550
+2f05d7f0: 0x00000000 0x502db030 0x2f05b804 0x2f016e20 0x00000000 0x2f05b804 0x00000000 0xffffffff
+2f05d810: 0x00000000 0x502db030 0x2f05b804 0x502db16c 0x00000003 0x502db030 0x502dc944 0x501a8d9c
+2f05d830: 0x50318000 0x2f05b874 0x502dcee0 0x00000000 0x50318000 0x502dcdf8 0xffffffff 0x502db3fc
+2f05d850: 0x00000000 0x502db030 0x502dc944 0x500ac706 0x00011881 0x2f000003 0x00000008 0x501a2b6c
+2f05d870: 0x00000000 0x2f05b874 0x502dcea0 0x000000c4 0x50318000 0x00000000 0x00001088 0x502dcdf8
+2f05d890: 0x502dea68 0x00001000 0x505fae73 0x000006c8 0x00000115 0x00000000 0x00001e79 0x00000000
+2f05d8b0: 0x50318000 0x00000000 0x5030c000 0x2f05b8b0 0x50318064 0x2f05b8b0 0x2f05b85c 0x501a9670
+2f05d8d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x501a9472 0x00000000 0x00000000 0x502db43c
+2f05d8f0: 0x2f05d980 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x2f05b85c 0x502daaf4
+2f05d910: 0x00002000 0x00000002 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f05d930: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f05d950: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f05d970: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000005 0x2f01bcf8 0x2f01bca8 0x2f01bc58
+2f05d990: 0x00000001 0x2f05b9c0 0x2f05ba44 0x2f05b9c0 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5
+2f05d9b0: 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000064 0x2f05d350 0x00432b25 0x2f02250c
+2f05d9d0: 0x2f02250c 0x2f05d9c4 0x2f022504 0x00000011 0x2f060638 0x2f060638 0x2f05d9c4 0x00000000
+2f05d9f0: 0x00000008 0x2f05ba44 0x5f4b5354 0x66327830 0x38623530 0x00006335 0x00000000 0x2f05d9b0
+2f05da10: 0x00000008 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000070 0x5034ae4c
+2f05da30: 0x2f048150 0x2f05dae0 0x2f047fcc 0x00000000 0x0000002d 0x00000071 0x0000010d 0x00000085
+2f05da50: 0x0000bb74 0x80100000 0x00000000 0x2f05db1c 0x00000000 0xffffffff 0x00000000 0xffffffff
+2f05da70: 0x00000000 0x00000000 0x0000ffff 0x0000ffff 0x000000e1 0x00000015 0x00000000 0x00000000
+2f05da90: 0x00000000 0x000000e1 0x00000015 0x0000000c 0x2f05db3c 0x00880010 0x00000005 0x0000000c
+2f05dab0: 0x500139c0 0x00000000 0x0000000a 0x0000001c 0x20203530 0x31306b62 0x3068635f 0x706d2e34
+2f05dad0: 0x2f050033 0x2f05df58 0x2f05dab8 0x00000038 0x00000000 0x00000000 0x00000000 0x00000000
+2f05daf0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000005
+2f05db10: 0x03c30000 0x00000000 0x0000001c 0x20203130 0x775f6961 0x61685f6f 0x68735f69 0x61745f69
+2f05db30: 0x33706d2e 0x2f05db00 0x0000001c 0x00000007 0x00000008 0x00000000 0x503334d0 0x00ffffff
+
+Core  1 register dump:
+MEPC    : 0x2f010498  RA      : 0x2f010484  SP      : 0x2f02ac30  GP      : 0x2f01c008  
+TP      : 0x2f02ac90  T0      : 0x00000000  T1      : 0x2f0103a6  T2      : 0x00000000  
+S0/FP   : 0x2f0607bc  S1      : 0x2f025c3c  A0      : 0x00000000  A1      : 0x2f07e4c0  
+A2      : 0x2f07e510  A3      : 0x00000004  A4      : 0x00000000  A5      : 0x2d002000  
+A6      : 0x00000003  A7      : 0x0000007f  S2      : 0x2f022408  S3      : 0x2f026000  
+S4      : 0x2f01b990  S5      : 0x2f022400  S6      : 0x2f026000  S7      : 0x00000001  
+S8      : 0x00000002  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00011881  MTVEC   : 0x2f000003  MCAUSE  : 0x00000018  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+2f02ac30: 0x2f022408 0x2f025c3c 0x2f0607bc 0x502d2ae2 0x00000000 0x00000000 0x00000000 0x00000000
+2f02ac50: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f02ac70: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5
+2f02ac90: 0x00000000 0x2f01bcf8 0x2f01bca8 0x2f01bc58 0x00000000 0x2f02a6c8 0x2f02a6c8 0x00000000
+2f02acb0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000064 0x2f02abb0
+2f02acd0: 0x00000000 0x2f02246c 0x2f02a664 0x2f02accc 0x2f022464 0x00000019 0x00000000 0x00000000
+2f02acf0: 0x2f02accc 0x00000000 0x00000000 0x2f02a6c8 0x454c4449 0x00000031 0x00000000 0x00000000
+2f02ad10: 0x00000001 0x2f02acc0 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000200
+2f02ad30: 0x00000014 0x000a010a 0x00000021 0x00000000 0x00000000 0x2f07e4e4 0x00000014 0x0001010a
+2f02ad50: 0x00000042 0x00000000 0x00000000 0x2f02adbc 0x00000054 0x00000000 0x2f02ad64 0x00000000
+2f02ad70: 0x00000000 0x00000000 0x2f02ad7c 0xffffffff 0x2f02ad7c 0x2f02ad7c 0x00000000 0x2f02ad90
+2f02ad90: 0xffffffff 0x2f02ad90 0x2f02ad90 0x00000001 0x00000001 0x00000000 0x54e43100 0x00000000
+2f02adb0: 0xb33fffff 0x00000000 0x00000014 0x0005010a 0x00000022 0x00000000 0x00000000 0x00000000
+2f02add0: 0x00000054 0x00000000 0x2f02add4 0x00000000 0x00000000 0x00000000 0x2f02adec 0xffffffff
+2f02adf0: 0x2f02adec 0x2f02adec 0x00000000 0x2f02ae00 0xffffffff 0x2f02ae00 0x2f02ae00 0x00000001
+2f02ae10: 0x00000001 0x00000000 0x3dda9300 0x00000000 0xb33fffff 0x00000000 0x00000010 0x2f07efd4
+2f02ae30: 0x2f02d208 0x681746ea 0x2f02ae24 0x00000bc0 0x80ffffff 0x503c1680 0x2f02ae50 0x00000000
+2f02ae50: 0x80ffffff 0x503c267f 0x2f02ae60 0x00000000 0x80ffffff 0x503c367e 0x2f02ae70 0x00000000
+2f02ae70: 0x80ffffff 0x503c467d 0x2f02ae80 0x00000000 0x80ffffff 0x503c567c 0x2f02ae90 0x00000000
+2f02ae90: 0x80ffffff 0x503c667b 0x2f02aea0 0x00000000 0x80ffffff 0x503c767a 0x2f02aeb0 0x00000000
+2f02aeb0: 0x80ffffff 0x503c8679 0x2f02aec0 0x00000000 0x80ffffff 0x503c9678 0x2f02aed0 0x00000000
+2f02aed0: 0x80ffffff 0x503ca677 0x2f02aee0 0x00000000 0x80ffffff 0x503cb676 0x2f02aef0 0x00000000
+2f02aef0: 0x80ffffff 0x503cc675 0x2f02af00 0x00000000 0x80ffffff 0x503cd674 0x2f02af10 0x00000000
+2f02af10: 0x80ffffff 0x503ce673 0x2f02af20 0x00000000 0x80ffffff 0x503cf672 0x2f02af30 0x00000000
+2f02af30: 0x80ffffff 0x503d0671 0x2f02af40 0x00000000 0x80ffffff 0x503d1670 0x2f02af50 0x00000000
+2f02af50: 0x80ffffff 0x503d266f 0x2f02af60 0x00000000 0x80ffffff 0x503d366e 0x2f02af70 0x00000000
+2f02af70: 0x80ffffff 0x503d466d 0x2f02af80 0x00000000 0x80ffffff 0x503d566c 0x2f02af90 0x00000000
+2f02af90: 0x80ffffff 0x503d666b 0x2f02afa0 0x00000000 0x80ffffff 0x503d766a 0x2f02afb0 0x00000000
+2f02afb0: 0x80ffffff 0x503d8669 0x2f02afc0 0x00000000 0x80ffffff 0x503d9668 0x2f02afd0 0x00000000
+2f02afd0: 0x80ffffff 0x503da667 0x2f02afe0 0x00000000 0x80ffffff 0x503db666 0x2f02aff0 0x00000000
+2f02aff0: 0x80ffffff 0x503dc665 0x2f02b000 0x00000000 0x80ffffff 0x503dd664 0x2f02b010 0x00000000
+2f02b010: 0x80ffffff 0x503de663 0x2f02b020 0x00000000 0x80ffffff 0x503df662 0x2f02b030 0x00000000
+
+
+
+ELF file SHA256: e06b1a52d
+
+Rebooting...
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0xc (SW_CPU_RESET),boot:0x79 (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x2f000bd6
+Core1 Saved PC:0x500027a4
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (32) boot: ESP-IDF v6.1 2nd stage bootloader
+I (32) boot: compile time Dec 23 2026 18:08:08
+I (32) boot: Multicore bootloader
+I (34) boot: chip revision: v0.0
+I (35) boot: efuse block revision: v0.1
+I (38) qio_mode: Enabling default flash chip QIO
+I (43) boot.esp32s31: SPI Speed      : 80MHz
+I (47) boot.esp32s31: SPI Mode       : QIO
+I (50) boot.esp32s31: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (62) boot: ## Label            Usage          Type ST Offset   Length
+I (68) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (74) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (81) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (87) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (94) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (100) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (107) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (115) boot: End of partition table
+I (118) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db72ch (898860) map
+I (239) esp_image: segment 1: paddr=000fb754 vaddr=2f000000 size=048c4h ( 18628) load
+I (243) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d47e0h (2967520) map
+I (616) esp_image: segment 3: paddr=003d4808 vaddr=2f0048c4 size=16f08h ( 93960) load
+I (632) esp_image: segment 4: paddr=003eb718 vaddr=2f01b800 size=069e0h ( 27104) load
+I (645) boot: Loaded app from partition at offset 0x20000
+I (645) boot: Disabling RNG early entropy source...
+I (656) oct_psram: vendor id    : 0x0d (AP)
+I (657) oct_psram: Latency      : 0x01 (Fixed)
+I (657) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (657) oct_psram: dev id       : 0x03 (generation 4)
+I (662) oct_psram: density      : 0x05 (128 Mbit)
+I (667) oct_psram: good-die     : 0x06 (Pass)
+I (671) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (675) oct_psram: BurstType    : 0x00 ( Wrap)
+I (680) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (684) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (688) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (693) oct_psram: DriveStrength: 0x00 (1/1)
+I (697) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (897) mmu_psram: .rodata xip on psram
+I (1051) mmu_psram: .text xip on psram
+I (1051) oct_psram: psram CS IO is dedicated
+I (1051) cpu_start: Multicore app
+I (1061) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1061) cpu_start: Pro cpu start user code
+I (1062) cpu_start: cpu freq: 320000000 Hz
+I (1064) app_init: Application information:
+I (1068) app_init: Project name:     player
+I (1072) app_init: App version:      v0.3.0-2-g3cbfefa-dirty
+I (1077) app_init: Compile time:     Dec 25 2026 17:41:13
+I (1082) app_init: ELF file SHA256:  e06b1a52d...
+I (1086) app_init: ESP-IDF:          v6.1
+I (1090) efuse_init: Min chip rev:     v0.0
+I (1094) efuse_init: Max chip rev:     v0.99 
+I (1098) efuse_init: Chip rev:         v0.0
+I (1102) heap_init: Initializing. RAM available for dynamic allocation:
+I (1108) heap_init: At 2F026340 len 00054C70 (339 KiB): RAM
+I (1114) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1119) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1124) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1131) esp_psram: Adding pool of 46K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1142) esp_psram: Adding pool of 18K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1154) spi_flash: detected chip: generic
+I (1157) spi_flash: flash io: qio
+I (1160) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1167) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1173) oct_psram: psram CS IO is dedicated
+I (1177) coexist: coex firmware version: a830d28
+I (1182) coexist: coexist rom version cdcf52b
+I (1186) main_task: Started on CPU0
+I (1189) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1197) main_task: Calling app_main()
+I (1200) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1228) S31-Korvo: RGB LCD initialized
+I (1228) esp_lvgl:adapter: Decoder initialized successfully
+I (1228) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1233) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1237) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1243) esp_lvgl:bridge: Initializing hardware resources
+I (1248) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1254) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1260) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1266) S31-Korvo: GT1151 touch initialized
+W (1270) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1279) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1288) esp_lvgl:adapter: LVGL task started successfully
+I (1292) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1320) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1321) S31-Korvo: Audio I2S initialized
+I (1322) BTDM_INIT: BTDM version [39ed4dc]
+W (1326) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1338) BREDR_INIT: BT controller compile version [beae498]
+I (1406) BTDM_INIT: BTDM controller init OK
+I (1406) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1406) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1415) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1485) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1487) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1489) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1498) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1507) BT_OSI: config_save, err_code: 0x2
+
+I (1579) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+W (1579) BT_BTC: A2DP Enable without AVRC
+I (1580) BT_AUD_HOST_BDROID: GAP event: 10
+I (1581) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1586) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1592) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1597) BT_AUD_A2D_SRC: A2DP source initialized
+I (1601) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1613) main_task: Returned from app_main()
+I (1655) ES8389: Work in Slave mode
+I (1662) ES8389: Clock source: BCLK PIN
+I (1672) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1675) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1675) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1683) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=1 file=ai_wo_hai_shi_ta.mp3 pos=32s vol=0
+I (1810) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b7e0-0x2f05b7e0, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt) pipelines
+[AUDIO] STAT state=0 track=0 vol=0 min_heap=10707016 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=0 min_heap=10707016 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=0 min_heap=10707016 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (17973) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+W (17973) BT_HCI: hcif link supv_to changed: hdl 0x801, supv_to 12800
+E (17974) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (17978) OLM_LMP: opcode:47
+
+I (17982) BT_AUD_HOST_BDROID: GAP event: 16
+E (18201) BT_BTM: tBTM_SEC_DEV:0x502db6b8 rs_disc_pending=0
+
+W (18593) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x6 dev_find 1
+I (18593) BT_AUD_HOST_BDROID: GAP event: 17
+[AUDIO] STAT state=0 track=0 vol=0 min_heap=10704088 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db72ch (898860) map
+I (259) esp_image: segment 1: paddr=000fb754 vaddr=2f000000 size=048c4h ( 18628) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d47e0h (2967520) map
+I (724) esp_image: segment 3: paddr=003d4808 vaddr=2f0048c4 size=16f08h ( 93960) load
+I (743) esp_image: segment 4: paddr=003eb718 vaddr=2f01b800 size=069e0h ( 27104) load
+I (756) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (767) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (768) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (773) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (795) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1008) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1162) oct_psram: psram CS IO is dedicated
+I (1163) cpu_start: Multicore app
+I (1172) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1173) cpu_start: Pro cpu start user code
+I (1173) cpu_start: cpu freq: 320000000 Hz
+I (1175) app_init: Application information:
+I (1179) app_init: Project name:     player
+I (1183) app_init: App version:      v0.3.0-2-g3cbfefa-dirty
+I (1188) app_init: Compile time:     Dec 25 2026 17:41:13
+I (1193) app_init: ELF file SHA256:  e06b1a52d...
+I (1198) app_init: ESP-IDF:          v6.1
+I (1201) efuse_init: Min chip rev:     v0.0
+I (1205) efuse_init: Max chip rev:     v0.99 
+I (1209) efuse_init: Chip rev:         v0.0
+I (1213) heap_init: Initializing. RAM available for dynamic allocation:
+I (1220) heap_init: At 2F026340 len 00054C70 (339 KiB): RAM
+I (1225) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1230) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1236) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1242) esp_psram: Adding pool of 46K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1253) esp_psram: Adding pool of 18K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1265) spi_flash: detected chip: generic
+I (1269) spi_flash: flash io: qio
+I (1272) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1278) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1284) oct_psram: psram CS IO is dedicated
+I (1289) coexist: coex firmware version: a830d28
+I (1293) coexist: coexist rom version cdcf52b
+I (1297) main_task: Started on CPU0
+I (1300) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1308) main_task: Calling app_main()
+I (1311) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1339) S31-Korvo: RGB LCD initialized
+I (1339) esp_lvgl:adapter: Decoder initialized successfully
+I (1339) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1344) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1348) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1354) esp_lvgl:bridge: Initializing hardware resources
+I (1359) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1366) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1371) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1377) S31-Korvo: GT1151 touch initialized
+W (1381) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1390) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1399) esp_lvgl:adapter: LVGL task started successfully
+I (1403) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1421) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1421) S31-Korvo: Audio I2S initialized
+I (1422) BTDM_INIT: BTDM version [39ed4dc]
+W (1426) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1444) BREDR_INIT: BT controller compile version [beae498]
+I (1509) BTDM_INIT: BTDM controller init OK
+I (1509) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1509) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1518) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1589) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1590) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1592) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1602) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1611) BT_OSI: config_save, err_code: 0x2
+
+I (1682) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+W (1682) BT_BTC: A2DP Enable without AVRC
+I (1683) BT_AUD_HOST_BDROID: GAP event: 10
+I (1685) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1690) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1695) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1700) BT_AUD_A2D_SRC: A2DP source initialized
+I (1704) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1717) main_task: Returned from app_main()
+I (1761) ES8389: Work in Slave mode
+I (1768) ES8389: Clock source: BCLK PIN
+I (1778) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1781) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1781) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1789) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[AUDIO] RESUME bookmark: id=1 file=ai_wo_hai_shi_ta.mp3 pos=32s vol=0
+I (1915) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05c244-0x2f05c244, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt) pipelines
+[AUDIO] STAT state=0 track=0 vol=0 min_heap=10698856 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] cmd=5 arg=1 total=1
+I (8150) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05c244-0x2f05c244, wk:0x502db47c, run:0]
+W (8150) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (8153) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (8158) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (8167) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (8176) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (8379) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=0
+E (8385) ESP_GMF_FILE: Error, uri is not set, handle: 0x502db1ac
+E (8385) ESP_GMF_IO: esp_gmf_io_open failed
+E (8386) ESP_GMF_PIPELINE: Failed to open the in port, ret:-1,[0x2f05c244-TSK_0x2f05c244]
+[AUDIO] codec close: PA off
+[AUDIO] GMF pipeline ERROR (err_cnt=1)
+E (8411) ESP_GMF_TASK: Failed on prepare, [TSK_0x2f05c244,0x2f05c244],ret:-1
+I (8413) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05c244-0x2f05c244, wk:0, run:0]
+[AUDIO] PLAY id=2 file=bk01_ch01.mp3 sec=0/0 ch=1/5 book=bk01
+[AUDIO] PERF play id=2 total=318ms pre=5ms idx=37ms gmf=244ms
+[AUDIO] wav error: id=2 reason=gmf decode error
+[AUDIO] cmd=5 arg=0 total=2
+I (10904) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05c244-0x2f05c244, wk:0x502db484, run:0]
+W (10904) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (10906) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (10912) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (10921) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (10930) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (11132) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=0
+E (11138) ESP_GMF_FILE: Error, uri is not set, handle: 0x502db1ac
+E (11139) ESP_GMF_IO: esp_gmf_io_open failed
+E (11140) ESP_GMF_PIPELINE: Failed to open the in port, ret:-1,[0x2f05c244-TSK_0x2f05c244]
+[AUDIO] codec close: PA off
+[AUDIO] GMF pipeline ERROR (err_cnt=2)
+E (11165) ESP_GMF_TASK: Failed on prepare, [TSK_0x2f05c244,0x2f05c244],ret:-1
+I (11167) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05c244-0x2f05c244, wk:0, run:0]
+[AUDIO] PLAY id=1 file=ai_wo_hai_shi_ta.mp3 sec=0/0 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=1 total=897ms pre=5ms idx=614ms gmf=244ms
+[AUDIO] wav error: id=1 reason=gmf decode error
+[AUDIO] STAT state=3 track=1 vol=0 min_heap=10583168 err_cnt=2 pos=0s dur=292s ch=1/1 sleep=0s
+[AUDIO] STAT state=3 track=1 vol=0 min_heap=10583168 err_cnt=2 pos=0s dur=292s ch=1/1 sleep=0s
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db72ch (898860) map
+I (259) esp_image: segment 1: paddr=000fb754 vaddr=2f000000 size=048c4h ( 18628) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d47e0h (2967520) map
+I (724) esp_image: segment 3: paddr=003d4808 vaddr=2f0048c4 size=16f08h ( 93960) load
+I (743) esp_image: segment 4: paddr=003eb718 vaddr=2f01b800 size=069e0h ( 27104) load
+I (756) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (767) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (768) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (773) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (795) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1008) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1162) oct_psram: psram CS IO is dedicated
+I (1163) cpu_start: Multicore app
+I (1172) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1173) cpu_start: Pro cpu start user code
+I (1173) cpu_start: cpu freq: 320000000 Hz
+I (1175) app_init: Application information:
+I (1179) app_init: Project name:     player
+I (1183) app_init: App version:      v0.3.0-2-g3cbfefa-dirty
+I (1188) app_init: Compile time:     Dec 25 2026 17:41:13
+I (1193) app_init: ELF file SHA256:  e06b1a52d...
+I (1198) app_init: ESP-IDF:          v6.1
+I (1201) efuse_init: Min chip rev:     v0.0
+I (1205) efuse_init: Max chip rev:     v0.99 
+I (1209) efuse_init: Chip rev:         v0.0
+I (1213) heap_init: Initializing. RAM available for dynamic allocation:
+I (1220) heap_init: At 2F026340 len 00054C70 (339 KiB): RAM
+I (1225) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1230) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1236) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1242) esp_psram: Adding pool of 46K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1254) esp_psram: Adding pool of 18K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1265) spi_flash: detected chip: generic
+I (1269) spi_flash: flash io: qio
+I (1272) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1278) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1284) oct_psram: psram CS IO is dedicated
+I (1289) coexist: coex firmware version: a830d28
+I (1293) coexist: coexist rom version cdcf52b
+I (1297) main_task: Started on CPU0
+I (1300) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1308) main_task: Calling app_main()
+I (1311) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1339) S31-Korvo: RGB LCD initialized
+I (1339) esp_lvgl:adapter: Decoder initialized successfully
+I (1339) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1344) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1348) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1354) esp_lvgl:bridge: Initializing hardware resources
+I (1359) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1365) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1371) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1377) S31-Korvo: GT1151 touch initialized
+W (1381) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1390) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1399) esp_lvgl:adapter: LVGL task started successfully
+I (1403) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1421) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1421) S31-Korvo: Audio I2S initialized
+I (1422) BTDM_INIT: BTDM version [39ed4dc]
+W (1426) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1449) BREDR_INIT: BT controller compile version [beae498]
+I (1512) BTDM_INIT: BTDM controller init OK
+I (1513) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1513) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1522) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1592) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1594) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1596) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1605) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1614) BT_OSI: config_save, err_code: 0x2
+
+I (1686) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+W (1686) BT_BTC: A2DP Enable without AVRC
+I (1687) BT_AUD_HOST_BDROID: GAP event: 10
+I (1688) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1694) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1699) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1704) BT_AUD_A2D_SRC: A2DP source initialized
+I (1708) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1720) main_task: Returned from app_main()
+I (1760) ES8389: Work in Slave mode
+I (1767) ES8389: Clock source: BCLK PIN
+I (1777) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1780) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1780) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1788) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+I (1909) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b794-0x2f05b794, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt) pipelines
+[AUDIO] cmd=5 arg=0 total=1
+I (4595) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b794-0x2f05b794, wk:0x502db484, run:0]
+W (4595) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (4597) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (4603) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (4611) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (4621) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (4823) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+E (4829) ESP_GMF_FILE: Error, uri is not set, handle: 0x502db1ac
+E (4829) ESP_GMF_IO: esp_gmf_io_open failed
+E (4831) ESP_GMF_PIPELINE: Failed to open the in port, ret:-1,[0x2f05b794-TSK_0x2f05b794]
+[AUDIO] codec close: PA off
+[AUDIO] GMF pipeline ERROR (err_cnt=1)
+E (4855) ESP_GMF_TASK: Failed on prepare, [TSK_0x2f05b794,0x2f05b794],ret:-1
+I (4857) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b794-0x2f05b794, wk:0, run:0]
+[AUDIO] PLAY id=1 file=ai_wo_hai_shi_ta.mp3 sec=0/0 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=1 total=896ms pre=4ms idx=615ms gmf=245ms
+[AUDIO] wav error: id=1 reason=gmf decode error
+[AUDIO] STAT state=3 track=1 vol=55 min_heap=10578712 err_cnt=1 pos=0s dur=292s ch=1/1 sleep=0s
+[AUDIO] cmd=5 arg=5 total=2
+I (10678) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b794-0x2f05b794, wk:0x502db47c, run:0]
+W (10678) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (10681) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (10687) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (10695) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (10705) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (10907) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+E (10913) ESP_GMF_FILE: Error, uri is not set, handle: 0x502db1ac
+E (10913) ESP_GMF_IO: esp_gmf_io_open failed
+E (10915) ESP_GMF_PIPELINE: Failed to open the in port, ret:-1,[0x2f05b794-TSK_0x2f05b794]
+[AUDIO] codec close: PA off
+[AUDIO] GMF pipeline ERROR (err_cnt=2)
+E (10940) ESP_GMF_TASK: Failed on prepare, [TSK_0x2f05b794,0x2f05b794],ret:-1
+I (10942) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b794-0x2f05b794, wk:0, run:0]
+[AUDIO] PLAY id=6 file=bk01_ch05.mp3 sec=0/0 ch=5/5 book=bk01
+[AUDIO] PERF play id=6 total=349ms pre=5ms idx=67ms gmf=245ms
+[AUDIO] wav error: id=6 reason=gmf decode error
+[AUDIO] STAT state=3 track=6 vol=55 min_heap=10578696 err_cnt=2 pos=0s dur=44s ch=5/5 sleep=0s
+�ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502e0020 size=db72ch (898860) map
+I (259) esp_image: segment 1: paddr=000fb754 vaddr=2f000000 size=048c4h ( 18628) load
+I (265) esp_image: segment 2: paddr=00100020 vaddr=50000020 size=2d47e0h (2967520) map
+I (724) esp_image: segment 3: paddr=003d4808 vaddr=2f0048c4 size=16f08h ( 93960) load
+I (743) esp_image: segment 4: paddr=003eb718 vaddr=2f01b800 size=069e0h ( 27104) load
+I (756) boot: Loaded app from partition at offset 0x20000
+I (757) boot: Disabling RNG early entropy source...
+I (767) oct_psram: vendor id    : 0x0d (AP)
+I (768) oct_psram: Latency      : 0x01 (Fixed)
+I (768) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (769) oct_psram: dev id       : 0x03 (generation 4)
+I (773) oct_psram: density      : 0x05 (128 Mbit)
+I (778) oct_psram: good-die     : 0x06 (Pass)
+I (782) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (787) oct_psram: BurstType    : 0x00 ( Wrap)
+I (791) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (795) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (800) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (805) oct_psram: DriveStrength: 0x00 (1/1)
+I (809) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (1008) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1162) oct_psram: psram CS IO is dedicated
+I (1163) cpu_start: Multicore app
+I (1172) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1173) cpu_start: Pro cpu start user code
+I (1173) cpu_start: cpu freq: 320000000 Hz
+I (1175) app_init: Application information:
+I (1179) app_init: Project name:     player
+I (1183) app_init: App version:      v0.3.0-2-g3cbfefa-dirty
+I (1188) app_init: Compile time:     Dec 25 2026 17:41:13
+I (1193) app_init: ELF file SHA256:  e06b1a52d...
+I (1198) app_init: ESP-IDF:          v6.1
+I (1201) efuse_init: Min chip rev:     v0.0
+I (1205) efuse_init: Max chip rev:     v0.99 
+I (1209) efuse_init: Chip rev:         v0.0
+I (1213) heap_init: Initializing. RAM available for dynamic allocation:
+I (1220) heap_init: At 2F026340 len 00054C70 (339 KiB): RAM
+I (1225) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1230) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1236) esp_psram: Adding pool of 12540K of PSRAM memory to heap allocator
+I (1242) esp_psram: Adding pool of 46K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1254) esp_psram: Adding pool of 18K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1265) spi_flash: detected chip: generic
+I (1269) spi_flash: flash io: qio
+I (1272) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1278) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1285) oct_psram: psram CS IO is dedicated
+I (1289) coexist: coex firmware version: a830d28
+I (1293) coexist: coexist rom version cdcf52b
+I (1297) main_task: Started on CPU0
+I (1300) esp_psram: Reserving pool of 12K of internal memory for DMA/internal allocations
+I (1308) main_task: Calling app_main()
+I (1311) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1339) S31-Korvo: RGB LCD initialized
+I (1339) esp_lvgl:adapter: Decoder initialized successfully
+I (1339) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1344) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1348) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1354) esp_lvgl:bridge: Initializing hardware resources
+I (1359) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1365) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1371) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1377) S31-Korvo: GT1151 touch initialized
+W (1381) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1390) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1399) esp_lvgl:adapter: LVGL task started successfully
+I (1403) S31-Korvo: Display registered to esp_lvgl_adapter
+W (1421) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1421) S31-Korvo: Audio I2S initialized
+I (1422) BTDM_INIT: BTDM version [39ed4dc]
+W (1426) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1444) BREDR_INIT: BT controller compile version [beae498]
+I (1508) BTDM_INIT: BTDM controller init OK
+I (1509) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+E (1509) phy_init: esp_phy_load_cal_data_from_nvs: NVS has not been initialized. Call nvs_flash_init before starting WiFi/BT.
+W (1518) phy_init: failed to load RF calibration data (0x1101), falling back to full calibration
+I (1587) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+E (1588) BT_OSI: config_new: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+W (1590) BT_BTC: btc_config_init unable to load/parse config; starting unconfigured without overwriting NVS.
+
+E (1600) BT_OSI: config_save: NVS not initialized. Call nvs_flash_init before initializing bluetooth.
+E (1609) BT_OSI: config_save, err_code: 0x2
+
+I (1680) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+W (1680) BT_BTC: A2DP Enable without AVRC
+I (1681) BT_AUD_HOST_BDROID: GAP event: 10
+I (1683) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1688) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1693) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1698) BT_AUD_A2D_SRC: A2DP source initialized
+I (1703) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1715) main_task: Returned from app_main()
+I (1760) ES8389: Work in Slave mode
+I (1768) ES8389: Clock source: BCLK PIN
+I (1778) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1780) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1780) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1788) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] mounted at /sdcard
+[SD] id=1 name=ai_wo_hai_shi_ta.mp3 size=4675081
+[SD] id=2 name=bk01_ch01.mp3 size=231569
+[SD] id=3 name=bk01_ch02.mp3 size=463138
+[SD] id=4 name=bk01_ch03.mp3 size=694707
+[SD] id=5 name=bk01_ch04.mp3 size=231569
+[SD] id=6 name=bk01_ch05.mp3 size=463138
+[SD] id=7 name=jing_tian_ni_yao_jia_gei_wo.mp3 size=10938098
+[SD] id=8 name=mai_en_li.mp3 size=4614609
+[SD] id=9 name=pu_tong_peng_you.mp3 size=4706544
+[SD] id=10 name=te_bie_de_ren .mp3 size=4146668
+[SD] id=11 name=xiao_zheng_gu_niang.mp3 size=14064591
+[SD] id=12 name=zhao_zi_ji.mp3 size=5582583
+[SD] scan done: 12 audio file(s)
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+I (1909) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b78c-0x2f05b78c, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt) pipelines
+[AUDIO] cmd=5 arg=3 total=1
+I (4063) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b78c-0x2f05b78c, wk:0x502db47c, run:0]
+W (4064) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (4066) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (4072) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (4080) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (4090) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (4292) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=55
+E (4298) ESP_GMF_FILE: Error, uri is not set, handle: 0x502db1ac
+E (4298) ESP_GMF_IO: esp_gmf_io_open failed
+E (4300) ESP_GMF_PIPELINE: Failed to open the in port, ret:-1,[0x2f05b78c-TSK_0x2f05b78c]
+[AUDIO] codec close: PA off
+[AUDIO] GMF pipeline ERROR (err_cnt=1)
+E (4324) ESP_GMF_TASK: Failed on prepare, [TSK_0x2f05b78c,0x2f05b78c],ret:-1
+I (4326) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05b78c-0x2f05b78c, wk:0, run:0]
+[AUDIO] PLAY id=4 file=bk01_ch03.mp3 sec=0/0 ch=3/5 book=bk01
+[AUDIO] PERF play id=4 total=378ms pre=5ms idx=96ms gmf=244ms
+[AUDIO] wav error: id=4 reason=gmf decode error
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s
+[AUDIO] STAT state=3 track=4 vol=55 min_heap=10644680 err_cnt=1 pos=0s dur=66s ch=3/5 sleep=0s

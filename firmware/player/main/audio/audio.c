@@ -15,6 +15,7 @@
 #include "sd_store.h"
 #include "wav.h"
 #include "gmf_backend.h"
+#include "bt_ctrl.h"
 
 /* =========================================================================
    W05/W06 内联模块：MP3 帧索引 + NVS 进度存储
@@ -366,6 +367,8 @@ static void progress_clear(void)
    W05：章节模型 + MP3 帧索引定位 + 首尾/末章边界。
    W06：NVS 进度保存/续播 + 睡眠定时。 */
 
+/* W07：AUDIO_PRIV_BT_* 已定义于 audio.h 的 audio_cmd_t */
+
 #define VOL_DEFAULT      55        /* 0~100，与出厂示例一致 */
 #define VOL_STEP         10
 #define QUEUE_LEN        16
@@ -631,9 +634,9 @@ static void rescan_storage(void)
                 if (strcasecmp(s_files[i].name, bname) == 0) {
                     s_resume_idx = i;
                     s_resume_pos = bpos;
-                    /* 恢复音量 */
+                    /* 恢复音量（低于 10 视为无效静音值，恢复为默认音量，避免存了 0 后开机一直 0%） */
                     portENTER_CRITICAL(&s_lock);
-                    s_snap.volume = (bvol >= 0 && bvol <= 100) ? bvol : VOL_DEFAULT;
+                    s_snap.volume = (bvol >= 10 && bvol <= 100) ? bvol : VOL_DEFAULT;
                     portEXIT_CRITICAL(&s_lock);
                     gmf_backend_set_volume(snap_get_volume());
                     printf("[AUDIO] RESUME bookmark: id=%d file=%s pos=%ds vol=%d\r\n",
@@ -699,6 +702,20 @@ static void on_gmf_event(gmf_evt_t evt, int track_index, void *ctx)
     }
     audio_evt_msg_t m = {.evt = evt, .track = track_index};
     (void)xQueueSend(s_evt_q, &m, 0);
+}
+
+/* W07：蓝牙输出路由回调（BT 任务上下文）：仅向 audio_task 投递内部命令 */
+static void on_bt_route(bt_route_evt_t evt, void *ctx)
+{
+    (void)ctx;
+    if (!s_cmd_q) {
+        return;
+    }
+    audio_msg_t m = {
+        .cmd = (evt == BT_ROUTE_CONNECTED) ? AUDIO_PRIV_BT_CONNECTED : AUDIO_PRIV_BT_DISCONNECTED,
+        .arg = 0,
+    };
+    (void)xQueueSend(s_cmd_q, &m, 0);
 }
 
 /* 当前播放位置（秒）：软件计时，暂停时冻结在起点 */
@@ -990,7 +1007,19 @@ static void audio_task(void *arg)
             }
         }
 
-        /* 2. 周期任务：位置刷新、进度保存、睡眠定时 */
+        /* 2. 周期任务：位置刷新、进度保存、睡眠定时、耳机音量同步 */
+        int hvol = bt_ctrl_take_vol_notify();
+        if (hvol >= 0) {
+            portENTER_CRITICAL(&s_lock);
+            s_snap.volume = hvol;
+            portEXIT_CRITICAL(&s_lock);
+        }
+        {
+            bool is_bt = (gmf_backend_get_route() == GMF_OUT_BT);
+            portENTER_CRITICAL(&s_lock);
+            s_snap.bt_out = is_bt;
+            portEXIT_CRITICAL(&s_lock);
+        }
         uint32_t now_ms = (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount());
         int sleep_left = 0;
         if (s_sleep_deadline > 0) {
@@ -1057,10 +1086,16 @@ static void audio_task(void *arg)
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
                 printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
             } else if (st == AUDIO_STATE_PAUSED) {
-                gmf_backend_resume();
-                s_pos_anchor_tick = xTaskGetTickCount();
-                snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
-                printf("[AUDIO] resume id=%d\r\n", s_track + 1);
+                if (!gmf_backend_is_running()) {
+                    /* 断连保护等已 stop+reset 管线，resume 无效，需从冻结位置重新起播 */
+                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
+                    start_track(s_track >= 0 ? s_track : 0, s_pos_base_sec);
+                } else {
+                    gmf_backend_resume();
+                    s_pos_anchor_tick = xTaskGetTickCount();
+                    snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
+                    printf("[AUDIO] resume id=%d\r\n", s_track + 1);
+                }
             } else {
                 start_track(s_track >= 0 ? s_track : (s_resume_idx >= 0 ? s_resume_idx : 0),
                             s_resume_idx >= 0 ? s_resume_pos : 0);
@@ -1068,10 +1103,15 @@ static void audio_task(void *arg)
             break;
         case AUDIO_CMD_PLAY:
             if (st == AUDIO_STATE_PAUSED) {
-                gmf_backend_resume();
-                s_pos_anchor_tick = xTaskGetTickCount();
-                snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
-                printf("[AUDIO] resume id=%d\r\n", s_track + 1);
+                if (!gmf_backend_is_running()) {
+                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
+                    start_track(s_track >= 0 ? s_track : 0, s_pos_base_sec);
+                } else {
+                    gmf_backend_resume();
+                    s_pos_anchor_tick = xTaskGetTickCount();
+                    snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
+                    printf("[AUDIO] resume id=%d\r\n", s_track + 1);
+                }
             } else if (st == AUDIO_STATE_PLAYING) {
                 /* 已在播放，忽略 */
             } else {
@@ -1135,6 +1175,39 @@ static void audio_task(void *arg)
             portEXIT_CRITICAL(&s_lock);
             printf("[AUDIO] SLEEP CANCEL\r\n");
             break;
+        /* W07：耳机连接 -> 切蓝牙输出；若正在播放则从当前位置无缝切到蓝牙管线 */
+        case AUDIO_PRIV_BT_CONNECTED: {
+            printf("[AUDIO] BT connected -> switch to headset\r\n");
+            int pos = current_pos_sec();
+            gmf_backend_set_route(GMF_OUT_BT);
+            portENTER_CRITICAL(&s_lock);
+            s_snap.bt_out = true;
+            portEXIT_CRITICAL(&s_lock);
+            /* 把当前音量同步下发给耳机（AVRCP），保证 UI 显示与耳机实际音量一致 */
+            bt_ctrl_set_volume(snap_get_volume());
+            if (st == AUDIO_STATE_PLAYING && s_track >= 0) {
+                /* 用当前位置起播蓝牙管线（扬声器管线已被 set_route 停掉） */
+                start_track(s_track, pos);
+            }
+            break;
+        }
+        /* W07：耳机断连 -> 停蓝牙管线，暂停并保存进度，切回扬声器但不自动外放（T3）；幂等 */
+        case AUDIO_PRIV_BT_DISCONNECTED: {
+            gmf_backend_stop_bt_sync();
+            if (st == AUDIO_STATE_PLAYING) {
+                save_progress_now();
+                freeze_position();
+                snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
+                printf("[AUDIO] BT disconnect pause id=%d pos=%ds\r\n",
+                       s_track + 1, s_pos_base_sec);
+            }
+            gmf_backend_set_route(GMF_OUT_SPEAKER);
+            portENTER_CRITICAL(&s_lock);
+            s_snap.bt_out = false;
+            portEXIT_CRITICAL(&s_lock);
+            printf("[AUDIO] BT disconnected handled, route=speaker\r\n");
+            break;
+        }
         default:
             break;
         }
@@ -1178,6 +1251,8 @@ void audio_init(void)
         printf("[AUDIO] create queue failed\r\n");
         return;
     }
+    /* W07：注册蓝牙路由回调（仅写函数指针，不依赖 bt_ctrl_init 已完成） */
+    bt_ctrl_set_route_cb(on_bt_route, NULL);
     /* 优先级 7：高于 LVGL 刷新任务（6）、低于 GMF 解码（8）。
        原优先级 3 时点击命令/章节切换会被界面渲染抢占，体感延迟明显；
        提到 7 后命令先被处理，音频解码仍由 8 优先保障供数。 */

@@ -1,5 +1,6 @@
 #include "ui.h"
 #include "audio.h"
+#include "bt_ctrl.h"
 #include "bsp/display.h"   /* bsp_display_lock / unlock */
 #include <stdio.h>
 #include <stdint.h>
@@ -23,6 +24,15 @@ static char     s_last_status[96] = "";
 static uint32_t s_last_status_col = 0xFFFFFFFFu;
 static char     s_last_info[128] = "";
 static audio_snapshot_t s_snap;
+
+/* W07：蓝牙测试页（简单页面，仅用于验证扫描/连接；W8 前会重做完整 UI） */
+static lv_obj_t *s_player_scr = NULL;
+static lv_obj_t *s_bt_scr = NULL;
+static lv_obj_t *s_bt_status = NULL;
+static lv_obj_t *s_bt_list = NULL;
+static uint32_t  s_bt_last_gen = 0xFFFFFFFFu;
+static char      s_bt_last_status[128] = "";
+static bt_snapshot_t s_bt_snap;
 
 /* 曲目行点击：按列表下标播放 */
 static void track_event_cb(lv_event_t *e)
@@ -97,6 +107,110 @@ static lv_obj_t *create_button_arg(lv_obj_t *parent, const char *text,
     return btn;
 }
 
+/* ===== W07 蓝牙测试页回调 ===== */
+static void bt_action_cb(lv_event_t *e)
+{
+    int action = (int)(intptr_t)lv_event_get_user_data(e);
+    switch (action) {
+    case 0: bt_ctrl_scan_start();   break;   /* SCAN */
+    case 1: bt_ctrl_scan_stop();    break;   /* STOP */
+    case 2: bt_ctrl_disconnect();   break;   /* DISCONNECT */
+    case 3: lv_screen_load(s_player_scr); break; /* BACK */
+    case 4: lv_screen_load(s_bt_scr);     break; /* BT PAGE */
+    default: break;
+    }
+}
+
+static void bt_dev_event_cb(lv_event_t *e)
+{
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    bt_ctrl_connect(idx);
+}
+
+static lv_obj_t *bt_create_btn(lv_obj_t *parent, const char *text,
+                               int32_t x, int32_t y, int32_t w, int32_t h,
+                               int action, uint32_t color)
+{
+    lv_obj_t *btn = lv_btn_create(parent);
+    lv_obj_set_pos(btn, x, y);
+    lv_obj_set_size(btn, w, h);
+    lv_obj_set_style_bg_color(btn, lv_color_hex(color), 0);
+    lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
+    lv_obj_t *lab = lv_label_create(btn);
+    lv_label_set_text(lab, text);
+    lv_obj_center(lab);
+    lv_obj_set_style_text_font(lab, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(lab, lv_color_hex(COL_BTN_TEXT), 0);
+    lv_obj_add_event_cb(btn, bt_action_cb, LV_EVENT_CLICKED, (void *)(intptr_t)action);
+    return btn;
+}
+
+/* 按发现列表重建蓝牙设备行 */
+static void bt_rebuild_list(void)
+{
+    lv_obj_clean(s_bt_list);
+    if (s_bt_snap.dev_count <= 0) {
+        lv_obj_t *lab = lv_label_create(s_bt_list);
+        lv_label_set_text(lab, s_bt_snap.discovering ? "Scanning for headphones..." :
+                          "No device found - tap SCAN, then power on iKF earbuds");
+        lv_obj_set_style_text_font(lab, &lv_font_montserrat_18, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_WARN), 0);
+        return;
+    }
+    for (int i = 0; i < s_bt_snap.dev_count && i < BT_MAX_DEVICES; i++) {
+        const bt_device_t *d = &s_bt_snap.devs[i];
+        lv_obj_t *row = lv_btn_create(s_bt_list);
+        lv_obj_set_size(row, 744, 42);
+        lv_obj_set_style_bg_color(row, lv_color_hex(COL_BTN), 0);
+        lv_obj_set_style_bg_opa(row, LV_OPA_COVER, 0);
+        lv_obj_set_style_radius(row, 4, 0);
+        lv_obj_set_style_pad_ver(row, 2, 0);
+
+        char txt[96];
+        snprintf(txt, sizeof(txt), "%02d  %-24s  %02x:%02x:%02x:%02x:%02x:%02x  %lddBm",
+                 i + 1, d->name[0] ? d->name : "(unknown)",
+                 d->addr[0], d->addr[1], d->addr[2], d->addr[3], d->addr[4], d->addr[5],
+                 (long)d->rssi);
+        lv_obj_t *lab = lv_label_create(row);
+        lv_label_set_text(lab, txt);
+        lv_obj_align(lab, LV_ALIGN_LEFT_MID, 8, 0);
+        lv_obj_set_style_text_font(lab, &lv_font_montserrat_14, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_BTN_TEXT), 0);
+        lv_obj_add_event_cb(row, bt_dev_event_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+    }
+}
+
+/* 蓝牙页状态刷新（仅内容变化时重绘） */
+static void bt_page_refresh(void)
+{
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    if (s_bt_snap.generation != s_bt_last_gen) {
+        s_bt_last_gen = s_bt_snap.generation;
+        bt_rebuild_list();
+    }
+    if (!s_bt_status) {
+        return;
+    }
+    char buf[128];
+    uint32_t col = COL_TEXT;
+    if (s_bt_snap.connected) {
+        snprintf(buf, sizeof(buf), "CONNECTED: %s (%s)",
+                 s_bt_snap.conn_name[0] ? s_bt_snap.conn_name : "headset",
+                 s_bt_snap.conn_addr);
+        col = 0x1B5E20;
+    } else if (s_bt_snap.discovering) {
+        snprintf(buf, sizeof(buf), "SCANNING... found %d device(s)", s_bt_snap.dev_count);
+        col = COL_WARN;
+    } else {
+        snprintf(buf, sizeof(buf), "BT IDLE - tap SCAN to discover iKF earbuds");
+    }
+    if (strcmp(buf, s_bt_last_status) != 0) {
+        snprintf(s_bt_last_status, sizeof(s_bt_last_status), "%s", buf);
+        lv_label_set_text(s_bt_status, buf);
+        lv_obj_set_style_text_color(s_bt_status, lv_color_hex(col), 0);
+    }
+}
+
 /* 按扫描结果重建曲目菜单 */
 static void rebuild_list(const audio_snapshot_t *s)
 {
@@ -150,6 +264,11 @@ static void rebuild_list(const audio_snapshot_t *s)
 static void status_timer_cb(lv_timer_t *t)
 {
     (void)t;
+    /* 当前在蓝牙测试页时只刷蓝牙页，避免无谓的播放器页重绘 */
+    if (s_bt_scr && lv_screen_active() == s_bt_scr) {
+        bt_page_refresh();
+        return;
+    }
     audio_get_snapshot(&s_snap);
 
     if (s_snap.generation != s_last_gen) {
@@ -222,7 +341,11 @@ static void status_timer_cb(lv_timer_t *t)
         } else if (s_snap.state == AUDIO_STATE_PAUSED) {
             st = "PAUSED";
         }
-        snprintf(buf, sizeof(buf), "%s   Vol: %d%%", st, s_snap.volume);
+        if (s_snap.bt_out) {
+            snprintf(buf, sizeof(buf), "BT %s   Vol: %d%%", st, s_snap.volume);
+        } else {
+            snprintf(buf, sizeof(buf), "%s   Vol: %d%%", st, s_snap.volume);
+        }
     }
     /* 状态栏内容与颜色均无变化时不触发重绘 */
     if (strcmp(buf, s_last_status) != 0 || col != s_last_status_col) {
@@ -243,6 +366,7 @@ void ui_init(void)
     lv_obj_set_style_bg_color(scr, lv_color_hex(COL_SCREEN), 0);
     lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
     lv_screen_load(scr);
+    s_player_scr = scr;
 
     /* 顶部标题 */
     lv_obj_t *title = lv_label_create(scr);
@@ -250,6 +374,19 @@ void ui_init(void)
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 8);
     lv_obj_set_style_text_font(title, &lv_font_montserrat_32, 0);
     lv_obj_set_style_text_color(title, lv_color_hex(COL_TEXT), 0);
+
+    /* W07：右上角进入蓝牙测试页 */
+    lv_obj_t *bt_entry = lv_btn_create(scr);
+    lv_obj_set_pos(bt_entry, 660, 6);
+    lv_obj_set_size(bt_entry, 112, 34);
+    lv_obj_set_style_bg_color(bt_entry, lv_color_hex(0x00897B), 0);
+    lv_obj_set_style_bg_opa(bt_entry, LV_OPA_COVER, 0);
+    lv_obj_t *bt_entry_lab = lv_label_create(bt_entry);
+    lv_label_set_text(bt_entry_lab, "BT PAGE");
+    lv_obj_center(bt_entry_lab);
+    lv_obj_set_style_text_font(bt_entry_lab, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(bt_entry_lab, lv_color_hex(COL_BTN_TEXT), 0);
+    lv_obj_add_event_cb(bt_entry, bt_action_cb, LV_EVENT_CLICKED, (void *)(intptr_t)4);
 
     /* 状态栏 */
     s_status_label = lv_label_create(scr);
@@ -299,6 +436,38 @@ void ui_init(void)
     lv_obj_set_style_text_font(sleep_lab, &lv_font_montserrat_18, 0);
     lv_obj_set_style_text_color(sleep_lab, lv_color_hex(COL_BTN_TEXT), 0);
     lv_obj_add_event_cb(sleep_btn, sleep_btn_cb, LV_EVENT_CLICKED, NULL);
+
+    /* ===== W07 蓝牙测试页（简单页面，仅用于扫描/连接功能验证） ===== */
+    s_bt_scr = lv_obj_create(NULL);
+    lv_obj_set_style_bg_color(s_bt_scr, lv_color_hex(COL_SCREEN), 0);
+    lv_obj_set_style_bg_opa(s_bt_scr, LV_OPA_COVER, 0);
+
+    lv_obj_t *bt_title = lv_label_create(s_bt_scr);
+    lv_label_set_text(bt_title, "Bluetooth Test - A2DP Source");
+    lv_obj_align(bt_title, LV_ALIGN_TOP_MID, 0, 8);
+    lv_obj_set_style_text_font(bt_title, &lv_font_montserrat_32, 0);
+    lv_obj_set_style_text_color(bt_title, lv_color_hex(COL_TEXT), 0);
+
+    s_bt_status = lv_label_create(s_bt_scr);
+    lv_label_set_text(s_bt_status, "BT IDLE - tap SCAN to discover iKF earbuds");
+    lv_obj_align(s_bt_status, LV_ALIGN_TOP_MID, 0, 50);
+    lv_obj_set_style_text_font(s_bt_status, &lv_font_montserrat_18, 0);
+    lv_obj_set_style_text_color(s_bt_status, lv_color_hex(COL_TEXT), 0);
+
+    s_bt_list = lv_obj_create(s_bt_scr);
+    lv_obj_set_pos(s_bt_list, 28, 88);
+    lv_obj_set_size(s_bt_list, 744, 280);
+    lv_obj_set_style_bg_opa(s_bt_list, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_bt_list, 0, 0);
+    lv_obj_set_style_pad_all(s_bt_list, 0, 0);
+    lv_obj_set_style_pad_row(s_bt_list, 3, 0);
+    lv_obj_set_flex_flow(s_bt_list, LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_scroll_dir(s_bt_list, LV_DIR_VER);
+
+    bt_create_btn(s_bt_scr, "SCAN",       28, 390, 170, 42, 0, 0x00897B);
+    bt_create_btn(s_bt_scr, "STOP",      206, 390, 130, 42, 1, COL_BTN);
+    bt_create_btn(s_bt_scr, "DISCONNECT", 344, 390, 190, 42, 2, COL_WARN);
+    bt_create_btn(s_bt_scr, "BACK",      542, 390, 230, 42, 3, 0x455A64);
 
     /* 定时刷新状态显示（150ms，缩短点击后的界面反馈延迟），并立即刷一次首屏 */
     lv_timer_create(status_timer_cb, 150, NULL);

@@ -17,6 +17,12 @@ typedef enum {
 
 typedef void (*gmf_event_cb_t)(gmf_evt_t evt, int track_index, void *ctx);
 
+/* W07：音频输出路由（扬声器 / 蓝牙耳机二选一） */
+typedef enum {
+    GMF_OUT_SPEAKER = 0,   /* 板载 ES8389 扬声器 */
+    GMF_OUT_BT,            /* 蓝牙耳机 A2DP Source */
+} gmf_out_t;
+
 /* 初始化 GMF 元素池与常驻任务；需在 SD 卡挂载、codec handle 就绪后调用。
    cb 在 GMF 任务上下文触发，实现方应只做 QueueSend 之类轻量操作。 */
 esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *ctx);
@@ -38,8 +44,20 @@ esp_err_t gmf_backend_resume(void);
 /* 停止当前管线（不销毁常驻池/任务），供 RESCAN / 切歌前调用 */
 esp_err_t gmf_backend_stop(void);
 
+/* W07：设置输出路由。播放中会先停当前管线，下一次 play 生效。
+   扬声器路径开关板载 PA；蓝牙路径关闭板载 PA，由 A2DP 推流到耳机。 */
+void gmf_backend_set_route(gmf_out_t out);
+gmf_out_t gmf_backend_get_route(void);
+
+/* W07：蓝牙断开保护——无条件同步停止并复位蓝牙管线（可在 BT 事件回调上下文调用），
+   防止 GMF 继续向已释放的 A2DP stream 写入导致自旋锁看门狗重启。 */
+void gmf_backend_stop_bt_sync(void);
+
 /* 设置输出音量（0~100） */
 void gmf_backend_set_volume(int vol);
+
+/* 当前活动管线是否处于 run/active（stop 后为 false，供恢复播放判断 resume 还是重新起播） */
+bool gmf_backend_is_running(void);
 
 /* 返回运行期间采样到的最小空闲堆（字节） */
 uint32_t gmf_backend_min_free_heap(void);

@@ -1,0 +1,518 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-25T17:14:09
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10704216 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10704216 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10704216 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10704216 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2282627) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+W (2282628) BT_HCI: hcif link supv_to changed: hdl 0x801, supv_to 12800
+E (2282629) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (2282633) OLM_LMP: opcode:47
+
+I (2282637) BT_AUD_HOST_BDROID: GAP event: 16
+E (2282855) BT_BTM: tBTM_SEC_DEV:0x502d8d64 rs_disc_pending=0
+
+W (2283246) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x6 dev_find 1
+I (2283246) BT_AUD_HOST_BDROID: GAP event: 17
+[BT] SCAN start
+I (2285655) BT_AUD_HOST_BDROID: Starting classic discovery
+I (2285656) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (2285747) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (2285757) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (2285847) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (2285857) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-58 cod=0x240404
+I (2285947) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-55 cod=0x240404
+I (2285957) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-54 cod=0x240404
+I (2286147) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-44 cod=0x240404
+I (2286157) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-43 cod=0x240404
+I (2286244) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+I (2286247) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2286258) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2286347) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286357) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2286447) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286457) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286485) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (2286547) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286557) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286647) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2286657) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2286747) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2286757) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2286847) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2286857) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10702604 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (2286947) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2286957) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2287048) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-44 cod=0x240404
+I (2287058) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287148) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287158) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287248) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-46 cod=0x240404
+I (2287258) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287348) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287358) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287448) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287458) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287548) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+I (2287558) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-45 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2287817) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (2287818) BT_APPL: reset flags
+I (2287822) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (2287858) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-44 cod=0x240404
+W (2288167) BT_HCI: hcif conn complete: hdl 0x801, st 0x0
+I (2288167) BT_AUD_HOST_BDROID: GAP event: 16
+E (2288170) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (2288170) OLM_LMP: opcode:47
+
+I (2288528) BT_AUD_HOST_BDROID: Authentication successful: iKF-Air Clip²
+I (2288528) BT_AUD_HOST_BDROID: 0d be 1a 3c 2b ea
+I (2288545) BT_AUD_HOST_BDROID: GAP event: 21
+I (2288571) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+I (2288571) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+W (2288606) BT_APPL: new conn_srvc id:18, app_id:0
+I (2288606) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (2288607) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (2288618) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+I (2288797) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+I (2288848) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2289597) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2289607) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+W (2289643) BT_L2CAP: L2CAP - rcvd conn req for unknown PSM: 23
+I (2290077) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+W (2290668) BT_L2CAP: L2CAP - unknown CID: 0x0042
+I (2291368) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (2291588) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10692780 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (2292050) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (2292641) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-61 cod=0x2a410c
+I (2293848) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2293901) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-66 cod=0x2a410c
+I (2294348) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-36 cod=0x240404
+I (2294598) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-35 cod=0x240404
+I (2295099) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-35 cod=0x240404
+I (2295202) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+I (2295263) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-64 cod=0x2a410c
+I (2295599) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+W (2295803) BT_HCI: hci cmd send: sniff: hdl 0x801, intv(400 800)
+W (2295865) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x24
+E (2295866) BT_APPL: bta_dm_pm_btm_status hci_status=36
+I (2295866) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+I (2296040) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name=DONGBA addr=f8:54:f6:e1:06:45 rssi=-82 cod=0x2a410c
+I (2296100) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-35 cod=0x240404
+I (2296463) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-67 cod=0x2a410c
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10692272 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (2297014) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-65 cod=0x2a410c
+I (2297349) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2297585) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=-75 cod=0x2a410c
+I (2297876) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-66 cod=0x2a410c
+I (2298099) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2298197) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (2298456) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (2298456) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[BT] CONNECT idx=0 name= addr=0d:be:1a:3c:2b:ea
+I (2301878) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2310615) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2310616) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2313780) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2313780) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2333819) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2333819) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2334420) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2334420) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2354450) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2354451) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2355540) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2355540) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2375644) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2375644) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2376660) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2376660) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2396693) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2396693) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2397780) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2397780) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2417815) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2417816) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2418420) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2418420) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2438444) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2438444) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2439540) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2439540) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2459568) BT_HCI: hcif mode change: hdl 0x801, mode 2, intv 768, status 0x0
+I (2459568) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2460660) BT_HCI: hcif mode change: hdl 0x801, mode 0, intv 0, status 0x0
+I (2460660) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2473693) BT_HCI: hcif disc complete: hdl 0x801, rsn 0x13 dev_find 1
+W (2473693) BT_APPL: bta_dm_act no entry for connected service cbs
+I (2473694) BT_AUD_HOST_BDROID: GAP event: 17
+I (2473698) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (2473706) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+W (2476816) BT_HCI: hcif conn complete: hdl 0x802, st 0x0
+W (2476816) BT_HCI: hcif link supv_to changed: hdl 0x802, supv_to 12800
+I (2476817) BT_AUD_HOST_BDROID: GAP event: 16
+E (2476827) OLM_LMP: acl lmp unpack failed, err:260!
+
+E (2476827) OLM_LMP: opcode:47
+
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+E (2477047) BT_BTM: tBTM_SEC_DEV:0x502d8d64 rs_disc_pending=0
+
+I (2477314) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+W (2477317) BT_L2CAP: L2CAP - rcvd conn req for unknown PSM: 23
+I (2478316) BT_AUD_A2D_SRC: A2DP audio stream configuration, codec type: 2
+I (2478328) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 12
+W (2478337) BT_APPL: new conn_srvc id:18, app_id:0
+I (2478337) BT_AUD_A2D_SRC: A2DP connection state: Connected, addr[0d:be:1a:3c:2b:ea]
+I (2478338) BT_AUD_A2D_SRC: A2DP connection handle saved: 65, audio_mtu: 666
+[BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+I (2478349) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 10
+W (2479377) BT_L2CAP: L2CAP - rcvd conn req for unknown PSM: 23
+W (2480428) BT_L2CAP: L2CAP - unknown CID: 0x0042
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2485535) BT_HCI: hci cmd send: sniff: hdl 0x802, intv(400 800)
+W (2485578) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x24
+E (2485578) BT_APPL: bta_dm_pm_btm_status hci_status=36
+I (2485579) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2501353) BT_HCI: hcif mode change: hdl 0x802, mode 2, intv 768, status 0x0
+I (2501353) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2506260) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x0
+I (2506260) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2526278) BT_HCI: hcif mode change: hdl 0x802, mode 2, intv 768, status 0x0
+I (2526278) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+W (2526900) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x0
+I (2526900) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691388 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] CONNECT idx=0 name= addr=0d:be:1a:3c:2b:ea
+I (2527590) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] DISCONNECT addr=0d:be:1a:3c:2b:ea
+I (2538030) BT_AUD_A2D_SRC: A2DP Src: Disconnecting from peer: 0d:be:1a:3c:2b:ea
+I (2538031) BT_AUD_A2D_SRC: A2DP connection state: Disconnecting, addr[0d:be:1a:3c:2b:ea]
+W (2538107) BT_APPL: bta_dm_act no entry for connected service cbs
+I (2538107) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (2538110) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+W (2538298) BT_HCI: hcif disc complete: hdl 0x802, rsn 0x13 dev_find 1
+I (2538298) BT_AUD_HOST_BDROID: GAP event: 17
+[BT] CONNECT idx=1 name=WUQING addr=e4:0d:36:f8:79:96
+I (2541288) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: e4:0d:36:f8:79:96
+W (2541289) BT_APPL: reset flags
+I (2541293) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[e4:0d:36:f8:79:96]
+[BT] CONNECT idx=2 name=DONGBA addr=f8:54:f6:e1:06:45
+I (2541873) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: f8:54:f6:e1:06:45
+W (2541882) BT_HCI: hcif conn complete: hdl 0x802, st 0x0
+I (2541883) BT_AUD_HOST_BDROID: GAP event: 16
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] CONNECT idx=0 name= addr=0d:be:1a:3c:2b:ea
+I (2542433) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[BT] SCAN stop
+I (2546938) BT_AUD_HOST_BDROID: Stopping classic discovery
+I (2546938) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] SCAN start
+I (2547585) BT_AUD_HOST_BDROID: Starting classic discovery
+I (2547586) BT_AUD_HOST_BDROID: Discovery started.
+[BT] DISCOVERY started
+I (2547891) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2548391) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2548892) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+W (2549253) OLC: pscan 0-0x400-0xffffffff
+
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2549559) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2550442) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2550632) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2550642) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2550842) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2550932) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2550942) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-37 cod=0x240404
+I (2551033) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2551192) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2551382) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2551592) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2551892) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (2551992) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2552092) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2552182) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2552282) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2552382) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2552392) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2552482) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2552492) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2552592) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+I (2552692) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2552852) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2552932) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2552942) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2552952) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-78 cod=0x2a410c
+I (2553032) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553042) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553242) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553332) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553342) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553442) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553532) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2553643) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2553733) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2554033) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2554143) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2554333) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2554443) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-41 cod=0x240404
+I (2554692) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2554982) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2554992) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2555002) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2555032) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-72 cod=0x2a410c
+I (2555092) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2555382) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2555392) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2555492) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+I (2555783) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name=WUQING addr=e4:0d:36:f8:79:96 rssi=-71 cod=0x2a410c
+I (2555892) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-39 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2556372) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2556937) BT_AUD_HOST_BDROID: Scanned device: f8:54:f6:e1:06:45
+[BT] FOUND name=DONGBA addr=f8:54:f6:e1:06:45 rssi=-80 cod=0x2a410c
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (2557133) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2557633) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-40 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2558607) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2558893) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+[BT] CONNECT idx=0 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+I (2558907) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (2559643) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-42 cod=0x240404
+I (2560143) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea rssi=-38 cod=0x240404
+I (2560385) BT_AUD_HOST_BDROID: Scanned device: 0d:be:1a:3c:2b:ea
+[BT] FOUND name= addr=0d:be:1a:3c:2b:ea rssi=0 cod=0x000000
+I (2560385) BT_AUD_HOST_BDROID: Scanned device: e4:0d:36:f8:79:96
+[BT] FOUND name= addr=e4:0d:36:f8:79:96 rssi=0 cod=0x000000
+I (2560396) BT_AUD_HOST_BDROID: Device discovery stopped.
+[BT] DISCOVERY stopped
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (2563279) BT_HCI: hcif mode change: hdl 0x802, mode 2, intv 1596, status 0x0
+I (2563279) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 2
+[AUDIO] STAT state=0 track=0 vol=25 min_heap=10691276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] cmd=5 arg=1 total=1
+I (2569285) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f05d1a8-0x2f05d1a8, wk:0x502d9074, run:0]
+W (2569285) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (2569288) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (2569294) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (2569303) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (2569312) I2S_RECONFIG: Reconfig active TX: no enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (2569515) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (2569521) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/bk01_ch01.mp3
+I (2569525) ESP_GMF_FILE: File size: 231569 byte, file position: 0
+I (2569525) ESP_GMF_TASK: One times job is complete, del[wk:0x502d9074, ctx:0x502d8358, label:aud_dec_open]
+I (2569534) ESP_GMF_PORT: ACQ IN, new self payload:0x502d90ec, port:0x502d8964, el:0x502d8358-aud_dec
+[AUDIO] PLAY id=2 file=bk01_ch01.mp3 sec=0/0 ch=1/5 book=bk01
+I (2569544) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (2569555) ESP_GMF_ASMP_DEC: Not enough memory for out, need:2304, old: 1024, new: 2304
+I (2569563) ESP_GMF_TASK: One times job is complete, del[wk:0x502d9074, ctx:0x502d8460, label:aud_ch_cvt_open]
+I (2569572) ESP_GMF_TASK: One times job is complete, del[wk:0x502da6b4, ctx:0x502d85b0, label:aud_bit_cvt_open]
+I (2569582) ESP_GMF_TASK: One times job is complete, del[wk:0x502da71c, ctx:0x502d86fc, label:aud_rate_cvt_open]
+[AUDIO] PERF play id=2 total=351ms pre=5ms idx=38ms gmf=236ms
+W (2571276) BT_BTM: btm_sec_clr_temp_auth_service() - no dev CB
+
+W (2571277) BT_HCI: hci cmd send: disconnect: hdl 0x802, rsn:0x13
+W (2571277) BT_APPL: bta_dm_act no entry for connected service cbs
+E (2571283) BT_BTC:  btc_dm_auth_cmpl_evt() Authentication fail reason 5
+E (2571289) BT_AUD_HOST_BDROID: Authentication failed, status: 9
+W (2571295) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 3
+
+I (2571300) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[e4:0d:36:f8:79:96]
+I (2571307) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=e4:0d:36:f8:79:96 tech=1
+W (2572274) BT_HCI: hcif mode change: hdl 0x802, mode 0, intv 0, status 0x0
+I (2572274) BT_AUD_HOST_BDROID: ESP_BT_GAP_MODE_CHG_EVT mode: 0
+[AUDIO] STAT state=1 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+W (2572376) BT_HCI: hcif disc complete: hdl 0x802, rsn 0x16 dev_find 1
+I (2572376) BT_AUD_HOST_BDROID: GAP event: 17
+[AUDIO] cmd=0 arg=0 total=2
+I (2572454) ESP_GMF_TASK: Pause task, [TSK_0x2f05d1a8-0x2f05d1a8, wk:0x502da744, job:0x502d86fc-aud_rate_cvt_proc],st:ESP_GMF_EVENT_STATE_RUNNING
+[AUDIO] codec close: PA off
+[AUDIO] pause id=2 pos=2s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s
+[AUDIO] STAT state=2 track=2 vol=25 min_heap=10620424 err_cnt=0 pos=2s dur=22s ch=1/5 sleep=0s

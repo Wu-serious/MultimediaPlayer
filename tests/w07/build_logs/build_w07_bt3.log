@@ -1,0 +1,442 @@
+ninja: Entering directory `build'
+[0/1] Re-running CMake...
+CMake Deprecation Warning at CMakeLists.txt:2 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s31
+NOTE: Skipping optional dependency: espressif/esp-dsp
+NOTE: Optional dependency "espressif/esp_cam_sensor" of "espressif/esp_video (2.4.1)" is not present in the lock file, solving dependencies.
+NOTE: Using component placed at D:\desktop\Graduation\MultimediaPlayer\firmware\player\components\esp_cam_sensor for dependency "espressif/esp_cam_sensor" (introduced by component "esp32_s31_korvo")
+NOTE: Using component placed at D:\desktop\Graduation\MultimediaPlayer\firmware\player\common_components\esp32_s31_korvo for dependency "esp32_s31_korvo", specified in D:\desktop\Graduation\MultimediaPlayer\firmware\player\main\idf_component.yml
+NOTE: Using component placed at D:\desktop\Graduation\MultimediaPlayer\firmware\player\components\esp_cam_sensor for dependency "espressif/esp_cam_sensor" (introduced by component "esp32_s31_korvo"), specified in D:\desktop\Graduation\MultimediaPlayer\firmware\player\main\idf_component.yml
+................NOTE: Skipping optional dependency: espressif/freetype
+NOTE: Skipping optional dependency: espressif/libjpeg-turbo
+NOTE: Skipping optional dependency: espressif/libpng
+NOTE: Skipping optional dependency: espressif/lz4
+...................NOTE: Skipping optional dependency: espressif/esp_h264
+NOTE: Skipping optional dependency: espressif/esp_ipa
+NOTE: Using component placed at D:\desktop\Graduation\MultimediaPlayer\firmware\player\components\esp_cam_sensor for dependency "espressif/esp_cam_sensor" (introduced by component "espressif/esp_video")
+.........NOTE: Skipping optional dependency: espressif/usb_host_uac
+...................NOTE: Skipping optional dependency: espressif/esp_board_manager
+.NOTE: Skipping optional dependency: espressif/esp_new_jpeg
+......................NOTE: Using component placed at D:\desktop\Graduation\MultimediaPlayer\firmware\player\components\esp_cam_sensor for dependency "espressif/esp_cam_sensor", specified in D:\desktop\Graduation\MultimediaPlayer\firmware\player\common_components\esp32_s31_korvo\idf_component.yml
+NOTE: Processing 42 dependencies:
+NOTE: [1/42] espressif/button (4.2.3)
+NOTE: [2/42] espressif/cjson (1.7.19~2)
+NOTE: [3/42] espressif/cmake_utilities (0.5.3)
+NOTE: [4/42] espressif/dl_fft (0.8.1)
+NOTE: [5/42] espressif/esp-dl (3.3.13)
+NOTE: [6/42] espressif/esp-sr (2.6.2)
+NOTE: [7/42] espressif/esp_asrc (1.2.0)
+NOTE: [8/42] espressif/esp_audio_codec (2.7.0)
+NOTE: [9/42] espressif/esp_audio_effects (1.4.6)
+NOTE: [10/42] espressif/esp_codec_dev (2.0.0-rc2)
+NOTE: [11/42] espressif/esp_h264 (1.5.2)
+NOTE: [12/42] espressif/esp_image_effects (1.2.2)
+NOTE: [13/42] espressif/esp_lcd_touch (1.2.1)
+NOTE: [14/42] espressif/esp_lcd_touch_gt1151 (1.1.1)
+NOTE: [15/42] espressif/esp_lv_decoder (0.5.1)
+NOTE: [16/42] espressif/esp_lv_fs (1.0.1)
+NOTE: [17/42] espressif/esp_lvgl_adapter (0.7.9)
+NOTE: [18/42] espressif/esp_mmap_assets (2.0.1)
+NOTE: [19/42] espressif/esp_muxer (1.2.5)
+NOTE: [20/42] espressif/esp_new_jpeg (1.0.2)
+NOTE: [21/42] espressif/esp_sccb_intf (1.1.0)
+NOTE: [22/42] espressif/esp_video (2.4.1)
+NOTE: [23/42] espressif/esp_video_codec (0.5.7)
+NOTE: [24/42] espressif/freetype (2.15.0)
+NOTE: [25/42] espressif/gmf_ai_audio (1.2.0)
+NOTE: [26/42] espressif/gmf_audio (1.2.0)
+NOTE: [27/42] espressif/gmf_core (1.2.0)
+NOTE: [28/42] espressif/gmf_fft (1.1.0)
+NOTE: [29/42] espressif/gmf_io (1.2.0)
+NOTE: [30/42] espressif/gmf_loader (1.2.0~1)
+NOTE: [31/42] espressif/gmf_misc (1.2.0)
+NOTE: [32/42] espressif/gmf_video (1.2.0)
+NOTE: [33/42] espressif/knob (1.1.0)
+NOTE: [34/42] espressif/led_strip (3.1.1)
+NOTE: [35/42] espressif/libpng (1.6.59~1)
+NOTE: [36/42] espressif/qoi (0.20260529.0)
+NOTE: [37/42] espressif/usb (1.7.0)
+NOTE: [38/42] espressif/usb_host_uac (1.5.1)
+NOTE: [39/42] espressif/usb_host_uvc (2.5.2)
+NOTE: [40/42] espressif/zlib (1.4.0)
+NOTE: [41/42] lvgl/lvgl (9.6.1)
+NOTE: [42/42] idf (6.1.0)
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 6
+-- IDF_VERSION_MINOR is 1
+-- IDF_VERSION_PATCH is 0
+-- TARGET_LIB_PATH is set to: esp32s31
+-- esp_h264: ESP32-S31 prebuilt library profile: esp32s31_esp_c
+NOTE: Skipping optional dependency: espressif/esp-dsp
+NOTE: Skipping optional dependency: espressif/esp_h264
+NOTE: Skipping optional dependency: espressif/esp_ipa
+NOTE: Skipping optional dependency: espressif/esp_board_manager
+NOTE: Skipping optional dependency: espressif/freetype
+NOTE: Skipping optional dependency: espressif/libjpeg-turbo
+NOTE: Skipping optional dependency: espressif/libpng
+NOTE: Skipping optional dependency: espressif/lz4
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/nimble/Kconfig.in:1428: BT_NIMBLE_MESH_PROVISIONER: 'default 0' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/esp/v6.1/esp-idf/components/fatfs/Kconfig:240: FATFS_PRINT_LLI: 'default 0' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/esp/v6.1/esp-idf/components/fatfs/Kconfig:245: FATFS_PRINT_FLOAT: 'default 0' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/esp/v6.1/esp-idf/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/bt/common/Kconfig.in:136: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/nimble/Kconfig.in:1023: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/esp_hw_support\./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1/esp-idf/components/openthread/Kconfig:106: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+Loading defaults file D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig.defaults...
+NOTE: C:\Users\JC\AppData\Local\Temp\kconfgen_tmpjvfy9un6:1 line was updated to # ==============================================================================n
+NOTE: C:\Users\JC\AppData\Local\Temp\kconfgen_tmpjvfy9un6:3 line was updated to # ==============================================================================n
+NOTE: C:\Users\JC\AppData\Local\Temp\kconfgen_tmpjvfy9un6:17 line was updated to # ==============================================================================n
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_loader\Kconfigs\kconfig.audio_codec.dec:7: Choice None has multiple active selections. The last one will be used: GMF_AUDIO_CODEC_DECODER_TYPE_WAV.
+Default value for BT_ENABLED in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+Default value for WIFI_RMT_IRAM_OPT in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+Default value for WIFI_RMT_RX_IRAM_OPT in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+Default value for CODEC_ES8374_SUPPORT in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+Default value for CODEC_CJC8910_SUPPORT in sdkconfig is [1mn[0m but it is [1my[0m according to Kconfig.
+Using default value from sdkconfig ([1mn[0m).
+Default value for CODEC_DUMMY_SUPPORT in sdkconfig is [1mn[0m but it is [1my[0m according to Kconfig.
+Using default value from sdkconfig ([1mn[0m).
+Default value for LV_COLOR_MIX_ROUND_OFS in sdkconfig is [1m128[0m but it is [1m0[0m according to Kconfig.
+Using default value from sdkconfig ([1m128[0m).
+Default value for LV_OBJ_STYLE_CACHE in sdkconfig is [1mn[0m but it is [1my[0m according to Kconfig.
+Using default value from sdkconfig ([1mn[0m).
+Default value for LV_USE_THEME_MONO in sdkconfig is [1mn[0m but it is [1my[0m according to Kconfig.
+Using default value from sdkconfig ([1mn[0m).
+Default value for LV_TXT_BREAK_CHARS in sdkconfig is [1m" ,.;:-_)}"[0m but it is [1m" ,.;:-_)]}"[0m according to Kconfig.
+Using default value from sdkconfig ([1m" ,.;:-_)}"[0m).
+Default value for LV_USE_ASSERT_MALLOC in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+Default value for LV_USE_ASSERT_NULL in sdkconfig is [1my[0m but it is [1mn[0m according to Kconfig.
+Using default value from sdkconfig ([1my[0m).
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: C:/esp/v6.1/esp-idf/components/bt/Kconfig:3: BT_ENABLED: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: C:/esp/v6.1/esp-idf/components/esp_wifi\remote\./Kconfig.wifi.in:252: WIFI_RMT_IRAM_OPT: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: C:/esp/v6.1/esp-idf/components/esp_wifi\remote\./Kconfig.wifi.in:270: WIFI_RMT_RX_IRAM_OPT: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/Kconfig:44: CODEC_ES8374_SUPPORT: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/Kconfig:69: CODEC_CJC8910_SUPPORT: Kconfig default value: y, sdkconfig default value: n, using n from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/Kconfig:75: CODEC_DUMMY_SUPPORT: Kconfig default value: y, sdkconfig default value: n, using n from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:329: LV_COLOR_MIX_ROUND_OFS: Kconfig default value: 0, sdkconfig default value: 128, using 128 from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:1310: LV_OBJ_STYLE_CACHE: Kconfig default value: y, sdkconfig default value: n, using n from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:1512: LV_USE_THEME_MONO: Kconfig default value: y, sdkconfig default value: n, using n from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:1618: LV_TXT_BREAK_CHARS: Kconfig default value:  ,.;:-_)]}, sdkconfig default value:  ,.;:-_)}, using  ,.;:-_)} from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:3591: LV_USE_ASSERT_MALLOC: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:3594: LV_USE_ASSERT_NULL: Kconfig default value: n, sdkconfig default value: y, using y from sdkconfig
+NOTE: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/Kconfig:299: LV_COLOR_DEPTH_CHOICE: Kconfig default selection: LV_COLOR_DEPTH_UNSET, sdkconfig default selection: LV_COLOR_DEPTH_16, using LV_COLOR_DEPTH_16 from sdkconfig
+NOTE: C:/esp/v6.1/esp-idf/components/bt/Kconfig:9: BT_HOST has user-set value BT_BLUEDROID_ENABLED from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/Kconfig:37: BT_CONTROLLER has user-set value BT_CONTROLLER_ENABLED from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/common/Kconfig.in:9: BT_SMP_CRYPTO_STACK has user-set value BT_SMP_CRYPTO_STACK_TINYCRYPT from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:8: BT_BLUEDROID_PINNED_TO_CORE_CHOICE has user-set value BT_BLUEDROID_PINNED_TO_CORE_0 from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:66: BT_ENC_KEY_SIZE_CTRL_ENABLED has user-set value BT_ENC_KEY_SIZE_CTRL_NONE from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:210: BT_HFP_AUDIO_DATA_PATH has user-set value BT_HFP_AUDIO_DATA_PATH_HCI from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:572: BT_LOG_HCI_TRACE_LEVEL has user-set value BT_LOG_HCI_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:609: BT_LOG_BTM_TRACE_LEVEL has user-set value BT_LOG_BTM_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:646: BT_LOG_L2CAP_TRACE_LEVEL has user-set value BT_LOG_L2CAP_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:683: BT_LOG_RFCOMM_TRACE_LEVEL has user-set value BT_LOG_RFCOMM_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:718: BT_LOG_SDP_TRACE_LEVEL has user-set value BT_LOG_SDP_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:753: BT_LOG_GAP_TRACE_LEVEL has user-set value BT_LOG_GAP_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:790: BT_LOG_BNEP_TRACE_LEVEL has user-set value BT_LOG_BNEP_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:825: BT_LOG_PAN_TRACE_LEVEL has user-set value BT_LOG_PAN_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:860: BT_LOG_A2D_TRACE_LEVEL has user-set value BT_LOG_A2D_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:895: BT_LOG_AVDT_TRACE_LEVEL has user-set value BT_LOG_AVDT_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:930: BT_LOG_AVCT_TRACE_LEVEL has user-set value BT_LOG_AVCT_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:965: BT_LOG_AVRC_TRACE_LEVEL has user-set value BT_LOG_AVRC_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1000: BT_LOG_MCA_TRACE_LEVEL has user-set value BT_LOG_MCA_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1035: BT_LOG_HID_TRACE_LEVEL has user-set value BT_LOG_HID_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1070: BT_LOG_APPL_TRACE_LEVEL has user-set value BT_LOG_APPL_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1107: BT_LOG_GATT_TRACE_LEVEL has user-set value BT_LOG_GATT_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1144: BT_LOG_SMP_TRACE_LEVEL has user-set value BT_LOG_SMP_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1181: BT_LOG_BTIF_TRACE_LEVEL has user-set value BT_LOG_BTIF_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1218: BT_LOG_BTC_TRACE_LEVEL has user-set value BT_LOG_BTC_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1255: BT_LOG_OSI_TRACE_LEVEL has user-set value BT_LOG_OSI_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:1292: BT_LOG_BLUFI_TRACE_LEVEL has user-set value BT_LOG_BLUFI_TRACE_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/porting_btdm/controller/btdm_common/Kconfig.in:1: BTDM_CTRL_MODE has user-set value BTDM_CTRL_MODE_BR_EDR_ONLY from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/porting_btdm/Kconfig.in:3: BT_CTRL_PINNED_TO_CORE_CHOICE has user-set value BT_CTRL_PINNED_TO_CORE_CHOICE_0 from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/porting_btdm/transport/Kconfig.in:7: BT_CTRL_HCI_INTERFACE has user-set value BT_CTRL_HCI_INTERFACE_USE_RAM from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/porting_btdm/controller/bredr/Kconfig.in:105: BT_CTRL_BR_EDR_SCO_DATA_PATH has user-set value BT_CTRL_BR_EDR_SCO_DATA_PATH_HCI from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+NOTE: C:/esp/v6.1/esp-idf/components/bt/esp_ble_audio/Kconfig.in:118: BT_AUDIO_LOG_LEVEL has user-set value BT_AUDIO_LOG_LEVEL_WARNING from D:/desktop/Graduation/MultimediaPlayer/firmware/player/sdkconfig but is not visible
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/tool_version_check.cmake:41 (message):
+  Can not get version for tool:
+  C:/Espressif/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc.exe
+
+  Check Getting Started documentation or proceed at own risk.
+
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/components/esp_common/project_include.cmake:12 (check_expected_tool_version)
+  C:/esp/v6.1/esp-idf/tools/cmake/build.cmake:519 (include)
+  C:/esp/v6.1/esp-idf/tools/cmake/build.cmake:836 (__build_process_project_includes)
+  C:/esp/v6.1/esp-idf/tools/cmake/project.cmake:868 (idf_build_process)
+  CMakeLists.txt:16 (project)
+
+
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script C:/esp/v6.1/esp-idf/components/riscv/ld/rom.api.ld
+-- App "player" version: v0.3.0-2-g3cbfefa-dirty
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_hal_wdt/esp32s31/rom.wdt.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_system/ld/esp32s31/memory.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1/esp-idf/components/esp_system/ld/esp32s31/memory.ld.in
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_system/ld/esp32s31/sections.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1/esp-idf/components/esp_system/ld/esp32s31/sections.ld.in
+--   -> Applying ldgen processing: D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.api.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.rvfp.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.version.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/ld/esp32s31.rom.libc.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/heap/port/esp32s31/ld/esp32s31.rom.heap.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/soc/esp32s31/ld/esp32s31.peripherals.ld
+-- Adding linker script C:/esp/v6.1/esp-idf/components/esp_hal_systimer/esp32s31/rom.systimer.ld
+-- BUTTON: 4.2.3
+-- Building for target architecture: 
+-- Using standard libconf header: D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__libpng/libpng/scripts/pnglibconf.h.prebuilt
+-- ESP LV Decoder: LVGL 9
+-- ESP_MMAP_ASSETS: 2.0.1
+-- ESP_LV_FS: 1.0.1
+-- KNOB: 1.1.0
+-- ESP_CAM_SENSOR: 2.4.0
+-- ESP_VIDEO: 2.4.1
+-- USB_HOST_UAC: 1.5.1
+-- The esp_codec_dev is installed
+-- esp_h264: ESP32-S31 prebuilt library profile: esp32s31_esp_c
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 6
+-- IDF_VERSION_MINOR is 1
+-- IDF_VERSION_PATCH is 0
+-- TARGET_LIB_PATH is set to: esp32s31
+-- esp-dl: compile_add_yml 'D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-sr/tool/esp-sr-req.yml'
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1/esp-idf/components/esp_wifi/wifi_apps/roaming_app/include'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1/esp-idf/components/esp_wifi/wifi_apps/roaming_app/src' belongs
+  to component esp_wifi but is being used by component wpa_supplicant.  It is
+  recommended to define the component dependency for wpa_supplicant on the
+  component esp_wifi, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1/esp-idf/components/esp_wifi/wifi_apps/include/apps_private'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1/esp-idf/components/wpa_supplicant/src' belongs to component
+  wpa_supplicant but is being used by component esp_wifi.  It is recommended
+  to define the component dependency for esp_wifi on the component
+  wpa_supplicant, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component wpa_supplicant.
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+CMake Warning at C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1/esp-idf/components/wpa_supplicant/esp_supplicant/src' belongs
+  to component wpa_supplicant but is being used by component esp_wifi.  It is
+  recommended to define the component dependency for esp_wifi on the
+  component wpa_supplicant, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component wpa_supplicant.
+Call Stack (most recent call first):
+  C:/esp/v6.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+-- Component idf::esp_trace will be linked with -Wl,--whole-archive
+-- Component idf::esp32_s31_korvo will be linked with -Wl,--whole-archive
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp32_s31_korvo esp_adc esp_app_format esp_asrc_adapter esp_blockdev esp_blockdev_util esp_bootloader_format esp_bt_audio esp_cam_sensor esp_coex esp_common esp_driver_ana_cmpr esp_driver_bitscrambler esp_driver_cam esp_driver_cordic esp_driver_dac esp_driver_dma esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_i3c esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_ppa esp_driver_rmt esp_driver_sd_intf esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_touch_sens esp_driver_tsens esp_driver_twai esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hal_ana_cmpr esp_hal_ana_conv esp_hal_asrc esp_hal_cam esp_hal_clock esp_hal_cordic esp_hal_dma esp_hal_emac esp_hal_gpio esp_hal_gpspi esp_hal_i2c esp_hal_i2s esp_hal_i3c esp_hal_ieee802154 esp_hal_jpeg esp_hal_lcd esp_hal_ledc esp_hal_mcpwm esp_hal_mspi esp_hal_parlio esp_hal_pcnt esp_hal_pmu esp_hal_ppa esp_hal_regi2c esp_hal_rmt esp_hal_rtc_timer esp_hal_sd esp_hal_security esp_hal_systimer esp_hal_timg esp_hal_touch_sens esp_hal_twai esp_hal_uart esp_hal_usb esp_hal_wdt esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_libc esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_stdio esp_system esp_timer esp_trace esp_usb_cdc_rom_console esp_wifi espcoredump espressif__button espressif__cjson espressif__cmake_utilities espressif__dl_fft espressif__esp-dl espressif__esp-sr espressif__esp_asrc espressif__esp_audio_codec espressif__esp_audio_effects espressif__esp_codec_dev espressif__esp_h264 espressif__esp_image_effects espressif__esp_lcd_touch espressif__esp_lcd_touch_gt1151 espressif__esp_lv_decoder espressif__esp_lv_fs espressif__esp_lvgl_adapter espressif__esp_mmap_assets espressif__esp_muxer espressif__esp_new_jpeg espressif__esp_sccb_intf espressif__esp_video espressif__esp_video_codec espressif__freetype espressif__gmf_ai_audio espressif__gmf_audio espressif__gmf_core espressif__gmf_fft espressif__gmf_io espressif__gmf_loader espressif__gmf_misc espressif__gmf_video espressif__knob espressif__led_strip espressif__libpng espressif__qoi espressif__usb espressif__usb_host_uac espressif__usb_host_uvc espressif__zlib esptool_py fatfs freertos hal heap http_parser ieee802154 log lvgl__lvgl lwip main mbedtls nvs_flash nvs_sec_provider openthread partition_table protobuf-c protocomm pthread riscv rt sdmmc soc spi_flash spiffs tcp_transport ulp unity vfs wear_levelling wpa_supplicant
+-- Component paths: C:/esp/v6.1/esp-idf/components/app_trace C:/esp/v6.1/esp-idf/components/app_update C:/esp/v6.1/esp-idf/components/bootloader C:/esp/v6.1/esp-idf/components/bootloader_support C:/esp/v6.1/esp-idf/components/bt C:/esp/v6.1/esp-idf/components/cmock C:/esp/v6.1/esp-idf/components/console C:/esp/v6.1/esp-idf/components/cxx C:/esp/v6.1/esp-idf/components/driver C:/esp/v6.1/esp-idf/components/efuse C:/esp/v6.1/esp-idf/components/esp-tls D:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp32_s31_korvo C:/esp/v6.1/esp-idf/components/esp_adc C:/esp/v6.1/esp-idf/components/esp_app_format C:/esp/v6.1/esp-idf/components/esp_asrc_adapter C:/esp/v6.1/esp-idf/components/esp_blockdev C:/esp/v6.1/esp-idf/components/esp_blockdev_util C:/esp/v6.1/esp-idf/components/esp_bootloader_format D:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp_bt_audio D:/desktop/Graduation/MultimediaPlayer/firmware/player/components/esp_cam_sensor C:/esp/v6.1/esp-idf/components/esp_coex C:/esp/v6.1/esp-idf/components/esp_common C:/esp/v6.1/esp-idf/components/esp_driver_ana_cmpr C:/esp/v6.1/esp-idf/components/esp_driver_bitscrambler C:/esp/v6.1/esp-idf/components/esp_driver_cam C:/esp/v6.1/esp-idf/components/esp_driver_cordic C:/esp/v6.1/esp-idf/components/esp_driver_dac C:/esp/v6.1/esp-idf/components/esp_driver_dma C:/esp/v6.1/esp-idf/components/esp_driver_gpio C:/esp/v6.1/esp-idf/components/esp_driver_gptimer C:/esp/v6.1/esp-idf/components/esp_driver_i2c C:/esp/v6.1/esp-idf/components/esp_driver_i2s C:/esp/v6.1/esp-idf/components/esp_driver_i3c C:/esp/v6.1/esp-idf/components/esp_driver_isp C:/esp/v6.1/esp-idf/components/esp_driver_jpeg C:/esp/v6.1/esp-idf/components/esp_driver_ledc C:/esp/v6.1/esp-idf/components/esp_driver_mcpwm C:/esp/v6.1/esp-idf/components/esp_driver_parlio C:/esp/v6.1/esp-idf/components/esp_driver_pcnt C:/esp/v6.1/esp-idf/components/esp_driver_ppa C:/esp/v6.1/esp-idf/components/esp_driver_rmt C:/esp/v6.1/esp-idf/components/esp_driver_sd_intf C:/esp/v6.1/esp-idf/components/esp_driver_sdio C:/esp/v6.1/esp-idf/components/esp_driver_sdm C:/esp/v6.1/esp-idf/components/esp_driver_sdmmc C:/esp/v6.1/esp-idf/components/esp_driver_sdspi C:/esp/v6.1/esp-idf/components/esp_driver_spi C:/esp/v6.1/esp-idf/components/esp_driver_touch_sens C:/esp/v6.1/esp-idf/components/esp_driver_tsens C:/esp/v6.1/esp-idf/components/esp_driver_twai C:/esp/v6.1/esp-idf/components/esp_driver_uart C:/esp/v6.1/esp-idf/components/esp_driver_usb_serial_jtag C:/esp/v6.1/esp-idf/components/esp_eth C:/esp/v6.1/esp-idf/components/esp_event C:/esp/v6.1/esp-idf/components/esp_gdbstub C:/esp/v6.1/esp-idf/components/esp_hal_ana_cmpr C:/esp/v6.1/esp-idf/components/esp_hal_ana_conv C:/esp/v6.1/esp-idf/components/esp_hal_asrc C:/esp/v6.1/esp-idf/components/esp_hal_cam C:/esp/v6.1/esp-idf/components/esp_hal_clock C:/esp/v6.1/esp-idf/components/esp_hal_cordic C:/esp/v6.1/esp-idf/components/esp_hal_dma C:/esp/v6.1/esp-idf/components/esp_hal_emac C:/esp/v6.1/esp-idf/components/esp_hal_gpio C:/esp/v6.1/esp-idf/components/esp_hal_gpspi C:/esp/v6.1/esp-idf/components/esp_hal_i2c C:/esp/v6.1/esp-idf/components/esp_hal_i2s C:/esp/v6.1/esp-idf/components/esp_hal_i3c C:/esp/v6.1/esp-idf/components/esp_hal_ieee802154 C:/esp/v6.1/esp-idf/components/esp_hal_jpeg C:/esp/v6.1/esp-idf/components/esp_hal_lcd C:/esp/v6.1/esp-idf/components/esp_hal_ledc C:/esp/v6.1/esp-idf/components/esp_hal_mcpwm C:/esp/v6.1/esp-idf/components/esp_hal_mspi C:/esp/v6.1/esp-idf/components/esp_hal_parlio C:/esp/v6.1/esp-idf/components/esp_hal_pcnt C:/esp/v6.1/esp-idf/components/esp_hal_pmu C:/esp/v6.1/esp-idf/components/esp_hal_ppa C:/esp/v6.1/esp-idf/components/esp_hal_regi2c C:/esp/v6.1/esp-idf/components/esp_hal_rmt C:/esp/v6.1/esp-idf/components/esp_hal_rtc_timer C:/esp/v6.1/esp-idf/components/esp_hal_sd C:/esp/v6.1/esp-idf/components/esp_hal_security C:/esp/v6.1/esp-idf/components/esp_hal_systimer C:/esp/v6.1/esp-idf/components/esp_hal_timg C:/esp/v6.1/esp-idf/components/esp_hal_touch_sens C:/esp/v6.1/esp-idf/components/esp_hal_twai C:/esp/v6.1/esp-idf/components/esp_hal_uart C:/esp/v6.1/esp-idf/components/esp_hal_usb C:/esp/v6.1/esp-idf/components/esp_hal_wdt C:/esp/v6.1/esp-idf/components/esp_hid C:/esp/v6.1/esp-idf/components/esp_http_client C:/esp/v6.1/esp-idf/components/esp_http_server C:/esp/v6.1/esp-idf/components/esp_https_ota C:/esp/v6.1/esp-idf/components/esp_https_server C:/esp/v6.1/esp-idf/components/esp_hw_support C:/esp/v6.1/esp-idf/components/esp_lcd C:/esp/v6.1/esp-idf/components/esp_libc C:/esp/v6.1/esp-idf/components/esp_local_ctrl C:/esp/v6.1/esp-idf/components/esp_mm C:/esp/v6.1/esp-idf/components/esp_netif C:/esp/v6.1/esp-idf/components/esp_netif_stack C:/esp/v6.1/esp-idf/components/esp_partition C:/esp/v6.1/esp-idf/components/esp_phy C:/esp/v6.1/esp-idf/components/esp_pm C:/esp/v6.1/esp-idf/components/esp_psram C:/esp/v6.1/esp-idf/components/esp_ringbuf C:/esp/v6.1/esp-idf/components/esp_rom C:/esp/v6.1/esp-idf/components/esp_security C:/esp/v6.1/esp-idf/components/esp_stdio C:/esp/v6.1/esp-idf/components/esp_system C:/esp/v6.1/esp-idf/components/esp_timer C:/esp/v6.1/esp-idf/components/esp_trace C:/esp/v6.1/esp-idf/components/esp_usb_cdc_rom_console C:/esp/v6.1/esp-idf/components/esp_wifi C:/esp/v6.1/esp-idf/components/espcoredump D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__button D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__cjson D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__cmake_utilities D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__dl_fft D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-dl D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-sr D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_asrc D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_effects D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_h264 D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_image_effects D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lcd_touch D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lcd_touch_gt1151 D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lv_decoder D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lv_fs D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lvgl_adapter D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_mmap_assets D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_muxer D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_new_jpeg D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_sccb_intf D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__freetype D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_ai_audio D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_audio D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_core D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_fft D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_io D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_loader D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_misc D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_video D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__knob D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__led_strip D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__libpng D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__qoi D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__usb D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__usb_host_uac D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__usb_host_uvc D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__zlib C:/esp/v6.1/esp-idf/components/esptool_py C:/esp/v6.1/esp-idf/components/fatfs C:/esp/v6.1/esp-idf/components/freertos C:/esp/v6.1/esp-idf/components/hal C:/esp/v6.1/esp-idf/components/heap C:/esp/v6.1/esp-idf/components/http_parser C:/esp/v6.1/esp-idf/components/ieee802154 C:/esp/v6.1/esp-idf/components/log D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl C:/esp/v6.1/esp-idf/components/lwip D:/desktop/Graduation/MultimediaPlayer/firmware/player/main C:/esp/v6.1/esp-idf/components/mbedtls C:/esp/v6.1/esp-idf/components/nvs_flash C:/esp/v6.1/esp-idf/components/nvs_sec_provider C:/esp/v6.1/esp-idf/components/openthread C:/esp/v6.1/esp-idf/components/partition_table C:/esp/v6.1/esp-idf/components/protobuf-c C:/esp/v6.1/esp-idf/components/protocomm C:/esp/v6.1/esp-idf/components/pthread C:/esp/v6.1/esp-idf/components/riscv C:/esp/v6.1/esp-idf/components/rt C:/esp/v6.1/esp-idf/components/sdmmc C:/esp/v6.1/esp-idf/components/soc C:/esp/v6.1/esp-idf/components/spi_flash C:/esp/v6.1/esp-idf/components/spiffs C:/esp/v6.1/esp-idf/components/tcp_transport C:/esp/v6.1/esp-idf/components/ulp C:/esp/v6.1/esp-idf/components/unity C:/esp/v6.1/esp-idf/components/vfs C:/esp/v6.1/esp-idf/components/wear_levelling C:/esp/v6.1/esp-idf/components/wpa_supplicant
+-- Configuring done (90.6s)
+-- Generating done (8.3s)
+-- Build files have been written to: D:/desktop/Graduation/MultimediaPlayer/firmware/player/build
+[1/134] Building CXX object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/dl_base_conv_select.cpp.obj
+[2/134] Building CXX object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/dl_base_dwconv_loop.cpp.obj
+[3/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s16_conv2d.S.obj
+[4/134] Building CXX object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/dl_base_conv_loop.cpp.obj
+[5/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s16_unaligned_conv2d.S.obj
+[6/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s8_unaligned_conv2d.S.obj
+[7/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s8_conv2d.S.obj
+[8/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_w8a16_unaligned_conv2d.S.obj
+[9/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_w8a16_conv2d.S.obj
+[10/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s16_depthwise_conv2d.S.obj
+[11/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s16_unaligned_depthwise_conv2d.S.obj
+[12/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s8_depthwise_conv2d.S.obj
+[13/134] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/esp32p4/dl_esp32p4_s8_unaligned_depthwise_conv2d.S.obj
+[14/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/esp_bt_audio.c.obj
+[15/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/esp_bt_audio_stream.c.obj
+[16/134] Building CXX object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/dl_kernel.cpp.obj
+[17/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/esp_bt_audio_host.c.obj
+D:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp_bt_audio/src/esp_bt_audio_host.c:13:20: warning: 'TAG' defined but not used [-Wunused-variable]
+   13 | static const char *TAG = "BT_AUD_HOST";
+      |                    ^~~
+[18/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/bt_audio_evt_dispatcher.c.obj
+[19/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/bt_audio_ops.c.obj
+[20/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/host/bluedroid/bt_audio_host_bluedroid.c.obj
+[21/134] Building CXX object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/module/src/dl_module_creator.cpp.obj
+[22/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/bt_audio_classic.c.obj
+[23/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/classic_stream/bt_audio_classic_stream.c.obj
+[24/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_a2dp_sink.c.obj
+[25/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_hfp_hf.c.obj
+[26/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_a2dp_src.c.obj
+[27/134] Linking C static library esp-idf\espressif__esp-dl\libespressif__esp-dl.a
+[28/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_avrcp_tg.c.obj
+[29/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_hfp_ag.c.obj
+[30/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_pbac.c.obj
+[31/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/src/classic/profiles/bt_audio_avrcp_ct.c.obj
+[32/134] Linking C static library esp-idf\unity\libunity.a
+[33/134] Building C object esp-idf/esp_bt_audio/CMakeFiles/__idf_esp_bt_audio.dir/io/esp_gmf_io_bt.c.obj
+[34/134] Building C object esp-idf/cmock/CMakeFiles/__idf_cmock.dir/CMock/src/cmock.c.obj
+[35/134] Building C object esp-idf/esp_blockdev_util/CMakeFiles/__idf_esp_blockdev_util.dir/generic_partition.c.obj
+[36/134] Building C object esp-idf/esp_blockdev_util/CMakeFiles/__idf_esp_blockdev_util.dir/memory.c.obj
+[37/134] Linking C static library esp-idf\esp_hal_ana_cmpr\libesp_hal_ana_cmpr.a
+[38/134] Linking C static library esp-idf\esp_hal_cordic\libesp_hal_cordic.a
+[39/134] Linking C static library esp-idf\esp_hal_mcpwm\libesp_hal_mcpwm.a
+[40/134] Building C object esp-idf/esp_driver_ana_cmpr/CMakeFiles/__idf_esp_driver_ana_cmpr.dir/ana_cmpr_etm.c.obj
+[41/134] Building C object esp-idf/esp_driver_cordic/CMakeFiles/__idf_esp_driver_cordic.dir/cordic.c.obj
+[42/134] Building C object esp-idf/esp_driver_ana_cmpr/CMakeFiles/__idf_esp_driver_ana_cmpr.dir/ana_cmpr.c.obj
+[43/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_cap.c.obj
+[44/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_fault.c.obj
+[45/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_cmpr.c.obj
+[46/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_com.c.obj
+[47/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_gen.c.obj
+[48/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_sync.c.obj
+[49/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/esp32s31/mcpwm_retention.c.obj
+[50/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_oper.c.obj
+[51/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_timer.c.obj
+[52/134] Linking C static library esp-idf\esp_hal_pcnt\libesp_hal_pcnt.a
+[53/134] Building C object esp-idf/esp_driver_mcpwm/CMakeFiles/__idf_esp_driver_mcpwm.dir/src/mcpwm_etm.c.obj
+[54/134] Building C object esp-idf/esp_driver_sdm/CMakeFiles/__idf_esp_driver_sdm.dir/src/sdm.c.obj
+[55/134] Building C object esp-idf/esp_driver_pcnt/CMakeFiles/__idf_esp_driver_pcnt.dir/src/pulse_cnt.c.obj
+[56/134] Building C object esp-idf/esp_driver_touch_sens/CMakeFiles/__idf_esp_driver_touch_sens.dir/common/touch_sens_common.c.obj
+[57/134] Building C object esp-idf/esp_driver_tsens/CMakeFiles/__idf_esp_driver_tsens.dir/src/temperature_sensor_etm.c.obj
+[58/134] Building C object esp-idf/esp_driver_tsens/CMakeFiles/__idf_esp_driver_tsens.dir/src/temperature_sensor.c.obj
+[59/134] Building C object esp-idf/esp_driver_touch_sens/CMakeFiles/__idf_esp_driver_touch_sens.dir/hw_ver3/touch_version_specific.c.obj
+[60/134] Building C object esp-idf/esp_driver_twai/CMakeFiles/__idf_esp_driver_twai.dir/esp_twai.c.obj
+[61/134] Linking C static library esp-idf\esp_hal_emac\libesp_hal_emac.a
+[62/134] Building C object esp-idf/esp_driver_twai/CMakeFiles/__idf_esp_driver_twai.dir/twai_frame_queue.c.obj
+[63/134] Building C object esp-idf/esp_driver_twai/CMakeFiles/__idf_esp_driver_twai.dir/esp_twai_onchip.c.obj
+[64/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth.c.obj
+[65/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth_netif_glue.c.obj
+[66/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/phy/esp_eth_phy_802_3.c.obj
+[67/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/phy/esp_eth_phy_generic.c.obj
+[68/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/mac/esp_eth_mac_esp_dma.c.obj
+[69/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/mac/esp_eth_mac_esp_gpio.c.obj
+[70/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/mac/esp_eth_mac_esp.c.obj
+[71/134] Linking C static library esp-idf\esp_hal_ieee802154\libesp_hal_ieee802154.a
+[72/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/mac/esp32s31/emac_retention.c.obj
+[73/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidd.c.obj
+[74/134] Building C object esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/eth_clock/esp_eth_clock.c.obj
+[75/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hid_common.c.obj
+[76/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidh.c.obj
+[77/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/ble_hidh.c.obj
+[78/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/ble_hidd.c.obj
+[79/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/bt_hidh.c.obj
+[80/134] Linking C static library esp-idf\esp_https_server\libesp_https_server.a
+[81/134] Building C object esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/bt_hidd.c.obj
+[82/134] Linking C static library esp-idf\protocomm\libprotocomm.a
+[83/134] Building C object esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/proto-c/esp_local_ctrl.pb-c.c.obj
+[84/134] Building C object esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl.c.obj
+[85/134] Building C object esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_handler.c.obj
+[86/134] Building C object esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_transport_ble.c.obj
+[87/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/esp_ieee802154.c.obj
+[88/134] Building C object esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_transport_httpd.c.obj
+[89/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_ack.c.obj
+[90/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_event.c.obj
+[91/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_pib.c.obj
+[92/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_frame.c.obj
+[93/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_dev.c.obj
+[94/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_sec.c.obj
+[95/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_util.c.obj
+[96/134] Building C object esp-idf/ieee802154/CMakeFiles/__idf_ieee802154.dir/driver/esp_ieee802154_timer.c.obj
+[97/134] Building C object esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_mqueue.c.obj
+[98/134] Linking C static library esp-idf\esp32_s31_korvo\libesp32_s31_korvo.a
+[99/134] Linking C static library esp-idf\espressif__gmf_loader\libespressif__gmf_loader.a
+[100/134] Linking C static library esp-idf\esp_bt_audio\libesp_bt_audio.a
+[101/134] Building C object esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_utils.c.obj
+[102/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[103/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/ui/ui.c.obj
+[104/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio.c.obj
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio.c.obj 
+ccache C:\Espressif\tools\riscv32-esp-elf\esp-15.2.0_20251204\riscv32-esp-elf\bin\riscv32-esp-elf-gcc.exe -DCJSON_CIRCULAR_LIMIT=10000 -DCJSON_NESTING_LIMIT=1000 -DESP_CODEC_DEV_VERSION=\"2.0.0-rc2\" -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\"v6.1\" -DLVGL_PORT_PPA_ALIGNMENT=128 -DLV_CONF_INCLUDE_SIMPLE -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\"mbedtls/esp_config.h\" -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/build/config -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main/ui -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main/audio -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main/storage -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main/wav -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/main/bt -IC:/esp/v6.1/esp-idf/components/esp_libc/platform_include -IC:/esp/v6.1/esp-idf/components/freertos/config/include -IC:/esp/v6.1/esp-idf/components/freertos/config/include/freertos -IC:/esp/v6.1/esp-idf/components/freertos/config/riscv/include -IC:/esp/v6.1/esp-idf/components/freertos/FreeRTOS-Kernel/include -IC:/esp/v6.1/esp-idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -IC:/esp/v6.1/esp-idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -IC:/esp/v6.1/esp-idf/components/freertos/esp_additions/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/include/soc -IC:/esp/v6.1/esp-idf/components/esp_hw_support/ldo/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/debug_probe/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/etm/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/mspi/mspi_intr/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/power_supply/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/modem/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/port/esp32s31/. -IC:/esp/v6.1/esp-idf/components/esp_hw_support/port/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/port/esp32s31/private_include -IC:/esp/v6.1/esp-idf/components/esp_hw_support/mspi/mspi_timing_tuning/port/esp32s31/. -IC:/esp/v6.1/esp-idf/components/heap/include -IC:/esp/v6.1/esp-idf/components/heap/tlsf -IC:/esp/v6.1/esp-idf/components/heap/rom_patches/include -IC:/esp/v6.1/esp-idf/components/heap/rom_patches/esp32s31 -IC:/esp/v6.1/esp-idf/components/log/include -IC:/esp/v6.1/esp-idf/components/soc/include -IC:/esp/v6.1/esp-idf/components/soc/esp32s31 -IC:/esp/v6.1/esp-idf/components/soc/esp32s31/include -IC:/esp/v6.1/esp-idf/components/soc/esp32s31/register -IC:/esp/v6.1/esp-idf/components/hal/platform_port/include -IC:/esp/v6.1/esp-idf/components/hal/esp32s31/include -IC:/esp/v6.1/esp-idf/components/hal/include -IC:/esp/v6.1/esp-idf/components/esp_rom/include -IC:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_rom/esp32s31/include/esp32s31 -IC:/esp/v6.1/esp-idf/components/esp_rom/esp32s31 -IC:/esp/v6.1/esp-idf/components/esp_common/include -IC:/esp/v6.1/esp-idf/components/esp_system/include -IC:/esp/v6.1/esp-idf/components/esp_system/port/soc -IC:/esp/v6.1/esp-idf/components/esp_system/port/include/riscv -IC:/esp/v6.1/esp-idf/components/esp_system/port/include/private -IC:/esp/v6.1/esp-idf/components/esp_stdio/include -IC:/esp/v6.1/esp-idf/components/riscv/include -IC:/esp/v6.1/esp-idf/components/esp_hal_gpio/include -IC:/esp/v6.1/esp-idf/components/esp_hal_gpio/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_usb/include -IC:/esp/v6.1/esp-idf/components/esp_hal_usb/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_pmu/include -IC:/esp/v6.1/esp-idf/components/esp_hal_pmu/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_regi2c/include -IC:/esp/v6.1/esp-idf/components/esp_hal_regi2c/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_uart/include -IC:/esp/v6.1/esp-idf/components/esp_hal_uart/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ana_conv/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ana_conv/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_dma/include -IC:/esp/v6.1/esp-idf/components/esp_hal_dma/esp32s31/include -IC:/esp/v6.1/esp-idf/components/lwip/include -IC:/esp/v6.1/esp-idf/components/lwip/include/apps -IC:/esp/v6.1/esp-idf/components/lwip/lwip/src/include -IC:/esp/v6.1/esp-idf/components/lwip/port/include -IC:/esp/v6.1/esp-idf/components/lwip/port/freertos/include -IC:/esp/v6.1/esp-idf/components/lwip/port/esp32xx/include -IC:/esp/v6.1/esp-idf/components/lwip/port/esp32xx/include/arch -IC:/esp/v6.1/esp-idf/components/lwip/port/esp32xx/include/sys -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp32_s31_korvo/include -IC:/esp/v6.1/esp-idf/components/esp_adc/include -IC:/esp/v6.1/esp-idf/components/esp_adc/interface -IC:/esp/v6.1/esp-idf/components/esp_adc/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_driver_gpio/include -IC:/esp/v6.1/esp-idf/components/esp_driver_i2c/include -IC:/esp/v6.1/esp-idf/components/esp_hal_i2c/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_i2c/include -IC:/esp/v6.1/esp-idf/components/esp_driver_i2s/include -IC:/esp/v6.1/esp-idf/components/esp_hal_i2s/include -IC:/esp/v6.1/esp-idf/components/esp_hal_i2s/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_lcd/include -IC:/esp/v6.1/esp-idf/components/esp_lcd/interface -IC:/esp/v6.1/esp-idf/components/esp_lcd/rgb/include -IC:/esp/v6.1/esp-idf/components/esp_driver_spi/include -IC:/esp/v6.1/esp-idf/components/esp_pm/include -IC:/esp/v6.1/esp-idf/components/esp_hal_gpspi/include -IC:/esp/v6.1/esp-idf/components/esp_hal_gpspi/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_driver_dma/include -IC:/esp/v6.1/esp-idf/components/esp_driver_parlio/include -IC:/esp/v6.1/esp-idf/components/esp_hal_parlio/include -IC:/esp/v6.1/esp-idf/components/esp_hal_parlio/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_lcd/include -IC:/esp/v6.1/esp-idf/components/esp_hal_lcd/esp32s31/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lvgl_adapter/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/src -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/examples -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/lvgl__lvgl/demos -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lcd_touch/include -IC:/esp/v6.1/esp-idf/components/driver/i2c/include -IC:/esp/v6.1/esp-idf/components/driver/touch_sensor/include -IC:/esp/v6.1/esp-idf/components/driver/twai/include -IC:/esp/v6.1/esp-idf/components/esp_hal_twai/include -IC:/esp/v6.1/esp-idf/components/esp_hal_twai/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_touch_sens/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_touch_sens/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__button/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__button/interface -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lv_decoder/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lv_fs/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_mmap_assets/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/build/esp-idf/espressif__freetype/freetype/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__freetype/freetype/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__knob/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lcd_touch_gt1151/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__led_strip/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__led_strip/interface -IC:/esp/v6.1/esp-idf/components/esp_driver_rmt/include -IC:/esp/v6.1/esp-idf/components/esp_hal_rmt/include -IC:/esp/v6.1/esp-idf/components/esp_hal_rmt/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_driver_cam/include -IC:/esp/v6.1/esp-idf/components/esp_driver_cam/interface -IC:/esp/v6.1/esp-idf/components/esp_driver_cam/dvp/include -IC:/esp/v6.1/esp-idf/components/esp_driver_isp/include -IC:/esp/v6.1/esp-idf/components/esp_hal_cam/include -IC:/esp/v6.1/esp-idf/components/esp_hal_cam/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_mm/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/components/esp_cam_sensor/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/components/esp_cam_sensor/sensors/sc101iot/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/components/esp_cam_sensor/sensors/ov3660/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_sccb_intf/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_sccb_intf/interface -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_sccb_intf/sccb_i2c/include -IC:/esp/v6.1/esp-idf/components/esp_driver_ledc/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ledc/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ledc/esp32s31/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video/include -IC:/esp/v6.1/esp-idf/components/esp_driver_sdmmc/include -IC:/esp/v6.1/esp-idf/components/esp_driver_sdmmc/legacy/include -IC:/esp/v6.1/esp-idf/components/esp_driver_sd_intf/include -IC:/esp/v6.1/esp-idf/components/sdmmc/include -IC:/esp/v6.1/esp-idf/components/esp_blockdev/include -IC:/esp/v6.1/esp-idf/components/esp_hal_sd/include -IC:/esp/v6.1/esp-idf/components/esp_hal_sd/esp32s31/include -IC:/esp/v6.1/esp-idf/components/fatfs/diskio -IC:/esp/v6.1/esp-idf/components/fatfs/src -IC:/esp/v6.1/esp-idf/components/fatfs/vfs -IC:/esp/v6.1/esp-idf/components/wear_levelling/include -IC:/esp/v6.1/esp-idf/components/esp_partition/include -IC:/esp/v6.1/esp-idf/components/esp_driver_sdspi/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/interface -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/device/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/include/codec -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/include/hw_proc -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_codec_dev/include/impl -IC:/esp/v6.1/esp-idf/components/esp_hal_clock/include -IC:/esp/v6.1/esp-idf/components/esp_hal_clock/esp32s31/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_core/oal/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_core/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_core/data_bus/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_core/helpers/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_io/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_io/codec_dev_io -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_io/http_lib/gzip -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_io/http_lib/gzip/include -IC:/esp/v6.1/esp-idf/components/esp_http_client/include -IC:/esp/v6.1/esp-idf/components/esp_event/include -IC:/esp/v6.1/esp-idf/components/esp_security/include -IC:/esp/v6.1/esp-idf/components/esp_hal_security/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_security/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_audio/include -IC:/esp/v6.1/esp-idf/components/esp_timer/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_asrc/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_effects/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_fft/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include/decoder -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include/decoder/impl -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include/encoder -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include/encoder/impl -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_audio_codec/include/simple_dec -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_muxer/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_muxer/include/impl -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_loader/include -IC:/esp/v6.1/esp-idf/components/mbedtls/port/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/library -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/core -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -IC:/esp/v6.1/esp-idf/components/mbedtls/esp_crt_bundle/include -IC:/esp/v6.1/esp-idf/components/mbedtls/port/psa_driver/include -IC:/esp/v6.1/esp-idf/components/mbedtls/port/psa_crypto_storage/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -IC:/esp/v6.1/esp-idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec/include/decoder -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec/include/decoder/impl -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec/include/encoder -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_video_codec/include/encoder/impl -IC:/esp/v6.1/esp-idf/components/esp_driver_jpeg/include -IC:/esp/v6.1/esp-idf/components/esp_hal_jpeg/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_hal_jpeg/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_ai_audio/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-sr/esp-tts/esp_tts_chinese/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-sr/include/esp32s31 -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp-sr/src/include -IC:/esp/v6.1/esp-idf/components/spiffs/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__cjson/cJSON -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_misc/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__gmf_video/include -IC:/esp/v6.1/esp-idf/components/esp_driver_ppa/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ppa/include -IC:/esp/v6.1/esp-idf/components/esp_hal_ppa/esp32s31/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_image_effects/include -IC:/esp/v6.1/esp-idf/components/nvs_flash/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp_bt_audio/include -ID:/desktop/Graduation/MultimediaPlayer/firmware/player/common_components/esp_bt_audio/io -IC:/esp/v6.1/esp-idf/components/bt/common/osi/include -IC:/esp/v6.1/esp-idf/components/bt/common/api/include/api -IC:/esp/v6.1/esp-idf/components/bt/common/btc/profile/esp/blufi/include -IC:/esp/v6.1/esp-idf/components/bt/common/btc/profile/esp/include -IC:/esp/v6.1/esp-idf/components/bt/common/hci_log/include -IC:/esp/v6.1/esp-idf/components/bt/common/ble_log/include -IC:/esp/v6.1/esp-idf/components/bt/common/ble_log/deprecated/include -IC:/esp/v6.1/esp-idf/components/bt/common/tinycrypt/include -IC:/esp/v6.1/esp-idf/components/bt/common/tinycrypt/port -IC:/esp/v6.1/esp-idf/components/bt/include/esp32s31/include -IC:/esp/v6.1/esp-idf/components/bt/host/nimble/port/include -IC:/esp/v6.1/esp-idf/components/bt/porting_btdm/controller/btdm_common/include -IC:/esp/v6.1/esp-idf/components/bt/porting_btdm/controller/bredr/include -IC:/esp/v6.1/esp-idf/components/bt/porting_btdm/transport/include -IC:/esp/v6.1/esp-idf/components/bt/host/bluedroid/api/include/api -IC:/esp/v6.1/esp-idf/components/esp_wifi/include -IC:/esp/v6.1/esp-idf/components/esp_wifi/include/local -IC:/esp/v6.1/esp-idf/components/esp_wifi/wifi_apps/include -IC:/esp/v6.1/esp-idf/components/esp_wifi/wifi_apps/nan_app/include -IC:/esp/v6.1/esp-idf/components/esp_wifi/remote/include -IC:/esp/v6.1/esp-idf/components/esp_phy/include -IC:/esp/v6.1/esp-idf/components/esp_phy/esp32s31/include -IC:/esp/v6.1/esp-idf/components/esp_netif/include @"D:/desktop/Graduation/MultimediaPlayer/firmware/player/build/toolchain/cflags" -fdiagnostics-color=always -Wno-stringop-truncation -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -O2 -fmacro-prefix-map=D:/desktop/Graduation/MultimediaPlayer/firmware/player=. -fmacro-prefix-map=C:/esp/v6.1/esp-idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -include D:/desktop/Graduation/MultimediaPlayer/firmware/player/managed_components/espressif__esp_lvgl_adapter/src/display/ports/lvgl_port_alignment.h -DBUTTON_VER_MAJOR=4 -DBUTTON_VER_MINOR=2 -DBUTTON_VER_PATCH=3 -DESP_LV_FS_VER_MAJOR=1 -DESP_LV_FS_VER_MINOR=0 -DESP_LV_FS_VER_PATCH=1 -DESP_MMAP_ASSETS_VER_MAJOR=2 -DESP_MMAP_ASSETS_VER_MINOR=0 -DESP_MMAP_ASSETS_VER_PATCH=1 -DKNOB_VER_MAJOR=1 -DKNOB_VER_MINOR=1 -DKNOB_VER_PATCH=0 -DESP_CAM_SENSOR_VER_MAJOR=2 -DESP_CAM_SENSOR_VER_MINOR=4 -DESP_CAM_SENSOR_VER_PATCH=0 -DESP_VIDEO_VER_MAJOR=2 -DESP_VIDEO_VER_MINOR=4 -DESP_VIDEO_VER_PATCH=1 -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\audio\audio.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/audio/audio.c.obj -c D:/desktop/Graduation/MultimediaPlayer/firmware/player/main/audio/audio.c
+D:/desktop/Graduation/MultimediaPlayer/firmware/player/main/audio/audio.c: In function 'audio_task':
+D:/desktop/Graduation/MultimediaPlayer/firmware/player/main/audio/audio.c:1158:9: error: case value '100' not in enumerated type [-Werror=switch]
+ 1158 |         case AUDIO_PRIV_BT_CONNECTED: {
+      |         ^~~~
+D:/desktop/Graduation/MultimediaPlayer/firmware/player/main/audio/audio.c:1169:9: error: case value '101' not in enumerated type [-Werror=switch]
+ 1169 |         case AUDIO_PRIV_BT_DISCONNECTED: {
+      |         ^~~~
+cc1.exe: all warnings being treated as errors
+[105/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/wav/wav.c.obj
+[106/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/audio/gmf_backend.c.obj
+[107/134] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/storage/sd_store.c.obj
+ninja: build stopped: subcommand failed.

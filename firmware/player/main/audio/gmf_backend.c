@@ -14,7 +14,14 @@
 #include "esp_gmf_task.h"
 #include "esp_gmf_audio_helper.h"
 #include "esp_gmf_audio_dec.h"
+#include "esp_gmf_audio_enc.h"
+#include "esp_gmf_ch_cvt.h"
+#include "esp_gmf_bit_cvt.h"
+#include "esp_gmf_rate_cvt.h"
 #include "esp_gmf_io_codec_dev.h"
+#include "esp_gmf_io_bt.h"
+#include "esp_bt_audio_stream.h"
+#include "bt_ctrl.h"
 #include "gmf_loader_setup_defaults.h"
 
 #define GMF_TASK_STACK  8192
@@ -32,9 +39,15 @@ static gmf_event_cb_t           s_cb = NULL;
 static void                    *s_cb_ctx = NULL;
 
 static esp_gmf_pool_handle_t    s_pool = NULL;
-static esp_gmf_task_handle_t    s_task = NULL;
-static esp_gmf_pipeline_handle_t s_pipe = NULL;
-static esp_gmf_element_handle_t s_dec = NULL;
+static esp_gmf_task_handle_t    s_task = NULL;       /* 扬声器管线独立任务 */
+static esp_gmf_task_handle_t    s_bt_task = NULL;    /* W07：蓝牙管线独立任务（避免共享 task 的 reset/job 互相干扰） */
+static esp_gmf_pipeline_handle_t s_spk_pipe = NULL;  /* 扬声器管线 */
+static esp_gmf_pipeline_handle_t s_bt_pipe = NULL;   /* W07 蓝牙管线 */
+static esp_gmf_pipeline_handle_t s_pipe = NULL;      /* 当前活动管线（指向上面两者之一） */
+static volatile bool            s_bt_running = false; /* 蓝牙管线是否在运行 */
+static volatile bool            s_bt_guard = false;   /* 蓝牙保护性停流：抑制其 STOPPED/FINISHED 事件上报 */
+static esp_gmf_element_handle_t s_dec = NULL;        /* 当前活动管线的解码器 */
+static gmf_out_t                s_route = GMF_OUT_SPEAKER;
 
 static int      s_track_index = -1;   /* 当前播放曲目的列表下标，事件透传 */
 static bool     s_active = false;     /* 管线是否处于 run/active 状态 */
@@ -53,7 +66,12 @@ static int  s_volume = 55;
 
 static void codec_power(bool on)
 {
+    /* W07：走蓝牙耳机时不开板载 PA，避免扬声器与耳机同时出声；
+       关 PA 无条件执行，保证切到 BT 路由时扬声器可靠静音。 */
     if (!s_spk) {
+        return;
+    }
+    if (on && s_route != GMF_OUT_SPEAKER) {
         return;
     }
     if (on) {
@@ -123,6 +141,59 @@ static esp_gmf_err_t gmf_event_handler(esp_gmf_event_pkt_t *event, void *ctx)
     return ESP_GMF_ERR_OK;
 }
 
+/* W07：蓝牙管线专用事件回调（与扬声器管线解耦；保护性停流不上报给 UI 状态机） */
+static esp_gmf_err_t bt_event_handler(esp_gmf_event_pkt_t *event, void *ctx)
+{
+    (void)ctx;
+    sample_heap();
+    if (event->type != ESP_GMF_EVT_TYPE_CHANGE_STATE) {
+        return ESP_GMF_ERR_OK;
+    }
+    int sub = event->sub;
+    if (sub == ESP_GMF_EVENT_STATE_FINISHED) {
+        s_bt_running = false;
+        s_active = false;
+        if (!s_bt_guard && s_route == GMF_OUT_BT && s_cb) {
+            s_cb(GMF_EVT_FINISHED, s_track_index, s_cb_ctx);
+        }
+    } else if (sub == ESP_GMF_EVENT_STATE_ERROR) {
+        s_bt_running = false;
+        s_active = false;
+        s_error_count++;
+        printf("[AUDIO] BT pipeline ERROR (err_cnt=%lu)\r\n", (unsigned long)s_error_count);
+        if (!s_bt_guard && s_route == GMF_OUT_BT && s_cb) {
+            s_cb(GMF_EVT_ERROR, s_track_index, s_cb_ctx);
+        }
+    } else if (sub == ESP_GMF_EVENT_STATE_STOPPED) {
+        s_bt_running = false;
+        if (!s_bt_guard && s_route == GMF_OUT_BT) {
+            s_active = false;
+            if (s_cb) {
+                s_cb(GMF_EVT_FINISHED, s_track_index, s_cb_ctx);
+            }
+        }
+    }
+    return ESP_GMF_ERR_OK;
+}
+
+/* W07：蓝牙断开保护——无条件同步停止并复位蓝牙管线（可在 BT 事件上下文调用） */
+void gmf_backend_stop_bt_sync(void)
+{
+    if (!s_bt_pipe) {
+        return;
+    }
+    s_bt_guard = true;
+    if (s_bt_running || s_pipe == s_bt_pipe) {
+        esp_gmf_pipeline_stop(s_bt_pipe);
+    }
+    esp_gmf_pipeline_reset(s_bt_pipe);
+    s_bt_running = false;
+    if (s_pipe == s_bt_pipe) {
+        s_active = false;
+    }
+    s_bt_guard = false;
+}
+
 esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *ctx)
 {
     s_spk = spk;
@@ -140,15 +211,41 @@ esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *
     gmf_loader_setup_audio_codec_default(s_pool);
     gmf_loader_setup_audio_effects_default(s_pool);
 
-    const char *name[] = {"aud_dec", "aud_ch_cvt", "aud_bit_cvt", "aud_rate_cvt"};
-    ret = esp_gmf_pool_new_pipeline(s_pool, "io_file", name,
-                                    sizeof(name) / sizeof(char *), "io_codec_dev", &s_pipe);
+    /* W07：注册蓝牙输出 IO（io_bt writer），供蓝牙管线末端绑定 A2DP stream */
+    bt_io_cfg_t bt_tx_cfg = ESP_GMF_BT_IO_CFG_DEFAULT();
+    bt_tx_cfg.dir = ESP_GMF_IO_DIR_WRITER;
+    bt_tx_cfg.stream = NULL;
+    esp_gmf_io_handle_t bt_io = NULL;
+    ret = esp_gmf_io_bt_init(&bt_tx_cfg, &bt_io);
     if (ret != ESP_GMF_ERR_OK) {
-        printf("[AUDIO] gmf new pipeline failed: %d\r\n", ret);
+        printf("[AUDIO] gmf io_bt init failed: %d\r\n", ret);
         return ESP_FAIL;
     }
-    esp_gmf_io_codec_dev_set_dev(ESP_GMF_PIPELINE_GET_OUT_INSTANCE(s_pipe), s_spk);
-    esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_dec", &s_dec);
+    ret = esp_gmf_pool_register_io(s_pool, bt_io, NULL);
+    if (ret != ESP_GMF_ERR_OK) {
+        printf("[AUDIO] gmf register io_bt failed: %d\r\n", ret);
+        return ESP_FAIL;
+    }
+
+    const char *name[] = {"aud_dec", "aud_ch_cvt", "aud_bit_cvt", "aud_rate_cvt"};
+    ret = esp_gmf_pool_new_pipeline(s_pool, "io_file", name,
+                                    sizeof(name) / sizeof(char *), "io_codec_dev", &s_spk_pipe);
+    if (ret != ESP_GMF_ERR_OK) {
+        printf("[AUDIO] gmf new speaker pipeline failed: %d\r\n", ret);
+        return ESP_FAIL;
+    }
+    esp_gmf_io_codec_dev_set_dev(ESP_GMF_PIPELINE_GET_OUT_INSTANCE(s_spk_pipe), s_spk);
+
+    /* W07：蓝牙管线 io_file -> aud_dec -> aud_ch_cvt/aud_bit_cvt/aud_rate_cvt -> aud_enc -> io_bt
+       aud_enc 复用 pool 中默认 AAC 编码器（CONFIG_GMF_AUDIO_CODEC_ENCODER_TYPE_AAC=y），
+       播放前按耳机协商的 codec_info 重配。 */
+    const char *bt_name[] = {"aud_dec", "aud_ch_cvt", "aud_bit_cvt", "aud_rate_cvt", "aud_enc"};
+    ret = esp_gmf_pool_new_pipeline(s_pool, "io_file", bt_name,
+                                    sizeof(bt_name) / sizeof(char *), "io_bt", &s_bt_pipe);
+    if (ret != ESP_GMF_ERR_OK) {
+        printf("[AUDIO] gmf new bt pipeline failed: %d\r\n", ret);
+        return ESP_FAIL;
+    }
 
     esp_gmf_task_cfg_t cfg = DEFAULT_ESP_GMF_TASK_CONFIG();
     cfg.thread.stack = GMF_TASK_STACK;
@@ -159,10 +256,27 @@ esp_err_t gmf_backend_init(esp_codec_dev_handle_t spk, gmf_event_cb_t cb, void *
         printf("[AUDIO] gmf task init failed: %d\r\n", ret);
         return ESP_FAIL;
     }
-    esp_gmf_pipeline_bind_task(s_pipe, s_task);
-    esp_gmf_pipeline_set_event(s_pipe, gmf_event_handler, NULL);
+    esp_gmf_task_cfg_t bt_cfg = DEFAULT_ESP_GMF_TASK_CONFIG();
+    bt_cfg.thread.stack = GMF_TASK_STACK;
+    bt_cfg.thread.prio = GMF_TASK_PRIO;
+    bt_cfg.thread.core = GMF_TASK_CORE;
+    ret = esp_gmf_task_init(&bt_cfg, &s_bt_task);
+    if (ret != ESP_GMF_ERR_OK) {
+        printf("[AUDIO] gmf bt task init failed: %d\r\n", ret);
+        return ESP_FAIL;
+    }
+
+    esp_gmf_pipeline_bind_task(s_spk_pipe, s_task);
+    esp_gmf_pipeline_set_event(s_spk_pipe, gmf_event_handler, NULL);
+    esp_gmf_pipeline_bind_task(s_bt_pipe, s_bt_task);
+    esp_gmf_pipeline_set_event(s_bt_pipe, bt_event_handler, NULL);
+
+    s_route = GMF_OUT_SPEAKER;
+    s_pipe = s_spk_pipe;
+    esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_dec", &s_dec);
+    bt_ctrl_set_stream_guard_cb(gmf_backend_stop_bt_sync);
     sample_heap();
-    printf("[AUDIO] GMF backend ready: io_file -> aud_dec -> 3x cvt -> io_codec_dev\r\n");
+    printf("[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines\r\n");
     return ESP_OK;
 }
 
@@ -183,14 +297,63 @@ esp_err_t gmf_backend_play_from(const char *path, int track_index, uint32_t star
        随后 pipeline_run 无 job 可跑直至 Run timeout（-3）。
        reset 会把 task/in/out 与所有 element 状态复位到 INITIALIZED 并清 job_mask，
        故每首开播前都必须执行，而不只在 s_active 时（W04 T2 连续播放）。 */
-    if (s_active) {
+    /* W07：先按当前路由选定目标管线，再对目标管线做 stop/reset（原逻辑先 reset 旧 s_pipe 有顺序问题） */
+    s_pipe = (s_route == GMF_OUT_BT) ? s_bt_pipe : s_spk_pipe;
+    if (s_active || (s_route == GMF_OUT_BT && s_bt_running)) {
         s_user_stopping = true;
+        if (s_route == GMF_OUT_BT) {
+            s_bt_guard = true;
+        }
         esp_gmf_pipeline_stop(s_pipe);
+        s_bt_guard = false;
         s_user_stopping = false;
         s_active = false;
+        s_bt_running = false;
     }
     esp_gmf_pipeline_reset(s_pipe);
     codec_power(false);   /* 停流后关 PA，等新流就绪再打开 */
+
+    /* W07：按当前输出路由选择管线；蓝牙路径需绑定 A2DP stream 与重配编码器 */
+    if (s_route == GMF_OUT_BT) {
+        esp_bt_audio_stream_codec_info_t ci = {0};
+        esp_bt_audio_stream_handle_t stream = bt_ctrl_get_a2dp_stream(&ci);
+        if (!stream) {
+            printf("[AUDIO] BT route selected but no A2DP stream\r\n");
+            return ESP_FAIL;
+        }
+        s_pipe = s_bt_pipe;
+        esp_gmf_io_bt_set_stream(ESP_GMF_PIPELINE_GET_OUT_INSTANCE(s_pipe), stream);
+        esp_gmf_element_handle_t enc = NULL;
+        if (esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_enc", &enc) == ESP_GMF_ERR_OK && enc) {
+            esp_audio_enc_config_t enc_cfg = {
+                .type   = (esp_audio_type_t)ci.codec_type,
+                .cfg    = ci.codec_cfg,
+                .cfg_sz = ci.cfg_size,
+            };
+            esp_gmf_err_t er = esp_gmf_audio_enc_reconfig(enc, &enc_cfg);
+            printf("[AUDIO] BT enc reconfig type=%d sr=%lu ch=0x%lx bits=%lu ret=%d\r\n",
+                   (int)ci.codec_type, (unsigned long)ci.sample_rate,
+                   (unsigned long)ci.channels, (unsigned long)ci.bits, (int)er);
+        }
+        /* ASRC 目标以耳机协商采样率/声道为准；复用 3x cvt 时用 rate_cvt 设目标采样率 */
+        esp_gmf_element_handle_t rc = NULL;
+        if (esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_rate_cvt", &rc) == ESP_GMF_ERR_OK && rc) {
+            if (ci.sample_rate > 0) {
+                esp_gmf_rate_cvt_set_dest_rate(rc, ci.sample_rate);
+            }
+        }
+        esp_gmf_element_handle_t cc = NULL;
+        if (esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_ch_cvt", &cc) == ESP_GMF_ERR_OK && cc) {
+            uint8_t dest_ch = (uint8_t)__builtin_popcount(ci.channels);
+            if (dest_ch > 0) {
+                esp_gmf_ch_cvt_set_dest_channel(cc, dest_ch);
+            }
+        }
+        esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_dec", &s_dec);
+    } else {
+        s_pipe = s_spk_pipe;
+        esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_dec", &s_dec);
+    }
 
     s_track_index = track_index;
 
@@ -209,7 +372,17 @@ esp_err_t gmf_backend_play_from(const char *path, int track_index, uint32_t star
         return ESP_FAIL;
     }
 
-    esp_gmf_pipeline_set_in_uri(s_pipe, path);
+    esp_gmf_err_t uret = esp_gmf_pipeline_set_in_uri(s_pipe, path);
+    {
+        esp_gmf_io_handle_t dbg_in = NULL;
+        esp_gmf_pipeline_get_in(s_pipe, &dbg_in);
+        char *dbg_uri = NULL;
+        if (dbg_in) {
+            esp_gmf_io_get_uri(dbg_in, &dbg_uri);
+        }
+        printf("[AUDIO] uri dbg pipe=%p in=%p set_ret=%d uri=%s path=%p\r\n",
+               (void *)s_pipe, (void *)dbg_in, (int)uret, dbg_uri ? dbg_uri : "(null)", (void *)path);
+    }
     /* W05/W06：起始字节偏移必须在 reset（清零 pos）之后、run（触发 _file_open）之前设置。
        _file_open 会读取 info.pos 并在 >0 时 fseek 到该位置，实现帧对齐的定位/续播。 */
     if (start_byte > 0) {
@@ -223,11 +396,15 @@ esp_err_t gmf_backend_play_from(const char *path, int track_index, uint32_t star
     esp_gmf_pipeline_loading_jobs(s_pipe);
     codec_power(true);   /* run 前开 PA，保证第一帧 PCM 到来时 codec 已就绪 */
     s_active = true;
+    if (s_route == GMF_OUT_BT) {
+        s_bt_running = true;
+    }
     ret = esp_gmf_pipeline_run(s_pipe);
     sample_heap();
     if (ret != ESP_GMF_ERR_OK) {
         printf("[AUDIO] gmf pipeline run failed: %d\r\n", ret);
         s_active = false;
+        s_bt_running = false;
         codec_power(false);
         return ESP_FAIL;
     }
@@ -268,12 +445,49 @@ esp_err_t gmf_backend_stop(void)
     return ESP_OK;
 }
 
+void gmf_backend_set_route(gmf_out_t out)
+{
+    if (out == s_route) {
+        return;
+    }
+    if (out == GMF_OUT_SPEAKER) {
+        /* 切回扬声器：先确保蓝牙管线完全停止，防止后台继续访问蓝牙 stream */
+        gmf_backend_stop_bt_sync();
+    }
+    if (s_active && s_pipe) {
+        s_user_stopping = true;
+        esp_gmf_pipeline_stop(s_pipe);
+        s_user_stopping = false;
+        esp_gmf_pipeline_reset(s_pipe);
+        s_active = false;
+    }
+    codec_power(false);
+    s_route = out;
+    s_pipe = (out == GMF_OUT_BT) ? s_bt_pipe : s_spk_pipe;
+    esp_gmf_pipeline_get_el_by_name(s_pipe, "aud_dec", &s_dec);
+    printf("[AUDIO] route -> %s\r\n", out == GMF_OUT_BT ? "BT" : "SPEAKER");
+}
+
+gmf_out_t gmf_backend_get_route(void)
+{
+    return s_route;
+}
+
 void gmf_backend_set_volume(int vol)
 {
     s_volume = vol;
-    if (s_spk && s_codec_opened) {
+    if (s_route == GMF_OUT_BT) {
+        /* 蓝牙耳机音量：走 AVRCP 绝对音量下发给耳机（0~100） */
+        esp_err_t r = bt_ctrl_set_volume(vol);
+        printf("[AUDIO] set BT vol=%d ret=%s\r\n", vol, esp_err_to_name(r));
+    } else if (s_spk && s_codec_opened) {
         esp_codec_dev_set_out_vol(s_spk, vol);
     }
+}
+
+bool gmf_backend_is_running(void)
+{
+    return s_active;
 }
 
 uint32_t gmf_backend_min_free_heap(void)
