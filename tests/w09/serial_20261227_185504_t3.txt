@@ -126,12 +126,12 @@ I (1878) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1883) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1888) BT_AUD_A2D_SRC: A2DP source initialized
 I (1892) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1905) main_task: Returned from app_main()
 I (1974) ES8389: Work in Slave mode
 I (1981) ES8389: Clock source: BCLK PIN
 I (1991) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1991) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1991) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2002) SD_HOST: src_freq_hz: 500000000
@@ -141,28 +141,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2183) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2191) net80211: net80211 rom version: 395df10
 I (2199) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2199) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2203) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2234) wifi:wifi firmware version: e12a754
 I (2234) wifi:wifi certification version: v7.0
@@ -186,9 +186,9 @@ I (2304) wifi_init: tcp tx win: 5760
 I (2307) wifi_init: tcp rx win: 5760
 I (2310) wifi_init: tcp mss: 1440
 I (2313) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2332) wifi:Set ps type: 0, coexist: 0
 
 W (2336) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -220,9 +220,9 @@ I (2475) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2482) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2485) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2500) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2504) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2511) wifi:state: init -> auth (0xb0)
@@ -243,8 +243,8 @@ I (2619) wifi:pm start, type:0, aid:0x6, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2630) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2639) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3759) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:55:10 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:55:10 (UTC+8)
 I (4760) wifi:state: run -> init (0x0)
 I (4761) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (4762) wifi:pm stop, total sleep time: 75088 us / 2131176 us
@@ -253,29 +253,29 @@ I (4808) wifi:flush txq
 I (4808) wifi:stop sw txq
 I (4808) wifi:lmac stop hw txq
 I (4809) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=653/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 653 done in 228 ms
-[UI] flip -> page 654 done in 234 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=655/1344
-[UI] flip -> page 655 done in 224 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=656/1344
-[UI] flip -> page 656 done in 237 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=657/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 657 done in 237 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=658/1344
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=653/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 653 done in 228 ms
+[UI] flip -> page 654 done in 234 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=655/1344
+[UI] flip -> page 655 done in 224 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=656/1344
+[UI] flip -> page 656 done in 237 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=657/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 657 done in 237 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=658/1344
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -424,12 +424,12 @@ I (1879) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1884) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1889) BT_AUD_A2D_SRC: A2DP source initialized
 I (1893) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1906) main_task: Returned from app_main()
 I (1972) ES8389: Work in Slave mode
 I (1979) ES8389: Clock source: BCLK PIN
 I (1989) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1989) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1989) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2000) SD_HOST: src_freq_hz: 500000000
@@ -439,28 +439,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2181) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2189) net80211: net80211 rom version: 395df10
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2201) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2232) wifi:wifi firmware version: e12a754
 I (2232) wifi:wifi certification version: v7.0
@@ -484,9 +484,9 @@ I (2302) wifi_init: tcp tx win: 5760
 I (2305) wifi_init: tcp rx win: 5760
 I (2308) wifi_init: tcp mss: 1440
 I (2311) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2330) wifi:Set ps type: 0, coexist: 0
 
 W (2334) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -518,9 +518,9 @@ I (2473) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2480) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2483) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2499) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2502) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2509) wifi:state: init -> auth (0xb0)
@@ -541,17 +541,17 @@ I (2622) wifi:pm start, type:0, aid:0x1e, trans-BSSID:12:08:66:ac:77:da, BSSID[5
 I (2633) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2664) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3672) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=658/1344
+[TIME] WiFi connected, starting SNTP...
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=658/1344
 E (6978) sdmmc_cmd: allocate_dma_buf: not enough mem, err=0x101
 E (6983) diskio_sdmmc: sdmmc_read_blocks failed (0x101)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981984 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[TIME] synced: 2026-12-27 18:55:50 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981984 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-27 18:55:50 (UTC+8)
 I (7472) wifi:state: run -> init (0x0)
 I (7473) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (7474) wifi:pm stop, total sleep time: 0 us / 4840957 us
@@ -560,13 +560,13 @@ I (7519) wifi:flush txq
 I (7519) wifi:stop sw txq
 I (7519) wifi:lmac stop hw txq
 I (7520) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[UI] flip -> page 658 done in 214 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=659/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981984 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 657 done in 208 ms
-[UI] flip -> page 656 done in 209 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[UI] flip -> page 658 done in 214 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=659/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981984 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 657 done in 208 ms
+[UI] flip -> page 656 done in 209 ms
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
@@ -695,12 +695,12 @@ I (1884) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1889) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1894) BT_AUD_A2D_SRC: A2DP source initialized
 I (1898) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1911) main_task: Returned from app_main()
 I (1974) ES8389: Work in Slave mode
 I (1981) ES8389: Clock source: BCLK PIN
 I (1991) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1991) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1991) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2002) SD_HOST: src_freq_hz: 500000000
@@ -710,28 +710,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2184) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2192) net80211: net80211 rom version: 395df10
 I (2200) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2200) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2204) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2235) wifi:wifi firmware version: e12a754
 I (2235) wifi:wifi certification version: v7.0
@@ -755,9 +755,9 @@ I (2305) wifi_init: tcp tx win: 5760
 I (2308) wifi_init: tcp rx win: 5760
 I (2311) wifi_init: tcp mss: 1440
 I (2314) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2333) wifi:Set ps type: 0, coexist: 0
 
 W (2337) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -789,9 +789,9 @@ I (2476) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2483) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2486) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2501) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2505) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2512) wifi:state: init -> auth (0xb0)
@@ -812,8 +812,8 @@ I (2620) wifi:pm start, type:0, aid:0x1f, trans-BSSID:12:08:66:ac:77:da, BSSID[5
 I (2631) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2639) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3755) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:56:02 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:56:02 (UTC+8)
 I (5155) wifi:state: run -> init (0x0)
 I (5156) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (5157) wifi:pm stop, total sleep time: 71102 us / 2525766 us
@@ -822,31 +822,31 @@ I (5203) wifi:flush txq
 I (5203) wifi:stop sw txq
 I (5203) wifi:lmac stop hw txq
 I (5204) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=659/1344
-[UI] flip -> page 659 done in 232 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=660/1344
-[UI] flip -> page 660 done in 220 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=661/1344
-[UI] flip -> page 661 done in 233 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=662/1344
-[UI] flip -> page 662 done in 237 ms
-[UI] flip -> page 663 done in 232 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=664/1344
-[UI] flip -> page 664 done in 239 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=665/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=659/1344
+[UI] flip -> page 659 done in 232 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=660/1344
+[UI] flip -> page 660 done in 220 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=661/1344
+[UI] flip -> page 661 done in 233 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=662/1344
+[UI] flip -> page 662 done in 237 ms
+[UI] flip -> page 663 done in 232 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=664/1344
+[UI] flip -> page 664 done in 239 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=665/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
@@ -1026,12 +1026,12 @@ I (1879) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1884) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1889) BT_AUD_A2D_SRC: A2DP source initialized
 I (1893) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1906) main_task: Returned from app_main()
 I (1972) ES8389: Work in Slave mode
 I (1979) ES8389: Clock source: BCLK PIN
 I (1989) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1989) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1989) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2000) SD_HOST: src_freq_hz: 500000000
@@ -1041,28 +1041,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2181) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2189) net80211: net80211 rom version: 395df10
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2201) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2232) wifi:wifi firmware version: e12a754
 I (2232) wifi:wifi certification version: v7.0
@@ -1086,9 +1086,9 @@ I (2302) wifi_init: tcp tx win: 5760
 I (2305) wifi_init: tcp rx win: 5760
 I (2308) wifi_init: tcp mss: 1440
 I (2311) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2330) wifi:Set ps type: 0, coexist: 0
 
 W (2334) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -1120,9 +1120,9 @@ I (2473) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2480) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2483) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2498) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2502) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2509) wifi:state: init -> auth (0xb0)
@@ -1143,8 +1143,8 @@ I (2643) wifi:pm start, type:0, aid:0x20, trans-BSSID:12:08:66:ac:77:da, BSSID[5
 I (2654) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2719) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3727) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:56:37 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:56:37 (UTC+8)
 I (6927) wifi:state: run -> init (0x0)
 I (6928) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (6929) wifi:pm stop, total sleep time: 0 us / 4274161 us
@@ -1153,23 +1153,23 @@ I (6974) wifi:flush txq
 I (6974) wifi:stop sw txq
 I (6974) wifi:lmac stop hw txq
 I (6975) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=665/1344
-[UI] flip -> page 665 done in 227 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007020 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=666/1344
-[UI] flip -> page 666 done in 231 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=667/1344
-[UI] flip -> page 667 done in 228 ms
-[UI] flip -> page 668 done in 228 ms
-[UI] flip -> page 669 done in 242 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=665/1344
+[UI] flip -> page 665 done in 227 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007020 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=666/1344
+[UI] flip -> page 666 done in 231 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=667/1344
+[UI] flip -> page 667 done in 228 ms
+[UI] flip -> page 668 done in 228 ms
+[UI] flip -> page 669 done in 242 ms
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -1298,12 +1298,12 @@ I (1877) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1882) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1887) BT_AUD_A2D_SRC: A2DP source initialized
 I (1891) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1903) main_task: Returned from app_main()
 I (1972) ES8389: Work in Slave mode
 I (1980) ES8389: Clock source: BCLK PIN
 I (1990) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1990) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1990) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2000) SD_HOST: src_freq_hz: 500000000
@@ -1313,28 +1313,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2182) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2190) net80211: net80211 rom version: 395df10
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2202) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2233) wifi:wifi firmware version: e12a754
 I (2233) wifi:wifi certification version: v7.0
@@ -1358,9 +1358,9 @@ I (2303) wifi_init: tcp tx win: 5760
 I (2306) wifi_init: tcp rx win: 5760
 I (2309) wifi_init: tcp mss: 1440
 I (2312) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2331) wifi:Set ps type: 0, coexist: 0
 
 W (2335) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -1392,9 +1392,9 @@ I (2474) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2481) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2484) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2499) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2503) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2510) wifi:state: init -> auth (0xb0)
@@ -1415,8 +1415,8 @@ I (2626) wifi:pm start, type:0, aid:0x3, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2637) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2706) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3710) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:56:53 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:56:53 (UTC+8)
 I (5310) wifi:state: run -> init (0x0)
 I (5311) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (5312) wifi:pm stop, total sleep time: 0 us / 2675030 us
@@ -1425,23 +1425,23 @@ I (5357) wifi:flush txq
 I (5357) wifi:stop sw txq
 I (5357) wifi:lmac stop hw txq
 I (5358) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=667/1344
-[UI] flip -> page 667 done in 228 ms
-[UI] flip -> page 668 done in 226 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007020 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=669/1344
-[UI] flip -> page 669 done in 239 ms
-[UI] flip -> page 670 done in 229 ms
-[UI] flip -> page 671 done in 228 ms
-[UI] flip -> page 672 done in 208 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=667/1344
+[UI] flip -> page 667 done in 228 ms
+[UI] flip -> page 668 done in 226 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007020 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=669/1344
+[UI] flip -> page 669 done in 239 ms
+[UI] flip -> page 670 done in 229 ms
+[UI] flip -> page 671 done in 228 ms
+[UI] flip -> page 672 done in 208 ms
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
@@ -1570,12 +1570,12 @@ I (1879) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1885) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1889) BT_AUD_A2D_SRC: A2DP source initialized
 I (1894) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1906) main_task: Returned from app_main()
 I (1966) ES8389: Work in Slave mode
 I (1973) ES8389: Clock source: BCLK PIN
 I (1983) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1983) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1983) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (1994) SD_HOST: src_freq_hz: 500000000
@@ -1585,28 +1585,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2175) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2183) net80211: net80211 rom version: 395df10
 I (2191) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0781ec-0x2f0781ec, wk:0, run:0]
 I (2191) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a3bc-0x2f07a3bc, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2195) wifi:wifi driver task: 2f07af08, prio:23, stack:6656, core=0
 I (2226) wifi:wifi firmware version: e12a754
 I (2226) wifi:wifi certification version: v7.0
@@ -1630,9 +1630,9 @@ I (2296) wifi_init: tcp tx win: 5760
 I (2299) wifi_init: tcp rx win: 5760
 I (2302) wifi_init: tcp mss: 1440
 I (2305) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39807 int_max=31744 dma_free=7799 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39807 int_max=31744 dma_free=7799 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2324) wifi:Set ps type: 0, coexist: 0
 
 W (2328) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -1664,9 +1664,9 @@ I (2467) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2474) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2477) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2492) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2496) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2503) wifi:state: init -> auth (0xb0)
@@ -1687,8 +1687,8 @@ I (2613) wifi:pm start, type:0, aid:0x5, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2624) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2704) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3715) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:57:09 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:57:09 (UTC+8)
 I (6715) wifi:state: run -> init (0x0)
 I (6716) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (6717) wifi:pm stop, total sleep time: 0 us / 4092929 us
@@ -1697,42 +1697,42 @@ I (6752) wifi:flush txq
 I (6752) wifi:stop sw txq
 I (6752) wifi:lmac stop hw txq
 I (6753) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9244840 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] paged 山河小记 - 测试作者.txt: 34845 bytes -> 47 pages, 6 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 山河小记 - 测试作者.txt in 12 ms
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=669/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 669 done in 243 ms
-[UI] flip -> page 670 done in 238 ms
-[UI] flip -> page 671 done in 229 ms
-[UI] flip -> page 672 done in 229 ms
-[UI] flip -> page 673 done in 237 ms
-[UI] flip -> page 674 done in 242 ms
-[UI] flip -> page 675 done in 236 ms
-[UI] flip -> page 676 done in 241 ms
-[UI] flip -> page 677 done in 234 ms
-[UI] flip -> page 678 done in 238 ms
-[UI] flip -> page 679 done in 243 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=680/1344
-[UI] flip -> page 680 done in 230 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=681/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 681 done in 238 ms
-[UI] flip -> page 682 done in 232 ms
-[UI] flip -> page 683 done in 234 ms
-[UI] flip -> page 684 done in 241 ms
-[UI] flip -> page 685 done in 235 ms
-[UI] flip -> page 686 done in 244 ms
-[UI] flip -> page 687 done in 230 ms
-[UI] flip -> page 688 done in 240 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=689/1344
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9244840 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 山河小记 - 测试作者.txt: 34845 bytes -> 47 pages, 6 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 山河小记 - 测试作者.txt in 12 ms
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=669/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 669 done in 243 ms
+[UI] flip -> page 670 done in 238 ms
+[UI] flip -> page 671 done in 229 ms
+[UI] flip -> page 672 done in 229 ms
+[UI] flip -> page 673 done in 237 ms
+[UI] flip -> page 674 done in 242 ms
+[UI] flip -> page 675 done in 236 ms
+[UI] flip -> page 676 done in 241 ms
+[UI] flip -> page 677 done in 234 ms
+[UI] flip -> page 678 done in 238 ms
+[UI] flip -> page 679 done in 243 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=680/1344
+[UI] flip -> page 680 done in 230 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=681/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 681 done in 238 ms
+[UI] flip -> page 682 done in 232 ms
+[UI] flip -> page 683 done in 234 ms
+[UI] flip -> page 684 done in 241 ms
+[UI] flip -> page 685 done in 235 ms
+[UI] flip -> page 686 done in 244 ms
+[UI] flip -> page 687 done in 230 ms
+[UI] flip -> page 688 done in 240 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=689/1344
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -1861,12 +1861,12 @@ I (1879) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1884) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1889) BT_AUD_A2D_SRC: A2DP source initialized
 I (1894) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1906) main_task: Returned from app_main()
 I (1972) ES8389: Work in Slave mode
 I (1979) ES8389: Clock source: BCLK PIN
 I (1989) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1989) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1989) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2000) SD_HOST: src_freq_hz: 500000000
@@ -1876,28 +1876,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-��镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-��镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2182) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2190) net80211: net80211 rom version: 395df10
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2202) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2233) wifi:wifi firmware version: e12a754
 I (2233) wifi:wifi certification version: v7.0
@@ -1921,9 +1921,9 @@ I (2303) wifi_init: tcp tx win: 5760
 I (2306) wifi_init: tcp rx win: 5760
 I (2309) wifi_init: tcp mss: 1440
 I (2312) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2331) wifi:Set ps type: 0, coexist: 0
 
 W (2335) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -1955,9 +1955,9 @@ I (2474) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2481) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2484) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2499) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2503) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2510) wifi:state: init -> auth (0xb0)
@@ -1978,14 +1978,14 @@ I (2630) wifi:pm start, type:0, aid:0x4, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2641) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2832) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3749) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 371 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
+[TIME] WiFi connected, starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 371 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
 E (8764) sdmmc_cmd: allocate_dma_buf: not enough mem, err=0x101
 E (8769) diskio_sdmmc: sdmmc_read_blocks failed (0x101)
 ESP-ROM:esp32s31-20251218
@@ -2116,12 +2116,12 @@ I (1878) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1883) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1888) BT_AUD_A2D_SRC: A2DP source initialized
 I (1893) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1905) main_task: Returned from app_main()
 I (1974) ES8389: Work in Slave mode
 I (1981) ES8389: Clock source: BCLK PIN
 I (1991) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1991) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1991) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2002) SD_HOST: src_freq_hz: 500000000
@@ -2131,28 +2131,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2184) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2192) net80211: net80211 rom version: 395df10
 I (2200) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2200) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2204) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2235) wifi:wifi firmware version: e12a754
 I (2235) wifi:wifi certification version: v7.0
@@ -2176,9 +2176,9 @@ I (2305) wifi_init: tcp tx win: 5760
 I (2308) wifi_init: tcp rx win: 5760
 I (2311) wifi_init: tcp mss: 1440
 I (2314) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2333) wifi:Set ps type: 0, coexist: 0
 
 W (2337) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -2210,9 +2210,9 @@ I (2476) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2483) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2486) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2501) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2505) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2512) wifi:state: init -> auth (0xb0)
@@ -2235,17 +2235,17 @@ I (3761) wifi:pm start, type:0, aid:0x7, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (3772) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (3781) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (4880) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
+[TIME] WiFi connected, starting SNTP...
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
 E (7291) sdmmc_cmd: allocate_dma_buf: not enough mem, err=0x101
 E (7296) diskio_sdmmc: sdmmc_read_blocks failed (0x101)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=8983436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[TIME] synced: 2026-12-27 18:57:41 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=8983436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-27 18:57:41 (UTC+8)
 I (7880) wifi:state: run -> init (0x0)
 I (7881) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (7882) wifi:pm stop, total sleep time: 58413 us / 4109169 us
@@ -2254,15 +2254,15 @@ I (7928) wifi:flush txq
 I (7928) wifi:stop sw txq
 I (7928) wifi:lmac stop hw txq
 I (7929) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981748 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 689 done in 214 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=690/1344
-[UI] flip -> page 688 done in 208 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=689/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981748 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 687 done in 209 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981748 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 689 done in 214 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=690/1344
+[UI] flip -> page 688 done in 208 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=689/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=8981748 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 687 done in 209 ms
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -2391,12 +2391,12 @@ I (1878) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1883) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1888) BT_AUD_A2D_SRC: A2DP source initialized
 I (1892) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1905) main_task: Returned from app_main()
 I (1967) ES8389: Work in Slave mode
 I (1974) ES8389: Clock source: BCLK PIN
 I (1984) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1984) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1984) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (1995) SD_HOST: src_freq_hz: 500000000
@@ -2406,25 +2406,25 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
 I (2164) pp: pp rom version: 395df10
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2180) net80211: net80211 rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2190) wifi:wifi driver task: 2f079f48, prio:23, stack:6656, core=0
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a530-0x2f07a530, wk:0, run:0]
 I (2206) wifi:wifi firmware version: e12a754
@@ -2443,7 +2443,7 @@ I (2263) wifi:Init static rx buffer num: 2
 I (2267) wifi:Init dynamic rx buffer num: 32
 I (2272) wifi_init: accept mbox: 6
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a724-0x2f07a724, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2274) wifi_init: tcpip mbox: 32
 I (2292) wifi_init: udp mbox: 6
 I (2295) wifi_init: tcp mbox: 6
@@ -2451,9 +2451,9 @@ I (2298) wifi_init: tcp tx win: 5760
 I (2301) wifi_init: tcp rx win: 5760
 I (2304) wifi_init: tcp mss: 1440
 I (2307) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39803 int_max=31744 dma_free=7795 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39803 int_max=31744 dma_free=7795 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2326) wifi:Set ps type: 0, coexist: 0
 
 W (2330) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -2485,9 +2485,9 @@ I (2469) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2476) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2480) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2494) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2498) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2505) wifi:state: init -> auth (0xb0)
@@ -2508,8 +2508,8 @@ I (2619) wifi:pm start, type:0, aid:0x8, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2630) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2643) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3759) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 18:57:59 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 18:57:59 (UTC+8)
 I (7159) wifi:state: run -> init (0x0)
 I (7160) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (7161) wifi:pm stop, total sleep time: 79829 us / 4530643 us
@@ -2518,20 +2518,20 @@ I (7197) wifi:flush txq
 I (7197) wifi:stop sw txq
 I (7197) wifi:lmac stop hw txq
 I (7198) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
-[UI] flip -> page 689 done in 240 ms
-[UI] flip -> page 690 done in 232 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=691/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007140 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007140 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=689/1344
+[UI] flip -> page 689 done in 240 ms
+[UI] flip -> page 690 done in 232 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=691/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007140 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007140 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -2660,12 +2660,12 @@ I (1878) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1883) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1888) BT_AUD_A2D_SRC: A2DP source initialized
 I (1893) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1905) main_task: Returned from app_main()
 I (1968) ES8389: Work in Slave mode
 I (1974) ES8389: Clock source: BCLK PIN
 I (1984) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1984) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1985) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (1995) SD_HOST: src_freq_hz: 500000000
@@ -2675,25 +2675,25 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
 I (2164) pp: pp rom version: 395df10
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2180) net80211: net80211 rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2190) wifi:wifi driver task: 2f079f48, prio:23, stack:6656, core=0
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a530-0x2f07a530, wk:0, run:0]
 I (2206) wifi:wifi firmware version: e12a754
@@ -2712,7 +2712,7 @@ I (2263) wifi:Init static rx buffer num: 2
 I (2267) wifi:Init dynamic rx buffer num: 32
 I (2272) wifi_init: accept mbox: 6
 I (2197) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a724-0x2f07a724, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2274) wifi_init: tcpip mbox: 32
 I (2292) wifi_init: udp mbox: 6
 I (2295) wifi_init: tcp mbox: 6
@@ -2720,9 +2720,9 @@ I (2298) wifi_init: tcp tx win: 5760
 I (2301) wifi_init: tcp rx win: 5760
 I (2304) wifi_init: tcp mss: 1440
 I (2307) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39803 int_max=31744 dma_free=7795 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39803 int_max=31744 dma_free=7795 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2326) wifi:Set ps type: 0, coexist: 0
 
 W (2330) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -2754,9 +2754,9 @@ I (2469) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2476) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2480) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2494) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2498) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2505) wifi:state: init -> auth (0xb0)
@@ -2777,9 +2777,9 @@ I (2612) wifi:pm start, type:0, aid:0x9, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2623) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2653) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3660) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[TIME] synced: 2026-12-27 18:58:18 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-27 18:58:18 (UTC+8)
 I (8060) wifi:state: run -> init (0x0)
 I (8061) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (8062) wifi:pm stop, total sleep time: 0 us / 5438126 us
@@ -2788,24 +2788,24 @@ I (8107) wifi:flush txq
 I (8107) wifi:stop sw txq
 I (8107) wifi:lmac stop hw txq
 I (8108) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245592 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
@@ -2934,12 +2934,12 @@ I (1877) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1882) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1887) BT_AUD_A2D_SRC: A2DP source initialized
 I (1891) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1904) main_task: Returned from app_main()
 I (1973) ES8389: Work in Slave mode
 I (1980) ES8389: Clock source: BCLK PIN
 I (1990) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1990) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1990) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2001) SD_HOST: src_freq_hz: 500000000
@@ -2949,28 +2949,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2182) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2190) net80211: net80211 rom version: 395df10
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2198) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2202) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2233) wifi:wifi firmware version: e12a754
 I (2233) wifi:wifi certification version: v7.0
@@ -2994,9 +2994,9 @@ I (2303) wifi_init: tcp tx win: 5760
 I (2306) wifi_init: tcp rx win: 5760
 I (2309) wifi_init: tcp mss: 1440
 I (2312) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2331) wifi:Set ps type: 0, coexist: 0
 
 W (2335) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -3028,9 +3028,9 @@ I (2474) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2481) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2484) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2499) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2503) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2510) wifi:state: init -> auth (0xb0)
@@ -3051,9 +3051,9 @@ I (2624) wifi:pm start, type:0, aid:0x1, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2635) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2711) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3717) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[TIME] synced: 2026-12-27 18:59:49 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-27 18:59:49 (UTC+8)
 I (8917) wifi:state: run -> init (0x0)
 I (8918) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (8919) wifi:pm stop, total sleep time: 0 us / 6283799 us
@@ -3062,37 +3062,37 @@ I (8954) wifi:flush txq
 I (8954) wifi:stop sw txq
 I (8954) wifi:lmac stop hw txq
 I (8955) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=691/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 691 done in 231 ms
-[UI] flip -> page 692 done in 228 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=693/1344
-[UI] flip -> page 693 done in 236 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=694/1344
-[UI] flip -> page 694 done in 237 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=695/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 695 done in 227 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=691/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 691 done in 231 ms
+[UI] flip -> page 692 done in 228 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=693/1344
+[UI] flip -> page 693 done in 236 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=694/1344
+[UI] flip -> page 694 done in 237 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=695/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 695 done in 227 ms
 ESP-ROM:esp32s31-20251218
 Build:Dec 18 2025
 rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
@@ -3221,12 +3221,12 @@ I (1877) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1883) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1888) BT_AUD_A2D_SRC: A2DP source initialized
 I (1892) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1904) main_task: Returned from app_main()
 I (1967) ES8389: Work in Slave mode
 I (1974) ES8389: Clock source: BCLK PIN
 I (1984) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1984) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1984) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (1995) SD_HOST: src_freq_hz: 500000000
@@ -3236,28 +3236,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79403 int_max=31744 dma_free=47395 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2176) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2184) net80211: net80211 rom version: 395df10
 I (2192) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0781ec-0x2f0781ec, wk:0, run:0]
 I (2192) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a3bc-0x2f07a3bc, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2196) wifi:wifi driver task: 2f07af08, prio:23, stack:6656, core=0
 I (2227) wifi:wifi firmware version: e12a754
 I (2227) wifi:wifi certification version: v7.0
@@ -3281,9 +3281,9 @@ I (2297) wifi_init: tcp tx win: 5760
 I (2300) wifi_init: tcp rx win: 5760
 I (2303) wifi_init: tcp mss: 1440
 I (2306) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39807 int_max=31744 dma_free=7799 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39807 int_max=31744 dma_free=7799 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2325) wifi:Set ps type: 0, coexist: 0
 
 W (2329) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -3315,9 +3315,9 @@ I (2468) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2475) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2479) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2493) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2497) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2504) wifi:state: init -> auth (0xb0)
@@ -3338,8 +3338,8 @@ I (2642) wifi:pm start, type:0, aid:0xa, trans-BSSID:12:08:66:ac:77:da, BSSID[5]
 I (2653) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2662) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3762) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[TIME] synced: 2026-12-27 19:01:11 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[TIME] synced: 2026-12-27 19:01:11 (UTC+8)
 I (4962) wifi:state: run -> init (0x0)
 I (4963) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (4964) wifi:pm stop, total sleep time: 58074 us / 2310463 us
@@ -3348,56 +3348,56 @@ I (5010) wifi:flush txq
 I (5010) wifi:stop sw txq
 I (5010) wifi:lmac stop hw txq
 I (5011) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245608 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177712 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=695/1344
-[UI] flip -> page 695 done in 232 ms
-[UI] flip -> page 696 done in 237 ms
-[UI] flip -> page 697 done in 234 ms
-[UI] flip -> page 698 done in 239 ms
-[UI] flip -> page 699 done in 243 ms
-[UI] flip -> page 700 done in 237 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007340 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 701 done in 242 ms
-[UI] flip -> page 702 done in 229 ms
-[UI] flip -> page 703 done in 238 ms
-[UI] flip -> page 704 done in 244 ms
-[UI] flip -> page 705 done in 234 ms
-[UI] flip -> page 706 done in 241 ms
-[UI] flip -> page 707 done in 236 ms
-[UI] flip -> page 708 done in 238 ms
-[UI] flip -> page 709 done in 241 ms
-[UI] flip -> page 710 done in 234 ms
-[UI] flip -> page 711 done in 240 ms
-[UI] flip -> page 712 done in 231 ms
-[UI] flip -> page 713 done in 234 ms
-[UI] flip -> page 714 done in 244 ms
-[UI] flip -> page 715 done in 239 ms
-[UI] flip -> page 716 done in 217 ms
-[UI] flip -> page 717 done in 217 ms
-[UI] flip -> page 718 done in 245 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007340 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 719 done in 240 ms
-[UI] flip -> page 720 done in 235 ms
-[UI] flip -> page 721 done in 244 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=722/1344
-[UI] flip -> page 722 done in 237 ms
-[UI] flip -> page 723 done in 240 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=724/1344
-[UI] flip -> page 724 done in 229 ms
-[UI] flip -> page 725 done in 235 ms
-[UI] flip -> page 726 done in 239 ms
-[UI] flip -> page 727 done in 232 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245608 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177712 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9177708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 369 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=695/1344
+[UI] flip -> page 695 done in 232 ms
+[UI] flip -> page 696 done in 237 ms
+[UI] flip -> page 697 done in 234 ms
+[UI] flip -> page 698 done in 239 ms
+[UI] flip -> page 699 done in 243 ms
+[UI] flip -> page 700 done in 237 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007340 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 701 done in 242 ms
+[UI] flip -> page 702 done in 229 ms
+[UI] flip -> page 703 done in 238 ms
+[UI] flip -> page 704 done in 244 ms
+[UI] flip -> page 705 done in 234 ms
+[UI] flip -> page 706 done in 241 ms
+[UI] flip -> page 707 done in 236 ms
+[UI] flip -> page 708 done in 238 ms
+[UI] flip -> page 709 done in 241 ms
+[UI] flip -> page 710 done in 234 ms
+[UI] flip -> page 711 done in 240 ms
+[UI] flip -> page 712 done in 231 ms
+[UI] flip -> page 713 done in 234 ms
+[UI] flip -> page 714 done in 244 ms
+[UI] flip -> page 715 done in 239 ms
+[UI] flip -> page 716 done in 217 ms
+[UI] flip -> page 717 done in 217 ms
+[UI] flip -> page 718 done in 245 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007340 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 719 done in 240 ms
+[UI] flip -> page 720 done in 235 ms
+[UI] flip -> page 721 done in 244 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=722/1344
+[UI] flip -> page 722 done in 237 ms
+[UI] flip -> page 723 done in 240 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=724/1344
+[UI] flip -> page 724 done in 229 ms
+[UI] flip -> page 725 done in 235 ms
+[UI] flip -> page 726 done in 239 ms
+[UI] flip -> page 727 done in 232 ms

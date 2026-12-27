@@ -126,12 +126,12 @@ I (1880) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
 I (1885) BT_AUD_A2D_SRC: Setting A2DP source operations
 I (1890) BT_AUD_A2D_SRC: A2DP source initialized
 I (1895) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
-[BT] init OK (A2DP Source, dev=S31-Player)
+[BT] init OK (A2DP Source, dev=S31-Player)
 I (1907) main_task: Returned from app_main()
 I (1973) ES8389: Work in Slave mode
 I (1980) ES8389: Clock source: BCLK PIN
 I (1990) ES8389: Reference signal: Enabled
-[SD] rescan start
+[SD] rescan start
 I (1990) S31-Korvo: Enable SD card power/control GPIO39, level=0
 I (1990) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
 I (2001) SD_HOST: src_freq_hz: 500000000
@@ -141,28 +141,28 @@ Speed: 38.46 MHz (limit: 40.00 MHz)
 Size: 29638MB
 CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
 SSR: bus_width=4
-[SD] mounted at /sdcard
-[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
-[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
-[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
-[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
-[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
-[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
-[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
-[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
-[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
-[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
-[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
-[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
-[SD] scan done: 12 file(s) in music
-[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
-[SD] rescan done: mount_ok=1 tracks=12 message=ok
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=79395 int_max=31744 dma_free=47387 psram_free=9245076
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
 I (2183) pp: pp rom version: 395df10
-[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=7s vol=15
 I (2191) net80211: net80211 rom version: 395df10
 I (2199) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0780b0-0x2f0780b0, wk:0, run:0]
 I (2199) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f07a280-0x2f07a280, wk:0, run:0]
-[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
 I (2203) wifi:wifi driver task: 2f07adf4, prio:23, stack:6656, core=0
 I (2234) wifi:wifi firmware version: e12a754
 I (2234) wifi:wifi certification version: v7.0
@@ -186,9 +186,9 @@ I (2304) wifi_init: tcp tx win: 5760
 I (2307) wifi_init: tcp rx win: 5760
 I (2310) wifi_init: tcp mss: 1440
 I (2313) wifi_init: WiFi/LWIP prefer SPIRAM
-[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
-[TIME] set_mode=ESP_OK
-[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+[TIME] heap after wifi: int_free=39811 int_max=31744 dma_free=7803 psram_free=9218664
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
 I (2332) wifi:Set ps type: 0, coexist: 0
 
 W (2336) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
@@ -220,9 +220,9 @@ I (2475) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
 
 I (2482) wifi:mode : sta (1c:29:04:d0:57:b8)
 I (2485) wifi:enable tsf
-[TIME] wifi_start=ESP_OK
-[TIME] connecting WiFi SSID=汐殇的nova 11 ...
-[TIME] connect()=ESP_OK
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
 I (2501) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0
 I (2504) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
 I (2511) wifi:state: init -> auth (0xb0)
@@ -243,9 +243,9 @@ I (2641) wifi:pm start, type:0, aid:0x19, trans-BSSID:12:08:66:ac:77:da, BSSID[5
 I (2652) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
 I (2679) wifi:AP's beacon interval = 102400 us, DTIM period = 2
 I (3712) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
-[TIME] WiFi connected, starting SNTP...
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[TIME] synced: 2026-12-27 18:51:28 (UTC+8)
+[TIME] WiFi connected, starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-27 18:51:28 (UTC+8)
 I (7912) wifi:state: run -> init (0x0)
 I (7913) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
 I (7914) wifi:pm stop, total sleep time: 0 us / 5261508 us
@@ -254,143 +254,143 @@ I (7949) wifi:flush txq
 I (7949) wifi:stop sw txq
 I (7949) wifi:lmac stop hw txq
 I (7950) wifi:Deinit lldesc rx mblock:2
-[TIME] WiFi stopped
-[TIME] task exit (synced=1)
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
-[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
-[SD] scan done: 2 file(s) in books
-[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
-[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
-[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=496/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 496 done in 238 ms
-[UI] flip -> page 497 done in 228 ms
-[UI] flip -> page 498 done in 228 ms
-[UI] flip -> page 499 done in 224 ms
-[UI] flip -> page 500 done in 229 ms
-[UI] flip -> page 501 done in 235 ms
-[UI] flip -> page 502 done in 229 ms
-[UI] flip -> page 503 done in 235 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=504/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 504 done in 228 ms
-[UI] flip -> page 505 done in 232 ms
-[UI] flip -> page 506 done in 230 ms
-[UI] flip -> page 507 done in 227 ms
-[UI] flip -> page 508 done in 238 ms
-[UI] flip -> page 509 done in 228 ms
-[UI] flip -> page 510 done in 232 ms
-[UI] flip -> page 511 done in 240 ms
-[UI] flip -> page 512 done in 233 ms
-[UI] flip -> page 513 done in 232 ms
-[UI] flip -> page 514 done in 223 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=515/1344
-[UI] flip -> page 515 done in 232 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=516/1344
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 516 done in 235 ms
-[UI] flip -> page 517 done in 228 ms
-[UI] flip -> page 518 done in 238 ms
-[UI] flip -> page 519 done in 227 ms
-[UI] flip -> page 520 done in 239 ms
-[UI] flip -> page 521 done in 231 ms
-[UI] flip -> page 522 done in 227 ms
-[UI] flip -> page 523 done in 232 ms
-[UI] flip -> page 524 done in 229 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 525 done in 233 ms
-[UI] flip -> page 526 done in 239 ms
-[UI] flip -> page 527 done in 231 ms
-[UI] flip -> page 528 done in 229 ms
-[UI] flip -> page 529 done in 225 ms
-[UI] flip -> page 530 done in 236 ms
-[UI] flip -> page 531 done in 238 ms
-[UI] flip -> page 532 done in 229 ms
-[UI] flip -> page 533 done in 237 ms
-[UI] flip -> page 534 done in 229 ms
-[UI] flip -> page 535 done in 232 ms
-[UI] flip -> page 536 done in 235 ms
-[UI] flip -> page 537 done in 212 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=538/1344
-[UI] flip -> page 538 done in 212 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 539 done in 227 ms
-[UI] flip -> page 540 done in 237 ms
-[UI] flip -> page 541 done in 228 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=542/1344
-[UI] flip -> page 542 done in 232 ms
-[UI] flip -> page 543 done in 232 ms
-[UI] flip -> page 544 done in 225 ms
-[UI] flip -> page 545 done in 235 ms
-[UI] flip -> page 546 done in 229 ms
-[UI] flip -> page 547 done in 235 ms
-[UI] flip -> page 548 done in 238 ms
-[UI] flip -> page 549 done in 226 ms
-[UI] flip -> page 550 done in 232 ms
-[UI] flip -> page 551 done in 225 ms
-[UI] flip -> page 552 done in 240 ms
-[UI] flip -> page 553 done in 236 ms
-[UI] flip -> page 554 done in 234 ms
-[UI] flip -> page 555 done in 237 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 556 done in 224 ms
-[UI] flip -> page 557 done in 232 ms
-[UI] flip -> page 558 done in 232 ms
-[UI] flip -> page 559 done in 227 ms
-[UI] flip -> page 560 done in 236 ms
-[UI] flip -> page 561 done in 226 ms
-[UI] flip -> page 562 done in 234 ms
-[UI] flip -> page 563 done in 239 ms
-[UI] flip -> page 564 done in 228 ms
-[UI] flip -> page 565 done in 234 ms
-[UI] flip -> page 566 done in 223 ms
-[UI] flip -> page 567 done in 234 ms
-[UI] flip -> page 568 done in 238 ms
-[UI] flip -> page 569 done in 232 ms
-[UI] flip -> page 570 done in 237 ms
-[UI] flip -> page 571 done in 225 ms
-[UI] flip -> page 572 done in 233 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 573 done in 233 ms
-[UI] flip -> page 574 done in 224 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=575/1344
-[UI] flip -> page 575 done in 234 ms
-[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=576/1344
-[UI] flip -> page 576 done in 231 ms
-[UI] flip -> page 577 done in 236 ms
-[UI] flip -> page 578 done in 239 ms
-[UI] flip -> page 579 done in 223 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 580 done in 230 ms
-[UI] flip -> page 581 done in 225 ms
-[UI] flip -> page 582 done in 220 ms
-[UI] flip -> page 583 done in 212 ms
-[UI] flip -> page 584 done in 234 ms
-[UI] flip -> page 585 done in 233 ms
-[UI] flip -> page 586 done in 227 ms
-[UI] flip -> page 587 done in 235 ms
-[UI] flip -> page 588 done in 225 ms
-[UI] flip -> page 589 done in 233 ms
-[UI] flip -> page 590 done in 236 ms
-[UI] flip -> page 591 done in 227 ms
-[UI] flip -> page 592 done in 235 ms
-[UI] flip -> page 593 done in 222 ms
-[UI] flip -> page 594 done in 233 ms
-[UI] flip -> page 595 done in 237 ms
-[UI] flip -> page 596 done in 232 ms
-[UI] flip -> page 597 done in 235 ms
-[UI] flip -> page 598 done in 226 ms
-[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
-[UI] flip -> page 599 done in 236 ms
-[UI] flip -> page 600 done in 235 ms
-[UI] flip -> page 601 done in 228 ms
-[UI] flip -> page 602 done in 237 ms
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9245472 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 2 file(s) in books
+[BOOK] paged 长夜将明 - 测试作者.txt: 1033101 bytes -> 1344 pages, 30 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 长夜将明 - 测试作者.txt in 362 ms
+[BOOK] bookmark restored: 长夜将明 - 测试作者.txt page=496/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 496 done in 238 ms
+[UI] flip -> page 497 done in 228 ms
+[UI] flip -> page 498 done in 228 ms
+[UI] flip -> page 499 done in 224 ms
+[UI] flip -> page 500 done in 229 ms
+[UI] flip -> page 501 done in 235 ms
+[UI] flip -> page 502 done in 229 ms
+[UI] flip -> page 503 done in 235 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=504/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 504 done in 228 ms
+[UI] flip -> page 505 done in 232 ms
+[UI] flip -> page 506 done in 230 ms
+[UI] flip -> page 507 done in 227 ms
+[UI] flip -> page 508 done in 238 ms
+[UI] flip -> page 509 done in 228 ms
+[UI] flip -> page 510 done in 232 ms
+[UI] flip -> page 511 done in 240 ms
+[UI] flip -> page 512 done in 233 ms
+[UI] flip -> page 513 done in 232 ms
+[UI] flip -> page 514 done in 223 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=515/1344
+[UI] flip -> page 515 done in 232 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=516/1344
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 516 done in 235 ms
+[UI] flip -> page 517 done in 228 ms
+[UI] flip -> page 518 done in 238 ms
+[UI] flip -> page 519 done in 227 ms
+[UI] flip -> page 520 done in 239 ms
+[UI] flip -> page 521 done in 231 ms
+[UI] flip -> page 522 done in 227 ms
+[UI] flip -> page 523 done in 232 ms
+[UI] flip -> page 524 done in 229 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 525 done in 233 ms
+[UI] flip -> page 526 done in 239 ms
+[UI] flip -> page 527 done in 231 ms
+[UI] flip -> page 528 done in 229 ms
+[UI] flip -> page 529 done in 225 ms
+[UI] flip -> page 530 done in 236 ms
+[UI] flip -> page 531 done in 238 ms
+[UI] flip -> page 532 done in 229 ms
+[UI] flip -> page 533 done in 237 ms
+[UI] flip -> page 534 done in 229 ms
+[UI] flip -> page 535 done in 232 ms
+[UI] flip -> page 536 done in 235 ms
+[UI] flip -> page 537 done in 212 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=538/1344
+[UI] flip -> page 538 done in 212 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 539 done in 227 ms
+[UI] flip -> page 540 done in 237 ms
+[UI] flip -> page 541 done in 228 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=542/1344
+[UI] flip -> page 542 done in 232 ms
+[UI] flip -> page 543 done in 232 ms
+[UI] flip -> page 544 done in 225 ms
+[UI] flip -> page 545 done in 235 ms
+[UI] flip -> page 546 done in 229 ms
+[UI] flip -> page 547 done in 235 ms
+[UI] flip -> page 548 done in 238 ms
+[UI] flip -> page 549 done in 226 ms
+[UI] flip -> page 550 done in 232 ms
+[UI] flip -> page 551 done in 225 ms
+[UI] flip -> page 552 done in 240 ms
+[UI] flip -> page 553 done in 236 ms
+[UI] flip -> page 554 done in 234 ms
+[UI] flip -> page 555 done in 237 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 556 done in 224 ms
+[UI] flip -> page 557 done in 232 ms
+[UI] flip -> page 558 done in 232 ms
+[UI] flip -> page 559 done in 227 ms
+[UI] flip -> page 560 done in 236 ms
+[UI] flip -> page 561 done in 226 ms
+[UI] flip -> page 562 done in 234 ms
+[UI] flip -> page 563 done in 239 ms
+[UI] flip -> page 564 done in 228 ms
+[UI] flip -> page 565 done in 234 ms
+[UI] flip -> page 566 done in 223 ms
+[UI] flip -> page 567 done in 234 ms
+[UI] flip -> page 568 done in 238 ms
+[UI] flip -> page 569 done in 232 ms
+[UI] flip -> page 570 done in 237 ms
+[UI] flip -> page 571 done in 225 ms
+[UI] flip -> page 572 done in 233 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 573 done in 233 ms
+[UI] flip -> page 574 done in 224 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=575/1344
+[UI] flip -> page 575 done in 234 ms
+[BOOK] bookmark saved: book=长夜将明 - 测试作者.txt page=576/1344
+[UI] flip -> page 576 done in 231 ms
+[UI] flip -> page 577 done in 236 ms
+[UI] flip -> page 578 done in 239 ms
+[UI] flip -> page 579 done in 223 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 580 done in 230 ms
+[UI] flip -> page 581 done in 225 ms
+[UI] flip -> page 582 done in 220 ms
+[UI] flip -> page 583 done in 212 ms
+[UI] flip -> page 584 done in 234 ms
+[UI] flip -> page 585 done in 233 ms
+[UI] flip -> page 586 done in 227 ms
+[UI] flip -> page 587 done in 235 ms
+[UI] flip -> page 588 done in 225 ms
+[UI] flip -> page 589 done in 233 ms
+[UI] flip -> page 590 done in 236 ms
+[UI] flip -> page 591 done in 227 ms
+[UI] flip -> page 592 done in 235 ms
+[UI] flip -> page 593 done in 222 ms
+[UI] flip -> page 594 done in 233 ms
+[UI] flip -> page 595 done in 237 ms
+[UI] flip -> page 596 done in 232 ms
+[UI] flip -> page 597 done in 235 ms
+[UI] flip -> page 598 done in 226 ms
+[AUDIO] STAT state=0 track=0 vol=15 min_heap=9007204 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 599 done in 236 ms
+[UI] flip -> page 600 done in 235 ms
+[UI] flip -> page 601 done in 228 ms
+[UI] flip -> page 602 done in 237 ms
