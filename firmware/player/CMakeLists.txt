@@ -9,6 +9,10 @@ set(EXTRA_COMPONENT_DIRS
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 
+# W08：ui_font_default.h 通过 LV_FONT_CUSTOM_INCLUDE 注入 LVGL 配置，
+# 所有包含 lvgl.h 的组件都要能找到它（LVGL 自身也在其中），故设为全局包含目录
+include_directories("${CMAKE_CURRENT_LIST_DIR}/main/ui")
+
 # W07：IDF 6.1 bluedroid 的 bta_dm_act.c 在 -Werror 下触发
 # -Wstringop-truncation 误报（与 bt_audio 官方例程一致，关闭该告警）
 add_compile_options(-Wno-stringop-truncation)
