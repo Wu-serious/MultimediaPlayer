@@ -1,7 +1,7 @@
 # 问题排查与解决方案记录
 
-- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）、W03（SD 卡 WAV 播放）、W04（GMF 管线、噪音根治与连续播放）、W05（听书章节与定位）、W06（进度保存与睡眠定时）、W07（蓝牙 A2DP 推流、音量、断连保护与设备名）
-- 记录日期：2026-12-24（2026-12-25 补充 W07 #29～#36）
+- 覆盖范围：W01（最小工程与分区）、W02（音频出声、任务界面、蓝牙 T3）、W03（SD 卡 WAV 播放）、W04（GMF 管线、噪音根治与连续播放）、W05（听书章节与定位）、W06（进度保存与睡眠定时）、W07（蓝牙 A2DP 推流、音量、断连保护与设备名）、W08（滚动歌词、歌名/歌手、WiFi+SNTP 时钟、GB2312 字库、中文文件名）
+- 记录日期：2026-12-24（2026-12-25 补充 W07 #29～#36；2026-12-26 补充 W08 #37～#43）
 - 说明：按「现象 → 根因 → 解决 → 教训/预防」归档，供后续阶段复用；过程流水见项目工作日志。
 
 ## 一、W01：工程构建、分区与归档
@@ -70,7 +70,19 @@
 | 35 | 蓝牙扫描列表里耳机名称显示为 `(unknown)`，但点击仍可正常连接 | 协议栈对同一 MAC 分多次上报 `DEVICE_DISCOVERED`（远端名称请求异步返回），日志显示先报 `name=iKF-Air Clip²`、随后多次报 `name=`（空名、`rssi=0 cod=0` 残包）；原 `device_collect` 无条件覆盖 `name` 字段，空包把已缓存名称清空 | `device_collect` 改为：`name` 非空才更新名称，`rssi != 0` 才更新信号，同时过滤全 0 MAC 地址；另在 `bt_audio_host_bluedroid.c` 补上 `ESP_BT_GAP_DEV_PROP_BDNAME` 解析与 `ESP_BT_GAP_READ_REMOTE_NAME_EVT` 事件转发，对匿名经典设备主动调 `esp_bt_gap_read_remote_name()` 查名（是否应答取决于对端，无应答不阻塞列表）；仍无名的兜底显示 `Unknown-<MAC尾号4位>` | 处理 BLE/BR/EDR 异步发现事件时，不能把「本次未携带名称」等同于「设备无名称」，名称字段必须做非空合并保护；主动查名只作兜底，不能假定对端一定应答 |
 | 36 | 关耳机/对端停流后扬声器已停声，但屏幕进度仍空走约 16 秒才暂停冻结 | 对端先发 A2DP suspend（`STREAM state=2/3`，音频流被释放），约 16 秒后 ACL 才真正断开；原逻辑只在 `AUDIO_PRIV_BT_DISCONNECTED`（ACL 断开）暂停冻结，停流到断链之间软件 `state` 仍为 PLAYING | 新增 `AUDIO_PRIV_BT_STREAM_STOPPED`：收到 `STREAM_STATE_STOPPED/RELEASED` 即同步停蓝牙管线、保存进度、`freeze_position()`、置 PAUSED 并切回扬声器路由（不自动外放）；与随后的断连事件按状态幂等处理（已暂停则不重复保存） | 蓝牙「停流」早于「断链」，状态机必须监听音频流状态而不只看 ACL 连接状态；日志验证 `STREAM state=2/3` 后紧接 `BT disconnect pause` 且断点冻结 |
 
-## 五、可复用的定位手法
+## 五、W08：滚动歌词、歌名/歌手、WiFi 对时、中文文件名与字库
+
+| # | 现象 | 根因 | 解决办法 | 教训 / 预防 |
+|---|---|---|---|---|
+| 37 | SD 卡中文文件名显示成 `-4453~1.MP3` 等 8.3 短名 | FATFS 默认 `CONFIG_FATFS_API_ENCODING_ANSI_OEM=y` + CP437，无法表示中文长名（LFN），直接回退短名；导致歌名/歌手文件名回退与 LRC 同名匹配全部错位 | `sdkconfig` 改 `CONFIG_FATFS_API_ENCODING_UTF_8=y`（`sdkconfig.defaults` 同步固化），FATFS 直接返回 UTF-8 长名 | 播放中文素材必须 FatFS UTF-8 编码；短名退化会连锁破坏歌词同名匹配，不要当成「卡里文件名就是这样」 |
+| 38 | WiFi 初始化报 `ESP_ERR_NO_MEM`、`esf_buf_setup_static: alloc eb fail(1)`、后续 `m f probe req l=0` | A2DP 蓝牙已占用内部 RAM，默认 16/16 静态 RX/TX buffer 在连续内部 RAM 中放不下，连 76B 探测请求都分配失败 | `STATIC_RX=2 / STATIC_TX=2 / CACHE_TX=8 / MGMT_SBUF=8`、关 AMPDU TX/RX、RX_MGMT 改动态、关 4 个 `ESP_WIFI_*_IRAM_OPT`、`SPIRAM_MALLOC_ALWAYSINTERNAL=1024`、`SPIRAM_MALLOC_RESERVE_INTERNAL=32768`、`SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y`；改后 WiFi init OK，内部 RAM 余 ~93KB | BT+WiFi 双栈共存必须压低 WiFi 静态缓冲并放开 PSRAM 分配策略；`m f probe req l=0` = 管理帧内存分配失败，不是射频/密码问题 |
+| 39 | WiFi 始终连不上，`reason=201 (NO_AP_FOUND)`，扫描到的 10 个 AP 全是 2.4G 信道 | ①手机热点是 5GHz 信道 149，而 ESP32-S31 无 `SOC_WIFI_SUPPORT_5G`（仅 2.4G，`band mode:0x1`），永远扫不到；②`wifi.txt` 里 SSID 写成 `汐殇的nona11`，实际热点是 `汐殇的nova 11`（`nova` 拼写 + 空格，UTF-8 16 字节） | 手机热点切 2.4GHz；`wifi.txt` 改 `汐殇的nova 11` / `1234567890`（UTF-8 无 BOM、LF 两行）；SNTP 对时成功后立即关 WiFi 避免干扰 A2DP | 连不上先看 `reason`：201=没扫到该 AP，优先核对频段与 SSID 精确字节（含空格），不要盲调 buffer；本芯片仅 2.4G |
+| 40 | 右上角显示 `TINY7-零距离的思念` / `未知歌手`，整串被当歌名 | 12 首 MP3 均无 ID3 标签、LRC 无 `[ti:]/[ar:]`（只有网易云 JSON 制作信息头），显示全靠文件名；原 `filename_split` 只认带空格的 `" - "`，网易云命名 `歌手-歌名` 无空格故拆不出 | `ui.c` `filename_split` 分隔符优先 `" - "`、否则取第一个 `-`（兼容全角 `－`/`–`/`—`）；下划线转空格只作用于歌名，歌手保留原样（如 `马也_Crabbit`） | 文件名回退拆分要兼容无空格连字符；别假定下载文件都有 ID3/LRC 元数据 |
+| 41 | 蓝牙设备名 `iKF-Air Clip²` 的 `²` 显示方框；《吹梦到西洲》大量生僻字显示方框，看起来像「歌词没了」 | 字库仅按词频取 3500 常用汉字，缺 `²`（U+00B2）与歌词生僻字（搦/绸缪/濡沫/攒/邂逅/侔/癯/箜篌/虬/琉璃胄/万籁/支颐/蜉蝣/玄冥/鸿蒙 等）；LRC 本身 89 行完整，是渲染缺字形而非解析丢失 | `tools/lv_font_conv/gen_assets_fonts.py` 新增 `gb2312_full_chars()`：GB2312 全集 6763 汉字 + 12 首 LRC 全部字符（补 GB2312 外的 喆/玥）+ 上标 `²¹³⁰⁴⁵⁶⁷⁸⁹` 等符号，共 6929 字符；重打包 `assets.bin`（2.63MB < 分区 2.875MB）烧 `0xd20000` | 方框 = 字库缺字形，先查字符集再查解析；`dynamic_glyph_load=true` 位图留 mmap 按需读，扩字库不占堆；fallback 链 `en16→cn16→icon20` 自动覆盖符号 |
+| 42 | 固件音量条调节点比模拟器小 | `ui_test.c` 18:34 已把 knob 24→36px，固件 `ui.c` 仍为 24px，未同步 | 固件 `s_vol_bar` 的 `LV_PART_KNOB` 宽高 24→36（圆形，中心 x=775、右缘 793<800 不越界），增量编译烧录 | 模拟器定稿的 UI 改动要核对是否同步到实机固件；Knob 放大需确认不越屏 |
+| 43 | 加 WiFi 后链接报 `sections.ld:1366 cannot move location counter backwards (50352478→5034e080)` | IDF v6.1 `components/esp_system/ld/ld.flash.sections` 把 `_rodata_reserved_end` 放在 `SECTION_MAPPINGS(rodata_noload)` 之前，而 esp_wifi 的 `.rodata_wlog_*`（~17.4KB）进 `rodata_noload`，致 `.ext_ram.dummy` 回退计数器报错 | 本地修补 `ld.flash.sections`：把 `_rodata_reserved_end = .;` 移到 `SECTION_MAPPINGS` 之后（备份 `ld.flash.sections.orig_bak`），删 `build/esp-idf/esp_system/ld/sections.ld` 强制重新生成 | IDF v6.1 esp32s31 为 preview 目标，链接脚本 latent bug；cmake 重配后要确认 `sections.ld` 按修补后的模板生成 |
+
+## 六、可复用的定位手法
 
 - **固件是否编进新代码**：`strings build/player.bin | grep -F "<关键字符串>"`，先区分「没编进去」还是「没烧进去」。
 - **栈死机/卡死定位**：抓串口 `MEPC` / `PC` 地址，用 `riscv32-esp-elf-addr2line -e build/player.elf -f -C -i <addr>` 反查到函数与源码行（#9 即由此定位到 `lv_inv_area`）。

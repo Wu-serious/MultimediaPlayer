@@ -522,7 +522,7 @@ static void idx_cache_clear(void)
 }
 
 /* W05/W06：播放位置软件计时（GMF 运行时不更新 io->attr.pos） */
-static int            s_pos_base_sec = 0;   /* 起播/恢复时的起点秒数 */
+static int            s_pos_base_ms = 0;    /* 起播/恢复/冻结时的起点毫秒 */
 static TickType_t     s_pos_anchor_tick = 0;/* 起点时刻 */
 static TickType_t     s_last_save_tick = 0; /* 上次进度保存时刻 */
 
@@ -579,11 +579,12 @@ static int snap_get_volume(void)
     return v;
 }
 
-static void snap_set_runtime(int pos_sec, int dur_sec, int chapter, int ch_cnt,
+static void snap_set_runtime(int pos_ms, int dur_sec, int chapter, int ch_cnt,
                              const char *book, int sleep_left)
 {
     portENTER_CRITICAL(&s_lock);
-    s_snap.pos_sec = pos_sec;
+    s_snap.pos_ms = pos_ms;
+    s_snap.pos_sec = pos_ms / 1000;
     s_snap.dur_sec = dur_sec;
     s_snap.chapter = chapter;
     s_snap.chapter_count = ch_cnt;
@@ -678,7 +679,7 @@ static void rescan_storage(void)
 
     int count = 0;
     if (ret == ESP_OK) {
-        count = sd_store_scan_media(s_files, SD_STORE_MAX_FILES);
+        count = sd_store_scan_music(s_files, SD_STORE_MAX_FILES);
     }
 
     int kept = 0;
@@ -815,25 +816,31 @@ static void on_bt_route(bt_route_evt_t evt, void *ctx)
     (void)xQueueSend(s_cmd_q, &m, 0);
 }
 
-/* 当前播放位置（秒）：软件计时，暂停时冻结在起点 */
-static int current_pos_sec(void)
+/* 当前播放位置（毫秒）：软件计时，暂停时冻结在起点（W08：供歌词同步用毫秒精度） */
+static int current_pos_ms(void)
 {
     if (s_snap.state != AUDIO_STATE_PLAYING) {
-        return s_pos_base_sec;
+        return s_pos_base_ms;
     }
     uint32_t elapsed_ms = (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount() - s_pos_anchor_tick);
-    int sec = s_pos_base_sec + (int)(elapsed_ms / 1000);
-    if (s_snap.dur_sec > 0 && sec > s_snap.dur_sec) {
-        sec = s_snap.dur_sec;
+    int ms = s_pos_base_ms + (int)elapsed_ms;
+    if (s_snap.dur_sec > 0 && ms > s_snap.dur_sec * 1000) {
+        ms = s_snap.dur_sec * 1000;
     }
-    return sec;
+    return ms;
 }
 
-/* 冻结当前位置：暂停/停止前把软件计时基准落到 s_pos_base_sec，
-   否则 state 离开 PLAYING 后 current_pos_sec() 会回退到起播时的基准值（UI 显示 pos=0） */
+/* 当前播放位置（秒，用于显示/书签/定位） */
+static int current_pos_sec(void)
+{
+    return current_pos_ms() / 1000;
+}
+
+/* 冻结当前位置：暂停/停止前把软件计时基准落到 s_pos_base_ms，
+   否则 state 离开 PLAYING 后 current_pos_ms() 会回退到起播时的基准值（UI 显示 pos=0） */
 static void freeze_position(void)
 {
-    s_pos_base_sec = current_pos_sec();
+    s_pos_base_ms = current_pos_ms();
     s_pos_anchor_tick = xTaskGetTickCount();
 }
 
@@ -843,7 +850,7 @@ static void save_progress_now(void)
     if (s_track < 0 || s_track >= s_snap.track_count) {
         return;
     }
-    int pos = current_pos_sec();
+    int pos = (current_pos_ms() + 500) / 1000;
     esp_err_t ret = progress_save(s_files[s_track].name, pos, snap_get_volume());
     s_last_save_tick = xTaskGetTickCount();
     if (ret != ESP_OK) {
@@ -869,8 +876,8 @@ static void start_track(int index, int start_sec)
         return;
     }
 
-    char path[SD_STORE_NAME_LEN + 16];
-    snprintf(path, sizeof(path), SD_STORE_MOUNT_POINT "/%s", snap.names[index]);
+    char path[SD_STORE_PATH_LEN];
+    sd_store_music_path(snap.names[index], path, sizeof(path));
 
     uint32_t t_pre0 = perf_ms();
     char err[32] = {0};
@@ -940,7 +947,7 @@ static void start_track(int index, int start_sec)
 
     gmf_backend_set_volume(snap_get_volume());
     s_track = index;
-    s_pos_base_sec = start_sec;
+    s_pos_base_ms = start_sec * 1000;
     s_pos_anchor_tick = xTaskGetTickCount();
     s_last_save_tick = s_pos_anchor_tick;
     /* 书签消费一次后清除，避免下次误续播 */
@@ -949,7 +956,7 @@ static void start_track(int index, int start_sec)
         progress_clear();
     }
     snap_set_state(AUDIO_STATE_PLAYING, index, "");
-    snap_set_runtime(start_sec, dur, s_ch_no[index], s_ch_cnt[index], s_book[index],
+    snap_set_runtime(start_sec * 1000, dur, s_ch_no[index], s_ch_cnt[index], s_book[index],
                      s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
     printf("[AUDIO] PLAY id=%d file=%s sec=%d/%d ch=%d/%d book=%s\r\n",
            index + 1, snap.names[index], start_sec, dur,
@@ -979,9 +986,8 @@ static void seek_by(int delta_sec)
         idx = &s_idx_cache[s_track];        /* 缓存命中，不读卡 */
     } else {
         /* 首次定位但还没建好索引：补建一次（之后 start_track 直接复用） */
-        char path[SD_STORE_NAME_LEN + 16];
-        snprintf(path, sizeof(path), SD_STORE_MOUNT_POINT "/%.*s",
-                 SD_STORE_NAME_LEN - 1, s_files[s_track].name);
+        char path[SD_STORE_PATH_LEN];
+        sd_store_music_path(s_files[s_track].name, path, sizeof(path));
         uint32_t t0 = perf_ms();
         if (mp3_index_build(path, &s_idx_cache[s_track])) {
             s_idx_ready[s_track] = true;
@@ -1070,7 +1076,7 @@ static void audio_task(void *arg)
                 /* 末位置保存（保存周期之外也保证退出/播完进度准确） */
                 int cur = s_track;
                 if (cur >= 0 && cur < AUDIO_MAX_TRACKS && s_idx_ready[cur]) {
-                    s_pos_base_sec = mp3_index_duration_sec(&s_idx_cache[cur]);
+                    s_pos_base_ms = mp3_index_duration_sec(&s_idx_cache[cur]) * 1000;
                 }
                 save_progress_now();
                 /* 连播策略（受循环模式控制）：
@@ -1136,7 +1142,7 @@ static void audio_task(void *arg)
                 freeze_position();
                 gmf_backend_stop();
                 snap_set_state(AUDIO_STATE_STOPPED, s_track, "");
-                printf("[AUDIO] SLEEP TIMER fired, stop playback at pos=%ds\r\n", s_pos_base_sec);
+                printf("[AUDIO] SLEEP TIMER fired, stop playback at pos=%ds\r\n", s_pos_base_ms / 1000);
                 sleep_left = 0;
             } else {
                 sleep_left = (left_ms + 999) / 1000;
@@ -1148,7 +1154,7 @@ static void audio_task(void *arg)
             }
         }
         if (s_track >= 0 && s_track < s_snap.track_count) {
-            snap_set_runtime(current_pos_sec(), s_snap.dur_sec,
+            snap_set_runtime(current_pos_ms(), s_snap.dur_sec,
                              s_ch_no[s_track], s_ch_cnt[s_track], s_book[s_track], sleep_left);
         } else if (s_sleep_deadline > 0 || sleep_left != s_snap.sleep_left_sec) {
             portENTER_CRITICAL(&s_lock);
@@ -1190,12 +1196,12 @@ static void audio_task(void *arg)
                 freeze_position();
                 gmf_backend_pause();
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
-                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
+                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
             } else if (st == AUDIO_STATE_PAUSED) {
                 if (!gmf_backend_is_running()) {
                     /* 断连保护等已 stop+reset 管线，resume 无效，需从冻结位置重新起播 */
-                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
-                    start_track(s_track >= 0 ? s_track : 0, s_pos_base_sec);
+                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
+                    start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
                 } else {
                     gmf_backend_resume();
                     s_pos_anchor_tick = xTaskGetTickCount();
@@ -1210,8 +1216,8 @@ static void audio_task(void *arg)
         case AUDIO_CMD_PLAY:
             if (st == AUDIO_STATE_PAUSED) {
                 if (!gmf_backend_is_running()) {
-                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
-                    start_track(s_track >= 0 ? s_track : 0, s_pos_base_sec);
+                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
+                    start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
                 } else {
                     gmf_backend_resume();
                     s_pos_anchor_tick = xTaskGetTickCount();
@@ -1231,9 +1237,21 @@ static void audio_task(void *arg)
                 freeze_position();
                 gmf_backend_pause();
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
-                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_sec);
+                printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
             }
             break;
+        case AUDIO_CMD_VOL_SET: {
+            /* W08：音量条拖动直接设定 0~100（gmf_backend_set_volume 内部按路由处理扬声器/耳机） */
+            int v = (int)msg.arg;
+            if (v < 0)   v = 0;
+            if (v > 100) v = 100;
+            portENTER_CRITICAL(&s_lock);
+            s_snap.volume = v;
+            portEXIT_CRITICAL(&s_lock);
+            gmf_backend_set_volume(v);
+            printf("[AUDIO] vol_set=%d\r\n", v);
+            break;
+        }
         case AUDIO_CMD_VOL_UP: {
             int v = snap_adjust_volume(VOL_STEP);
             gmf_backend_set_volume(v);
@@ -1292,7 +1310,7 @@ static void audio_task(void *arg)
         /* W07：耳机连接 -> 切蓝牙输出；若正在播放则从当前位置无缝切到蓝牙管线 */
         case AUDIO_PRIV_BT_CONNECTED: {
             printf("[AUDIO] BT connected -> switch to headset\r\n");
-            int pos = current_pos_sec();
+            int pos = (current_pos_ms() + 500) / 1000;
             gmf_backend_set_route(GMF_OUT_BT);
             portENTER_CRITICAL(&s_lock);
             s_snap.bt_out = true;
@@ -1317,7 +1335,7 @@ static void audio_task(void *arg)
                 freeze_position();
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
                 printf("[AUDIO] BT disconnect pause id=%d pos=%ds\r\n",
-                       s_track + 1, s_pos_base_sec);
+                       s_track + 1, s_pos_base_ms / 1000);
             }
             if (was_bt_route) {
                 gmf_backend_set_route(GMF_OUT_SPEAKER);

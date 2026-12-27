@@ -1,0 +1,3 @@
+MSys/Mingw is no longer supported. Please follow the getting started guide of the documentation in order to set up a suitiable environment, or continue at your own risk.
+IDF_EXIT=0
+SHELL_EXIT=0

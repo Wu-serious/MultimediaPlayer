@@ -32,6 +32,7 @@ typedef enum {
     AUDIO_CMD_SLEEP_SET,    /* 设置睡眠定时（arg = 分钟，默认 2） */
     AUDIO_CMD_SLEEP_CANCEL, /* 取消睡眠定时 */
     AUDIO_CMD_CYCLE_MODE,   /* 循环模式切换：连续播放(列表循环) <-> 单曲循环 */
+    AUDIO_CMD_VOL_SET = 14, /* W08：直接设置音量（arg = 0~100，供音量条拖动） */
     /* W07：蓝牙路由内部命令（仅 bt_ctrl 回调投递，不对外由 UI 发送） */
     AUDIO_PRIV_BT_CONNECTED = 100,
     AUDIO_PRIV_BT_DISCONNECTED,
@@ -57,6 +58,7 @@ typedef struct {
     int           volume;       /* 0~100 */
     char          message[48];  /* 错误/状态说明（ASCII，供 UI 显示） */
     /* W05/W06 扩展 */
+    int           pos_ms;       /* W08：当前播放位置（毫秒，软件计时，供歌词同步） */
     int           pos_sec;      /* 当前播放位置（秒，软件计时） */
     int           dur_sec;      /* 当前曲目总时长（秒，0=未知） */
     int           chapter;      /* 当前章序（1 起，单曲为 1） */

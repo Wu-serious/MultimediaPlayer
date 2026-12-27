@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 设计稿预览 - ESP32-S31-Korvo-1 (800x480)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #0f1620;
+    color: #e8eef5;
+    padding: 24px;
+  }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: #8fa3b8; font-size: 13px; margin-bottom: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #17222e;
+    border: 1px solid #243546;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 14px 10px;
+    color: #b8d4ea;
+    border-bottom: 1px solid #243546;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card h2 span { font-size: 11px; color: #5f7a94; font-weight: 400; }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 800 / 480;
+    background: #000;
+    display: block;
+    object-fit: contain;
+  }
+  .card a.open {
+    display: block;
+    text-align: center;
+    padding: 9px;
+    font-size: 12px;
+    color: #63c5ff;
+    text-decoration: none;
+    border-top: 1px solid #243546;
+  }
+  .card a.open:hover { background: #1d2c3b; }
+  .note {
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: #17222e;
+    border-left: 3px solid #63c5ff;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #a9bfd4;
+  }
+  .note b { color: #e8eef5; }
+</style>
+</head>
+<body>
+  <h1>UI 设计稿预览（参考 ESP32S31-StreamMusicPlayer）</h1>
+  <div class="sub">屏幕 800 × 480 · 暗色卡片风格 · 点击"打开原图"看 1:1 矢量大图（可缩放不失真）</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>播放器主界面（重构参考） <span>核心 · W6 重点借鉴</span></h2>
+      <img class="thumb" src="播放器UI重构参考.svg" alt="播放器UI重构参考">
+      <a class="open" href="播放器UI重构参考.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>歌单曲目详情页 <span>左封面 + 右曲目清单</span></h2>
+      <img class="thumb" src="歌单曲目详情页（带左侧封面卡片 + 右侧曲目清单）.svg" alt="歌单曲目详情页">
+      <a class="open" href="歌单曲目详情页（带左侧封面卡片 + 右侧曲目清单）.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>在线音乐主界面 <span>Tab 导航 + 歌单卡片</span></h2>
+      <img class="thumb" src="在线音乐主界面.svg" alt="在线音乐主界面">
+      <a class="open" href="在线音乐主界面.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>在线音乐主界面（无账号）</h2>
+      <img class="thumb" src="在线音乐主界面（无账号）.svg" alt="在线音乐主界面无账号">
+      <a class="open" href="在线音乐主界面（无账号）.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>搜索页 <span>搜索框 + 结果列表</span></h2>
+      <img class="thumb" src="搜索页参考 SVG（800×480）.svg" alt="搜索页">
+      <a class="open" href="搜索页参考 SVG（800×480）.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>设置页 <span>列表式开关/选项</span></h2>
+      <img class="thumb" src="设置页参考 SVG.svg" alt="设置页">
+      <a class="open" href="设置页参考 SVG.svg" target="_blank">打开原图</a>
+    </div>
+    <div class="card">
+      <h2>账号页面 <span>头像 / 登录状态</span></h2>
+      <img class="thumb" src="账号页面.svg" alt="账号页面">
+      <a class="open" href="账号页面.svg" target="_blank">打开原图</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>作者的布局取舍（重构指南.md）：</b>系统状态栏、返回按钮、右上角加号按钮保持不变；
+    播放器主界面优先优化排版；歌单详情页左封面自动加载歌单第一首的封面，PSRAM 充分利用、闲置自动释放。<br>
+    <b>课设借鉴建议：</b>W6 UI 重构重点参考「播放器主界面」「歌单曲目详情页」「设置页」三张；
+    在线音乐/搜索/账号页属于毕设范围，先看布局思路即可。
+  </div>
+</body>
+</html>
