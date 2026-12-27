@@ -13,13 +13,21 @@
 
 #include "esp_mmap_assets.h"
 
-#define MMAP_ASSETS_FILES           5
-#define MMAP_ASSETS_CHECKSUM        0x2010
+#define MMAP_ASSETS_FILES           13
+#define MMAP_ASSETS_CHECKSUM        0x2035
 
 enum MMAP_ASSETS_LISTS {
-    MMAP_ASSETS_EN16_BIN = 0,        /*!< en16.bin */
-    MMAP_ASSETS_ICON20_BIN = 1,        /*!< icon20.bin */
-    MMAP_ASSETS_SC16_BIN = 2,        /*!< sc16.bin */
-    MMAP_ASSETS_SC22_BIN = 3,        /*!< sc22.bin */
-    MMAP_ASSETS_VINYL_DISC_BIN = 4,        /*!< vinyl_disc.bin */
+    MMAP_ASSETS_BG_DESKTOP_BIN = 0,        /*!< bg_desktop.bin */
+    MMAP_ASSETS_BG_LOADING_BIN = 1,        /*!< bg_loading.bin */
+    MMAP_ASSETS_EN16_BIN = 2,        /*!< en16.bin */
+    MMAP_ASSETS_EN20_BIN = 3,        /*!< en20.bin */
+    MMAP_ASSETS_EN40_BIN = 4,        /*!< en40.bin */
+    MMAP_ASSETS_GIF_CAT_BIN = 5,        /*!< gif_cat.bin */
+    MMAP_ASSETS_ICON20_BIN = 6,        /*!< icon20.bin */
+    MMAP_ASSETS_ICON_ALBUM_BIN = 7,        /*!< icon_album.bin */
+    MMAP_ASSETS_ICON_EBOOK_BIN = 8,        /*!< icon_ebook.bin */
+    MMAP_ASSETS_ICON_MUSIC_BIN = 9,        /*!< icon_music.bin */
+    MMAP_ASSETS_SC16_BIN = 10,        /*!< sc16.bin */
+    MMAP_ASSETS_SC22_BIN = 11,        /*!< sc22.bin */
+    MMAP_ASSETS_VINYL_DISC_BIN = 12,        /*!< vinyl_disc.bin */
 };

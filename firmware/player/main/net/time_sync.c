@@ -277,3 +277,19 @@ void time_sync_get_clock(char *buf, size_t buf_sz)
     gmtime_r(&now, &tmv);
     snprintf(buf, buf_sz, "%02d:%02d", tmv.tm_hour, tmv.tm_min);
 }
+
+/* W09：桌面大时钟用，带秒 "HH:MM:SS"；未同步返回 "--:--:--" */
+void time_sync_get_clock_ss(char *buf, size_t buf_sz)
+{
+    if (!buf || buf_sz == 0) {
+        return;
+    }
+    if (!s_synced) {
+        snprintf(buf, buf_sz, "--:--:--");
+        return;
+    }
+    time_t now = time(NULL) + 8 * 3600;
+    struct tm tmv;
+    gmtime_r(&now, &tmv);
+    snprintf(buf, buf_sz, "%02d:%02d:%02d", tmv.tm_hour, tmv.tm_min, tmv.tm_sec);
+}

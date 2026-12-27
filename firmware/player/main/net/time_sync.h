@@ -18,4 +18,7 @@ bool time_sync_synced(void);
 /* 取当前本地时间（UTC+8）"HH:MM"；未同步时返回 "--:--" */
 void time_sync_get_clock(char *buf, size_t buf_sz);
 
+/* W09：取当前本地时间（UTC+8）"HH:MM:SS"；未同步时返回 "--:--:--"（桌面大时钟） */
+void time_sync_get_clock_ss(char *buf, size_t buf_sz);
+
 #endif

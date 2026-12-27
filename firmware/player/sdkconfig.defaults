@@ -174,6 +174,8 @@ CONFIG_LV_FONT_CUSTOM_INCLUDE="ui_font_default.h"
 CONFIG_LV_USE_CUSTOM_FONT_DEFAULT=y
 CONFIG_LV_USE_FS_MEMFS=y
 CONFIG_LV_FS_MEMFS_LETTER=65
+# W09：桌面猫猫动图（assets 分区 gif_cat.bin，104x104）
+CONFIG_LV_USE_GIF=y
 
 # ---- W08：SD 卡中文文件名（UTF-8 长名）+ BT/WiFi 共存内存 ----
 # FATFS 默认 ANSI/OEM + CP437 无法表示中文 LFN，会退化成 8.3 短名（-4453~1.MP3），
