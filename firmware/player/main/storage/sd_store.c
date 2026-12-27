@@ -8,9 +8,11 @@
 #include <sys/stat.h>
 
 #include "bsp/esp32_s31_korvo.h"
+#include "esp_heap_caps.h"
 
 static bool s_mounted = false;
 static char s_music_subdir[24] = "";   /* 当前音乐实际所在子目录（music 或空=根目录回退） */
+static void *s_sd_dma_buf = NULL;      /* SDMMC 静态 DMA 缓冲，避免读块时动态分配失败 */
 
 esp_err_t sd_store_mount(void)
 {
@@ -27,6 +29,22 @@ esp_err_t sd_store_mount(void)
     if (ret != ESP_OK) {
         printf("[SD] mount failed: %s (0x%x)\r\n", esp_err_to_name(ret), (unsigned)ret);
         return ret;
+    }
+
+    /* WiFi 连接后内部 DMA RAM 会从 ~47KB 降到 ~8KB，SDMMC 读未对齐缓冲时
+     * 每次临时分配 MALLOC_CAP_DMA 可能失败（err=0x101）。改为挂载期一次性
+     * 分配静态 DMA 缓冲（4KB=8 扇区，匹配 unaligned_multi_block_rw_max_chunk_size=8），
+     * 常驻后 SD 读块不再动态分配，彻底消除 allocate_dma_buf 失败。 */
+    if (!s_sd_dma_buf) {
+        s_sd_dma_buf = heap_caps_malloc(4096, MALLOC_CAP_DMA);
+        if (s_sd_dma_buf) {
+            printf("[SD] static DMA buf 4096B ready\r\n");
+        } else {
+            printf("[SD] warn: static DMA buf alloc failed\r\n");
+        }
+    }
+    if (card && s_sd_dma_buf) {
+        card->host.dma_aligned_buffer = s_sd_dma_buf;
     }
 
     s_mounted = true;
