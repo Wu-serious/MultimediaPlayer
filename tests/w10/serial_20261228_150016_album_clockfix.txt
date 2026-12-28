@@ -1,0 +1,263 @@
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=502b0020 size=8ef3ch (585532) map
+I (211) esp_image: segment 1: paddr=000aef64 vaddr=2f000000 size=010b4h (  4276) load
+I (214) esp_image: segment 2: paddr=000b0020 vaddr=50000020 size=2a2460h (2761824) map
+I (642) esp_image: segment 3: paddr=00352488 vaddr=2f0010b4 size=1a348h (107336) load
+I (663) esp_image: segment 4: paddr=0036c7d8 vaddr=2f01b400 size=078a0h ( 30880) load
+I (677) boot: Loaded app from partition at offset 0x20000
+I (678) boot: Disabling RNG early entropy source...
+I (689) oct_psram: vendor id    : 0x0d (AP)
+I (689) oct_psram: Latency      : 0x01 (Fixed)
+I (689) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (690) oct_psram: dev id       : 0x03 (generation 4)
+I (695) oct_psram: density      : 0x05 (128 Mbit)
+I (699) oct_psram: good-die     : 0x06 (Pass)
+I (703) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (708) oct_psram: BurstType    : 0x00 ( Wrap)
+I (712) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (717) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (721) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (726) oct_psram: DriveStrength: 0x00 (1/1)
+I (730) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 16MB PSRAM device
+I esp_psram: Speed: 250MHz
+I (916) mmu_psram: .rodata xip on psram
+I (1060) mmu_psram: .text xip on psram
+I (1060) oct_psram: psram CS IO is dedicated
+I (1061) cpu_start: Multicore app
+I (1070) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (1071) cpu_start: Pro cpu start user code
+I (1071) cpu_start: cpu freq: 320000000 Hz
+I (1073) app_init: Application information:
+I (1077) app_init: Project name:     player
+I (1081) app_init: App version:      v0.4.0-5-g14d0eeb-dirty
+I (1086) app_init: Compile time:     Dec 28 2026 14:41:52
+I (1091) app_init: ELF file SHA256:  d4e145577...
+I (1096) app_init: ESP-IDF:          v6.1-dirty
+I (1100) efuse_init: Min chip rev:     v0.0
+I (1104) efuse_init: Max chip rev:     v0.99 
+I (1108) efuse_init: Chip rev:         v0.0
+I (1112) heap_init: Initializing. RAM available for dynamic allocation:
+I (1118) heap_init: At 2F0309D0 len 0004A5E0 (297 KiB): RAM
+I (1123) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1129) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1134) esp_psram: Adding pool of 12970K of PSRAM memory to heap allocator
+I (1141) esp_psram: Adding pool of 54K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1152) esp_psram: Adding pool of 50K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1163) spi_flash: detected chip: generic
+I (1167) spi_flash: flash io: qio
+I (1170) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1177) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1183) oct_psram: psram CS IO is dedicated
+I (1187) coexist: coex firmware version: a830d28
+I (1191) coexist: coexist rom version cdcf52b
+I (1196) main_task: Started on CPU0
+I (1199) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1207) main_task: Calling app_main()
+I (1218) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=3
+I (1238) S31-Korvo: RGB LCD initialized
+I (1238) esp_lvgl:adapter: Decoder initialized successfully
+I (1238) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1243) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1247) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1253) esp_lvgl:bridge: Initializing hardware resources
+I (1258) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1264) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1270) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1276) S31-Korvo: GT1151 touch initialized
+W (1280) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1289) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1298) esp_lvgl:adapter: LVGL task started successfully
+I (1302) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1308) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1316) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1322) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1328) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1334) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1380) ui_fonts: loaded font sc16.bin: 881912 bytes, line_height=20
+I (1421) ui_fonts: loaded font sc22.bin: 1594480 bytes, line_height=26
+I (1504) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1588) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1588) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1 gif=1 bg=1/1)
+W (1641) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1641) S31-Korvo: Audio I2S initialized
+I (1642) BTDM_INIT: BTDM version [39ed4dc]
+W (1647) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1658) BREDR_INIT: BT controller compile version [beae498]
+I (1726) BTDM_INIT: BTDM controller init OK
+I (1726) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1789) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1860) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1860) BT_AUD_AVRC_CT: CT init success
+W (1860) BT_BTC: A2DP Enable with AVRC
+W (1862) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1872) BT_AUD_HOST_BDROID: GAP event: 10
+I (1875) BT_AUD_HOST_BDROID: GAP event: 10
+I (1878) BT_AUD_HOST_BDROID: GAP event: 10
+I (1882) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1888) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1893) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1898) BT_AUD_A2D_SRC: A2DP source initialized
+I (1902) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player)
+I (1914) main_task: Returned from app_main()
+I (1979) ES8389: Work in Slave mode
+I (1986) ES8389: Clock source: BCLK PIN
+I (1996) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1996) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1996) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (2007) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[TIME] heap before wifi: int_free=74559 int_max=31744 dma_free=42551 psram_free=9235828
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+I (2192) pp: pp rom version: 395df10
+[AUDIO] RESUME bookmark: id=5 file=方大同-麦恩莉.mp3 pos=1s vol=40
+I (2200) net80211: net80211 rom version: 395df10
+I (2208) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f079394-0x2f079394, wk:0, run:0]
+I (2208) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f079560-0x2f079560, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (2212) wifi:wifi driver task: 2f07a0d4, prio:23, stack:6656, core=0
+I (2243) wifi:wifi firmware version: e12a754
+I (2243) wifi:wifi certification version: v7.0
+I (2247) wifi:config NVS flash: enabled
+I (2250) wifi:config nano formatting: disabled
+I (2255) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (2261) wifi:Init data frame dynamic rx buffer num: 32
+I (2266) wifi:Init dynamic rx mgmt buffer num: 5
+I (2270) wifi:Init management short buffer num: 8
+I (2275) wifi:Init static tx buffer num: 2
+I (2279) wifi:Init tx cache buffer num: 8
+I (2282) wifi:Init static tx FG buffer num: 2
+I (2287) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (2292) wifi:Init static rx buffer num: 2
+I (2296) wifi:Init dynamic rx buffer num: 32
+I (2301) wifi_init: accept mbox: 6
+I (2303) wifi_init: tcpip mbox: 32
+I (2307) wifi_init: udp mbox: 6
+I (2309) wifi_init: tcp mbox: 6
+I (2312) wifi_init: tcp tx win: 5760
+I (2316) wifi_init: tcp rx win: 5760
+I (2319) wifi_init: tcp mss: 1440
+I (2322) wifi_init: WiFi/LWIP prefer SPIRAM
+[TIME] heap after wifi: int_free=34995 int_max=31744 dma_free=2987 psram_free=9209416
+[TIME] set_mode=ESP_OK
+[TIME] set_config=ESP_OK (ssid_len=16 pass_len=10)
+I (2340) wifi:Set ps type: 0, coexist: 0
+
+W (2345) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2349) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2354) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2359) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2365) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2370) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2375) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2380) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2385) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2390) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2395) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2400) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2405) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2411) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2416) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2421) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2427) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2433) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2440) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2446) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2452) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2458) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2465) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2471) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2477) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2483) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2490) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2494) wifi:enable tsf
+[TIME] wifi_start=ESP_OK
+[TIME] connecting WiFi SSID=汐殇的nova 11 ...
+[TIME] connect()=ESP_OK
+I (2509) wifi:new:<7,0>, old:<1,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0
+I (2513) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2520) wifi:state: init -> auth (0xb0)
+I (2530) wifi:state: auth -> assoc (0x0)
+I (2551) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (2551) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (2558) wifi:state: assoc -> run (0x10)
+I (2562) wifi:(trc)phytype:CBW20-SGI, snr:56, maxRate:144, highestRateIdx:0
+W (2569) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (2577) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:56, ampduState:wait operational
+I (2588) wifi:ifidx:0, rssi:-40, nf:-96, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (2599) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (2616) wifi:connected with 汐殇的nova 11, aid = 8, channel 7, BW20, bssid = 12:08:66:ac:77:da
+I (2616) wifi:security: WPA2-PSK, phy: bgn, rssi: -40, cipher(pairwise:0x3, group:0x3), pmf:1
+I (2623) wifi:pm start, type: 0, twt_start:0
+
+I (2626) wifi:pm start, type:0, aid:0x8, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (2637) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (2646) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (3745) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[TIME] WiFi connected, starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=40 min_heap=9235516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-28 15:00:27 (UTC+8)
+I (7945) wifi:state: run -> init (0x0)
+I (7946) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (7947) wifi:pm stop, total sleep time: 58346 us / 5309397 us
+
+I (7983) wifi:flush txq
+I (7983) wifi:stop sw txq
+I (7983) wifi:lmac stop hw txq
+I (7984) wifi:Deinit lldesc rx mblock:2
+[TIME] WiFi stopped
+[TIME] task exit (synced=1)
+[AUDIO] STAT state=0 track=0 vol=40 min_heap=9235516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] dir /sdcard/photos empty/missing, fallback to /sdcard
+[SD] scan done: 0 file(s) in /
+[ALBUM] scan: mounted=1 alloc=1 photos=0

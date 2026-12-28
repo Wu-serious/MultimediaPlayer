@@ -1,0 +1,276 @@
+3.363 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=223s dur=255s ch=1/1 sleep=0s
+8.355 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=228s dur=255s ch=1/1 sleep=0s
+13.356 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=233s dur=255s ch=1/1 sleep=0s
+17.428 E (5900659) OLM_LMP: acl lmp unpack failed, err:260!
+17.428 E (5900659) OLM_LMP: opcode:47
+17.615 E (5900884) BT_BTM: tBTM_SEC_DEV:0x5033df7c rs_disc_pending=0
+18.362 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=238s dur=255s ch=1/1 sleep=0s
+18.987 [BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+18.987 [BT] media_start ret=ESP_OK
+19.049 [BT] STREAM state=0 dir=2 profile=1 ctx=4
+19.049 [BT] A2DP codec type=541278529 sr=48000 ch=0x3 bits=16
+19.049 [BT] STREAM state=1 dir=2 profile=1 ctx=4
+19.175 I (5902384) BT_AUD_AVRC_CT: CT: Set volume to 25 (app range 0-100)
+19.861 I (5903057) BT_AUD_AVRC_CT: CT: Set volume to 25 (app range 0-100)
+24.165 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=243s dur=255s ch=1/1 sleep=0s
+29.161 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=248s dur=255s ch=1/1 sleep=0s
+34.153 [AUDIO] STAT state=1 track=10 vol=25 min_heap=6285720 err_cnt=0 pos=253s dur=255s ch=1/1 sleep=0s
+35.902 I (5919158) BT_AUD_AVRC_CT: CT: Set volume to 25 (app range 0-100)
+37.709 E (5920978) BT_L2CAP: l2cab is_cong_cback_context
+37.771 E (5921018) BT_L2CAP: l2cab is_cong_cback_context
+37.833 E (5921071) BT_L2CAP: l2cab is_cong_cback_context
+37.896 E (5921118) BT_L2CAP: l2cab is_cong_cback_context
+37.896 E (5921164) BT_L2CAP: l2cab is_cong_cback_context
+37.959 E (5921206) BT_L2CAP: l2cab is_cong_cback_context
+38.021 E (5921256) BT_L2CAP: l2cab is_cong_cback_context
+38.084 E (5921306) BT_L2CAP: l2cab is_cong_cback_context
+38.084 E (5921356) BT_L2CAP: l2cab is_cong_cback_context
+38.147 E (5921402) BT_L2CAP: l2cab is_cong_cback_context
+38.210 E (5921441) BT_L2CAP: l2cab is_cong_cback_context
+38.273 E (5921487) BT_L2CAP: l2cab is_cong_cback_context
+38.273 E (5921540) BT_L2CAP: l2cab is_cong_cback_context
+38.335 E (5921580) BT_L2CAP: l2cab is_cong_cback_context
+38.399 E (5921614) BT_L2CAP: l2cab is_cong_cback_context
+38.399 E (5921655) BT_L2CAP: l2cab is_cong_cback_context
+38.463 E (5921692) BT_L2CAP: l2cab is_cong_cback_context
+38.524 E (5921763) BT_L2CAP: l2cab is_cong_cback_context
+38.586 E (5921810) BT_L2CAP: l2cab is_cong_cback_context
+38.586 E (5921856) BT_L2CAP: l2cab is_cong_cback_context
+38.647 E (5921903) BT_L2CAP: l2cab is_cong_cback_context
+38.710 E (5921976) BT_L2CAP: l2cab is_cong_cback_context
+38.772 E (5922019) BT_L2CAP: l2cab is_cong_cback_context
+38.835 E (5922052) BT_L2CAP: l2cab is_cong_cback_context
+38.835 E (5922088) BT_L2CAP: l2cab is_cong_cback_context
+38.897 E (5922131) BT_L2CAP: l2cab is_cong_cback_context
+38.897 E (5922156) BT_L2CAP: l2cab is_cong_cback_context
+38.960 E (5922206) BT_L2CAP: l2cab is_cong_cback_context
+39.023 E (5922255) BT_L2CAP: l2cab is_cong_cback_context
+39.023 E (5922290) BT_L2CAP: l2cab is_cong_cback_context
+39.087 E (5922363) BT_L2CAP: l2cab is_cong_cback_context
+39.150 E (5922411) BT_L2CAP: l2cab is_cong_cback_context
+39.212 E (5922457) BT_L2CAP: l2cab is_cong_cback_context
+39.274 E (5922506) BT_L2CAP: l2cab is_cong_cback_context
+39.274 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=3s dur=292s ch=1/1 sleep=0s
+39.336 E (5922558) BT_L2CAP: l2cab is_cong_cback_context
+39.336 E (5922594) BT_L2CAP: l2cab is_cong_cback_context
+39.398 E (5922641) BT_L2CAP: l2cab is_cong_cback_context
+39.461 E (5922686) BT_L2CAP: l2cab is_cong_cback_context
+39.523 E (5922740) BT_L2CAP: l2cab is_cong_cback_context
+39.523 E (5922778) BT_L2CAP: l2cab is_cong_cback_context
+39.585 E (5922821) BT_L2CAP: l2cab is_cong_cback_context
+39.648 E (5922871) BT_L2CAP: l2cab is_cong_cback_context
+39.648 E (5922919) BT_L2CAP: l2cab is_cong_cback_context
+39.710 E (5922986) BT_L2CAP: l2cab is_cong_cback_context
+39.772 E (5923026) BT_L2CAP: l2cab is_cong_cback_context
+39.834 E (5923080) BT_L2CAP: l2cab is_cong_cback_context
+39.895 E (5923125) BT_L2CAP: l2cab is_cong_cback_context
+39.895 E (5923172) BT_L2CAP: l2cab is_cong_cback_context
+39.957 E (5923217) BT_L2CAP: l2cab is_cong_cback_context
+40.019 E (5923263) BT_L2CAP: l2cab is_cong_cback_context
+40.081 E (5923307) BT_L2CAP: l2cab is_cong_cback_context
+40.143 E (5923380) BT_L2CAP: l2cab is_cong_cback_context
+40.143 E (5923406) BT_L2CAP: l2cab is_cong_cback_context
+40.205 E (5923456) BT_L2CAP: l2cab is_cong_cback_context
+40.267 E (5923503) BT_L2CAP: l2cab is_cong_cback_context
+40.267 E (5923541) BT_L2CAP: l2cab is_cong_cback_context
+40.330 E (5923587) BT_L2CAP: l2cab is_cong_cback_context
+40.391 E (5923634) BT_L2CAP: l2cab is_cong_cback_context
+40.453 E (5923677) BT_L2CAP: l2cab is_cong_cback_context
+40.453 E (5923725) BT_L2CAP: l2cab is_cong_cback_context
+40.517 E (5923771) BT_L2CAP: l2cab is_cong_cback_context
+40.577 E (5923818) BT_L2CAP: l2cab is_cong_cback_context
+40.639 E (5923889) BT_L2CAP: l2cab is_cong_cback_context
+40.703 E (5923935) BT_L2CAP: l2cab is_cong_cback_context
+40.765 E (5923981) BT_L2CAP: l2cab is_cong_cback_context
+40.765 E (5924026) BT_L2CAP: l2cab is_cong_cback_context
+40.829 E (5924071) BT_L2CAP: l2cab is_cong_cback_context
+40.891 E (5924118) BT_L2CAP: l2cab is_cong_cback_context
+40.891 E (5924163) BT_L2CAP: l2cab is_cong_cback_context
+40.955 E (5924211) BT_L2CAP: l2cab is_cong_cback_context
+41.017 E (5924256) BT_L2CAP: l2cab is_cong_cback_context
+41.079 E (5924305) BT_L2CAP: l2cab is_cong_cback_context
+41.079 E (5924356) BT_L2CAP: l2cab is_cong_cback_context
+41.141 E (5924394) BT_L2CAP: l2cab is_cong_cback_context
+41.203 E (5924441) BT_L2CAP: l2cab is_cong_cback_context
+41.264 E (5924487) BT_L2CAP: l2cab is_cong_cback_context
+41.264 E (5924535) BT_L2CAP: l2cab is_cong_cback_context
+41.327 E (5924580) BT_L2CAP: l2cab is_cong_cback_context
+41.390 E (5924636) BT_L2CAP: l2cab is_cong_cback_context
+41.390 E (5924659) BT_L2CAP: l2cab is_cong_cback_context
+41.451 E (5924694) BT_L2CAP: l2cab is_cong_cback_context
+41.451 E (5924715) BT_L2CAP: l2cab is_cong_cback_context
+41.513 E (5924763) BT_L2CAP: l2cab is_cong_cback_context
+41.576 E (5924810) BT_L2CAP: l2cab is_cong_cback_context
+41.637 E (5924859) BT_L2CAP: l2cab is_cong_cback_context
+41.637 E (5924906) BT_L2CAP: l2cab is_cong_cback_context
+41.699 E (5924960) BT_L2CAP: l2cab is_cong_cback_context
+41.761 E (5925002) BT_L2CAP: l2cab is_cong_cback_context
+41.823 E (5925041) BT_L2CAP: l2cab is_cong_cback_context
+41.823 E (5925088) BT_L2CAP: l2cab is_cong_cback_context
+41.886 E (5925140) BT_L2CAP: l2cab is_cong_cback_context
+41.951 E (5925176) BT_L2CAP: l2cab is_cong_cback_context
+41.951 [BT] DISCONNECT addr=0d:be:1a:3c:2b:ea
+42.014 E (5925222) BT_L2CAP: l2cab is_cong_cback_context
+42.014 E (5925263) BT_L2CAP: l2cab is_cong_cback_context
+42.077 [AUDIO] BT disconnect pause id=11 pos=6s
+42.077 E (5925302) BT_L2CAP: l2cab is_cong_cback_context
+42.077 [AUDIO] BT disconnected handled, route=speaker
+42.077 E (5925318) BT_APPL: warning : no command pending, ignore ack
+42.201 [BT] STREAM state=2 dir=2 profile=1 ctx=4
+42.263 [AUDIO] BT disconnected handled, route=speaker
+42.263 [BT] STREAM state=3 dir=2 profile=1 ctx=4
+42.263 [BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+42.263 [AUDIO] BT disconnected handled, route=speaker
+44.390 [AUDIO] STAT state=2 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=6s dur=292s ch=1/1 sleep=0s
+49.197 [BT] CONNECT idx=3 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+49.258 E (5932522) OLM_LMP: acl lmp unpack failed, err:260!
+49.258 E (5932522) OLM_LMP: opcode:47
+49.383 [BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+49.445 [BT] media_start ret=ESP_OK
+49.507 [BT] STREAM state=0 dir=2 profile=1 ctx=4
+49.569 [BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+49.569 [BT] STREAM state=1 dir=2 profile=1 ctx=4
+49.631 E (5932858) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+49.693 E (5932899) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+50.569 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=9s dur=292s ch=1/1 sleep=0s
+55.574 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=14s dur=292s ch=1/1 sleep=0s
+59.440 [BT] DISCONNECT addr=0d:be:1a:3c:2b:ea
+59.504 [AUDIO] BT disconnect pause id=11 pos=18s
+59.566 E (5942776) BT_APPL: warning : no command pending, ignore ack
+59.566 [AUDIO] BT disconnected handled, route=speaker
+59.628 [BT] STREAM state=2 dir=2 profile=1 ctx=4
+59.628 [AUDIO] BT disconnected handled, route=speaker
+59.628 [BT] STREAM state=3 dir=2 profile=1 ctx=4
+59.690 [BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+59.690 [AUDIO] BT disconnected handled, route=speaker
+60.684 [AUDIO] STAT state=2 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=18s dur=292s ch=1/1 sleep=0s
+65.291 [BT] CONNECT idx=3 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+65.790 E (5949009) OLM_LMP: acl lmp unpack failed, err:260!
+65.790 E (5949010) OLM_LMP: opcode:47
+65.914 [BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+65.914 [BT] media_start ret=ESP_OK
+65.976 [BT] STREAM state=0 dir=2 profile=1 ctx=4
+65.976 [BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+65.976 [BT] STREAM state=1 dir=2 profile=1 ctx=4
+65.976 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=22s dur=292s ch=1/1 sleep=0s
+66.102 E (5949315) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+66.102 E (5949355) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+67.282 [BT] DISCONNECT addr=0d:be:1a:3c:2b:ea
+67.345 [AUDIO] BT disconnect pause id=11 pos=24s
+67.345 E (5950603) BT_APPL: warning : no command pending, ignore ack
+67.345 [AUDIO] BT disconnected handled, route=speaker
+67.469 [BT] STREAM state=2 dir=2 profile=1 ctx=4
+67.469 [AUDIO] BT disconnected handled, route=speaker
+67.469 [BT] STREAM state=3 dir=2 profile=1 ctx=4
+67.531 [BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+67.531 [AUDIO] BT disconnected handled, route=speaker
+70.151 [AUDIO] pause id=11 pos=148s
+71.960 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=149s dur=292s ch=1/1 sleep=0s
+73.832 [ALBUM] list scan: mounted=1 alloc=1 photos=20
+76.945 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=154s dur=292s ch=1/1 sleep=0s
+81.939 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=159s dur=292s ch=1/1 sleep=0s
+86.918 [AUDIO] STAT state=1 track=11 vol=25 min_heap=6285720 err_cnt=0 pos=164s dur=292s ch=1/1 sleep=0s
+92.338 [AUDIO] STAT state=1 track=11 vol=23 min_heap=6285720 err_cnt=0 pos=169s dur=292s ch=1/1 sleep=0s
+97.509 [AUDIO] STAT state=1 track=11 vol=23 min_heap=6285720 err_cnt=0 pos=174s dur=292s ch=1/1 sleep=0s
+102.498 [AUDIO] STAT state=1 track=11 vol=23 min_heap=6285720 err_cnt=0 pos=179s dur=292s ch=1/1 sleep=0s
+102.746 [ALBUM] list scan: mounted=1 alloc=1 photos=20
+104.989 [ALBUM] scan: mounted=1 alloc=1 photos=20
+105.051 [ALBUM] decode 1/20 ok 800x480 -> 800x480 14ms (01_海边教室.jpg)
+105.176 [ALBUM] decode 2/20 ok 1280x720 -> 800x448 60ms (02_晴空天台.jpeg)
+106.365 [ALBUM] decode 3/20 ok 1024x768 -> 640x480 51ms (03_镜面晚霞.jpg)
+107.175 [ALBUM] decode 4/20 ok 1920x1080 -> 800x448 88ms (04_沙湖晨光.jpg)
+107.490 [AUDIO] STAT state=1 track=11 vol=23 min_heap=6245028 err_cnt=0 pos=184s dur=292s ch=1/1 sleep=0s
+107.867 [ALBUM] decode 5/20 ok 1600x1200 -> 640x480 84ms (05_少年侧影.jpg)
+108.548 [ALBUM] decode 6/20 ok 1920x1200 -> 768x480 94ms (06_白色雪景.jpg)
+111.230 [ALBUM] decode 7/20 ok 800x480 -> 800x480 12ms (07_纯白高亮背景.jpg)
+112.473 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=189s dur=292s ch=1/1 sleep=0s
+117.532 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=194s dur=292s ch=1/1 sleep=0s
+122.512 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=199s dur=292s ch=1/1 sleep=0s
+125.882 [ALBUM] decode 8/20 ok 1080x1920 -> 264x480 73ms (08_夜空烟火.jpg)
+126.572 [ALBUM] decode 9/20 ok 1200x1800 -> 320x480 70ms (09_竖屏人像.jpg)
+127.257 [ALBUM] decode 10/20 ok 320x200 -> 320x200 5ms (10_小图居中测试.jpg)
+127.505 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=204s dur=292s ch=1/1 sleep=0s
+127.880 [ALBUM] decode 11/20 ok 1000x1000 -> 480x480 49ms (11_正方形贴纸.jpg)
+128.564 [ALBUM] decode 12/20 ok 2400x600 -> 800x200 57ms (12_超宽全景.jpg)
+129.124 [ALBUM] decode 13/20 ok 640x480 -> 640x480 13ms (13_高对比棋盘.jpg)
+129.750 [ALBUM] decode 14/20 ok 1024x600 -> 800x464 51ms (14_暗色夜景.jpg)
+132.052 [ALBUM] decode 15/20 ok 4000x3000 -> 640x480 1656ms (15_手机��图_12MP.jpg)
+132.490 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=209s dur=292s ch=1/1 sleep=0s
+133.424 [ALBUM] decode 16/20 ok 3000x4000 -> 360x480 1345ms (16_手机竖拍_12MP.JPG)
+137.535 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=214s dur=292s ch=1/1 sleep=0s
+137.724 [ALBUM] decode 17/20 ok 6000x4000 -> 720x480 2871ms (17_24MP_超采样测试.jpg)
+137.849 [ALBUM] decode 18/20 ok 1920x1080 -> 800x448 87ms (18_很长的���册文件名省略号测试.jpg)
+139.288 [ALBUM] decode 19/20 ok 1440x900 -> 768x480 71ms (19_渐变色彩条.jpg)
+139.977 [ALBUM] decode 20/20 ok 1920x1080 -> 800x448 92ms (20_高亮暖黄背景.jpg)
+142.537 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=219s dur=292s ch=1/1 sleep=0s
+144.775 [ALBUM] decode 17/20 ok 6000x4000 -> 720x480 2870ms (17_24MP_超采样测试.jpg)
+146.146 [ALBUM] decode 16/20 ok 3000x4000 -> 360x480 1352ms (16_手机竖拍_12MP.JPG)
+147.514 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=224s dur=292s ch=1/1 sleep=0s
+147.764 [ALBUM] decode 15/20 ok 4000x3000 -> 640x480 1630ms (15_手机原图_12MP.jpg)
+147.827 [ALBUM] decode 14/20 ok 1024x600 -> 800x464 53ms (14_暗色夜景.jpg)
+148.699 [ALBUM] decode 13/20 ok 640x480 -> 640x480 14ms (13_高对比棋盘.jpg)
+149.448 [ALBUM] decode 12/20 ok 2400x600 -> 800x200 57ms (12_超宽全景.jpg)
+150.074 [ALBUM] decode 11/20 ok 1000x1000 -> 480x480 48ms (11_正方形贴纸.jpg)
+150.572 [ALBUM] decode 10/20 ok 320x200 -> 320x200 5ms (10_小图居中测试.jpg)
+151.135 [ALBUM] decode 9/20 ok 1200x1800 -> 320x480 71ms (09_竖屏人像.jpg)
+151.637 [ALBUM] decode 8/20 ok 1080x1920 -> 264x480 72ms (08_夜空烟火.jpg)
+152.077 [ALBUM] decode 7/20 ok 800x480 -> 800x480 13ms (07_纯白高亮背景.jpg)
+152.512 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=229s dur=292s ch=1/1 sleep=0s
+152.638 [ALBUM] decode 6/20 ok 1920x1200 -> 768x480 96ms (06_白色雪景.jpg)
+153.514 [ALBUM] decode 5/20 ok 1600x1200 -> 640x480 83ms (05_少年侧影.jpg)
+154.325 [ALBUM] decode 4/20 ok 1920x1080 -> 800x448 92ms (04_沙湖晨光.jpg)
+154.761 [ALBUM] decode 3/20 ok 1024x768 -> 640x480 52ms (03_镜面晚霞.jpg)
+155.260 [ALBUM] decode 2/20 ok 1280x720 -> 800x448 61ms (02_晴空天台.jpeg)
+155.820 [ALBUM] decode 1/20 ok 800x480 -> 800x480 15ms (01_海边教室.jpg)
+157.501 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=234s dur=292s ch=1/1 sleep=0s
+158.875 [ALBUM] decode 4/20 ok 1920x1080 -> 800x448 91ms (04_沙湖晨光.jpg)
+159.371 [ALBUM] decode 5/20 ok 1600x1200 -> 640x480 82ms (05_少年侧影.jpg)
+159.810 [ALBUM] decode 6/20 ok 1920x1200 -> 768x480 97ms (06_白色雪景.jpg)
+160.305 [ALBUM] decode 7/20 ok 800x480 -> 800x480 12ms (07_纯白高亮���景.jpg)
+160.740 [ALBUM] decode 8/20 ok 1080x1920 -> 264x480 73ms (08_夜空烟火.jpg)
+161.301 [ALBUM] decode 9/20 ok 1200x1800 -> 320x480 71ms (09_竖屏人像.jpg)
+161.737 [ALBUM] decode 10/20 ok 320x200 -> 320x200 5ms (10_小图居中测试.jpg)
+162.546 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=239s dur=292s ch=1/1 sleep=0s
+167.034 [ALBUM] decode 11/20 ok 1000x1000 -> 480x480 50ms (11_正方形贴纸.jpg)
+167.534 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=244s dur=292s ch=1/1 sleep=0s
+167.534 [ALBUM] decode 12/20 ok 2400x600 -> 800x200 57ms (12_超宽全景.jpg)
+168.032 [ALBUM] decode 13/20 ok 640x480 -> 640x480 13ms (13_高对比棋盘.jpg)
+168.465 [ALBUM] decode 14/20 ok 1024x600 -> 800x464 51ms (14_暗色夜景.jpg)
+170.087 [ALBUM] list scan: mounted=1 alloc=1 photos=20
+170.582 [ALBUM] decode 15/20 ok 4000x3000 -> 640x480 1660ms (15_手机原图_12MP.jpg)
+172.510 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=249s dur=292s ch=1/1 sleep=0s
+176.758 [BT] CONNECT idx=3 name=iKF-Air Clip² addr=0d:be:1a:3c:2b:ea
+177.316 E (6060554) OLM_LMP: acl lmp unpack failed, err:260!
+177.316 E (6060554) OLM_LMP: opcode:47
+177.565 [AUDIO] STAT state=1 track=11 vol=23 min_heap=5823652 err_cnt=0 pos=254s dur=292s ch=1/1 sleep=0s
+177.565 [BT] CONN connected addr=0d:be:1a:3c:2b:ea tech=1
+177.565 [BT] media_start ret=ESP_OK
+177.752 [BT] STREAM state=0 dir=2 profile=1 ctx=4
+177.752 [BT] A2DP codec type=541278529 sr=44100 ch=0x3 bits=16
+177.752 [BT] STREAM state=1 dir=2 profile=1 ctx=4
+177.877 E (6061090) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+177.877 E (6061131) BT_AUD_OPS: Operation failed: vol_ops.set_absolute is not registered
+182.232 I (6065446) BT_AUD_AVRC_CT: CT: Set volume to 39 (app range 0-100)
+182.356 I (6065582) BT_AUD_AVRC_CT: CT: Set volume to 42 (app range 0-100)
+182.480 I (6065723) BT_AUD_AVRC_CT: CT: Set volume to 44 (app range 0-100)
+182.604 I (6065862) BT_AUD_AVRC_CT: CT: Set volume to 47 (app range 0-100)
+182.854 [AUDIO] STAT state=1 track=11 vol=47 min_heap=5823652 err_cnt=0 pos=259s dur=292s ch=1/1 sleep=0s
+185.724 I (6068963) BT_AUD_AVRC_CT: CT: Set volume to 67 (app range 0-100)
+185.848 I (6069099) BT_AUD_AVRC_CT: CT: Set volume to 71 (app range 0-100)
+185.973 I (6069206) BT_AUD_AVRC_CT: CT: Set volume to 73 (app range 0-100)
+188.027 [AUDIO] STAT state=1 track=11 vol=73 min_heap=5823652 err_cnt=0 pos=265s dur=292s ch=1/1 sleep=0s
+188.216 I (6071465) BT_AUD_AVRC_CT: CT: Set volume to 44 (app range 0-100)
+188.341 I (6071605) BT_AUD_AVRC_CT: CT: Set volume to 32 (app range 0-100)
+188.527 I (6071747) BT_AUD_AVRC_CT: CT: Set volume to 27 (app range 0-100)
+192.212 E (6075418) BT_APPL: bta_dm_pm_sniff BTM_SetPowerMode() returns ERROR status=7
+192.212 E (6075436) BT_APPL: warning : no command pending, ignore ack
+192.212 [BT] STREAM state=2 dir=2 profile=1 ctx=4
+192.275 [BT] STREAM state=3 dir=2 profile=1 ctx=4
+192.275 [AUDIO] BT disconnect pause id=11 pos=269s
+192.338 [BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+192.338 [AUDIO] BT disconnected handled, route=speaker
+192.338 [AUDIO] BT disconnected handled, route=speaker
+193.211 [AUDIO] STAT state=2 track=11 vol=27 min_heap=5823652 err_cnt=0 pos=269s dur=292s ch=1/1 sleep=0s
+198.212 [AUDIO] STAT state=2 track=11 vol=27 min_heap=5823652 err_cnt=0 pos=269s dur=292s ch=1/1 sleep=0s
+203.262 [AUDIO] STAT state=2 track=11 vol=27 min_heap=5823652 err_cnt=0 pos=269s dur=292s ch=1/1 sleep=0s
+208.250 [AUDIO] STAT state=2 track=11 vol=27 min_heap=5823652 err_cnt=0 pos=269s dur=292s ch=1/1 sleep=0s

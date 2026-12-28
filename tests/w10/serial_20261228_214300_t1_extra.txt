@@ -1,0 +1,322 @@
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=128s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=133s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=23/59 disp=23 pos=135275ms
+[UI] lyric line=24/59 disp=24 pos=138525ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=138s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=25/59 disp=25 pos=140025ms
+[UI] lyric line=26/59 disp=26 pos=141777ms
+[UI] lyric line=27/59 disp=27 pos=143377ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=143s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=28/59 disp=28 pos=145179ms
+[UI] lyric line=29/59 disp=29 pos=146679ms
+[UI] lyric line=30/59 disp=30 pos=148529ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=148s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=31/59 disp=31 pos=150781ms
+[UI] lyric line=32/59 disp=32 pos=152831ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=153s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=33/59 disp=33 pos=154381ms
+[UI] lyric line=34/59 disp=34 pos=156383ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=158s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=35/59 disp=35 pos=159133ms
+[UI] lyric line=36/59 disp=36 pos=163035ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=163s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=37/59 disp=37 pos=168587ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=168s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=173s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=38/59 disp=38 pos=176241ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=178s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=39/59 disp=39 pos=182643ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=183s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=40/59 disp=40 pos=184843ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=188s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=41/59 disp=41 pos=189144ms
+[UI] lyric line=42/59 disp=42 pos=192696ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=193s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=43/59 disp=43 pos=195848ms
+[UI] lyric line=44/59 disp=44 pos=198198ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=198s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=45/59 disp=45 pos=199848ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=203s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=46/59 disp=46 pos=203851ms
+[UI] lyric line=47/59 disp=47 pos=206453ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=208s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=48/59 disp=48 pos=211655ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=213s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=49/59 disp=49 pos=215157ms
+[UI] lyric line=50/59 disp=50 pos=216657ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=218s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=51/59 disp=51 pos=220209ms
+[UI] lyric line=52/59 disp=52 pos=221159ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=223s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=53/59 disp=53 pos=225211ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=228s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=54/59 disp=54 pos=229911ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=233s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=55/59 disp=55 pos=236715ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=238s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=56/59 disp=56 pos=243467ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=243s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=57/59 disp=57 pos=245469ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=248s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=58/59 disp=58 pos=250971ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=253s dur=284s ch=1/1 sleep=0s
+[UI] lyric line=59/59 disp=59 pos=254171ms
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=258s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=263s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=268s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=273s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=278s dur=284s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=7 vol=25 min_heap=6285720 err_cnt=0 pos=283s dur=284s ch=1/1 sleep=0s
+I (5061535) ESP_GMF_FILE: No more data, ret: 0
+I (5061537) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x50346040, job:0x50340298-aud_dec_proc]
+I (5061538) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x505d2f14, job:0x503403a0-aud_ch_cvt_proc]
+I (5061549) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x503413d4, job:0x503404f0-aud_bit_cvt_proc]
+I (5061559) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x503451fc, job:0x5034063c-aud_rate_cvt_proc]
+I (5061570) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f031730-TSK_0x2f031730]
+I (5061577) ESP_GMF_FILE: CLose, 0x50340790, pos = 4559978/4559978
+I (5061583) ESP_GMF_CODEC_DEV: CLose, 0x503408e4, pos = 50260820/0
+I (5061589) ESP_GMF_TASK: One times job is complete, del[wk:0x503413d4, ctx:0x50340298, label:aud_dec_close]
+I (5061598) ESP_GMF_TASK: One times job is complete, del[wk:0x505d2f14, ctx:0x503403a0, label:aud_ch_cvt_close]
+I (5061608) ESP_GMF_TASK: One times job is complete, del[wk:0x50346040, ctx:0x503404f0, label:aud_bit_cvt_close]
+I (5061618) ESP_GMF_TASK: One times job is complete, del[wk:0x5034611c, ctx:0x5034063c, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (5061646) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0, run:0]
+I (5061646) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0, run:0]
+[AUDIO] EOF id=7
+[AUDIO] AUTO NEXT MUSIC id=7 -> id=8 (music loop)
+[AUDIO] uri dbg pipe=0x50340254 in=0x50340790 set_ret=0 uri=/sdcard/music/陶喆-小镇姑娘.mp3 path=0x2f04bbc0
+W (5061672) ADEV_CODEC: Channel mask is not set, default to 0x3
+I (5061672) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0x503413d4, run:0]
+W (5061677) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (5061691) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (5061700) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (5061710) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (5061913) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (5061920) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/music/陶喆-小镇姑娘.mp3
+I (5061923) ESP_GMF_FILE: File size: 4731759 byte, file position: 0
+I (5061925) ESP_GMF_TASK: One times job is complete, del[wk:0x503413d4, ctx:0x50340298, label:aud_dec_open]
+[AUDIO] PLAY id=8 file=陶喆-小镇姑娘.mp3 sec=0/295 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=8 total=273ms pre=4ms idx=0ms gmf=248ms
+I (5061935) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (5061955) ESP_GMF_TASK: One times job is complete, del[wk:0x503413d4, ctx:0x503403a0, label:aud_ch_cvt_open]
+I (5061962) ESP_GMF_TASK: One times job is complete, del[wk:0x5059fa90, ctx:0x503404f0, label:aud_bit_cvt_open]
+I (5061972) ESP_GMF_TASK: One times job is complete, del[wk:0x503413d4, ctx:0x5034063c, label:aud_rate_cvt_open]
+[LYRIC] loaded /sdcard/music/陶喆-小镇姑娘.lrc: 62 lines offset=0ms t0=23600 t_last=215700
+[UI] meta 陶喆-小镇姑娘.mp3: title=[] artist=[]
+[UI] lyric line=0/62 disp=1 pos=120ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=3s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=8s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=13s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=18s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=23s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=1/62 disp=1 pos=23729ms
+[UI] lyric line=2/62 disp=2 pos=27631ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=28s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=3/62 disp=3 pos=31233ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=33s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=4/62 disp=4 pos=34283ms
+[UI] lyric line=5/62 disp=5 pos=37585ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=38s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=6/62 disp=6 pos=40637ms
+[UI] lyric line=7/62 disp=7 pos=43437ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=43s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=8/62 disp=8 pos=46989ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=48s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=9/62 disp=9 pos=48989ms
+[UI] lyric line=10/62 disp=10 pos=50991ms
+[UI] lyric line=11/62 disp=11 pos=52091ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=53s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=12/62 disp=12 pos=54941ms
+[UI] lyric line=13/62 disp=13 pos=56993ms
+[UI] lyric line=14/62 disp=14 pos=58043ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=58s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=15/62 disp=15 pos=60945ms
+[UI] lyric line=16/62 disp=16 pos=63145ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=63s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=17/62 disp=17 pos=64945ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=68s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=18/62 disp=18 pos=68947ms
+[UI] lyric line=19/62 disp=19 pos=71999ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=73s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=78s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=83s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=20/62 disp=20 pos=87655ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=88s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=21/62 disp=21 pos=90607ms
+[UI] lyric line=22/62 disp=22 pos=93507ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=93s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=23/62 disp=23 pos=96509ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=98s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=24/62 disp=24 pos=99609ms
+[UI] lyric line=25/62 disp=25 pos=102711ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=103s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=26/62 disp=26 pos=105513ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=108s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=27/62 disp=27 pos=109613ms
+[UI] lyric line=28/62 disp=28 pos=111565ms
+[UI] lyric line=29/62 disp=29 pos=113615ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=113s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=30/62 disp=30 pos=114515ms
+[UI] lyric line=31/62 disp=31 pos=117617ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=118s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=32/62 disp=32 pos=119617ms
+[UI] lyric line=33/62 disp=33 pos=120919ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=123s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=34/62 disp=34 pos=124869ms
+[UI] lyric line=35/62 disp=35 pos=126221ms
+[UI] lyric line=36/62 disp=36 pos=127571ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=128s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=37/62 disp=37 pos=131523ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=133s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=38/62 disp=38 pos=134673ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=138s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=143s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=148s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=39/62 disp=39 pos=149679ms
+[UI] lyric line=40/62 disp=40 pos=152531ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=153s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=41/62 disp=41 pos=158283ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=158s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=42/62 disp=42 pos=158983ms
+[UI] lyric line=43/62 disp=43 pos=161935ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=163s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=44/62 disp=44 pos=166786ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=168s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=45/62 disp=45 pos=170088ms
+[UI] lyric line=46/62 disp=46 pos=171538ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=173s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=47/62 disp=47 pos=174838ms
+[UI] lyric line=48/62 disp=48 pos=175540ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=178s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=49/62 disp=49 pos=179690ms
+[UI] lyric line=50/62 disp=50 pos=180040ms
+[UI] lyric line=51/62 disp=51 pos=181910ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=183s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=52/62 disp=52 pos=184760ms
+[UI] lyric line=53/62 disp=53 pos=185662ms
+[UI] lyric line=54/62 disp=54 pos=187862ms
+[UI] lyric line=55/62 disp=55 pos=188762ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=188s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=193s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=56/62 disp=56 pos=193814ms
+[UI] lyric line=57/62 disp=57 pos=196416ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=198s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=58/62 disp=58 pos=200718ms
+[UI] lyric line=59/62 disp=59 pos=203618ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=203s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=60/62 disp=60 pos=206220ms
+[UI] lyric line=61/62 disp=61 pos=208620ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=208s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=213s dur=295s ch=1/1 sleep=0s
+[UI] lyric line=62/62 disp=62 pos=215724ms
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=218s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=223s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=228s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=233s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=238s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=243s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=248s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=253s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=258s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=263s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=268s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=273s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=278s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=283s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=288s dur=295s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=8 vol=25 min_heap=6285720 err_cnt=0 pos=293s dur=295s ch=1/1 sleep=0s
+I (5357627) ESP_GMF_FILE: No more data, ret: 0
+I (5357629) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x50346040, job:0x50340298-aud_dec_proc]
+I (5357630) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x505d794c, job:0x503403a0-aud_ch_cvt_proc]
+I (5357640) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x5059fad4, job:0x503404f0-aud_bit_cvt_proc]
+I (5357651) ESP_GMF_TASK: Job is done, [tsk:TSK_0x2f031730-0x2f031730, wk:0x503451fc, job:0x5034063c-aud_rate_cvt_proc]
+I (5357661) ESP_GMF_TASK: Finish, strategy action: 0, [tsk:0x2f031730-TSK_0x2f031730]
+I (5357669) ESP_GMF_FILE: CLose, 0x50340790, pos = 4731759/4731759
+I (5357675) ESP_GMF_CODEC_DEV: CLose, 0x503408e4, pos = 52155600/0
+I (5357681) ESP_GMF_TASK: One times job is complete, del[wk:0x5059fad4, ctx:0x50340298, label:aud_dec_close]
+I (5357690) ESP_GMF_TASK: One times job is complete, del[wk:0x50346040, ctx:0x503403a0, label:aud_ch_cvt_close]
+I (5357700) ESP_GMF_TASK: One times job is complete, del[wk:0x505d794c, ctx:0x503404f0, label:aud_bit_cvt_close]
+I (5357710) ESP_GMF_TASK: One times job is complete, del[wk:0x5059fa90, ctx:0x5034063c, label:aud_rate_cvt_close]
+[AUDIO] codec close: PA off
+I (5357738) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0, run:0]
+I (5357738) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0, run:0]
+[AUDIO] EOF id=8
+[AUDIO] AUTO NEXT MUSIC id=8 -> id=9 (music loop)
+[AUDIO] uri dbg pipe=0x50340254 in=0x50340790 set_ret=0 uri=/sdcard/music/陶喆-找自己.mp3 path=0x2f04bbc0
+I (5357787) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f031730-0x2f031730, wk:0x5034611c, run:0]
+W (5357787) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (5357801) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (5357807) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (5357816) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (5357826) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (5358029) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=25
+I (5358036) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/music/陶喆-找自己.mp3
+I (5358039) ESP_GMF_FILE: File size: 4876373 byte, file position: 0
+I (5358041) ESP_GMF_TASK: One times job is complete, del[wk:0x5034611c, ctx:0x50340298, label:aud_dec_open]
+[AUDIO] PLAY id=9 file=陶喆-找自己.mp3 sec=0/304 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=9 total=273ms pre=3ms idx=0ms gmf=250ms
+I (5358051) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (5358070) ESP_GMF_TASK: One times job is complete, del[wk:0x5034611c, ctx:0x503403a0, label:aud_ch_cvt_open]
+I (5358077) ESP_GMF_TASK: One times job is complete, del[wk:0x5059fa90, ctx:0x503404f0, label:aud_bit_cvt_open]
+I (5358087) ESP_GMF_TASK: One times job is complete, del[wk:0x5034611c, ctx:0x5034063c, label:aud_rate_cvt_open]
+[LYRIC] loaded /sdcard/music/陶喆-找自己.lrc: 78 lines offset=0ms t0=30740 t_last=298450
+[UI] meta 陶喆-找自己.mp3: title=[] artist=[]
+[UI] lyric line=0/78 disp=1 pos=121ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=2s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=7s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=12s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=17s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=22s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=27s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=1/78 disp=1 pos=30934ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=32s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=2/78 disp=2 pos=33384ms
+[UI] lyric line=3/78 disp=3 pos=36036ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=37s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=4/78 disp=4 pos=41388ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=42s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=5/78 disp=5 pos=43988ms
+[UI] lyric line=6/78 disp=6 pos=46690ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=47s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=7/78 disp=7 pos=51892ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=52s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=8/78 disp=8 pos=54492ms
+[UI] lyric line=9/78 disp=9 pos=57494ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=57s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=10/78 disp=10 pos=62646ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=62s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=11/78 disp=11 pos=65148ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=67s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=12/78 disp=12 pos=68248ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=73s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=13/78 disp=13 pos=73150ms
+[UI] lyric line=14/78 disp=14 pos=74550ms
+[UI] lyric line=15/78 disp=15 pos=77902ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=78s dur=304s ch=1/1 sleep=0s
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=83s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=16/78 disp=16 pos=84004ms
+[UI] lyric line=17/78 disp=17 pos=86457ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=88s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=18/78 disp=18 pos=89107ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=93s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=19/78 disp=19 pos=94759ms
+[UI] lyric line=20/78 disp=20 pos=97161ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=98s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=21/78 disp=21 pos=99961ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=103s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=22/78 disp=22 pos=105065ms
+[UI] lyric line=23/78 disp=23 pos=106615ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=108s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=24/78 disp=24 pos=110117ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=113s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=25/78 disp=25 pos=115969ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=118s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=26/78 disp=26 pos=118719ms
+[UI] lyric line=27/78 disp=27 pos=121571ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=123s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=28/78 disp=28 pos=126522ms
+[AUDIO] STAT state=1 track=9 vol=25 min_heap=6285720 err_cnt=0 pos=128s dur=304s ch=1/1 sleep=0s
+[UI] lyric line=29/78 disp=29 pos=129222ms
+[UI] lyric line=30/78 disp=30 pos=132174ms
