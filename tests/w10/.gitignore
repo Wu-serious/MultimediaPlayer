@@ -1,0 +1,20 @@
+# 8MB 过大异常测试图由 gen_w10_photos.py 生成，不入库
+photos_extra/过大_超过8MB限制.jpg
+
+# 调试过程中间日志仅保留本地，不入库（验收证据日志显式保留）
+serial_*_diag*.txt
+serial_20261228_144914_albumtest.txt
+serial_20261228_145204_album_boot.txt
+serial_20261228_145428_album_final.txt
+serial_20261228_175133_async_boot.txt
+serial_20261228_182822_flashxip.txt
+serial_20261228_183116_cpu1.txt
+serial_20261228_185658_ppa.txt
+serial_20261228_192311_hwjpeg_boot.txt
+serial_20261228_192322_hwjpeg_test.txt
+serial_20261228_193556_softafterhw.txt
+serial_20261228_193853_workertest.txt
+serial_20261228_194345_vartest.txt
+serial_20261228_194615_churntest.txt
+serial_20261228_194849_albumflow15.txt
+serial_20261228_195135_dispcfg.txt

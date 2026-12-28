@@ -1036,6 +1036,7 @@ lv_display_t *bsp_display_start_with_config(const bsp_display_config_t *config)
         display_config.profile.buffer_height = active_config.buffer_height;
     }
     display_config.profile.enable_ppa_accel = active_config.enable_ppa_accel;
+    display_config.profile.use_psram = true;   /* 全高绘制缓冲放 PSRAM（参考项目同配置） */
 
     s_lvgl_display = esp_lv_adapter_register_display(&display_config);
     if (!s_lvgl_display) {

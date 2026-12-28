@@ -2,6 +2,7 @@ idf_component_register(SRCS "main.c"
                             "ui/ui.c"
                             "ui/ui_fonts.c"
                             "ui/ui_lyrics.c"
+    "ui/photo_cache.c"
                             "audio/audio.c"
                             "audio/gmf_backend.c"
                             "audio/mp3_meta.c"
@@ -17,7 +18,7 @@ idf_component_register(SRCS "main.c"
                              esp_audio_codec esp_asrc nvs_flash
                              esp_wifi esp_netif esp_event lwip
                              esp_bt_audio
-                             esp_timer espressif__esp_new_jpeg)
+                             esp_timer espressif__esp_new_jpeg esp_driver_jpeg)
 
 # W08：把 assets/ 下的字库、封面打包成 assets 分区镜像（mmap_assets 格式），
 # 并生成 mmap_generate_assets.h 资源清单；FLASH_IN_PROJECT 让 flash 目标附带烧写该分区。
