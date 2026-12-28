@@ -7,8 +7,13 @@
 #include "audio.h"
 #include "bt_ctrl.h"
 #include "reader.h"
+#include "photo_cache.h"
 #include "esp_timer.h"
+#include "esp_heap_caps.h"
 #include "bsp/display.h"   /* bsp_display_lock / unlock */
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/semphr.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -24,7 +29,9 @@
  *                  曲目列表页（真实 SD 曲目，单列 6 行可视滚动）/ 蓝牙页（真实扫描连接）
  *          → 电子书：目录页（单列 6 行可视滚动选书）→ 阅读页（卷页翻面、底部控制条、
  *                    章节目录浮层；数据来自 reader.c 真实 TXT 分页）
- *          → 相册：仅图标，点击给出“暂未开放”轻提示
+ *          → 相册（W10）：整屏照片浏览器（移植自模拟器 album 页；数据改为真实 SD /photos 下
+ *                    JPEG，左右跟手滑动/吸附、底部文件名/原图尺寸·大小/页码/指示点；
+ *                    缺图/坏图/过大/无卡给明确提示）
  *    音乐数据全部来自 audio_snapshot_t / bt_snapshot_t，150ms 定时增量刷新
  * ============================================================ */
 
@@ -33,6 +40,10 @@
 #define COL_BG_BOT    0x0A0F16
 #define COL_CARD      0x102C46
 #define COL_CARD_BD   0x1D5C8A
+/* 曲目列表滚动用不透明等效色（原半透明 COL_CARD 50%/70% 叠在渐变背景上，滚动每帧做 alpha 混合很卡） */
+#define COL_LIST_CARD 0x102336
+#define COL_LIST_ROW  0x102941
+#define COL_LIST_ROW_HL 0x194B71
 #define COL_HL        0x63C5FF
 #define COL_HL2       0x38A3DF
 #define COL_HL_DK     0x1D5C8A
@@ -87,6 +98,9 @@ static lv_obj_t *s_bt_scr      = NULL;
 static lv_obj_t *s_list_scr    = NULL;
 static lv_obj_t *s_ebook_scr   = NULL;   /* 电子书目录（6 行可视滚动选书） */
 static lv_obj_t *s_reader_scr  = NULL;   /* 小说阅读页 */
+static lv_obj_t *s_album_scr   = NULL;   /* 相册浏览页（W10） */
+static lv_obj_t *s_album_list_scr = NULL; /* 相册目录页（进入相册首屏，懒创建） */
+static lv_obj_t *s_album_list_box = NULL; /* 相册目录滚动列表容器 */
 
 static void ui_refresh(void);
 
@@ -175,6 +189,92 @@ static int s_flip_prog   = 0;
 static int64_t s_flip_t0 = 0;   /* 翻页动画起始时刻（真实时间驱动） */
 static int s_flip_target = 0;
 static int s_reader_ui   = 0;
+
+/* ---- 相册页（W10：真实 SD /photos JPEG 整屏浏览器，移植自模拟器 album 页） ---- */
+#define ALBUM_MAX_PHOTOS   SD_STORE_MAX_FILES
+#define ALBUM_SWIPE_MIN    70            /* 横向滑动超过 70px 松手翻到相邻照片 */
+#define ALBUM_PAGE_IDLE    0             /* 未加载（显示“正在加载…”） */
+#define ALBUM_PAGE_READY   1             /* 已挂上解码槽 */
+#define ALBUM_PAGE_ERROR   2             /* 明确错误页（再次选中会重试） */
+#define ALBUM_THUMB_W      48            /* 相册目录缩略图尺寸 */
+#define ALBUM_THUMB_H      48
+#define ALBUM_THUMB_BYTES  (ALBUM_THUMB_W * ALBUM_THUMB_H * 2)
+#define ALBUM_THUMB_NONE   0
+#define ALBUM_THUMB_BUSY   1             /* 已排队/解码中 */
+#define ALBUM_THUMB_READY  2
+#define ALBUM_THUMB_FAIL   3
+
+typedef struct {
+    lv_obj_t *page;      /* 800x480 单页容器（轨道子对象） */
+    lv_obj_t *img;       /* 照片（lv_image，引用 photo_cache 槽缓冲） */
+    lv_obj_t *msg;       /* 加载中 / 错误文案 */
+    int       state;
+    uint32_t  src_w, src_h;  /* 原图宽高，0=未知 */
+} album_page_t;
+
+static lv_obj_t *s_album_track      = NULL;  /* 横向照片轨道（宽 800×张数） */
+static lv_obj_t *s_album_empty      = NULL;  /* 空态/无卡提示层 */
+static lv_obj_t *s_album_empty_main = NULL;
+static lv_obj_t *s_album_empty_sub  = NULL;
+static lv_obj_t *s_album_title      = NULL;  /* 底部文件名 */
+static lv_obj_t *s_album_sub        = NULL;  /* 底部 原图尺寸 · 大小 */
+static lv_obj_t *s_album_counter    = NULL;  /* 底部 页码 */
+static lv_obj_t *s_album_dots_box   = NULL;  /* 指示点容器 */
+static lv_obj_t *s_album_dots[ALBUM_MAX_PHOTOS];
+static int       s_album_dot_cnt    = 0;
+/* 文件表与页表放 PSRAM 懒分配：启动时不占内部 RAM（内部 RAM 紧张会影响 WiFi 初始化） */
+static sd_file_t   *s_album_files   = NULL;
+static album_page_t *s_album_pages  = NULL;
+static int       s_album_num        = 0;     /* 照片总数 */
+static int       s_album_idx        = 0;     /* 当前照片下标（再次进入保留） */
+static int       s_album_dragging   = 0;
+static int       s_album_anim       = 0;     /* 吸附动画进行中 */
+static int       s_album_base_x     = 0;
+static lv_point_t s_album_press_pt;
+
+/* 相册目录缩略图缓存（PSRAM 懒分配，内部 RAM 只留小指针表） */
+static uint8_t        *s_album_thumbs      = NULL;  /* 32 × 48×48×2 */
+static lv_image_dsc_t *s_album_thumb_dsc   = NULL;  /* 32 × dsc */
+static char           *s_album_thumb_path  = NULL;  /* 32 × 路径（按路径校验失效） */
+static uint8_t        *s_album_thumb_state = NULL;  /* 32 × 状态（worker 只写状态与像素） */
+static lv_obj_t *s_album_list_th_box[ALBUM_MAX_PHOTOS];
+static lv_obj_t *s_album_list_th_img[ALBUM_MAX_PHOTOS];
+static lv_obj_t *s_album_list_th_lab[ALBUM_MAX_PHOTOS];
+
+/* 相册后台解码（W10 修复：解码挪到独立任务，LVGL 任务不再被 JPEG 解码/SD 读卡阻塞，
+ * 滑动跟手和吸附动画始终流畅；预取仍在后台进行，页就绪后由 30ms 定时器挂图） */
+typedef struct {
+    bool     has;
+    bool     thumb;                       /* true=目录 48×48 缩略图任务 */
+    int      prio;                        /* 1=当前页（可覆盖预取） 0=预取邻近 */
+    uint32_t gen;                         /* album_rebuild 代号，过期的请求/结果丢弃 */
+    int      photo;
+    char     path[SD_STORE_PATH_LEN];
+    char     name[SD_STORE_NAME_LEN];
+} album_job_t;
+
+typedef struct {
+    bool           pending;
+    uint32_t       gen;
+    int            photo;
+    int            status;                /* photo_status_t */
+    photo_slot_t  *slot;
+    int            evicted;
+    uint32_t       src_w, src_h, w, h;
+    int            dt_ms;
+    char           name[SD_STORE_NAME_LEN];
+} album_result_t;
+
+static album_job_t    s_album_job;
+static album_result_t s_album_result;
+static portMUX_TYPE   s_album_mux = portMUX_INITIALIZER_UNLOCKED;
+static TaskHandle_t   s_album_task = NULL;
+static SemaphoreHandle_t s_album_ack = NULL;  /* 结果被 LVGL 任务消费后唤醒解码任务 */
+static volatile bool  s_album_worker_busy = false;
+static volatile uint32_t s_album_gen = 0;
+static volatile int   s_album_view_idx = 0;   /* LVGL 任务当前展示页，供解码任务算 LRU 保护 */
+static int            s_album_inflight_photo = -1; /* 已请求/解码中/待应用的照片 */
+static lv_timer_t    *s_album_bg_timer = NULL;
 
 /* ---- 状态与增量刷新缓存 ---- */
 static audio_snapshot_t s_snap;
@@ -306,11 +406,20 @@ static void clock_tick_cb(lv_timer_t *t)
     clock_refresh_all();
 }
 
+/* 新时钟标签直接取当前时间填一次：clock_refresh_all 只在分钟变化时才刷新缓存中的标签，
+ * 懒创建的页面（相册）在启动后才建标签，若只靠它会把 --:-- 一直留到下一个整分钟 */
+static void clock_label_set_now(lv_obj_t *lab)
+{
+    char hm[12];
+    time_sync_get_clock(hm, sizeof(hm));
+    lv_label_set_text(lab, hm);
+}
+
 /* 功能页左上角时间：22px 浅色字 + 深色细描边（红/蓝底都清晰） */
 static void add_clock_label(lv_obj_t *scr, int x, int y)
 {
     lv_obj_t *lab = lv_label_create(scr);
-    lv_label_set_text(lab, "--:--");
+    clock_label_set_now(lab);
     lv_obj_set_pos(lab, x, y);
     lv_obj_set_style_text_font(lab, FONT_CN22, 0);
     lv_obj_set_style_text_color(lab, lv_color_hex(0xFFFFFF), 0);
@@ -327,7 +436,7 @@ static void add_clock_label(lv_obj_t *scr, int x, int y)
 static void add_dark_clock_label(lv_obj_t *scr, int x, int y)
 {
     lv_obj_t *lab = lv_label_create(scr);
-    lv_label_set_text(lab, "--:--");
+    clock_label_set_now(lab);
     lv_obj_set_pos(lab, x, y);
     lv_obj_set_style_text_font(lab, FONT_CN22, 0);
     lv_obj_set_style_text_color(lab, lv_color_hex(EBOOK_INK), 0);
@@ -856,8 +965,8 @@ static void list_rebuild(void)
         lv_obj_t *row = lv_btn_create(s_list_card);
         lv_obj_set_pos(row, 12, 8 + i * TRACK_ROW_STEP);
         lv_obj_set_size(row, 650, TRACK_ROW_H);
-        lv_obj_set_style_bg_color(row, lv_color_hex(i == s_snap.current ? COL_HL_DK : COL_CARD), 0);
-        lv_obj_set_style_bg_opa(row, LV_OPA_70, 0);
+        lv_obj_set_style_bg_color(row, lv_color_hex(i == s_snap.current ? COL_LIST_ROW_HL : COL_LIST_ROW), 0);
+        lv_obj_set_style_bg_opa(row, LV_OPA_COVER, 0);
         lv_obj_set_style_bg_grad_dir(row, LV_GRAD_DIR_NONE, 0);
         lv_obj_set_style_bg_color(row, lv_color_hex(0x1E4C72), LV_STATE_PRESSED);
         lv_obj_set_style_border_color(row, lv_color_hex(COL_CARD_BD), 0);
@@ -916,10 +1025,10 @@ static void list_refresh(void)
     }
     if (s_snap.current != s_last_current) {
         if (s_last_current >= 0 && s_last_current < AUDIO_MAX_TRACKS && s_list_rows[s_last_current]) {
-            lv_obj_set_style_bg_color(s_list_rows[s_last_current], lv_color_hex(COL_CARD), 0);
+            lv_obj_set_style_bg_color(s_list_rows[s_last_current], lv_color_hex(COL_LIST_ROW), 0);
         }
         if (s_snap.current >= 0 && s_snap.current < AUDIO_MAX_TRACKS && s_list_rows[s_snap.current]) {
-            lv_obj_set_style_bg_color(s_list_rows[s_snap.current], lv_color_hex(COL_HL_DK), 0);
+            lv_obj_set_style_bg_color(s_list_rows[s_snap.current], lv_color_hex(COL_LIST_ROW_HL), 0);
         }
         s_last_current = s_snap.current;
     }
@@ -1286,7 +1395,7 @@ static void toast_hide_cb(lv_timer_t *t)
     lv_timer_pause(t);
 }
 
-static void toast_show(const char *msg)
+__attribute__((unused)) static void toast_show(const char *msg)
 {
     if (!s_home_toast) {
         return;
@@ -1307,10 +1416,12 @@ static void home_music_cb(lv_event_t *e)
 }
 
 static void home_ebook_cb(lv_event_t *e);
+static void album_list_open(void);
 static void home_album_cb(lv_event_t *e)
 {
     (void)e;
-    toast_show("相册功能暂未开放");
+    /* 进入相册先显示目录页，选图后再进浏览页 */
+    album_list_open();
 }
 
 /* 加载页：2.4 秒后淡入主界面 */
@@ -1875,12 +1986,14 @@ static void build_list_screen(void)
     s_list_card = lv_obj_create(scr);
     lv_obj_set_pos(s_list_card, 60, TRACK_VIEW_Y);
     lv_obj_set_size(s_list_card, 680, TRACK_VIEW_H);
-    style_card(s_list_card, COL_CARD, COL_CARD_BD);
+    style_card(s_list_card, COL_LIST_CARD, COL_CARD_BD);
+    lv_obj_set_style_bg_color(s_list_card, lv_color_hex(COL_LIST_CARD), 0);
+    lv_obj_set_style_bg_opa(s_list_card, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(s_list_card, 0, 0);
     lv_obj_set_style_radius(s_list_card, 14, 0);
     lv_obj_set_scroll_dir(s_list_card, LV_DIR_VER);
     lv_obj_set_scrollbar_mode(s_list_card, LV_SCROLLBAR_MODE_ON);
-    lv_obj_set_scroll_elastic(s_list_card, true);
+    lv_obj_set_scroll_elastic(s_list_card, false);
     lv_obj_set_scroll_momentum(s_list_card, true);
     lv_obj_set_clickable(s_list_card, true);
     lv_obj_set_style_bg_color(s_list_card, lv_color_hex(COL_HL), LV_PART_SCROLLBAR);
@@ -2782,6 +2895,1109 @@ static void build_reader_screen(void)
     lv_obj_set_hidden(s_rd_botbar, true);
     s_reader_ui = 0;
     s_ebook_page = 0;
+}
+
+/* ============================================================
+ *  相册页（W10：移植自模拟器 ui_test2.c 的整屏照片浏览器）
+ *    深色整屏 + N 张照片横向轨道跟手滑动（首末页阻尼、松手吸附翻页）
+ *    底部文件名 / 原图尺寸·大小 / 页码 / 指示点；上下黑渐变蒙层保证白字可读
+ *    数据改为真实 SD 卡 photos 目录下的 jpg/jpeg（sd_store_scan_photos），
+ *    解码交给 photo_cache（esp_new_jpeg 缩到 ≤800×480 + 3 槽 PSRAM LRU）
+ *    缺文件/坏图/过大/内存不足给明确错误页；无照片/无卡显示空态提示
+ * ============================================================ */
+
+static void album_alloc(void);
+static void album_list_refresh(void);
+static void build_album_list_screen(void);
+static void album_thumb_apply(void);
+static void album_thumb_schedule(void);
+
+/* 把槽里已解码好的图像挂到第 idx 页 */
+static void album_attach_page(int idx, photo_slot_t *slot)
+{
+    if (idx < 0 || idx >= s_album_num) return;
+    album_page_t *pg = &s_album_pages[idx];
+    if (!pg->img || !slot || !slot->buf) return;
+
+    lv_image_set_src(pg->img, &slot->dsc);
+    lv_obj_set_size(pg->img, (int32_t)slot->w, (int32_t)slot->h);
+    lv_obj_set_pos(pg->img, (UI_W - (int32_t)slot->w) / 2, (UI_H - (int32_t)slot->h) / 2);
+    lv_obj_set_hidden(pg->img, false);
+    lv_obj_set_hidden(pg->msg, true);
+    pg->state = ALBUM_PAGE_READY;
+    pg->src_w = slot->src_w;
+    pg->src_h = slot->src_h;
+}
+
+/* 页面不再引用槽缓冲：隐藏图像并回到“正在加载…” */
+static void album_detach_page(int idx)
+{
+    if (idx < 0 || idx >= s_album_num) return;
+    album_page_t *pg = &s_album_pages[idx];
+    if (!pg->img) return;
+    lv_obj_set_hidden(pg->img, true);
+    lv_label_set_text(pg->msg, "正在加载…");
+    lv_obj_set_hidden(pg->msg, false);
+    pg->state = ALBUM_PAGE_IDLE;
+    pg->src_w = 0;
+    pg->src_h = 0;
+}
+
+/* 明确错误页（已删/损坏/过大/内存不足） */
+static void album_set_page_error(int idx, photo_status_t st)
+{
+    if (idx < 0 || idx >= s_album_num) return;
+    album_page_t *pg = &s_album_pages[idx];
+    const char *text = "图片已损坏，无法显示";
+    switch (st) {
+        case PHOTO_ERR_MISSING:   text = "图片已删除"; break;
+        case PHOTO_ERR_TOO_LARGE: text = "图片过大，无法显示"; break;
+        case PHOTO_ERR_NOMEM:     text = "内存不足，无法显示"; break;
+        case PHOTO_ERR_CORRUPT:
+        default:                  text = "图片已损坏，无法显示"; break;
+    }
+    lv_obj_set_hidden(pg->img, true);
+    lv_label_set_text(pg->msg, text);
+    lv_obj_set_hidden(pg->msg, false);
+    pg->state = ALBUM_PAGE_ERROR;
+    pg->src_w = 0;
+    pg->src_h = 0;
+}
+
+/* 某张照片的槽作废（不触碰页面控件状态） */
+static void album_forget_slot(int idx)
+{
+    for (int i = 0; i < PHOTO_SLOTS; i++) {
+        photo_slot_t *sl = photo_cache_get(i);
+        if (sl && sl->photo == idx) {
+            sl->photo = -1;
+            sl->path[0] = '\0';
+        }
+    }
+}
+
+/* 刷新底部信息：标题/副标题/页码/指示点；0 张时全部隐藏 */
+static void album_update_ui(void)
+{
+    if (s_album_num <= 0) {
+        if (s_album_title) lv_obj_set_hidden(s_album_title, true);
+        if (s_album_sub) lv_obj_set_hidden(s_album_sub, true);
+        if (s_album_counter) lv_obj_set_hidden(s_album_counter, true);
+        if (s_album_dots_box) lv_obj_set_hidden(s_album_dots_box, true);
+        return;
+    }
+    if (s_album_title) lv_obj_set_hidden(s_album_title, false);
+    if (s_album_sub) lv_obj_set_hidden(s_album_sub, false);
+    if (s_album_counter) lv_obj_set_hidden(s_album_counter, false);
+    if (s_album_dots_box) lv_obj_set_hidden(s_album_dots_box, false);
+
+    if (s_album_idx < 0) s_album_idx = 0;
+    if (s_album_idx > s_album_num - 1) s_album_idx = s_album_num - 1;
+
+    const album_page_t *pg = &s_album_pages[s_album_idx];
+    const sd_file_t *f = &s_album_files[s_album_idx];
+
+    /* 标题：文件名（去掉扩展名） */
+    char title[SD_STORE_NAME_LEN];
+    snprintf(title, sizeof(title), "%s", f->name);
+    char *dot = strrchr(title, '.');
+    if (dot && dot != title) *dot = '\0';
+    lv_label_set_text(s_album_title, title);
+
+    /* 副标题：原图宽高 · 文件大小（尺寸在解码完成前未知，先只显示大小） */
+    char b[48];
+    unsigned long kb = (unsigned long)((f->size + 1023u) / 1024u);
+    if (pg->src_w > 0 && pg->src_h > 0) {
+        snprintf(b, sizeof(b), "%lu×%lu · %lu KB",
+                 (unsigned long)pg->src_w, (unsigned long)pg->src_h, kb);
+    } else if (kb > 0) {
+        snprintf(b, sizeof(b), "%lu KB", kb);
+    } else {
+        b[0] = '\0';
+    }
+    lv_label_set_text(s_album_sub, b);
+
+    snprintf(b, sizeof(b), "%d / %d", s_album_idx + 1, s_album_num);
+    lv_label_set_text(s_album_counter, b);
+
+    for (int i = 0; i < s_album_dot_cnt; i++) {
+        if (!s_album_dots[i]) continue;
+        lv_obj_set_style_bg_opa(s_album_dots[i], (i == s_album_idx) ? LV_OPA_90 : LV_OPA_40, 0);
+    }
+}
+
+/* ---------- 后台解码任务（解码 + SD 读取全部在工作任务里做，LVGL 任务只挂图/翻页） ---------- */
+
+/* 真正做解码：只碰 photo_cache 槽，不碰任何 LVGL 对象/页面状态 */
+static void album_decode_core(int photo, const char *path, const char *name,
+                              uint32_t gen, album_result_t *out)
+{
+    memset(out, 0, sizeof(*out));
+    out->gen = gen;
+    out->photo = photo;
+    out->status = PHOTO_ERR_NOMEM;
+    out->slot = NULL;
+    out->evicted = -1;
+    snprintf(out->name, sizeof(out->name), "%s", name ? name : "");
+
+    /* LRU 保护：目标页、当前展示页、当前页另一侧邻居（3 槽正好覆盖当前±1） */
+    int view = s_album_view_idx;
+    int protect[3];
+    protect[0] = photo;
+    protect[1] = view;
+    protect[2] = (photo == view + 1) ? (view - 1) : (view + 1);
+
+    photo_slot_t *slot = NULL;
+    int evicted = -1;
+    int64_t t0 = esp_timer_get_time();
+    photo_status_t st = photo_cache_load(photo, path, protect, 3, &slot, &evicted);
+    out->dt_ms = (int)((esp_timer_get_time() - t0) / 1000);
+    out->status = (int)st;
+    out->evicted = evicted;
+    if (st == PHOTO_OK && slot) {
+        out->slot  = slot;
+        out->src_w = slot->src_w;
+        out->src_h = slot->src_h;
+        out->w     = slot->w;
+        out->h     = slot->h;
+    } else {
+        out->slot = NULL;
+    }
+}
+
+static void album_worker_task(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        album_job_t job;
+        bool got = false;
+        taskENTER_CRITICAL(&s_album_mux);
+        if (s_album_job.has) {
+            job = s_album_job;
+            s_album_job.has = false;
+            got = true;
+        }
+        taskEXIT_CRITICAL(&s_album_mux);
+        if (!got) {
+            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+            continue;
+        }
+        if (job.thumb) {
+            taskENTER_CRITICAL(&s_album_mux);
+            s_album_worker_busy = true;
+            taskEXIT_CRITICAL(&s_album_mux);
+            uint8_t *dst = (s_album_thumbs && job.photo >= 0 && job.photo < ALBUM_MAX_PHOTOS)
+                               ? s_album_thumbs + (size_t)job.photo * ALBUM_THUMB_BYTES
+                               : NULL;
+            photo_status_t st = dst ? photo_cache_make_thumb(job.path, (uint16_t *)dst,
+                                                             ALBUM_THUMB_W, ALBUM_THUMB_H)
+                                    : PHOTO_ERR_NOMEM;
+            taskENTER_CRITICAL(&s_album_mux);
+            s_album_worker_busy = false;
+            taskEXIT_CRITICAL(&s_album_mux);
+            if (s_album_thumb_state && job.photo >= 0 && job.photo < ALBUM_MAX_PHOTOS) {
+                s_album_thumb_state[job.photo] = (st == PHOTO_OK) ? ALBUM_THUMB_READY : ALBUM_THUMB_FAIL;
+            }
+            continue;
+        }
+        if (job.gen != s_album_gen) continue;
+
+        /* 预取还没开始解码就被新的当前页请求挤掉：丢弃；同时再核一次代号 */
+        bool drop = false;
+        taskENTER_CRITICAL(&s_album_mux);
+        if (job.prio == 0 && s_album_job.has) drop = true;
+        else if (job.gen != s_album_gen) drop = true;
+        else s_album_worker_busy = true;
+        taskEXIT_CRITICAL(&s_album_mux);
+        if (drop) continue;
+
+        album_result_t res;
+        album_decode_core(job.photo, job.path, job.name, job.gen, &res);
+
+        taskENTER_CRITICAL(&s_album_mux);
+        s_album_worker_busy = false;
+        s_album_result = res;
+        s_album_result.pending = true;
+        taskEXIT_CRITICAL(&s_album_mux);
+
+        /* 等 LVGL 任务把结果挂到页面上（槽缓冲在消费前不会被下一次解码覆盖） */
+        if (s_album_ack) xSemaphoreTake(s_album_ack, portMAX_DELAY);
+    }
+}
+
+/* 应用一条解码结果（LVGL 任务内调用）：先解除被淘汰旧页，再挂新图/错误页 */
+static void album_apply_one(const album_result_t *res)
+{
+    if (res->gen != s_album_gen) return;
+
+    if (res->evicted >= 0 && res->evicted < s_album_num) {
+        if (s_album_pages[res->evicted].state == ALBUM_PAGE_READY) {
+            album_detach_page(res->evicted);
+        }
+    }
+    if (res->photo < 0 || res->photo >= s_album_num) return;
+    album_page_t *pg = &s_album_pages[res->photo];
+
+    if (res->status == PHOTO_OK && res->slot) {
+        if (pg->state != ALBUM_PAGE_READY) {
+            album_attach_page(res->photo, res->slot);
+            printf("[ALBUM] decode %d/%d ok %lux%lu -> %lux%lu %dms (%s)\r\n",
+                   res->photo + 1, s_album_num,
+                   (unsigned long)res->src_w, (unsigned long)res->src_h,
+                   (unsigned long)res->w, (unsigned long)res->h, res->dt_ms,
+                   res->name);
+        }
+    } else if (pg->state == ALBUM_PAGE_IDLE) {
+        album_set_page_error(res->photo, (photo_status_t)res->status);
+        printf("[ALBUM] decode %d/%d FAIL st=%d %dms (%s)\r\n",
+               res->photo + 1, s_album_num, res->status, res->dt_ms, res->name);
+    }
+    if (res->photo == s_album_idx) album_update_ui();
+}
+
+/* 取出并应用后台解码结果；应用完才放行解码任务写下一张 */
+static void album_apply_result(void)
+{
+    album_result_t res;
+    bool got = false;
+    taskENTER_CRITICAL(&s_album_mux);
+    if (s_album_result.pending) {
+        res = s_album_result;
+        s_album_result.pending = false;
+        got = true;
+    }
+    taskEXIT_CRITICAL(&s_album_mux);
+    if (!got) return;
+
+    if (res.photo == s_album_inflight_photo) s_album_inflight_photo = -1;
+    album_apply_one(&res);
+    if (s_album_ack) xSemaphoreGive(s_album_ack);
+}
+
+/* 请求解码某页：prio=1 当前页（覆盖排队中的预取），prio=0 后台预取（一次只排一张） */
+static void album_request(int idx, int prio)
+{
+    if (idx < 0 || idx >= s_album_num || !s_album_files || !s_album_pages) return;
+    if (s_album_pages[idx].state != ALBUM_PAGE_IDLE) return;
+    if (!photo_cache_init()) {
+        album_set_page_error(idx, PHOTO_ERR_NOMEM);
+        if (idx == s_album_idx) album_update_ui();
+        printf("[ALBUM] decode %d/%d FAIL: no psram\r\n", idx + 1, s_album_num);
+        return;
+    }
+    if (!s_album_task) {
+        /* 解码任务创建失败才退回同步解码（保持功能可用） */
+        album_result_t r;
+        album_decode_core(idx, s_album_files[idx].path, s_album_files[idx].name,
+                          s_album_gen, &r);
+        album_apply_one(&r);
+        return;
+    }
+    if (idx == s_album_inflight_photo) return;
+    if (prio == 0 && s_album_inflight_photo >= 0) return;
+
+    album_job_t job;
+    memset(&job, 0, sizeof(job));
+    job.has = true;
+    job.prio = prio;
+    job.gen = s_album_gen;
+    job.photo = idx;
+    snprintf(job.path, sizeof(job.path), "%s", s_album_files[idx].path);
+    snprintf(job.name, sizeof(job.name), "%s", s_album_files[idx].name);
+
+    bool post = false;
+    taskENTER_CRITICAL(&s_album_mux);
+    if (prio > 0 || !s_album_job.has || s_album_job.gen != s_album_gen) {
+        s_album_job = job;
+        s_album_inflight_photo = idx;
+        post = true;
+    }
+    taskEXIT_CRITICAL(&s_album_mux);
+    if (post) xTaskNotifyGive(s_album_task);
+}
+
+/* 空闲时安排解码：当前页优先，其次下一张，再上一张（后台进行，不阻塞 UI） */
+static void album_schedule(void)
+{
+    if (s_album_num <= 0 || s_album_inflight_photo >= 0) return;
+    if (s_album_pages[s_album_idx].state == ALBUM_PAGE_IDLE) {
+        album_request(s_album_idx, 1);
+        return;
+    }
+    int cand[2] = { s_album_idx + 1, s_album_idx - 1 };
+    for (int k = 0; k < 2; k++) {
+        int i = cand[k];
+        if (i < 0 || i >= s_album_num) continue;
+        if (s_album_pages[i].state == ALBUM_PAGE_IDLE) {
+            album_request(i, 0);
+            return;
+        }
+    }
+}
+
+/* 30ms 定时器：相册浏览页应用解码结果并预取；目录页推进缩略图生成/回填 */
+static void album_bg_tick_cb(lv_timer_t *t)
+{
+    (void)t;
+    lv_obj_t *act = lv_screen_active();
+    if (act == s_album_scr) {
+        album_apply_result();
+        album_schedule();
+    } else if (act == s_album_list_scr) {
+        album_apply_result();   /* 浏览页残留结果也要消费掉，放行解码任务 */
+        album_thumb_apply();
+        album_thumb_schedule();
+    }
+}
+
+static void album_snap_anim_done_cb(lv_anim_t *a)
+{
+    (void)a;
+    s_album_anim = 0;
+}
+
+/* 再次选中某页时核对文件：已删则翻成明确错误；错误页重置以便重试 */
+static void album_validate_page(int idx)
+{
+    if (idx < 0 || idx >= s_album_num) return;
+    album_page_t *pg = &s_album_pages[idx];
+    if (pg->state == ALBUM_PAGE_ERROR) {
+        album_detach_page(idx);
+        album_forget_slot(idx);
+    } else if (pg->state == ALBUM_PAGE_READY) {
+        if (!photo_cache_file_exists(s_album_files[idx].path)) {
+            album_detach_page(idx);
+            album_forget_slot(idx);
+            album_set_page_error(idx, PHOTO_ERR_MISSING);
+            printf("[ALBUM] %d/%d missing: %s\r\n",
+                   idx + 1, s_album_num, s_album_files[idx].name);
+        }
+    }
+}
+
+/* 吸附到第 idx 张：无动画直接到位，有动画 240ms ease_out（照模拟器） */
+static void album_snap_to(int idx, int from_x, int anim)
+{
+    if (!s_album_track || s_album_num <= 0) return;
+    if (idx < 0) idx = 0;
+    if (idx > s_album_num - 1) idx = s_album_num - 1;
+    s_album_idx = idx;
+    s_album_view_idx = idx;
+    album_validate_page(idx);
+    album_request(idx, 1);
+    album_update_ui();
+
+    int to = -idx * UI_W;
+    lv_anim_delete(s_album_track, (lv_anim_exec_xcb_t)lv_obj_set_x);
+    s_album_anim = 0;
+    if (!anim || from_x == to) {
+        lv_obj_set_x(s_album_track, to);
+        return;
+    }
+    lv_obj_set_x(s_album_track, from_x);
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, s_album_track);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_x);
+    lv_anim_set_values(&a, from_x, to);
+    lv_anim_set_duration(&a, 240);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_set_completed_cb(&a, album_snap_anim_done_cb);
+    lv_anim_start(&a);
+    s_album_anim = 1;
+}
+
+/* 浏览页左上角箭头 → 返回相册目录页重新选图 */
+static void album_back_cb(lv_event_t *e)
+{
+    (void)e;
+    if (!s_album_list_scr) build_album_list_screen();
+    album_list_refresh();
+    lv_screen_load_anim(s_album_list_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+/* 照片上左右拖动：跟手平移，松手按位移吸附上一张/下一张（照模拟器手势） */
+static void album_press_cb(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_indev_t *indev = lv_indev_active();
+    if (!indev || !s_album_track || s_album_num <= 0) return;
+    lv_point_t p;
+    lv_indev_get_point(indev, &p);
+
+    if (code == LV_EVENT_PRESSED) {
+        lv_anim_delete(s_album_track, (lv_anim_exec_xcb_t)lv_obj_set_x);
+        s_album_anim = 0;
+        s_album_dragging = 1;
+        s_album_press_pt = p;
+        s_album_base_x = lv_obj_get_x(s_album_track);
+    } else if (code == LV_EVENT_PRESSING) {
+        if (!s_album_dragging) return;
+        int dx = p.x - s_album_press_pt.x;
+        int dy = p.y - s_album_press_pt.y;
+        int adx = (dx < 0) ? -dx : dx;
+        int ady = (dy < 0) ? -dy : dy;
+        if (ady > adx && ady > 24) return;   /* 竖向滑动不跟手 */
+        int want = s_album_base_x + dx;
+        int min_x = -(s_album_num - 1) * UI_W;
+        if (want > 0) want = want / 3;                              /* 首页继续右滑：阻尼 */
+        if (want < min_x) want = min_x + (want - min_x) / 3;        /* 末页继续左滑：阻尼 */
+        lv_obj_set_x(s_album_track, want);
+    } else if (code == LV_EVENT_RELEASED || code == LV_EVENT_PRESS_LOST) {
+        if (!s_album_dragging) return;
+        s_album_dragging = 0;
+        int cur  = lv_obj_get_x(s_album_track);
+        int base = -s_album_idx * UI_W;
+        int delta = cur - base;
+        int target = s_album_idx;
+        if (delta <= -ALBUM_SWIPE_MIN) target = s_album_idx + 1;        /* 左滑 → 下一张 */
+        else if (delta >= ALBUM_SWIPE_MIN) target = s_album_idx - 1;    /* 右滑 → 上一张 */
+        album_snap_to(target, cur, 1);
+    }
+}
+
+/* 进入相册前/重新进入时重建：重新扫 SD、建页、恢复上次已解码槽 */
+static void album_rebuild(void)
+{
+    if (!s_album_track) return;
+    lv_anim_delete(s_album_track, (lv_anim_exec_xcb_t)lv_obj_set_x);
+    s_album_anim = 0;
+    s_album_dragging = 0;
+
+    /* 代号+1：丢弃排队/在途的旧请求与结果；解码任务正忙时本轮不做槽恢复（避免并发读槽） */
+    bool had_result = false;
+    bool worker_busy = false;
+    taskENTER_CRITICAL(&s_album_mux);
+    s_album_gen++;
+    s_album_job.has = false;
+    s_album_inflight_photo = -1;
+    if (s_album_result.pending) {
+        s_album_result.pending = false;
+        had_result = true;
+    }
+    worker_busy = s_album_worker_busy;
+    taskEXIT_CRITICAL(&s_album_mux);
+    if (had_result && s_album_ack) xSemaphoreGive(s_album_ack);
+
+    lv_obj_clean(s_album_track);
+    lv_obj_clean(s_album_dots_box);
+    if (s_album_pages) memset(s_album_pages, 0, sizeof(album_page_t) * ALBUM_MAX_PHOTOS);
+    memset(s_album_dots, 0, sizeof(s_album_dots));
+    s_album_dot_cnt = 0;
+    s_album_num = 0;
+
+    album_alloc();
+    bool mounted = sd_store_is_mounted();
+    bool alloc_ok = (s_album_files != NULL && s_album_pages != NULL);
+    if (mounted && alloc_ok) {
+        s_album_num = sd_store_scan_photos(s_album_files, ALBUM_MAX_PHOTOS);
+    }
+    printf("[ALBUM] scan: mounted=%d alloc=%d photos=%d\r\n",
+           mounted ? 1 : 0, alloc_ok ? 1 : 0, s_album_num);
+
+    if (s_album_num <= 0) {
+        lv_obj_set_hidden(s_album_track, true);
+        if (mounted && !alloc_ok) {
+            lv_label_set_text(s_album_empty_main, "内存不足，无法显示");
+            lv_label_set_text(s_album_empty_sub, "请重启后再试");
+        } else {
+            lv_label_set_text(s_album_empty_main, mounted ? "暂无图片" : "存储卡未就绪");
+            lv_label_set_text(s_album_empty_sub, mounted ? "请将 JPEG 图片放入 SD 卡的 photos 目录"
+                                                         : "请检查存储卡后重新进入相册");
+        }
+        lv_obj_set_hidden(s_album_empty, false);
+        album_update_ui();
+        return;
+    }
+
+    lv_obj_set_hidden(s_album_empty, true);
+    lv_obj_set_hidden(s_album_track, false);
+    lv_obj_set_size(s_album_track, UI_W * s_album_num, UI_H);
+
+    if (s_album_idx > s_album_num - 1) s_album_idx = s_album_num - 1;
+    if (s_album_idx < 0) s_album_idx = 0;
+
+    /* 每张一个 800×480 容器（图像 + 状态/错误占位），横向排开 */
+    for (int i = 0; i < s_album_num; i++) {
+        lv_obj_t *page = lv_obj_create(s_album_track);
+        lv_obj_set_pos(page, i * UI_W, 0);
+        lv_obj_set_size(page, UI_W, UI_H);
+        lv_obj_set_style_bg_opa(page, LV_OPA_TRANSP, 0);
+        lv_obj_set_style_border_width(page, 0, 0);
+        lv_obj_set_style_radius(page, 0, 0);
+        lv_obj_set_style_pad_all(page, 0, 0);
+        lv_obj_set_style_shadow_width(page, 0, 0);
+        lv_obj_set_scroll_dir(page, LV_DIR_NONE);
+        lv_obj_set_clickable(page, false);
+
+        lv_obj_t *img = lv_image_create(page);
+        lv_obj_set_pos(img, 0, 0);
+        lv_obj_set_size(img, 1, 1);
+        lv_obj_set_hidden(img, true);
+        lv_obj_set_clickable(img, false);
+
+        lv_obj_t *msg = lv_label_create(page);
+        lv_label_set_text(msg, "正在加载…");
+        lv_obj_set_style_text_font(msg, FONT_CN22, 0);
+        lv_obj_set_style_text_color(msg, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_text_opa(msg, LV_OPA_70, 0);
+        lv_obj_center(msg);
+
+        s_album_pages[i].page = page;
+        s_album_pages[i].img = img;
+        s_album_pages[i].msg = msg;
+        s_album_pages[i].state = ALBUM_PAGE_IDLE;
+    }
+
+    /* 上次解码进 PSRAM 槽的照片：文件没变就直接挂回页面，免重复解码 */
+    if (!worker_busy && photo_cache_init()) {
+        for (int i = 0; i < PHOTO_SLOTS; i++) {
+            photo_slot_t *sl = photo_cache_get(i);
+            if (!sl || !sl->buf) continue;
+            int p = sl->photo;
+            if (p >= 0 && p < s_album_num &&
+                strcmp(sl->path, s_album_files[p].path) == 0 &&
+                s_album_pages[p].state == ALBUM_PAGE_IDLE) {
+                album_attach_page(p, sl);
+            } else if (p >= 0) {
+                sl->photo = -1;
+                sl->path[0] = '\0';
+            }
+        }
+    }
+
+    /* 指示点：跨页/多图时缩小点径与间距，整组居中（照片少时同模拟器 8px、gap10） */
+    int dot = 8, gap = 10;
+    if (s_album_num > 12) { dot = 6; gap = 8; }
+    if (s_album_num > 20) { dot = 5; gap = 6; }
+    int total = s_album_num * dot + (s_album_num - 1) * gap;
+    int x0 = (UI_W - total) / 2;
+    int y0 = (8 - dot) / 2;
+    for (int i = 0; i < s_album_num; i++) {
+        lv_obj_t *d = lv_obj_create(s_album_dots_box);
+        lv_obj_set_pos(d, x0 + i * (dot + gap), y0);
+        lv_obj_set_size(d, dot, dot);
+        lv_obj_set_style_radius(d, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_color(d, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_bg_opa(d, LV_OPA_40, 0);
+        lv_obj_set_style_border_width(d, 0, 0);
+        lv_obj_set_style_shadow_width(d, 0, 0);
+        lv_obj_set_style_pad_all(d, 0, 0);
+        lv_obj_set_scroll_dir(d, LV_DIR_NONE);
+        lv_obj_set_clickable(d, false);
+        s_album_dots[i] = d;
+    }
+    s_album_dot_cnt = s_album_num;
+
+    /* 副标题宽度按指示点起点收窄，长文案省略号，不压住指示点 */
+    int sub_w = x0 - 33 - 8;
+    if (sub_w < 80) sub_w = 80;
+    lv_obj_set_width(s_album_sub, sub_w);
+
+    lv_obj_set_x(s_album_track, -s_album_idx * UI_W);
+    s_album_view_idx = s_album_idx;
+    album_update_ui();
+    album_request(s_album_idx, 1);
+}
+
+static void build_album_screen(void);
+
+static void album_alloc(void)
+{
+    if (!s_album_files) {
+        s_album_files = heap_caps_calloc(1, sizeof(sd_file_t) * ALBUM_MAX_PHOTOS,
+                                         MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    }
+    if (!s_album_pages) {
+        s_album_pages = heap_caps_calloc(1, sizeof(album_page_t) * ALBUM_MAX_PHOTOS,
+                                         MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    }
+    if (!s_album_thumbs) {
+        s_album_thumbs = heap_caps_aligned_alloc(64, (size_t)ALBUM_MAX_PHOTOS * ALBUM_THUMB_BYTES,
+                                                 MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (s_album_thumbs) memset(s_album_thumbs, 0, (size_t)ALBUM_MAX_PHOTOS * ALBUM_THUMB_BYTES);
+    }
+    if (!s_album_thumb_dsc) {
+        s_album_thumb_dsc = heap_caps_calloc(ALBUM_MAX_PHOTOS, sizeof(lv_image_dsc_t),
+                                             MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    }
+    if (!s_album_thumb_path) {
+        s_album_thumb_path = heap_caps_calloc(ALBUM_MAX_PHOTOS, SD_STORE_PATH_LEN,
+                                              MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    }
+    if (!s_album_thumb_state) {
+        s_album_thumb_state = heap_caps_calloc(1, ALBUM_MAX_PHOTOS,
+                                               MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    }
+    if (!s_album_bg_timer) s_album_bg_timer = lv_timer_create(album_bg_tick_cb, 30, NULL);
+    /* 后台解码任务懒创建：只在首次打开相册时占 8KB 内部栈，不影响启动/WiFi */
+    if (!s_album_ack) s_album_ack = xSemaphoreCreateBinary();
+    if (!s_album_task && s_album_ack) {
+        /* 钉在 CPU1：与 LVGL/音频所在的 CPU0 并行，解码不抢占 UI；
+         * 前提：.text 跑在 flash（已关 PSRAM XIP），CPU1 取指速度正常 */
+        if (xTaskCreatePinnedToCore(album_worker_task, "album_dec", 8192, NULL, 4, &s_album_task, 1) != pdPASS) {
+            s_album_task = NULL;
+            printf("[ALBUM] decode task create FAIL, fallback sync\r\n");
+        }
+    }
+}
+
+static void album_open(void)
+{
+    /* 懒创建：相册页首次进入时才建控件/分配页表，启动时不额外占内部 RAM */
+    if (!s_album_scr) build_album_screen();
+    album_rebuild();
+    lv_screen_load_anim(s_album_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
+}
+
+
+/* 上下黑色渐变蒙层：替代模拟器 album_scrim_top/bot.png（args 分区放不下位图，用 LVGL 渐变画） */
+static lv_obj_t *album_make_scrim(lv_obj_t *parent, int y, int h,
+                                  lv_opa_t top_opa, lv_opa_t bot_opa)
+{
+    lv_obj_t *s = lv_obj_create(parent);
+    lv_obj_set_pos(s, 0, y);
+    lv_obj_set_size(s, UI_W, h);
+    lv_obj_set_style_bg_color(s, lv_color_hex(0x000000), 0);
+    /* 注意：渐变只有 bg_opa>0 才绘制；停靠点透明度由 bg_main_opa / bg_grad_opa 决定 */
+    lv_obj_set_style_bg_opa(s, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_main_opa(s, top_opa, 0);
+    lv_obj_set_style_bg_grad_color(s, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_bg_grad_dir(s, LV_GRAD_DIR_VER, 0);
+    lv_obj_set_style_bg_grad_opa(s, bot_opa, 0);
+    lv_obj_set_style_border_width(s, 0, 0);
+    lv_obj_set_style_radius(s, 0, 0);
+    lv_obj_set_style_pad_all(s, 0, 0);
+    lv_obj_set_style_shadow_width(s, 0, 0);
+    lv_obj_set_style_outline_width(s, 0, 0);
+    lv_obj_set_scroll_dir(s, LV_DIR_NONE);
+    lv_obj_set_clickable(s, false);
+    return s;
+}
+
+static void build_album_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_album_scr = scr;
+    lv_obj_set_size(scr, UI_W, UI_H);
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0x0A0E14), 0);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(scr, 0, 0);
+    lv_obj_set_style_border_width(scr, 0, 0);
+    lv_obj_set_scroll_dir(scr, LV_DIR_NONE);
+    lv_obj_set_clickable(scr, true);
+    lv_obj_add_event_cb(scr, album_press_cb, LV_EVENT_PRESSED, NULL);
+    lv_obj_add_event_cb(scr, album_press_cb, LV_EVENT_PRESSING, NULL);
+    lv_obj_add_event_cb(scr, album_press_cb, LV_EVENT_RELEASED, NULL);
+    lv_obj_add_event_cb(scr, album_press_cb, LV_EVENT_PRESS_LOST, NULL);
+
+    /* 照片轨道：N 张 800×480 横向排开，整条左右移动（宽度在 album_rebuild 按张数设） */
+    s_album_track = lv_obj_create(scr);
+    lv_obj_set_pos(s_album_track, 0, 0);
+    lv_obj_set_size(s_album_track, UI_W, UI_H);
+    lv_obj_set_style_bg_opa(s_album_track, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_album_track, 0, 0);
+    lv_obj_set_style_radius(s_album_track, 0, 0);
+    lv_obj_set_style_pad_all(s_album_track, 0, 0);
+    lv_obj_set_style_shadow_width(s_album_track, 0, 0);
+    lv_obj_set_scroll_dir(s_album_track, LV_DIR_NONE);
+    lv_obj_set_clickable(s_album_track, false);
+    lv_obj_set_hidden(s_album_track, true);
+
+    /* 顶部/底部渐变蒙层（y=0 高 96；y=330 高 150，照模拟器 PNG 中心列 alpha 实测） */
+    album_make_scrim(scr, 0, 96, 135, 0);
+    album_make_scrim(scr, UI_H - 150, 150, 0, 205);
+
+    /* 空态/无卡提示层 */
+    s_album_empty = lv_obj_create(scr);
+    lv_obj_set_pos(s_album_empty, 0, 0);
+    lv_obj_set_size(s_album_empty, UI_W, UI_H);
+    lv_obj_set_style_bg_opa(s_album_empty, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_album_empty, 0, 0);
+    lv_obj_set_style_radius(s_album_empty, 0, 0);
+    lv_obj_set_style_pad_all(s_album_empty, 0, 0);
+    lv_obj_set_style_shadow_width(s_album_empty, 0, 0);
+    lv_obj_set_scroll_dir(s_album_empty, LV_DIR_NONE);
+    lv_obj_set_clickable(s_album_empty, false);
+    lv_obj_set_hidden(s_album_empty, true);
+
+    s_album_empty_main = lv_label_create(s_album_empty);
+    lv_label_set_text(s_album_empty_main, "暂无图片");
+    lv_obj_set_style_text_font(s_album_empty_main, FONT_CN22, 0);
+    lv_obj_set_style_text_color(s_album_empty_main, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_align(s_album_empty_main, LV_ALIGN_CENTER, 0, -18);
+
+    s_album_empty_sub = lv_label_create(s_album_empty);
+    lv_label_set_text(s_album_empty_sub, "");
+    lv_obj_set_style_text_font(s_album_empty_sub, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_album_empty_sub, lv_color_hex(COL_DIM), 0);
+    lv_obj_align(s_album_empty_sub, LV_ALIGN_CENTER, 0, 20);
+
+    /* 顶栏返回 + 时钟（同电子书目录页模板） */
+    lv_obj_t *back_btn = lv_btn_create(scr);
+    lv_obj_set_size(back_btn, 44, 44);
+    lv_obj_set_pos(back_btn, 18, 12);
+    lv_obj_set_style_bg_opa(back_btn, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(back_btn, 0, 0);
+    lv_obj_set_style_shadow_width(back_btn, 0, 0);
+    lv_obj_set_style_pad_all(back_btn, 0, 0);
+    lv_obj_set_style_radius(back_btn, LV_RADIUS_CIRCLE, 0);
+    lv_obj_t *back = lv_label_create(back_btn);
+    lv_label_set_text(back, LV_SYMBOL_LEFT);
+    lv_obj_set_style_text_font(back, FONT_ICON, 0);
+    lv_obj_set_style_text_color(back, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_opa(back, LV_OPA_80, 0);
+    lv_obj_center(back);
+    lv_obj_add_event_cb(back_btn, album_back_cb, LV_EVENT_CLICKED, NULL);
+
+    add_clock_label(scr, 66, 22);
+
+    /* 底部信息：标题 / 副标题 / 页码 / 指示点（照模拟器布局） */
+    s_album_title = lv_label_create(scr);
+    lv_label_set_text(s_album_title, "");
+    lv_obj_set_pos(s_album_title, 32, 350);
+    lv_obj_set_size(s_album_title, 600, 30);
+    lv_label_set_long_mode(s_album_title, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_album_title, FONT_CN22, 0);
+    lv_obj_set_style_text_color(s_album_title, lv_color_hex(0xFFFFFF), 0);
+
+    s_album_sub = lv_label_create(scr);
+    lv_label_set_text(s_album_sub, "");
+    lv_obj_set_pos(s_album_sub, 33, 386);
+    lv_obj_set_size(s_album_sub, 180, 22);
+    lv_label_set_long_mode(s_album_sub, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_album_sub, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_album_sub, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_opa(s_album_sub, LV_OPA_70, 0);
+
+    s_album_counter = lv_label_create(scr);
+    lv_label_set_text(s_album_counter, "");
+    lv_obj_set_pos(s_album_counter, 652, 352);
+    lv_obj_set_size(s_album_counter, 120, 26);
+    lv_obj_set_style_text_align(s_album_counter, LV_TEXT_ALIGN_RIGHT, 0);
+    lv_obj_set_style_text_font(s_album_counter, FONT_EN20, 0);
+    lv_obj_set_style_text_color(s_album_counter, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_opa(s_album_counter, LV_OPA_80, 0);
+
+    /* 指示点容器：整条 8px 高、y=394 居中（照模拟器） */
+    s_album_dots_box = lv_obj_create(scr);
+    lv_obj_set_pos(s_album_dots_box, 0, 394);
+    lv_obj_set_size(s_album_dots_box, UI_W, 8);
+    lv_obj_set_style_bg_opa(s_album_dots_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_album_dots_box, 0, 0);
+    lv_obj_set_style_radius(s_album_dots_box, 0, 0);
+    lv_obj_set_style_pad_all(s_album_dots_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_album_dots_box, 0, 0);
+    lv_obj_set_scroll_dir(s_album_dots_box, LV_DIR_NONE);
+    lv_obj_set_clickable(s_album_dots_box, false);
+
+    /* 注意：这里不要重置 s_album_idx。首次从目录点选后面的照片时，
+     * album_list_pick_cb 已把 s_album_idx 设为所选下标，随后的 album_open()
+     * 首次懒创建本页；若在此清零会永远回到第 1 张。 */
+    album_update_ui();
+
+    /* 30ms 轮询后台解码结果并安排预取（只在相册页生效）；异步解码不阻塞 LVGL 任务 */
+    if (!s_album_bg_timer) s_album_bg_timer = lv_timer_create(album_bg_tick_cb, 30, NULL);
+}
+
+/* ============================================================
+ *  相册目录页（进入相册首屏；移植自模拟器 build_album_list_screen，
+ *    数据改为真实 SD 照片列表：5 行可视、上下滚动，点选进入浏览页定位）
+ * ============================================================ */
+static const uint32_t k_album_th_cols[8] = {
+    0x2B4A66, 0x3A5A7A, 0x4A6B8A, 0x5A7B9A,
+    0x2E5D6B, 0x3E6D7B, 0x4A5A8A, 0x5A4A6A,
+};
+
+static void album_list_back_cb(lv_event_t *e)
+{
+    (void)e;
+    lv_screen_load_anim(s_home_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void album_list_pick_cb(lv_event_t *e)
+{
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    s_album_idx = idx;
+    album_open();
+}
+
+/* 把后台已生成的缩略图回填到目录行（LVGL 任务内调用） */
+static void album_thumb_apply(void)
+{
+    if (!s_album_thumb_state || !s_album_thumb_dsc || !s_album_thumbs || !s_album_thumb_path) return;
+    for (int i = 0; i < s_album_num && i < ALBUM_MAX_PHOTOS; i++) {
+        if (s_album_thumb_state[i] != ALBUM_THUMB_READY) continue;
+        const char *tp = s_album_thumb_path + (size_t)i * SD_STORE_PATH_LEN;
+        if (strcmp(tp, s_album_files[i].path) != 0) {
+            /* 解码期间列表被重扫换了文件：旧结果作废，等下一轮重解 */
+            char *tpw = s_album_thumb_path + (size_t)i * SD_STORE_PATH_LEN;
+            snprintf(tpw, SD_STORE_PATH_LEN, "%s", s_album_files[i].path);
+            memset(&s_album_thumb_dsc[i], 0, sizeof(lv_image_dsc_t));
+            s_album_thumb_state[i] = ALBUM_THUMB_NONE;
+            continue;
+        }
+        lv_obj_t *img = s_album_list_th_img[i];
+        if (!img || !lv_obj_has_flag(img, LV_OBJ_FLAG_HIDDEN)) continue;
+
+        lv_image_dsc_t *d = &s_album_thumb_dsc[i];
+        if (!d->data) {
+            memset(d, 0, sizeof(*d));
+            d->header.magic = LV_IMAGE_HEADER_MAGIC;
+            d->header.cf = LV_COLOR_FORMAT_RGB565;
+            d->header.w = ALBUM_THUMB_W;
+            d->header.h = ALBUM_THUMB_H;
+            d->header.stride = ALBUM_THUMB_W * 2u;
+            d->data_size = ALBUM_THUMB_BYTES;
+            d->data = s_album_thumbs + (size_t)i * ALBUM_THUMB_BYTES;
+        }
+        if (s_album_list_th_box[i]) {
+            lv_obj_set_style_bg_color(s_album_list_th_box[i], lv_color_hex(0x151B26), 0);
+        }
+        lv_image_set_src(img, d);
+        lv_obj_set_size(img, ALBUM_THUMB_W, ALBUM_THUMB_H);
+        lv_obj_set_pos(img, 0, 0);
+        lv_obj_set_hidden(img, false);
+        if (s_album_list_th_lab[i]) lv_obj_set_hidden(s_album_list_th_lab[i], true);
+    }
+}
+
+/* 目录页激活时逐张排缩略图任务（一次一张，走同一个后台解码任务） */
+static void album_thumb_schedule(void)
+{
+    if (!s_album_task || !s_album_thumb_state || !s_album_thumb_path ||
+        !s_album_files || s_album_num <= 0) return;
+    int next = -1;
+    for (int i = 0; i < s_album_num && i < ALBUM_MAX_PHOTOS; i++) {
+        if (s_album_thumb_state[i] == ALBUM_THUMB_BUSY) return; /* 已有任务在途 */
+        if (s_album_thumb_state[i] == ALBUM_THUMB_NONE && next < 0) next = i;
+    }
+    if (next < 0) return;
+    if (s_album_inflight_photo >= 0) return; /* 等浏览页在途解码先结束 */
+
+    snprintf(s_album_thumb_path + (size_t)next * SD_STORE_PATH_LEN, SD_STORE_PATH_LEN,
+             "%s", s_album_files[next].path);
+    s_album_thumb_state[next] = ALBUM_THUMB_BUSY;
+
+    album_job_t job;
+    memset(&job, 0, sizeof(job));
+    job.has = true;
+    job.thumb = true;
+    job.gen = s_album_gen;
+    job.photo = next;
+    snprintf(job.path, sizeof(job.path), "%s", s_album_files[next].path);
+    taskENTER_CRITICAL(&s_album_mux);
+    s_album_job = job;
+    taskEXIT_CRITICAL(&s_album_mux);
+    xTaskNotifyGive(s_album_task);
+}
+
+static void album_list_refresh(void)
+{
+    if (!s_album_list_box) return;
+    lv_obj_clean(s_album_list_box);
+    album_alloc();
+    bool mounted = sd_store_is_mounted();
+    bool alloc_ok = (s_album_files != NULL && s_album_pages != NULL);
+    if (mounted && alloc_ok) {
+        s_album_num = sd_store_scan_photos(s_album_files, ALBUM_MAX_PHOTOS);
+    } else {
+        s_album_num = 0;
+    }
+    printf("[ALBUM] list scan: mounted=%d alloc=%d photos=%d\r\n",
+           mounted ? 1 : 0, alloc_ok ? 1 : 0, s_album_num);
+
+    for (int i = 0; i < ALBUM_MAX_PHOTOS; i++) {
+        s_album_list_th_box[i] = NULL;
+        s_album_list_th_img[i] = NULL;
+        s_album_list_th_lab[i] = NULL;
+    }
+    /* 文件路径变化时作废旧缩略图（旧图只清 PSRAM 缓存，不重建已显示的槽） */
+    if (s_album_thumb_state && s_album_thumb_path && s_album_files) {
+        for (int i = 0; i < s_album_num && i < ALBUM_MAX_PHOTOS; i++) {
+            char *tp = s_album_thumb_path + (size_t)i * SD_STORE_PATH_LEN;
+            if (strcmp(tp, s_album_files[i].path) != 0) {
+                if (s_album_thumb_state[i] != ALBUM_THUMB_BUSY) {
+                    s_album_thumb_state[i] = ALBUM_THUMB_NONE;
+                    snprintf(tp, SD_STORE_PATH_LEN, "%s", s_album_files[i].path);
+                    if (s_album_thumb_dsc) memset(&s_album_thumb_dsc[i], 0, sizeof(lv_image_dsc_t));
+                }
+            }
+        }
+    }
+
+    if (s_album_num <= 0) {
+        lv_obj_t *lab = lv_label_create(s_album_list_box);
+        if (!alloc_ok && mounted) {
+            lv_label_set_text(lab, "内存不足，无法显示");
+        } else {
+            lv_label_set_text(lab, mounted ? "暂无图片，请将 JPEG 图片放入 SD 卡的 photos 目录"
+                                           : "存储卡未就绪，请检查存储卡后重新进入相册");
+        }
+        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_DIM), 0);
+        lv_obj_set_pos(lab, 26, 20);
+        return;
+    }
+
+    for (int i = 0; i < s_album_num; i++) {
+        const sd_file_t *f = &s_album_files[i];
+        lv_obj_t *row = lv_btn_create(s_album_list_box);
+        lv_obj_set_pos(row, 0, i * 68);
+        lv_obj_set_size(row, 680, 60);
+        lv_obj_set_style_bg_color(row, lv_color_hex(0x151B26), 0);
+        lv_obj_set_style_bg_opa(row, LV_OPA_COVER, 0);
+        lv_obj_set_style_bg_color(row, lv_color_hex(0x232C3C), LV_STATE_PRESSED);
+        lv_obj_set_style_bg_opa(row, LV_OPA_COVER, LV_STATE_PRESSED);
+        lv_obj_set_style_radius(row, 14, 0);
+        lv_obj_set_style_border_width(row, 0, 0);
+        lv_obj_set_style_shadow_width(row, 0, 0);
+        lv_obj_set_style_pad_all(row, 0, 0);
+        lv_obj_set_ext_click_area(row, 2);
+        lv_obj_add_event_cb(row, album_list_pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+
+        /* 48×48 圆角缩略图容器：后台解码完成后显示真实图，未就绪先显示色块 + “图” */
+        lv_obj_t *th = lv_obj_create(row);
+        lv_obj_set_pos(th, 18, 6);
+        lv_obj_set_size(th, ALBUM_THUMB_W, ALBUM_THUMB_H);
+        lv_obj_set_style_bg_color(th, lv_color_hex(k_album_th_cols[i % 8]), 0);
+        lv_obj_set_style_bg_opa(th, LV_OPA_COVER, 0);
+        lv_obj_set_style_radius(th, 10, 0);
+        lv_obj_set_style_clip_corner(th, true, 0);
+        lv_obj_set_style_border_width(th, 0, 0);
+        lv_obj_set_style_shadow_width(th, 0, 0);
+        lv_obj_set_style_pad_all(th, 0, 0);
+        lv_obj_set_scroll_dir(th, LV_DIR_NONE);
+        lv_obj_set_clickable(th, false);
+
+        lv_obj_t *th_img = lv_image_create(th);
+        lv_obj_set_pos(th_img, 0, 0);
+        lv_obj_set_size(th_img, ALBUM_THUMB_W, ALBUM_THUMB_H);
+        lv_obj_set_clickable(th_img, false);
+        lv_obj_set_hidden(th_img, true);
+
+        lv_obj_t *th_lab = lv_label_create(th);
+        lv_label_set_text(th_lab, "图");
+        lv_obj_set_style_text_font(th_lab, FONT_CN16, 0);
+        lv_obj_set_style_text_color(th_lab, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_text_opa(th_lab, LV_OPA_80, 0);
+        lv_obj_center(th_lab);
+
+        s_album_list_th_box[i] = th;
+        s_album_list_th_img[i] = th_img;
+        s_album_list_th_lab[i] = th_lab;
+
+        /* 序号 */
+        lv_obj_t *num = lv_label_create(row);
+        char nb[16];
+        snprintf(nb, sizeof(nb), "%02d", i + 1);
+        lv_label_set_text(num, nb);
+        lv_obj_set_pos(num, 82, 19);
+        lv_obj_set_style_text_font(num, FONT_EN20, 0);
+        lv_obj_set_style_text_color(num, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_text_opa(num, LV_OPA_50, 0);
+
+        /* 标题（文件名去扩展名，长名省略号） */
+        char title[SD_STORE_NAME_LEN];
+        snprintf(title, sizeof(title), "%s", f->name);
+        char *dot = strrchr(title, '.');
+        if (dot && dot != title) *dot = '\0';
+        lv_obj_t *name = lv_label_create(row);
+        lv_label_set_text(name, title);
+        lv_obj_set_pos(name, 130, 8);
+        lv_obj_set_size(name, 470, 28);
+        lv_label_set_long_mode(name, LV_LABEL_LONG_MODE_DOTS);
+        lv_obj_set_style_text_font(name, FONT_CN22, 0);
+        lv_obj_set_style_text_color(name, lv_color_hex(0xFFFFFF), 0);
+
+        /* 副标题：JPEG · 文件大小 */
+        char sb[32];
+        unsigned long kb = (unsigned long)((f->size + 1023u) / 1024u);
+        snprintf(sb, sizeof(sb), "JPEG · %lu KB", kb);
+        lv_obj_t *sub = lv_label_create(row);
+        lv_label_set_text(sub, sb);
+        lv_obj_set_pos(sub, 130, 35);
+        lv_obj_set_style_text_font(sub, FONT_CN16, 0);
+        lv_obj_set_style_text_color(sub, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_text_opa(sub, LV_OPA_60, 0);
+
+        /* 右侧箭头 */
+        lv_obj_t *arrow = lv_label_create(row);
+        lv_label_set_text(arrow, LV_SYMBOL_RIGHT);
+        lv_obj_set_style_text_font(arrow, FONT_ICON, 0);
+        lv_obj_set_style_text_color(arrow, lv_color_hex(0xFFFFFF), 0);
+        lv_obj_set_style_text_opa(arrow, LV_OPA_40, 0);
+        lv_obj_align(arrow, LV_ALIGN_RIGHT_MID, -20, 0);
+    }
+    lv_obj_scroll_to_y(s_album_list_box, 0, LV_ANIM_OFF);
+    album_thumb_apply();
+}
+
+static void build_album_list_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_album_list_scr = scr;
+    lv_obj_set_size(scr, UI_W, UI_H);
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0x0A0E14), 0);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(scr, 0, 0);
+    lv_obj_set_style_border_width(scr, 0, 0);
+    lv_obj_set_scroll_dir(scr, LV_DIR_NONE);
+    lv_obj_set_clickable(scr, true);
+
+    /* 左上角返回箭头（回桌面） + 时间 HH:MM */
+    lv_obj_t *back_btn = lv_btn_create(scr);
+    lv_obj_set_size(back_btn, 44, 44);
+    lv_obj_set_pos(back_btn, 18, 12);
+    lv_obj_set_style_bg_opa(back_btn, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(back_btn, 0, 0);
+    lv_obj_set_style_shadow_width(back_btn, 0, 0);
+    lv_obj_set_style_pad_all(back_btn, 0, 0);
+    lv_obj_set_style_radius(back_btn, LV_RADIUS_CIRCLE, 0);
+    lv_obj_t *back = lv_label_create(back_btn);
+    lv_label_set_text(back, LV_SYMBOL_LEFT);
+    lv_obj_set_style_text_font(back, FONT_ICON, 0);
+    lv_obj_set_style_text_color(back, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_opa(back, LV_OPA_80, 0);
+    lv_obj_center(back);
+    lv_obj_add_event_cb(back_btn, album_list_back_cb, LV_EVENT_CLICKED, NULL);
+
+    add_clock_label(scr, 66, 22);
+
+    lv_obj_t *title = lv_label_create(scr);
+    lv_label_set_text(title, "相册目录");
+    lv_obj_set_size(title, 300, 30);
+    lv_obj_set_pos(title, 250, 20);
+    lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(title, FONT_CN22, 0);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), 0);
+
+    /* 一列 5 行可视（行高 60、间隔 8、680 宽居中），上下滚动看全部照片 */
+    s_album_list_box = lv_obj_create(scr);
+    lv_obj_set_pos(s_album_list_box, 60, 68);
+    lv_obj_set_size(s_album_list_box, 680, 400);
+    lv_obj_set_style_bg_opa(s_album_list_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_album_list_box, 0, 0);
+    lv_obj_set_style_radius(s_album_list_box, 0, 0);
+    lv_obj_set_style_pad_all(s_album_list_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_album_list_box, 0, 0);
+    lv_obj_set_scroll_dir(s_album_list_box, LV_DIR_VER);
+    lv_obj_set_scrollbar_mode(s_album_list_box, LV_SCROLLBAR_MODE_ON);
+    lv_obj_set_scroll_elastic(s_album_list_box, true);
+    lv_obj_set_scroll_momentum(s_album_list_box, true);
+    lv_obj_set_clickable(s_album_list_box, true);
+    lv_obj_set_style_bg_color(s_album_list_box, lv_color_hex(0x5F7A94), LV_PART_SCROLLBAR);
+    lv_obj_set_style_bg_opa(s_album_list_box, LV_OPA_80, LV_PART_SCROLLBAR);
+    lv_obj_set_style_width(s_album_list_box, 5, LV_PART_SCROLLBAR);
+    lv_obj_set_style_radius(s_album_list_box, 3, LV_PART_SCROLLBAR);
+}
+
+static void album_list_open(void)
+{
+    /* 懒创建目录页，进入时重新扫描 SD 并重建列表 */
+    if (!s_album_list_scr) build_album_list_screen();
+    album_list_refresh();
+    lv_screen_load_anim(s_album_list_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
 }
 
 /* ============================================================
