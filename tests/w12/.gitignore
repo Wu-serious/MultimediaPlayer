@@ -1,0 +1,18 @@
+certs/
+serve/active.txt
+serve/media_tmp/
+server.log
+__pycache__/
+# 中间排查日志（保留关键验收日志 t1 / t1b / t1n / t3b 与 boot 日志）
+serial_*_t1c.txt
+serial_*_t1d.txt
+serial_*_t1e.txt
+serial_*_t1f.txt
+serial_*_t1g.txt
+serial_*_t1h.txt
+serial_*_t1i.txt
+serial_*_t1j.txt
+serial_*_t1k.txt
+serial_*_t1l.txt
+serial_*_t1m.txt
+serial_*_t3.txt

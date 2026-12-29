@@ -9,6 +9,7 @@
 #include "wifi_mgr.h"
 #include "resource_manifest.h"
 #include "ota_update.h"
+#include "download_mgr.h"
 #include "reader.h"
 #include "photo_cache.h"
 #include "esp_timer.h"
@@ -1834,8 +1835,11 @@ static lv_obj_t *s_res_url_lab = NULL;
 static lv_obj_t *s_res_refresh_btn = NULL;
 static lv_obj_t *s_res_status_lab = NULL;
 static lv_obj_t *s_res_list_box = NULL;
+static lv_obj_t *s_res_dl_lab = NULL;      /* W12：下载状态/进度行 */
 static lv_obj_t *s_res_ota_lab = NULL;
 static lv_obj_t *s_res_ota_btn = NULL;
+static lv_obj_t *s_res_row_sub[RES_MANIFEST_MAX_ITEMS];
+static int       s_res_list_count = 0;
 static res_item_t s_res_fw;
 static bool     s_res_has_fw = false;
 static uint32_t s_res_seen_serial = 0xFFFFFFFFu;
@@ -1864,16 +1868,78 @@ static void res_refresh_cb(lv_event_t *e)
 static void res_ota_cb(lv_event_t *e)
 {
     (void)e;
-    if (!s_res_has_fw || ota_update_is_busy()) return;
+    if (!s_res_has_fw || ota_update_is_busy() || download_mgr_is_busy()) return;
     ota_update_start(&s_res_fw);
     resource_page_refresh();
+}
+
+static void res_row_cb(lv_event_t *e)
+{
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    if (ota_update_is_busy() || download_mgr_is_busy()) return;
+    res_item_t it;
+    if (!resource_manifest_get_item(idx, &it)) return;
+    if (it.type == RES_TYPE_FIRMWARE || it.type == RES_TYPE_UNKNOWN) return;
+    download_mgr_start(&it);
+    resource_page_refresh();
+}
+
+/* 更新单行副标题：W12 下载状态（已下载/下载中/失败/点击下载） */
+static void res_update_row_status(int idx, const res_item_t *it)
+{
+    if (idx < 0 || idx >= RES_MANIFEST_MAX_ITEMS || !s_res_row_sub[idx] || !it) return;
+    char b[128];
+    unsigned long kb = (unsigned long)((it->size + 1023u) / 1024u);
+    uint32_t col = COL_SET_DIM;
+    if (it->type == RES_TYPE_FIRMWARE) {
+        if (it->version[0]) snprintf(b, sizeof(b), "%.23s · v%.23s · %lu KB",
+                                     it->id, it->version, kb);
+        else snprintf(b, sizeof(b), "%.23s · %lu KB", it->id, kb);
+    } else {
+        download_snapshot_t ds;
+        download_mgr_get_snapshot(&ds);
+        bool active = (ds.state == DL_STATE_RUNNING || ds.state == DL_STATE_VERIFY) &&
+                      strcmp(ds.active_id, it->id) == 0;
+        char st[32];
+        if (active) {
+            if (ds.state == DL_STATE_RUNNING) {
+                snprintf(st, sizeof(st), "下载中 %d%%", ds.progress < 0 ? 0 : ds.progress);
+            } else {
+                snprintf(st, sizeof(st), "校验中…");
+            }
+            col = COL_SET_WARN;
+        } else if (download_mgr_is_downloaded(it->id)) {
+            snprintf(st, sizeof(st), "已下载");
+            col = COL_SET_OK;
+        } else if (ds.state == DL_STATE_FAILED && strcmp(ds.active_id, it->id) == 0) {
+            snprintf(st, sizeof(st), "下载失败·点击重试");
+            col = COL_SET_WARN;
+        } else {
+            snprintf(st, sizeof(st), "点击下载");
+        }
+        snprintf(b, sizeof(b), "%.23s · %lu KB · %s", it->id, kb, st);
+    }
+    set_label_if_changed(s_res_row_sub[idx], b);
+    lv_obj_set_style_text_color(s_res_row_sub[idx], lv_color_hex(col), 0);
+}
+
+static void res_update_row_statuses(void)
+{
+    for (int i = 0; i < s_res_list_count && i < RES_MANIFEST_MAX_ITEMS; i++) {
+        res_item_t it;
+        if (s_res_row_sub[i] && resource_manifest_get_item(i, &it)) {
+            res_update_row_status(i, &it);
+        }
+    }
 }
 
 static void res_rebuild_list(void)
 {
     if (!s_res_list_box) return;
     lv_obj_clean(s_res_list_box);
+    for (int i = 0; i < RES_MANIFEST_MAX_ITEMS; i++) s_res_row_sub[i] = NULL;
     int n = resource_manifest_count();
+    s_res_list_count = 0;
     if (n <= 0) {
         lv_obj_t *lab = lv_label_create(s_res_list_box);
         lv_label_set_text(lab, "暂无资源，点击上方“刷新清单”获取");
@@ -1896,7 +1962,12 @@ static void res_rebuild_list(void)
         lv_obj_set_style_shadow_width(row, 0, 0);
         lv_obj_set_style_pad_all(row, 0, 0);
         lv_obj_set_scroll_dir(row, LV_DIR_NONE);
-        lv_obj_set_clickable(row, false);
+        bool clickable = (it.type != RES_TYPE_FIRMWARE && it.type != RES_TYPE_UNKNOWN);
+        lv_obj_set_clickable(row, clickable);
+        if (clickable) {
+            lv_obj_add_event_cb(row, res_row_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+            lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_HL_DK), LV_STATE_PRESSED);
+        }
 
         lv_obj_t *nm = lv_label_create(row);
         lv_label_set_text(nm, it.name);
@@ -1927,7 +1998,10 @@ static void res_rebuild_list(void)
         lv_label_set_long_mode(sub, LV_LABEL_LONG_MODE_DOTS);
         lv_obj_set_style_text_font(sub, FONT_CN16, 0);
         lv_obj_set_style_text_color(sub, lv_color_hex(COL_SET_DIM), 0);
+        s_res_row_sub[i] = sub;
     }
+    s_res_list_count = n;
+    res_update_row_statuses();
     lv_obj_scroll_to_y(s_res_list_box, 0, LV_ANIM_OFF);
 }
 
@@ -1993,6 +2067,50 @@ static void resource_page_refresh(void)
         s_res_seen_status = (int)rst;
         res_rebuild_list();
         res_update_fw_item();
+    }
+
+    res_update_row_statuses();
+
+    download_snapshot_t ds;
+    download_mgr_get_snapshot(&ds);
+    if (s_res_dl_lab) {
+        char b[160];
+        uint32_t col = COL_SET_DIM;
+        switch (ds.state) {
+            case DL_STATE_RUNNING:
+                if (ds.progress >= 0) {
+                    snprintf(b, sizeof(b), "下载中：%.36s %d%%（%llu/%llu KB）",
+                             ds.active_name, ds.progress,
+                             (unsigned long long)(ds.received / 1024),
+                             (unsigned long long)(ds.total / 1024));
+                } else {
+                    snprintf(b, sizeof(b), "下载中：%.36s（已接收 %llu KB）",
+                             ds.active_name, (unsigned long long)(ds.received / 1024));
+                }
+                col = COL_SET_WARN;
+                break;
+            case DL_STATE_VERIFY:
+                snprintf(b, sizeof(b), "正在校验：%.36s…", ds.active_name);
+                col = COL_SET_WARN;
+                break;
+            case DL_STATE_DONE:
+                if (strstr(ds.message, "跳过")) {
+                    snprintf(b, sizeof(b), "重复资源已跳过：%.36s（已下载）", ds.active_name);
+                } else {
+                    snprintf(b, sizeof(b), "下载完成：%.24s → %.64s", ds.active_name, ds.active_path);
+                }
+                col = COL_SET_OK;
+                break;
+            case DL_STATE_FAILED:
+                snprintf(b, sizeof(b), "下载失败：%.100s", ds.message);
+                col = COL_SET_WARN;
+                break;
+            default:
+                snprintf(b, sizeof(b), "点击上方资源行下载音乐/电子书/图片");
+                break;
+        }
+        set_label_if_changed(s_res_dl_lab, b);
+        lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(col), 0);
     }
 
     ota_snapshot_t o;
@@ -2085,7 +2203,7 @@ static void build_resource_screen(void)
 
     s_res_list_box = lv_obj_create(scr);
     lv_obj_set_pos(s_res_list_box, 60, 160);
-    lv_obj_set_size(s_res_list_box, 680, 210);
+    lv_obj_set_size(s_res_list_box, 680, 184);
     lv_obj_set_style_bg_opa(s_res_list_box, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_res_list_box, 0, 0);
     lv_obj_set_style_radius(s_res_list_box, 0, 0);
@@ -2100,6 +2218,14 @@ static void build_resource_screen(void)
     lv_obj_set_style_bg_opa(s_res_list_box, LV_OPA_60, LV_PART_SCROLLBAR);
     lv_obj_set_style_width(s_res_list_box, 5, LV_PART_SCROLLBAR);
     lv_obj_set_style_radius(s_res_list_box, 3, LV_PART_SCROLLBAR);
+
+    s_res_dl_lab = lv_label_create(scr);
+    lv_label_set_text(s_res_dl_lab, "点击上方资源行下载音乐/电子书/图片");
+    lv_obj_set_pos(s_res_dl_lab, 62, 350);
+    lv_obj_set_size(s_res_dl_lab, 676, 22);
+    lv_label_set_long_mode(s_res_dl_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_res_dl_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(COL_SET_DIM), 0);
 
     lv_obj_t *ota_card = make_light_card(scr, 60, 380, 680, 78);
     s_res_ota_lab = lv_label_create(ota_card);
@@ -4266,10 +4392,38 @@ static void album_snap_to(int idx, int from_x, int anim)
     s_album_anim = 1;
 }
 
+/* 离开相册浏览页时释放 27 张页控件，回收内部 RAM 供运行时开启 WiFi 等使用 */
+static void album_browser_release(void)
+{
+    if (!s_album_track) return;
+    lv_anim_delete(s_album_track, (lv_anim_exec_xcb_t)lv_obj_set_x);
+    s_album_anim = 0;
+    s_album_dragging = 0;
+    bool had_result = false;
+    taskENTER_CRITICAL(&s_album_mux);
+    s_album_gen++;
+    s_album_job.has = false;
+    s_album_inflight_photo = -1;
+    if (s_album_result.pending) {
+        s_album_result.pending = false;
+        had_result = true;
+    }
+    taskEXIT_CRITICAL(&s_album_mux);
+    if (had_result && s_album_ack) xSemaphoreGive(s_album_ack);
+    lv_obj_clean(s_album_track);
+    lv_obj_clean(s_album_dots_box);
+    if (s_album_pages) memset(s_album_pages, 0, sizeof(album_page_t) * ALBUM_MAX_PHOTOS);
+    memset(s_album_dots, 0, sizeof(s_album_dots));
+    s_album_dot_cnt = 0;
+    s_album_idx = 0;
+    s_album_view_idx = 0;
+}
+
 /* 浏览页左上角箭头 → 返回相册目录页重新选图 */
 static void album_back_cb(lv_event_t *e)
 {
     (void)e;
+    album_browser_release();
     if (!s_album_list_scr) build_album_list_screen();
     album_list_refresh();
     lv_screen_load_anim(s_album_list_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
@@ -4494,7 +4648,9 @@ static void album_alloc(void)
     if (!s_album_task && s_album_ack) {
         /* 钉在 CPU1：与 LVGL/音频所在的 CPU0 并行，解码不抢占 UI；
          * 前提：.text 跑在 flash（已关 PSRAM XIP），CPU1 取指速度正常 */
-        if (xTaskCreatePinnedToCore(album_worker_task, "album_dec", 8192, NULL, 4, &s_album_task, 1) != pdPASS) {
+        /* W12：WiFi 开启时 CPU1 软件 JPEG 解码异常慢（对照 CPU0 正常），改钉 CPU0；
+         * 优先级 4 低于 LVGL/音频/WiFi，解码期间 UI 仍可响应 */
+        if (xTaskCreatePinnedToCore(album_worker_task, "album_dec", 8192, NULL, 4, &s_album_task, 0) != pdPASS) {
             s_album_task = NULL;
             printf("[ALBUM] decode task create FAIL, fallback sync\r\n");
         }
@@ -4671,6 +4827,14 @@ static const uint32_t k_album_th_cols[8] = {
 static void album_list_back_cb(lv_event_t *e)
 {
     (void)e;
+    wifi_mgr_resume();
+    /* 返回桌面时清空目录行控件，释放大量小对象占用的内部 RAM */
+    if (s_album_list_box) lv_obj_clean(s_album_list_box);
+    for (int i = 0; i < ALBUM_MAX_PHOTOS; i++) {
+        s_album_list_th_box[i] = NULL;
+        s_album_list_th_img[i] = NULL;
+        s_album_list_th_lab[i] = NULL;
+    }
     lv_screen_load_anim(s_home_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
 }
 
@@ -4953,6 +5117,8 @@ static void build_album_list_screen(void)
 
 static void album_list_open(void)
 {
+    /* W12：相册离线浏览暂停 WiFi，避免驱动告警风暴拖慢软件 JPEG 解码 */
+    wifi_mgr_suspend();
     /* 懒创建目录页，进入时重新扫描 SD 并重建列表 */
     if (!s_album_list_scr) build_album_list_screen();
     album_list_refresh();

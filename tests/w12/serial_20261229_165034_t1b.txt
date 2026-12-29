@@ -1,0 +1,3783 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-29T16:50:34
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402c0020 size=91544h (595268) map
+I (212) esp_image: segment 1: paddr=000b156c vaddr=2f000000 size=0eaach ( 60076) load
+I (225) esp_image: segment 2: paddr=000c0020 vaddr=40000020 size=2b2270h (2826864) map
+I (663) esp_image: segment 3: paddr=00372298 vaddr=2f00eaac size=0adach ( 44460) load
+I (673) esp_image: segment 4: paddr=0037d04c vaddr=2f019880 size=06ca8h ( 27816) load
+I (686) boot: Loaded app from partition at offset 0x20000
+I (687) boot: Disabling RNG early entropy source...
+I (698) oct_psram: vendor id    : 0x0d (AP)
+I (698) oct_psram: Latency      : 0x01 (Fixed)
+I (698) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (699) oct_psram: dev id       : 0x03 (generation 4)
+I (703) oct_psram: density      : 0x05 (128 Mbit)
+I (708) oct_psram: good-die     : 0x06 (Pass)
+I (712) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (717) oct_psram: BurstType    : 0x00 ( Wrap)
+I (721) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (725) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (730) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (735) oct_psram: DriveStrength: 0x00 (1/1)
+I (739) MSPI Timing: Enter psram timing tuning
+I (891) esp_psram: Found 16MB PSRAM device
+I (891) esp_psram: Speed: 250MHz
+I (892) oct_psram: psram CS IO is dedicated
+I (892) cpu_start: Multicore app
+I (905) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (905) cpu_start: Pro cpu start user code
+I (905) cpu_start: cpu freq: 320000000 Hz
+I (907) app_init: Application information:
+I (911) app_init: Project name:     player
+I (915) app_init: App version:      0.6.0-w12
+I (919) app_init: Compile time:     Dec 29 2026 16:29:46
+I (924) app_init: ELF file SHA256:  766f4b5a1...
+I (928) app_init: ESP-IDF:          v6.1-dirty
+I (932) efuse_init: Min chip rev:     v0.0
+I (936) efuse_init: Max chip rev:     v0.99 
+I (940) efuse_init: Chip rev:         v0.0
+I (944) heap_init: Initializing. RAM available for dynamic allocation:
+I (950) heap_init: At 2F02EF20 len 0004C090 (304 KiB): RAM
+I (955) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (961) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (966) esp_psram: Adding pool of 16362K of PSRAM memory to heap allocator
+I (973) spi_flash: detected chip: generic
+I (976) spi_flash: flash io: qio
+I (980) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (986) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (992) oct_psram: psram CS IO is dedicated
+I (996) coexist: coex firmware version: a830d28
+I (1000) coexist: coexist rom version cdcf52b
+I (1005) main_task: Started on CPU0
+I (1016) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1017) main_task: Calling app_main()
+I (1039) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (1046) S31-Korvo: RGB LCD initialized
+I (1047) esp_lvgl:adapter: Decoder initialized successfully
+I (1047) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1052) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1055) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1062) esp_lvgl:bridge: Initializing hardware resources
+I (1067) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1073) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1078) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1084) S31-Korvo: GT1151 touch initialized
+W (1088) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1098) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1107) esp_lvgl:adapter: LVGL task started successfully
+I (1128) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1128) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1131) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1137) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1143) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1149) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1195) ui_fonts: loaded font sc16.bin: 881912 bytes, line_height=20
+I (1236) ui_fonts: loaded font sc22.bin: 1594480 bytes, line_height=26
+I (1320) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1404) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1404) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+W (1490) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1491) S31-Korvo: Audio I2S initialized
+I (1493) BTDM_INIT: BTDM version [39ed4dc]
+W (1496) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1509) BREDR_INIT: BT controller compile version [beae498]
+I (1585) BTDM_INIT: BTDM controller init OK
+I (1585) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1654) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1735) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1735) BT_AUD_AVRC_CT: CT init success
+W (1735) BT_BTC: A2DP Enable with AVRC
+W (1737) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1749) BT_AUD_HOST_BDROID: GAP event: 10
+I (1750) BT_AUD_HOST_BDROID: GAP event: 10
+I (1753) BT_AUD_HOST_BDROID: GAP event: 10
+I (1758) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1763) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1768) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1773) BT_AUD_A2D_SRC: A2DP source initialized
+I (1777) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=0)
+I (1792) pp: pp rom version: 395df10
+I (1793) main_task: Returned from app_main()
+I (1794) net80211: net80211 rom version: 395df10
+I (1804) wifi:wifi driver task: 2f063880, prio:23, stack:6656, core=0
+I (1816) wifi:wifi firmware version: e12a754
+I (1816) wifi:wifi certification version: v7.0
+I (1817) wifi:config NVS flash: enabled
+I (1820) wifi:config nano formatting: disabled
+I (1825) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (1831) wifi:Init data frame dynamic rx buffer num: 32
+I (1836) wifi:Init dynamic rx mgmt buffer num: 5
+I (1840) wifi:Init management short buffer num: 8
+I (1845) wifi:Init static tx buffer num: 2
+I (1849) wifi:Init tx cache buffer num: 8
+I (1852) wifi:Init static tx FG buffer num: 2
+I (1856) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (1862) wifi:Init static rx buffer num: 2
+I (1866) wifi:Init dynamic rx buffer num: 32
+I (1871) wifi_init: accept mbox: 6
+I (1873) wifi_init: tcpip mbox: 32
+I (1876) wifi_init: udp mbox: 6
+I (1879) wifi_init: tcp mbox: 6
+I (1882) wifi_init: tcp tx win: 5760
+I (1885) wifi_init: tcp rx win: 5760
+I (1889) wifi_init: tcp mss: 1440
+I (1892) wifi_init: WiFi/LWIP prefer SPIRAM
+I (1896) wifi:Set ps type: 0, coexist: 0
+
+I (1910) ES8389: Work in Slave mode
+I (1917) ES8389: Clock source: BCLK PIN
+I (1927) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1927) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1927) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1938) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=测试音频一.mp3 path=/sdcard/music/测试音频一.mp3 size=36018
+[SD] id=7 name=测试音频三.mp3 path=/sdcard/music/测试音频三.mp3 size=36018
+[SD] id=8 name=测试音频二.mp3 path=/sdcard/music/测试音频二.mp3 size=36018
+[SD] id=9 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=10 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=11 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=12 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=13 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] id=14 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+W (2123) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2136) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2141) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2146) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2151) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2156) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2162) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2167) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2172) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2177) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2182) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2187) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2192) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2197) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2203) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2208) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2214) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2220) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2226) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2233) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2239) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2245) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2251) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2258) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2264) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2270) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2277) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2281) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[SD] id=15 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+I (2291) wifi:new:<8,0>, old:<1,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (2305) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2311) wifi:state: init -> auth (0xb0)
+[SD] scan done: 15 file(s) in music
+[SD] rescan done: mount_ok=1 tracks=15 message=ok
+I (2320) wifi:state: auth -> assoc (0x0)
+[AUDIO] RESUME bookmark: id=8 file=测试音频二.mp3 pos=1s vol=27
+I (2334) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0, run:0]
+I (2340) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f068a74-0x2f068a74, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (3327) wifi:state: assoc -> init (0x400)
+I (3329) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=4
+[WIFI] retry in 1s (attempt 1)
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (4339) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (4339) wifi:state: init -> auth (0xb0)
+I (4345) wifi:state: auth -> assoc (0x0)
+I (4371) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (4371) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (4378) wifi:state: assoc -> run (0x10)
+I (4382) wifi:(trc)phytype:CBW20-SGI, snr:67, maxRate:144, highestRateIdx:0
+W (4388) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (4397) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:67, ampduState:wait operational
+I (4408) wifi:ifidx:0, rssi:-28, nf:-95, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (4419) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (4440) wifi:connected with 汐殇的nova 11, aid = 22, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (4440) wifi:security: WPA2-PSK, phy: bgn, rssi: -28, cipher(pairwise:0x3, group:0x3), pmf:1
+I (4448) wifi:pm start, type: 0, twt_start:0
+
+I (4450) wifi:pm start, type:0, aid:0x16, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (4462) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (4470) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (5616) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-30
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13410008 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-29 16:50:46 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409796 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409796 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409796 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409708 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ok items=9 ver=1
+[DL] index loaded entries=8
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ok items=9 ver=1
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] start id=w12_book_02 type=电子书 name=测试书籍二 size=108
+[RES] ca.pem loaded 1158 bytes
+[DL] progress id=w12_book_02 100% (108/108)
+[DL] sha256 ok id=w12_book_02
+[DL] done id=w12_book_02 type=电子书 path=/sdcard/books/测试书籍二.txt size=108 sha256=ok
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13263664 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13124876 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] cmd=5 arg=5 total=1
+[AUDIO] uri dbg pipe=0x5034bbd0 in=0x5034c10c set_ret=0 uri=/sdcard/music/测试音频一.mp3 path=0x2f04bb50
+I (564794) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0x5034daa8, run:0]
+W (564801) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (564806) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (564812) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (564821) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=32 data=16 mask=0x3 frame=64
+I (564830) I2S_RECONFIG: Reconfig active TX: yes enabled=yes total=2->2 slot=16->32 mask=0x3->0x3 frame=32->64
+W (564840) i2s_common: APLL is occupied already, it is working at 22579193 Hz while the expected frequency is 22579200 Hz
+W (564851) i2s_common: Trying to work at 22579193 Hz...
+W (564856) i2s_common: APLL is occupied already, it is working at 22579193 Hz while the expected frequency is 22579200 Hz
+W (564866) i2s_common: Trying to work at 22579193 Hz...
+I (564871) I2S_HW: TDM TX: 44100Hz data/slot=16/32b ws=32 slots=2 mask=0x3 mclk=256x bdiv=8
+I (564879) I2S_HW: I2S channel info: port=0 role=MASTER dir=TX mode=TDM enabled=0 sclk=22579193Hz mclk=11289596Hz bclk=2822400Hz dma=5760B
+I (565086) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=27
+I (565092) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/music/测试音频一.mp3
+I (565096) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (565097) ESP_GMF_TASK: One times job is complete, del[wk:0x5034daa8, ctx:0x5034bc14, label:aud_dec_open]
+I (565106) ESP_GMF_PORT: ACQ IN, new self payload:0x5034fdc8, port:0x5034c220, el:0x5034bc14-aud_dec
+I (565116) ESP_ES_PARSER: The version of es_parser is v1.0.1
+W (565121) ESP_GMF_ASMP_DEC: Not enough memory for out, need:4608, old: 1024, new: 4608
+I (565130) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bd1c, label:aud_ch_cvt_open]
+I (565138) ESP_GMF_TASK: One times job is complete, del[wk:0x5034db58, ctx:0x5034be6c, label:aud_bit_cvt_open]
+I (565148) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bfb8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=6 file=测试音频一.mp3 sec=0/3 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=6 total=383ms pre=4ms idx=0ms gmf=300ms
+[UI] meta 测试音频一.mp3: title=[] artist=[]
+[AUDIO] STAT state=1 track=6 vol=27 min_heap=13088520 err_cnt=0 pos=2s dur=3s ch=1/1 sleep=0s
+[AUDIO] cmd=5 arg=6 total=2
+I (567825) ESP_GMF_FILE: CLose, 0x5034c10c, pos = 32256/36018
+I (567825) ESP_GMF_CODEC_DEV: CLose, 0x5034c260, pos = 474812/0
+I (567826) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bc14, label:aud_dec_close]
+I (567835) ESP_GMF_TASK: One times job is complete, del[wk:0x503516cc, ctx:0x5034bd1c, label:aud_ch_cvt_close]
+I (567844) ESP_GMF_TASK: One times job is complete, del[wk:0x503516f4, ctx:0x5034be6c, label:aud_bit_cvt_close]
+I (567854) ESP_GMF_TASK: One times job is complete, del[wk:0x5035171c, ctx:0x5034bfb8, label:aud_rate_cvt_close]
+I (567864) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0, run:0]
+I (567872) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0, run:0]
+[AUDIO] codec close: PA off
+[AUDIO] uri dbg pipe=0x5034bbd0 in=0x5034c10c set_ret=0 uri=/sdcard/music/测试音频三.mp3 path=0x2f04bb50
+I (567898) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0x503514f0, run:0]
+W (567907) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (567912) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (567918) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (567927) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=32 data=16 mask=0x3 frame=64
+I (567937) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=32->32 mask=0x3->0x3 frame=64->64
+I (568139) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=27
+I (568145) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/music/测试音频三.mp3
+I (568149) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (568150) ESP_GMF_TASK: One times job is complete, del[wk:0x503514f0, ctx:0x5034bc14, label:aud_dec_open]
+I (568160) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (568168) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bd1c, label:aud_ch_cvt_open]
+I (568175) ESP_GMF_TASK: One times job is complete, del[wk:0x5034db6c, ctx:0x5034be6c, label:aud_bit_cvt_open]
+I (568184) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bfb8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=7 file=测试音频三.mp3 sec=0/3 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=7 total=410ms pre=3ms idx=0ms gmf=339ms
+[UI] meta 测试音频三.mp3: title=[] artist=[]
+[AUDIO] cmd=5 arg=7 total=3
+I (569062) ESP_GMF_FILE: CLose, 0x5034c10c, pos = 12288/36018
+I (569062) ESP_GMF_CODEC_DEV: CLose, 0x5034c260, pos = 156860/0
+I (569063) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bc14, label:aud_dec_close]
+I (569072) ESP_GMF_TASK: One times job is complete, del[wk:0x5034db44, ctx:0x5034bd1c, label:aud_ch_cvt_close]
+I (569081) ESP_GMF_TASK: One times job is complete, del[wk:0x5034db6c, ctx:0x5034be6c, label:aud_bit_cvt_close]
+I (569091) ESP_GMF_TASK: One times job is complete, del[wk:0x5034db94, ctx:0x5034bfb8, label:aud_rate_cvt_close]
+I (569101) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0, run:0]
+I (569109) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0, run:0]
+[AUDIO] codec close: PA off
+[AUDIO] uri dbg pipe=0x5034bbd0 in=0x5034c10c set_ret=0 uri=/sdcard/music/测试音频二.mp3 path=0x2f04bb50
+I (569135) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0668a4-0x2f0668a4, wk:0x5034d2f8, run:0]
+W (569144) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (569149) ADEV_CODEC: MCLK multiple is not set, default to 256
+I (569155) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (569164) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=32 data=16 mask=0x3 frame=64
+I (569173) I2S_RECONFIG: Reconfig active TX: no enabled=no total=2->2 slot=32->32 mask=0x3->0x3 frame=64->64
+I (569376) ADEV_CODEC: Opened Output codec device, current map is 0x21
+[AUDIO] codec open: PA on vol=27
+I (569382) ESP_GMF_FILE: Open, dir:1, uri:/sdcard/music/测试音频二.mp3
+I (569386) ESP_GMF_FILE: File size: 36018 byte, file position: 0
+I (569387) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bc14, label:aud_dec_open]
+I (569397) ESP_ES_PARSER: The version of es_parser is v1.0.1
+I (569406) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bd1c, label:aud_ch_cvt_open]
+I (569412) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d394, ctx:0x5034be6c, label:aud_bit_cvt_open]
+I (569421) ESP_GMF_TASK: One times job is complete, del[wk:0x5034d2f8, ctx:0x5034bfb8, label:aud_rate_cvt_open]
+[AUDIO] PLAY id=8 file=测试音频二.mp3 sec=0/3 ch=1/1 book=SINGLE
+[AUDIO] PERF play id=8 total=395ms pre=3ms idx=0ms gmf=327ms
+[UI] meta 测试音频二.mp3: title=[] artist=[]
+[AUDIO] cmd=0 arg=0 total=4
+I (570375) ESP_GMF_TASK: Pause task, [TSK_0x2f0668a4-0x2f0668a4, wk:0x5034d42c, job:0x5034bfb8-aud_rate_cvt_proc],st:ESP_GMF_EVENT_STATE_RUNNING
+[AUDIO] codec close: PA off
+[AUDIO] pause id=8 pos=0s
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+W (573192) wifi:m f null
+
+W (573295) wifi:m f null
+
+W (573397) wifi:m f null
+
+W (573500) wifi:m f null
+
+W (573602) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=12328384 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (573704) wifi:m f null
+
+W (573909) wifi:m f null
+
+W (574012) wifi:m f null
+
+W (574728) wifi:m f null
+
+W (574831) wifi:m f null
+
+W (574933) wifi:m f null
+
+W (575036) wifi:m f null
+
+W (575138) wifi:m f null
+
+W (575240) wifi:m f null
+
+W (575343) wifi:m f null
+
+W (575445) wifi:m f null
+
+W (575548) wifi:m f null
+
+W (575650) wifi:m f null
+
+W (575752) wifi:m f null
+
+W (575855) wifi:m f null
+
+W (575957) wifi:m f null
+
+W (576060) wifi:m f null
+
+W (576162) wifi:m f null
+
+W (576264) wifi:m f null
+
+W (576367) wifi:m f null
+
+W (576469) wifi:m f null
+
+W (576572) wifi:m f null
+
+W (576674) wifi:m f null
+
+W (576776) wifi:m f null
+
+W (576879) wifi:m f null
+
+W (576981) wifi:m f null
+
+W (577084) wifi:m f null
+
+W (577186) wifi:m f null
+
+W (577288) wifi:m f null
+
+W (577391) wifi:m f null
+
+W (577493) wifi:m f null
+
+W (577596) wifi:m f null
+
+W (577698) wifi:m f null
+
+W (577800) wifi:m f null
+
+W (577903) wifi:m f null
+
+W (578005) wifi:m f null
+
+W (578108) wifi:m f null
+
+W (578210) wifi:m f null
+
+W (578312) wifi:m f null
+
+W (578415) wifi:m f null
+
+W (578517) wifi:m f null
+
+W (578620) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8469748 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (578722) wifi:m f null
+
+W (578824) wifi:m f null
+
+W (578927) wifi:m f null
+
+W (579029) wifi:m f null
+
+W (579132) wifi:m f null
+
+W (579234) wifi:m f null
+
+W (579336) wifi:m f null
+
+W (579439) wifi:m f null
+
+W (579541) wifi:m f null
+
+W (579644) wifi:m f null
+
+W (579746) wifi:m f null
+
+W (579848) wifi:m f null
+
+W (579951) wifi:m f null
+
+W (580053) wifi:m f null
+
+W (580156) wifi:m f null
+
+W (580258) wifi:m f null
+
+W (580360) wifi:m f null
+
+W (580463) wifi:m f null
+
+W (580565) wifi:m f null
+
+W (580668) wifi:m f null
+
+W (580770) wifi:m f null
+
+W (580872) wifi:m f null
+
+W (580975) wifi:m f null
+
+W (581077) wifi:m f null
+
+W (581180) wifi:m f null
+
+W (581282) wifi:m f null
+
+W (581384) wifi:m f null
+
+W (581487) wifi:m f null
+
+W (581589) wifi:m f null
+
+W (581692) wifi:m f null
+
+W (581794) wifi:m f null
+
+W (581896) wifi:m f null
+
+W (581999) wifi:m f null
+
+W (582101) wifi:m f null
+
+W (582204) wifi:m f null
+
+W (582291) wifi:m f null
+
+W (582306) wifi:m f null
+
+W (582408) wifi:m f null
+
+W (582511) wifi:m f null
+
+W (582613) wifi:m f null
+
+W (582716) wifi:m f null
+
+W (582818) wifi:m f null
+
+W (582921) wifi:m f null
+
+W (583023) wifi:m f null
+
+W (583125) wifi:m f null
+
+W (583228) wifi:m f null
+
+W (583330) wifi:m f null
+
+W (583433) wifi:m f null
+
+W (583535) wifi:m f null
+
+W (583637) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8468364 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (583740) wifi:m f null
+
+W (583842) wifi:m f null
+
+W (583945) wifi:m f null
+
+W (584047) wifi:m f null
+
+W (584149) wifi:m f null
+
+W (584252) wifi:m f null
+
+W (584354) wifi:m f null
+
+W (584457) wifi:m f null
+
+W (584559) wifi:m f null
+
+E (584640) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (584640) task_wdt:  - IDLE1 (CPU 1)
+E (584640) task_wdt: Tasks currently running:
+E (584640) task_wdt: CPU 0: lvgl
+E (584640) task_wdt: CPU 1: album_dec
+E (584640) task_wdt: Print CPU 1 registers
+CW (584661) wifi:m f null
+
+ore  1 register dump:
+MEPC    : 0x400ed5ee  RA      : 0x400e537a  SP      : 0x2f076cd0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e004eb8  T1      : 0x00000000  T2      : 0x2e004f18  
+S0/FP   : 0x2e004f08  S1      : 0x2e004ef8  A0      : 0x2e004eb0  A1      : 0x00000000  
+A2      : 0x2f074a68  A3      : 0x2e005460  A4      : 0x00000000  A5      : 0x400ed486  
+A6      : 0x00000018  A7      : 0x00000000  S2      : 0x2e004ed8  S3      : 0x2e004ee8  
+S4      : 0x2e004ec8  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e004ec0  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e004ec0  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e004f28  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (584764) wifi:m f null
+
+W (584866) wifi:m f null
+
+W (584969) wifi:m f null
+
+W (585071) wifi:m f null
+
+W (585173) wifi:m f null
+
+W (585276) wifi:m f null
+
+W (585378) wifi:m f null
+
+W (585481) wifi:m f null
+
+W (585583) wifi:m f null
+
+W (585685) wifi:m f null
+
+W (585788) wifi:m f null
+
+W (585890) wifi:m f null
+
+W (585993) wifi:m f null
+
+W (586095) wifi:m f null
+
+W (586197) wifi:m f null
+
+W (586300) wifi:m f null
+
+W (586402) wifi:m f null
+
+W (586504) wifi:m f null
+
+W (586607) wifi:m f null
+
+W (586709) wifi:m f null
+
+W (586812) wifi:m f null
+
+W (586914) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=27
+W (587017) wifi:m f null
+
+W (587224) wifi:m f null
+
+W (587325) wifi:m f null
+
+I (587340) photo_cache: slots ready: 3 x 768000 B psram
+W (587426) wifi:m f null
+
+W (587529) wifi:m f null
+
+W (587631) wifi:m f null
+
+W (587733) wifi:m f null
+
+W (587836) wifi:m f null
+
+W (587938) wifi:m f null
+
+W (588040) wifi:m f null
+
+W (588143) wifi:m f null
+
+W (588245) wifi:m f null
+
+W (588348) wifi:m f null
+
+W (588450) wifi:m f null
+
+W (588552) wifi:m f null
+
+W (588655) wifi:m f null
+
+W (588757) wifi:m f null
+
+W (588860) wifi:m f null
+
+W (588962) wifi:m f null
+
+W (589064) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (589167) wifi:m f null
+
+W (589269) wifi:m f null
+
+W (589372) wifi:m f null
+
+W (589474) wifi:m f null
+
+W (589576) wifi:m f null
+
+W (589679) wifi:m f null
+
+W (589781) wifi:m f null
+
+W (589884) wifi:m f null
+
+W (589986) wifi:m f null
+
+W (590088) wifi:m f null
+
+W (590191) wifi:m f null
+
+W (590293) wifi:m f null
+
+W (590396) wifi:m f null
+
+W (590498) wifi:m f null
+
+W (590600) wifi:m f null
+
+W (590703) wifi:m f null
+
+W (590805) wifi:m f null
+
+W (590908) wifi:m f null
+
+W (591010) wifi:m f null
+
+W (591112) wifi:m f null
+
+W (591215) wifi:m f null
+
+W (591317) wifi:m f null
+
+W (591420) wifi:m f null
+
+W (591522) wifi:m f null
+
+W (591624) wifi:m f null
+
+W (591727) wifi:m f null
+
+W (591829) wifi:m f null
+
+W (591932) wifi:m f null
+
+W (592034) wifi:m f null
+
+W (592136) wifi:m f null
+
+W (592239) wifi:m f null
+
+W (592341) wifi:m f null
+
+W (592444) wifi:m f null
+
+W (592546) wifi:m f null
+
+W (592649) wifi:m f null
+
+W (592751) wifi:m f null
+
+W (592853) wifi:m f null
+
+W (592956) wifi:m f null
+
+W (593058) wifi:m f null
+
+W (593160) wifi:m f null
+
+W (593263) wifi:m f null
+
+W (593365) wifi:m f null
+
+W (593468) wifi:m f null
+
+W (593570) wifi:m f null
+
+W (593673) wifi:m f null
+
+W (593775) wifi:m f null
+
+W (593877) wifi:m f null
+
+W (593980) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (594082) wifi:m f null
+
+W (594184) wifi:m f null
+
+W (594287) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+E (594640) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (594640) task_wdt:  - IDLE1 (CPU 1)
+E (594640) task_wdt: Tasks currently running:
+E (594640) task_wdt: CPU 0: lvgl
+E (594640) task_wdt: CPU 1: album_dec
+E (594640) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed5d4  RA      : 0x400e53de  SP      : 0x2f076cd0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e00503a  T1      : 0x00000000  T2      : 0x2e005098  
+S0/FP   : 0x2e005088  S1      : 0x2e005078  A0      : 0x2e005030  A1      : 0x00000000  
+A2      : 0x2f074aea  A3      : 0x2e005650  A4      : 0x00000000  A5      : 0x2e004218  
+A6      : 0x00000078  A7      : 0x00000000  S2      : 0x2e005058  S3      : 0x2e005068  
+S4      : 0x2e005048  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e005040  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e005040  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e0050a8  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (595004) wifi:m f null
+
+W (595106) wifi:m f null
+
+W (595209) wifi:m f null
+
+W (595311) wifi:m f null
+
+W (595413) wifi:m f null
+
+W (595516) wifi:m f null
+
+W (595618) wifi:m f null
+
+W (595721) wifi:m f null
+
+W (595823) wifi:m f null
+
+W (595925) wifi:m f null
+
+W (596745) wifi:m f null
+
+W (596847) wifi:m f null
+
+W (596949) wifi:m f null
+
+W (597052) wifi:m f null
+
+W (597154) wifi:m f null
+
+W (597257) wifi:m f null
+
+W (597359) wifi:m f null
+
+W (597461) wifi:m f null
+
+W (597564) wifi:m f null
+
+W (597666) wifi:m f null
+
+W (597769) wifi:m f null
+
+W (597871) wifi:m f null
+
+W (597973) wifi:m f null
+
+W (598076) wifi:m f null
+
+W (598178) wifi:m f null
+
+W (598281) wifi:m f null
+
+W (598383) wifi:m f null
+
+W (598485) wifi:m f null
+
+W (598588) wifi:m f null
+
+W (598690) wifi:m f null
+
+W (598793) wifi:m f null
+
+W (598895) wifi:m f null
+
+W (598997) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (599100) wifi:m f null
+
+W (599202) wifi:m f null
+
+W (599305) wifi:m f null
+
+W (599407) wifi:m f null
+
+W (599509) wifi:m f null
+
+W (599612) wifi:m f null
+
+W (599714) wifi:m f null
+
+W (599817) wifi:m f null
+
+W (599919) wifi:m f null
+
+W (600021) wifi:m f null
+
+W (600124) wifi:m f null
+
+W (600226) wifi:m f null
+
+W (600329) wifi:m f null
+
+W (600431) wifi:m f null
+
+W (600533) wifi:m f null
+
+W (600636) wifi:m f null
+
+W (600738) wifi:m f null
+
+W (600841) wifi:m f null
+
+W (600943) wifi:m f null
+
+W (601045) wifi:m f null
+
+W (601148) wifi:m f null
+
+W (601250) wifi:m f null
+
+W (601353) wifi:m f null
+
+W (601455) wifi:m f null
+
+W (601557) wifi:m f null
+
+W (601660) wifi:m f null
+
+W (601762) wifi:m f null
+
+W (601865) wifi:m f null
+
+W (601967) wifi:m f null
+
+W (602069) wifi:m f null
+
+W (602172) wifi:m f null
+
+W (602274) wifi:m f null
+
+W (602377) wifi:m f null
+
+W (602479) wifi:m f null
+
+W (602581) wifi:m f null
+
+W (602684) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=27
+W (602786) wifi:m f null
+
+W (603006) wifi:m f null
+
+W (603095) wifi:m f null
+
+W (603196) wifi:m f null
+
+W (603298) wifi:m f null
+
+W (603400) wifi:m f null
+
+W (603503) wifi:m f null
+
+W (603605) wifi:m f null
+
+W (603708) wifi:m f null
+
+W (603810) wifi:m f null
+
+W (603912) wifi:m f null
+
+W (604015) wifi:m f null
+
+W (604117) wifi:m f null
+
+W (604220) wifi:m f null
+
+W (604322) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (604424) wifi:m f null
+
+W (604527) wifi:m f null
+
+W (604629) wifi:m f null
+
+E (604640) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (604640) task_wdt:  - IDLE1 (CPU 1)
+E (604640) task_wdt: Tasks currently running:
+E (604640) task_wdt: CPU 0: IDLE0
+E (604640) task_wdt: CPU 1: album_dec
+E (604640) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed6a4  RA      : 0x400e53c2  SP      : 0x2f076cd0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x00000020  T1      : 0x0000029d  T2      : 0x00000357  
+S0/FP   : 0x000000fa  S1      : 0xffffffe3  A0      : 0x00000451  A1      : 0x2f01daf4  
+A2      : 0xfffffdfe  A3      : 0x2e0055e0  A4      : 0x0000046c  A5      : 0xfffffeda  
+A6      : 0x00000004  A7      : 0x0000016a  S2      : 0x000002c5  S3      : 0x00000325  
+S4      : 0x0004a7bd  S5      : 0x00000010  S6      : 0x00000487  S7      : 0xffffffa0  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0xffffffe6  S11     : 0xffffffe5  
+T3      : 0x2e005000  T4      : 0x00000115  T5      : 0x000001d9  T6      : 0x00001000  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (604732) wifi:m f null
+
+W (604834) wifi:m f null
+
+W (604937) wifi:m f null
+
+W (605039) wifi:m f null
+
+W (605141) wifi:m f null
+
+W (605244) wifi:m f null
+
+W (605346) wifi:m f null
+
+W (605448) wifi:m f null
+
+W (605551) wifi:m f null
+
+W (605653) wifi:m f null
+
+W (605756) wifi:m f null
+
+W (605858) wifi:m f null
+
+W (605960) wifi:m f null
+
+W (606063) wifi:m f null
+
+W (606165) wifi:m f null
+
+W (606268) wifi:m f null
+
+W (606370) wifi:m f null
+
+W (606472) wifi:m f null
+
+W (606575) wifi:m f null
+
+W (606677) wifi:m f null
+
+W (606780) wifi:m f null
+
+W (606882) wifi:m f null
+
+W (606984) wifi:m f null
+
+W (607087) wifi:m f null
+
+W (607189) wifi:m f null
+
+W (607292) wifi:m f null
+
+W (607394) wifi:m f null
+
+W (607496) wifi:m f null
+
+W (607599) wifi:m f null
+
+W (607701) wifi:m f null
+
+W (607804) wifi:m f null
+
+W (607906) wifi:m f null
+
+W (608008) wifi:m f null
+
+W (608111) wifi:m f null
+
+W (608213) wifi:m f null
+
+W (608316) wifi:m f null
+
+W (608418) wifi:m f null
+
+W (608520) wifi:m f null
+
+W (608623) wifi:m f null
+
+W (608725) wifi:m f null
+
+W (608828) wifi:m f null
+
+W (608930) wifi:m f null
+
+W (609032) wifi:m f null
+
+W (609135) wifi:m f null
+
+W (609237) wifi:m f null
+
+W (609340) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (609442) wifi:m f null
+
+W (609544) wifi:m f null
+
+W (609647) wifi:m f null
+
+W (609749) wifi:m f null
+
+W (609852) wifi:m f null
+
+W (609954) wifi:m f null
+
+W (610056) wifi:m f null
+
+W (610159) wifi:m f null
+
+W (610261) wifi:m f null
+
+W (610364) wifi:m f null
+
+W (610466) wifi:m f null
+
+W (610568) wifi:m f null
+
+W (610671) wifi:m f null
+
+W (610773) wifi:m f null
+
+W (610876) wifi:m f null
+
+W (610978) wifi:m f null
+
+W (611080) wifi:m f null
+
+W (611183) wifi:m f null
+
+W (611285) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+W (611797) wifi:m f null
+
+W (611900) wifi:m f null
+
+W (612002) wifi:m f null
+
+W (612105) wifi:m f null
+
+W (612207) wifi:m f null
+
+W (612285) wifi:m f null
+
+W (612309) wifi:m f null
+
+W (612412) wifi:m f null
+
+W (612514) wifi:m f null
+
+W (612617) wifi:m f null
+
+W (612719) wifi:m f null
+
+W (612821) wifi:m f null
+
+W (612924) wifi:m f null
+
+W (613026) wifi:m f null
+
+W (613128) wifi:m f null
+
+W (613231) wifi:m f null
+
+W (613333) wifi:m f null
+
+W (613436) wifi:m f null
+
+W (613538) wifi:m f null
+
+W (613641) wifi:m f null
+
+W (613743) wifi:m f null
+
+W (613845) wifi:m f null
+
+W (613948) wifi:m f null
+
+W (614050) wifi:m f null
+
+W (614153) wifi:m f null
+
+W (614255) wifi:m f null
+
+W (614357) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (614460) wifi:m f null
+
+W (614562) wifi:m f null
+
+E (614640) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (614640) task_wdt:  - IDLE1 (CPU 1)
+E (614640) task_wdt: Tasks currently running:
+E (614640) task_wdt: CPU 0: lvgl
+E (614640) task_wdt: CPU 1: album_dec
+E (614640) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed496  RA      : 0x400e53de  SP      : 0x2f076cd0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x00000020  T1      : 0x0000029d  T2      : 0x00000072  
+S0/FP   : 0x000001c0  S1      : 0x00000040  A0      : 0x2e005030  A1      : 0x00000008  
+A2      : 0x2f074ae0  A3      : 0x2e005650  A4      : 0x00000008  A5      : 0x2e004218  
+A6      : 0x400ed486  A7      : 0x0000016a  S2      : 0x00000020  S3      : 0x00000484  
+S4      : 0x2e006cb2  S5      : 0x2e004214  S6      : 0x2e006270  S7      : 0x00000380  
+S8      : 0x00000121  S9      : 0x2e005214  S10     : 0x00000000  S11     : 0x2e0065f0  
+T3      : 0x2e005040  T4      : 0x00000115  T5      : 0x000001d9  T6      : 0x00001000  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (614665) wifi:m f null
+
+W (614767) wifi:m f null
+
+W (614869) wifi:m f null
+
+W (614972) wifi:m f null
+
+W (615074) wifi:m f null
+
+W (615177) wifi:m f null
+
+W (615279) wifi:m f null
+
+W (615381) wifi:m f null
+
+W (615484) wifi:m f null
+
+W (615586) wifi:m f null
+
+W (615689) wifi:m f null
+
+W (615791) wifi:m f null
+
+W (615893) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=27
+W (615996) wifi:m f null
+
+W (616199) wifi:m f null
+
+W (616201) wifi:m f null
+
+W (616305) wifi:m f null
+
+W (616405) wifi:m f null
+
+W (616508) wifi:m f null
+
+W (616610) wifi:m f null
+
+W (616712) wifi:m f null
+
+W (616815) wifi:m f null
+
+W (616917) wifi:m f null
+
+W (617020) wifi:m f null
+
+W (617122) wifi:m f null
+
+W (617225) wifi:m f null
+
+W (617327) wifi:m f null
+
+W (617429) wifi:m f null
+
+W (617532) wifi:m f null
+
+W (617634) wifi:m f null
+
+W (617736) wifi:m f null
+
+W (617839) wifi:m f null
+
+W (617941) wifi:m f null
+
+W (618044) wifi:m f null
+
+W (618146) wifi:m f null
+
+W (618248) wifi:m f null
+
+W (618351) wifi:m f null
+
+W (618453) wifi:m f null
+
+W (618556) wifi:m f null
+
+W (618658) wifi:m f null
+
+W (618760) wifi:m f null
+
+W (618863) wifi:m f null
+
+W (618965) wifi:m f null
+
+W (619068) wifi:m f null
+
+W (619170) wifi:m f null
+
+W (619272) wifi:m f null
+
+W (619375) wifi:m f null
+
+W (619477) wifi:m f null
+
+W (619580) wifi:m f null
+
+W (619682) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (619784) wifi:m f null
+
+W (619887) wifi:m f null
+
+W (619989) wifi:m f null
+
+W (620092) wifi:m f null
+
+W (620194) wifi:m f null
+
+W (620296) wifi:m f null
+
+W (620399) wifi:m f null
+
+W (620501) wifi:m f null
+
+W (620604) wifi:m f null
+
+W (620706) wifi:m f null
+
+W (620809) wifi:m f null
+
+W (620911) wifi:m f null
+
+W (621013) wifi:m f null
+
+W (621116) wifi:m f null
+
+W (621218) wifi:m f null
+
+W (621321) wifi:m f null
+
+W (621423) wifi:m f null
+
+W (621525) wifi:m f null
+
+W (621628) wifi:m f null
+
+W (621730) wifi:m f null
+
+W (621833) wifi:m f null
+
+W (621935) wifi:m f null
+
+W (622037) wifi:m f null
+
+W (622140) wifi:m f null
+
+W (622242) wifi:m f null
+
+W (622345) wifi:m f null
+
+W (622447) wifi:m f null
+
+W (622549) wifi:m f null
+
+W (622652) wifi:m f null
+
+W (622754) wifi:m f null
+
+W (622857) wifi:m f null
+
+W (622959) wifi:m f null
+
+W (623061) wifi:m f null
+
+W (623164) wifi:m f null
+
+W (623266) wifi:m f null
+
+W (623369) wifi:m f null
+
+W (623471) wifi:m f null
+
+W (623573) wifi:m f null
+
+W (623676) wifi:m f null
+
+W (623778) wifi:m f null
+
+W (623881) wifi:m f null
+
+W (623983) wifi:m f null
+
+W (624085) wifi:m f null
+
+W (624188) wifi:m f null
+
+W (624290) wifi:m f null
+
+W (624393) wifi:m f null
+
+W (624495) wifi:m f null
+
+W (624597) wifi:m f null
+
+E (624640) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (624640) task_wdt:  - IDLE1 (CPU 1)
+E (624640) task_wdt: Tasks currently running:
+E (624640) task_wdt: CPU 0: IDLE0
+E (624640) task_wdt: CPU 1: album_dec
+E (624640) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed61a  RA      : 0x400e5358  SP      : 0x2f076cd0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e004e32  T1      : 0x00000000  T2      : 0x2e004e92  
+S0/FP   : 0x2e004e82  S1      : 0x2e004e72  A0      : 0x2e004e30  A1      : 0x00000000  
+A2      : 0x2f074a62  A3      : 0x2e005450  A4      : 0x00000000  A5      : 0x2e004214  
+A6      : 0x00000011  A7      : 0x00000000  S2      : 0x2e004e52  S3      : 0x2e004e62  
+S4      : 0x2e004e42  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e004e40  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e004e40  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e004ea2  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (624700) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (624802) wifi:m f null
+
+W (624904) wifi:m f null
+
+W (625007) wifi:m f null
+
+W (625109) wifi:m f null
+
+W (625212) wifi:m f null
+
+W (625314) wifi:m f null
+
+W (625417) wifi:m f null
+
+W (625519) wifi:m f null
+
+W (625621) wifi:m f null
+
+W (625724) wifi:m f null
+
+W (625826) wifi:m f null
+
+W (625929) wifi:m f null
+
+W (626031) wifi:m f null
+
+W (626236) wifi:m f null
+
+W (626338) wifi:m f null
+
+W (629513) wifi:m f null
+
+W (629717) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (630741) wifi:m f null
+
+W (632277) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+W (632687) wifi:m f null
+
+W (632789) wifi:m f null
+
+W (632892) wifi:m f null
+
+W (632994) wifi:m f null
+
+W (633097) wifi:m f null
+
+W (633199) wifi:m f null
+
+W (633301) wifi:m f null
+
+W (633404) wifi:m f null
+
+W (633506) wifi:m f null
+
+W (633609) wifi:m f null
+
+W (633711) wifi:m f null
+
+W (633813) wifi:m f null
+
+W (633916) wifi:m f null
+
+W (634018) wifi:m f null
+
+W (634121) wifi:m f null
+
+W (634223) wifi:m f null
+
+W (634325) wifi:m f null
+
+W (634428) wifi:m f null
+
+W (634530) wifi:m f null
+
+W (634633) wifi:m f null
+
+W (634735) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (634837) wifi:m f null
+
+W (634940) wifi:m f null
+
+W (635042) wifi:m f null
+
+W (635144) wifi:m f null
+
+W (635247) wifi:m f null
+
+W (635349) wifi:m f null
+
+W (635452) wifi:m f null
+
+W (635554) wifi:m f null
+
+W (635657) wifi:m f null
+
+W (635759) wifi:m f null
+
+W (635861) wifi:m f null
+
+W (635964) wifi:m f null
+
+W (636066) wifi:m f null
+
+W (636134) wifi:m f null
+
+W (636169) wifi:m f null
+
+E (636223) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (636223) task_wdt:  - IDLE1 (CPU 1)
+E (636223) task_wdt: Tasks currently running:
+E (636223) task_wdt: CPU 0: IDLE0
+E (636223) task_wdt: CPU 1: album_dec
+E (636223) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed6b0  RA      : 0x400e53fa  SP      : 0x2f076c70  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x00000010  T1      : 0x0000029d  T2      : 0x00000000  
+S0/FP   : 0x00000000  S1      : 0x00000000  A0      : 0x00000000  A1      : 0x2f01daf4  
+A2      : 0x00000000  A3      : 0x2e005730  A4      : 0x00000ad8  A5      : 0x00000ad8  
+A6      : 0x00000002  A7      : 0x0000016a  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000010  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e006560  T4      : 0x00000115  T5      : 0x000001d9  T6      : 0x00001000  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (636271) wifi:m f null
+
+W (636373) wifi:m f null
+
+W (636476) wifi:m f null
+
+W (636578) wifi:m f null
+
+W (636681) wifi:m f null
+
+W (636783) wifi:m f null
+
+W (636885) wifi:m f null
+
+W (636988) wifi:m f null
+
+W (637090) wifi:m f null
+
+W (637193) wifi:m f null
+
+W (637295) wifi:m f null
+
+W (637397) wifi:m f null
+
+W (637500) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=27
+W (637602) wifi:m f null
+
+W (637737) wifi:m f null
+
+W (637808) wifi:m f null
+
+W (637909) wifi:m f null
+
+W (638012) wifi:m f null
+
+W (638114) wifi:m f null
+
+W (638217) wifi:m f null
+
+W (638319) wifi:m f null
+
+W (638421) wifi:m f null
+
+W (638524) wifi:m f null
+
+W (638626) wifi:m f null
+
+W (638729) wifi:m f null
+
+W (638831) wifi:m f null
+
+W (638933) wifi:m f null
+
+W (639036) wifi:m f null
+
+W (639138) wifi:m f null
+
+W (639241) wifi:m f null
+
+W (639343) wifi:m f null
+
+W (639445) wifi:m f null
+
+W (639548) wifi:m f null
+
+W (639650) wifi:m f null
+
+W (639753) wifi:m f null
+
+W (639855) wifi:m f null
+
+W (639957) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (640060) wifi:m f null
+
+W (640162) wifi:m f null
+
+W (640265) wifi:m f null
+
+W (640367) wifi:m f null
+
+W (640469) wifi:m f null
+
+W (640572) wifi:m f null
+
+W (640674) wifi:m f null
+
+W (640777) wifi:m f null
+
+W (640879) wifi:m f null
+
+W (640981) wifi:m f null
+
+W (641084) wifi:m f null
+
+W (641186) wifi:m f null
+
+W (641289) wifi:m f null
+
+W (641391) wifi:m f null
+
+W (641493) wifi:m f null
+
+W (641596) wifi:m f null
+
+W (641698) wifi:m f null
+
+W (641801) wifi:m f null
+
+W (641903) wifi:m f null
+
+W (642005) wifi:m f null
+
+W (642108) wifi:m f null
+
+W (642210) wifi:m f null
+
+W (642313) wifi:m f null
+
+W (642415) wifi:m f null
+
+W (642517) wifi:m f null
+
+W (642620) wifi:m f null
+
+W (642722) wifi:m f null
+
+W (642825) wifi:m f null
+
+W (642927) wifi:m f null
+
+W (643029) wifi:m f null
+
+W (643132) wifi:m f null
+
+W (643234) wifi:m f null
+
+W (643337) wifi:m f null
+
+W (643439) wifi:m f null
+
+W (643541) wifi:m f null
+
+W (643644) wifi:m f null
+
+W (643746) wifi:m f null
+
+W (643849) wifi:m f null
+
+W (643951) wifi:m f null
+
+W (644053) wifi:m f null
+
+W (644156) wifi:m f null
+
+W (644258) wifi:m f null
+
+W (644361) wifi:m f null
+
+W (644463) wifi:m f null
+
+W (644565) wifi:m f null
+
+W (644668) wifi:m f null
+
+W (644770) wifi:m f null
+
+W (644873) wifi:m f null
+
+W (644975) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (645077) wifi:m f null
+
+W (645180) wifi:m f null
+
+W (645282) wifi:m f null
+
+W (645385) wifi:m f null
+
+W (645487) wifi:m f null
+
+W (645589) wifi:m f null
+
+W (645692) wifi:m f null
+
+W (645794) wifi:m f null
+
+W (645897) wifi:m f null
+
+W (645999) wifi:m f null
+
+W (646101) wifi:m f null
+
+W (646204) wifi:m f null
+
+E (646223) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (646223) task_wdt:  - IDLE1 (CPU 1)
+E (646223) task_wdt: Tasks currently running:
+E (646223) task_wdt: CPU 0: IDLE0
+E (646223) task_wdt: CPU 1: album_dec
+E (646223) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed5c8  RA      : 0x400e537a  SP      : 0x2f076c70  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e0062fa  T1      : 0x00000000  T2      : 0x2e006358  
+S0/FP   : 0x2e006348  S1      : 0x2e006338  A0      : 0x2e0062f0  A1      : 0x00000000  
+A2      : 0x2e004e3a  A3      : 0x2e005460  A4      : 0x00000000  A5      : 0x400ed486  
+A6      : 0x0000001c  A7      : 0x00000000  S2      : 0x2e006318  S3      : 0x2e006328  
+S4      : 0x2e006308  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e006300  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e006300  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e006368  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (646306) wifi:m f null
+
+W (646409) wifi:m f null
+
+W (646511) wifi:m f null
+
+W (646613) wifi:m f null
+
+W (646716) wifi:m f null
+
+W (646818) wifi:m f null
+
+W (646921) wifi:m f null
+
+W (647023) wifi:m f null
+
+W (647125) wifi:m f null
+
+W (647228) wifi:m f null
+
+W (647330) wifi:m f null
+
+W (647433) wifi:m f null
+
+W (647535) wifi:m f null
+
+W (647637) wifi:m f null
+
+W (647740) wifi:m f null
+
+W (647842) wifi:m f null
+
+W (647945) wifi:m f null
+
+W (648047) wifi:m f null
+
+W (648149) wifi:m f null
+
+W (648252) wifi:m f null
+
+W (648354) wifi:m f null
+
+W (648457) wifi:m f null
+
+W (648559) wifi:m f null
+
+W (648661) wifi:m f null
+
+W (648764) wifi:m f null
+
+W (648866) wifi:m f null
+
+W (648969) wifi:m f null
+
+W (649071) wifi:m f null
+
+W (649173) wifi:m f null
+
+W (649276) wifi:m f null
+
+W (649378) wifi:m f null
+
+W (649481) wifi:m f null
+
+W (649583) wifi:m f null
+
+W (649685) wifi:m f null
+
+W (649788) wifi:m f null
+
+W (649890) wifi:m f null
+
+W (649993) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (650095) wifi:m f null
+
+W (650197) wifi:m f null
+
+W (650300) wifi:m f null
+
+W (650402) wifi:m f null
+
+W (650505) wifi:m f null
+
+W (650607) wifi:m f null
+
+W (650709) wifi:m f null
+
+W (650812) wifi:m f null
+
+W (650914) wifi:m f null
+
+W (651017) wifi:m f null
+
+W (651119) wifi:m f null
+
+W (651221) wifi:m f null
+
+W (651324) wifi:m f null
+
+W (651426) wifi:m f null
+
+W (651529) wifi:m f null
+
+W (651631) wifi:m f null
+
+W (651733) wifi:m f null
+
+W (651836) wifi:m f null
+
+W (651938) wifi:m f null
+
+W (652041) wifi:m f null
+
+W (652143) wifi:m f null
+
+W (652245) wifi:m f null
+
+W (652348) wifi:m f null
+
+W (652450) wifi:m f null
+
+W (652553) wifi:m f null
+
+W (652655) wifi:m f null
+
+W (652757) wifi:m f null
+
+W (652860) wifi:m f null
+
+W (652962) wifi:m f null
+
+W (653065) wifi:m f null
+
+W (653167) wifi:m f null
+
+W (653269) wifi:m f null
+
+W (653372) wifi:m f null
+
+W (653474) wifi:m f null
+
+W (653577) wifi:m f null
+
+W (653679) wifi:m f null
+
+W (653781) wifi:m f null
+
+W (653884) wifi:m f null
+
+W (653986) wifi:m f null
+
+W (654089) wifi:m f null
+
+W (654191) wifi:m f null
+
+W (654293) wifi:m f null
+
+W (654396) wifi:m f null
+
+W (654498) wifi:m f null
+
+W (654601) wifi:m f null
+
+W (654703) wifi:m f null
+
+W (654805) wifi:m f null
+
+W (654908) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (655010) wifi:m f null
+
+W (655113) wifi:m f null
+
+W (655215) wifi:m f null
+
+W (655317) wifi:m f null
+
+W (655420) wifi:m f null
+
+W (655522) wifi:m f null
+
+W (655625) wifi:m f null
+
+W (655727) wifi:m f null
+
+W (655829) wifi:m f null
+
+W (655932) wifi:m f null
+
+W (656034) wifi:m f null
+
+W (656137) wifi:m f null
+
+E (656223) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (656223) task_wdt:  - IDLE1 (CPU 1)
+E (656223) task_wdt: Tasks currently running:
+E (656223) task_wdt: CPU 0: IDLE0
+E (656223) task_wdt: CPU 1: album_dec
+E (656223) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed616  RA      : 0x400e53fa  SP      : 0x2f076c70  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e0064f6  T1      : 0x00000000  T2      : 0x2e006556  
+S0/FP   : 0x2e006546  S1      : 0x2e006536  A0      : 0x2e0064f0  A1      : 0x00000000  
+A2      : 0x2e004eb6  A3      : 0x2e0056d0  A4      : 0x00000000  A5      : 0x2e004218  
+A6      : 0x00000025  A7      : 0x00000000  S2      : 0x2e006516  S3      : 0x2e006526  
+S4      : 0x2e006506  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e006500  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e006500  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e006566  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (656240) wifi:m f null
+
+W (656341) wifi:m f null
+
+W (656444) wifi:m f null
+
+W (656546) wifi:m f null
+
+W (656649) wifi:m f null
+
+W (656751) wifi:m f null
+
+W (656853) wifi:m f null
+
+W (656956) wifi:m f null
+
+W (657058) wifi:m f null
+
+W (657161) wifi:m f null
+
+W (657263) wifi:m f null
+
+W (657365) wifi:m f null
+
+W (657468) wifi:m f null
+
+W (657570) wifi:m f null
+
+W (657673) wifi:m f null
+
+W (657775) wifi:m f null
+
+W (657877) wifi:m f null
+
+W (657980) wifi:m f null
+
+W (658082) wifi:m f null
+
+W (658185) wifi:m f null
+
+W (658287) wifi:m f null
+
+W (658389) wifi:m f null
+
+W (658492) wifi:m f null
+
+W (658594) wifi:m f null
+
+W (658697) wifi:m f null
+
+W (658799) wifi:m f null
+
+W (658901) wifi:m f null
+
+W (659004) wifi:m f null
+
+W (659106) wifi:m f null
+
+W (659209) wifi:m f null
+
+W (659311) wifi:m f null
+
+W (659413) wifi:m f null
+
+W (659516) wifi:m f null
+
+W (659618) wifi:m f null
+
+W (659721) wifi:m f null
+
+W (659823) wifi:m f null
+
+W (659925) wifi:m f null
+
+W (660028) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (660130) wifi:m f null
+
+W (660233) wifi:m f null
+
+W (660335) wifi:m f null
+
+W (660437) wifi:m f null
+
+W (660540) wifi:m f null
+
+W (660642) wifi:m f null
+
+W (660745) wifi:m f null
+
+W (660847) wifi:m f null
+
+W (660949) wifi:m f null
+
+W (661052) wifi:m f null
+
+W (661154) wifi:m f null
+
+W (661257) wifi:m f null
+
+W (661359) wifi:m f null
+
+W (661461) wifi:m f null
+
+W (661564) wifi:m f null
+
+W (661666) wifi:m f null
+
+W (661769) wifi:m f null
+
+W (661871) wifi:m f null
+
+W (661973) wifi:m f null
+
+W (662076) wifi:m f null
+
+W (662178) wifi:m f null
+
+W (662281) wifi:m f null
+
+W (662383) wifi:m f null
+
+W (662485) wifi:m f null
+
+W (662588) wifi:m f null
+
+W (662690) wifi:m f null
+
+W (662793) wifi:m f null
+
+W (662895) wifi:m f null
+
+W (662997) wifi:m f null
+
+W (663100) wifi:m f null
+
+W (663202) wifi:m f null
+
+W (663305) wifi:m f null
+
+W (663407) wifi:m f null
+
+W (663509) wifi:m f null
+
+W (663612) wifi:m f null
+
+W (663714) wifi:m f null
+
+W (663817) wifi:m f null
+
+W (663919) wifi:m f null
+
+W (664021) wifi:m f null
+
+W (664124) wifi:m f null
+
+W (664226) wifi:m f null
+
+W (664329) wifi:m f null
+
+W (664431) wifi:m f null
+
+W (664533) wifi:m f null
+
+W (664636) wifi:m f null
+
+W (664738) wifi:m f null
+
+W (664841) wifi:m f null
+
+W (664943) wifi:m f null
+
+W (665045) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (665148) wifi:m f null
+
+W (665250) wifi:m f null
+
+W (665353) wifi:m f null
+
+W (665455) wifi:m f null
+
+W (665557) wifi:m f null
+
+W (665660) wifi:m f null
+
+W (665762) wifi:m f null
+
+W (665865) wifi:m f null
+
+W (665967) wifi:m f null
+
+W (666069) wifi:m f null
+
+W (666172) wifi:m f null
+
+E (666223) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (666223) task_wdt:  - IDLE1 (CPU 1)
+E (666223) task_wdt: Tasks currently running:
+E (666223) task_wdt: CPU 0: IDLE0
+E (666223) task_wdt: CPU 1: album_dec
+E (666223) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x2f8220e6  RA      : 0x400dedc8  SP      : 0x2f076c50  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x40318388  T1      : 0x0000000f  T2      : 0x0000000f  
+S0/FP   : 0x00006e30  S1      : 0x00000000  A0      : 0x2e0064f0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x2e006570  A4      : 0x2e006520  A5      : 0x00000000  
+A6      : 0x00000002  A7      : 0x00000001  S2      : 0x00000017  S3      : 0x503ac00c  
+S4      : 0x000000ff  S5      : 0x00000001  S6      : 0x00000001  S7      : 0x2e0064f0  
+S8      : 0x2e004214  S9      : 0x00000018  S10     : 0x00000000  S11     : 0x2e004216  
+T3      : 0x403183c8  T4      : 0x00000007  T5      : 0x0000003f  T6      : 0x3fffffff  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (666274) wifi:m f null
+
+W (666377) wifi:m f null
+
+W (666479) wifi:m f null
+
+W (666581) wifi:m f null
+
+W (666684) wifi:m f null
+
+W (666786) wifi:m f null
+
+W (666889) wifi:m f null
+
+W (666991) wifi:m f null
+
+W (667093) wifi:m f null
+
+W (667196) wifi:m f null
+
+W (667298) wifi:m f null
+
+W (667401) wifi:m f null
+
+W (667503) wifi:m f null
+
+W (667605) wifi:m f null
+
+W (667708) wifi:m f null
+
+W (667810) wifi:m f null
+
+W (667913) wifi:m f null
+
+W (668015) wifi:m f null
+
+W (668117) wifi:m f null
+
+W (668220) wifi:m f null
+
+W (668322) wifi:m f null
+
+W (668425) wifi:m f null
+
+W (668527) wifi:m f null
+
+W (668629) wifi:m f null
+
+W (668732) wifi:m f null
+
+W (668834) wifi:m f null
+
+W (668937) wifi:m f null
+
+W (669039) wifi:m f null
+
+W (669141) wifi:m f null
+
+W (669244) wifi:m f null
+
+W (669346) wifi:m f null
+
+W (669449) wifi:m f null
+
+W (669551) wifi:m f null
+
+W (669653) wifi:m f null
+
+W (669756) wifi:m f null
+
+W (669858) wifi:m f null
+
+W (669961) wifi:m f null
+
+W (670063) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (670165) wifi:m f null
+
+W (670268) wifi:m f null
+
+W (670370) wifi:m f null
+
+W (670473) wifi:m f null
+
+W (670575) wifi:m f null
+
+W (670677) wifi:m f null
+
+W (670780) wifi:m f null
+
+W (670882) wifi:m f null
+
+W (670985) wifi:m f null
+
+W (671087) wifi:m f null
+
+W (671189) wifi:m f null
+
+W (671292) wifi:m f null
+
+W (671394) wifi:m f null
+
+W (671497) wifi:m f null
+
+W (671599) wifi:m f null
+
+W (671701) wifi:m f null
+
+W (671804) wifi:m f null
+
+W (671906) wifi:m f null
+
+W (672009) wifi:m f null
+
+W (672111) wifi:m f null
+
+W (672213) wifi:m f null
+
+W (672316) wifi:m f null
+
+W (672418) wifi:m f null
+
+W (672521) wifi:m f null
+
+W (672623) wifi:m f null
+
+W (672725) wifi:m f null
+
+W (672828) wifi:m f null
+
+W (672930) wifi:m f null
+
+W (673033) wifi:m f null
+
+W (673135) wifi:m f null
+
+W (673237) wifi:m f null
+
+W (673340) wifi:m f null
+
+W (673442) wifi:m f null
+
+W (673545) wifi:m f null
+
+W (673647) wifi:m f null
+
+W (673749) wifi:m f null
+
+W (673852) wifi:m f null
+
+W (673954) wifi:m f null
+
+W (674057) wifi:m f null
+
+W (674159) wifi:m f null
+
+W (674261) wifi:m f null
+
+W (674364) wifi:m f null
+
+W (674466) wifi:m f null
+
+W (674569) wifi:m f null
+
+W (674671) wifi:m f null
+
+W (674773) wifi:m f null
+
+W (674876) wifi:m f null
+
+W (674978) wifi:m f null
+
+W (675081) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (675183) wifi:m f null
+
+W (675285) wifi:m f null
+
+W (675388) wifi:m f null
+
+W (675490) wifi:m f null
+
+W (675593) wifi:m f null
+
+W (675695) wifi:m f null
+
+W (675797) wifi:m f null
+
+W (675900) wifi:m f null
+
+W (676002) wifi:m f null
+
+W (676105) wifi:m f null
+
+W (676207) wifi:m f null
+
+E (676223) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (676223) task_wdt:  - IDLE1 (CPU 1)
+E (676223) task_wdt: Tasks currently running:
+E (676223) task_wdt: CPU 0: IDLE0
+E (676223) task_wdt: CPU 1: album_dec
+E (676223) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400ed5c0  RA      : 0x400e539e  SP      : 0x2f076c70  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x2e00637a  T1      : 0x00000000  T2      : 0x2e0063d8  
+S0/FP   : 0x2e0063c8  S1      : 0x2e0063b8  A0      : 0x2e006370  A1      : 0x00000000  
+A2      : 0x2e004e3a  A3      : 0x2e005550  A4      : 0x00000000  A5      : 0x400ed486  
+A6      : 0x0000001c  A7      : 0x00000000  S2      : 0x2e006398  S3      : 0x2e0063a8  
+S4      : 0x2e006388  S5      : 0x00000000  S6      : 0x0000016a  S7      : 0x2e006380  
+S8      : 0x00000115  S9      : 0x000001d9  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x2e006380  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x2e0063e8  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (676309) wifi:m f null
+
+W (676412) wifi:m f null
+
+W (676514) wifi:m f null
+
+W (676617) wifi:m f null
+
+W (676719) wifi:m f null
+
+W (676821) wifi:m f null
+
+W (676924) wifi:m f null
+
+W (677026) wifi:m f null
+
+W (677129) wifi:m f null
+
+W (677231) wifi:m f null
+
+W (677333) wifi:m f null
+
+W (677436) wifi:m f null
+
+W (677538) wifi:m f null
+
+W (677641) wifi:m f null
+
+W (677743) wifi:m f null
+
+W (677845) wifi:m f null
+
+W (677948) wifi:m f null
+
+W (678050) wifi:m f null
+
+W (678153) wifi:m f null
+
+W (678255) wifi:m f null
+
+W (678357) wifi:m f null
+
+W (678460) wifi:m f null
+
+W (678562) wifi:m f null
+
+W (678665) wifi:m f null
+
+W (678767) wifi:m f null
+
+W (678869) wifi:m f null
+
+W (678972) wifi:m f null
+
+W (679074) wifi:m f null
+
+W (679177) wifi:m f null
+
+W (679279) wifi:m f null
+
+W (679381) wifi:m f null
+
+W (679484) wifi:m f null
+
+W (679586) wifi:m f null
+
+W (679689) wifi:m f null
+
+W (679791) wifi:m f null
+
+W (679893) wifi:m f null
+
+W (679996) wifi:m f null
+
+W (680098) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=8467644 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (680201) wifi:m f null
+
+W (680303) wifi:m f null
+
+[ALBUM] decode 3/27 ok 1024x768 -> 640x480 47ms (03_镜面晚霞.jpg)
+[ALBUM] decode 4/27 ok 1920x1080 -> 800x448 85ms (04_沙湖晨光.jpg)
+[ALBUM] decode 2/27 ok 1280x720 -> 800x448 51ms (02_晴空天台.jpeg)
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (685321) wifi:m f null
+
+[ALBUM] decode 1/27 ok 800x480 -> 800x480 19ms (01_海边教室.jpg)
+W (686550) wifi:m f null
+
+W (687062) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+W (687471) wifi:m f null
+
+W (687573) wifi:m f null
+
+W (687676) wifi:m f null
+
+W (687778) wifi:m f null
+
+W (687881) wifi:m f null
+
+W (687983) wifi:m f null
+
+W (688085) wifi:m f null
+
+W (688188) wifi:m f null
+
+W (688290) wifi:m f null
+
+W (688393) wifi:m f null
+
+W (688495) wifi:m f null
+
+W (688598) wifi:m f null
+
+W (688700) wifi:m f null
+
+W (688802) wifi:m f null
+
+W (688905) wifi:m f null
+
+W (689007) wifi:m f null
+
+W (689109) wifi:m f null
+
+W (689212) wifi:m f null
+
+W (689314) wifi:m f null
+
+W (689417) wifi:m f null
+
+W (689519) wifi:m f null
+
+W (689622) wifi:m f null
+
+W (689724) wifi:m f null
+
+W (689826) wifi:m f null
+
+W (689929) wifi:m f null
+
+W (690031) wifi:m f null
+
+W (690134) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (690236) wifi:m f null
+
+W (690338) wifi:m f null
+
+W (690406) wifi:m f null
+
+W (690441) wifi:m f null
+
+W (690543) wifi:m f null
+
+W (690646) wifi:m f null
+
+W (690748) wifi:m f null
+
+W (690850) wifi:m f null
+
+W (690953) wifi:m f null
+
+W (691055) wifi:m f null
+
+W (691260) wifi:m f null
+
+W (691362) wifi:m f null
+
+W (691465) wifi:m f null
+
+W (691567) wifi:m f null
+
+W (691670) wifi:m f null
+
+W (691772) wifi:m f null
+
+W (691874) wifi:m f null
+
+W (691977) wifi:m f null
+
+W (692079) wifi:m f null
+
+W (692182) wifi:m f null
+
+W (692284) wifi:m f null
+
+W (692386) wifi:m f null
+
+W (692489) wifi:m f null
+
+W (692591) wifi:m f null
+
+W (692694) wifi:m f null
+
+W (692796) wifi:m f null
+
+W (692898) wifi:m f null
+
+W (693001) wifi:m f null
+
+W (693103) wifi:m f null
+
+W (693206) wifi:m f null
+
+W (693308) wifi:m f null
+
+W (693410) wifi:m f null
+
+W (693513) wifi:m f null
+
+W (693615) wifi:m f null
+
+W (693718) wifi:m f null
+
+W (693820) wifi:m f null
+
+W (693922) wifi:m f null
+
+W (694025) wifi:m f null
+
+W (694127) wifi:m f null
+
+W (694230) wifi:m f null
+
+W (694332) wifi:m f null
+
+W (694434) wifi:m f null
+
+W (694537) wifi:m f null
+
+W (694639) wifi:m f null
+
+W (694742) wifi:m f null
+
+W (694844) wifi:m f null
+
+W (694946) wifi:m f null
+
+W (695049) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (695151) wifi:m f null
+
+W (695254) wifi:m f null
+
+W (695356) wifi:m f null
+
+W (695458) wifi:m f null
+
+W (695561) wifi:m f null
+
+W (695663) wifi:m f null
+
+W (695766) wifi:m f null
+
+W (695868) wifi:m f null
+
+W (695970) wifi:m f null
+
+W (696073) wifi:m f null
+
+W (696175) wifi:m f null
+
+W (696278) wifi:m f null
+
+W (696380) wifi:m f null
+
+W (696482) wifi:m f null
+
+W (696585) wifi:m f null
+
+W (696687) wifi:m f null
+
+W (696790) wifi:m f null
+
+W (696892) wifi:m f null
+
+W (696994) wifi:m f null
+
+W (697097) wifi:m f null
+
+W (697199) wifi:m f null
+
+W (697302) wifi:m f null
+
+W (697404) wifi:m f null
+
+W (697506) wifi:m f null
+
+W (697609) wifi:m f null
+
+W (697711) wifi:m f null
+
+W (697814) wifi:m f null
+
+W (697916) wifi:m f null
+
+W (698018) wifi:m f null
+
+W (698121) wifi:m f null
+
+W (698223) wifi:m f null
+
+W (698326) wifi:m f null
+
+E (698421) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (698421) task_wdt:  - IDLE1 (CPU 1)
+E (698421) task_wdt: Tasks currently running:
+E (698421) task_wdt: CPU 0: lvgl
+E (698421) task_wdt: CPU 1: album_dec
+E (698421) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400def32  RA      : 0x400dedc8  SP      : 0x2f076cb0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x40318388  T1      : 0x0000000f  T2      : 0x0000000f  
+S0/FP   : 0x000156bc  S1      : 0x21b70ec9  A0      : 0x2e005b30  A1      : 0x2e006a70  
+A2      : 0x000000ff  A3      : 0x00000005  A4      : 0x000000e1  A5      : 0x00000007  
+A6      : 0x00000000  A7      : 0x00000004  S2      : 0x00000013  S3      : 0x5038c091  
+S4      : 0x000000ff  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x2e005b30  
+S8      : 0x2e006a70  S9      : 0x00000018  S10     : 0x00000003  S11     : 0x2e006a70  
+T3      : 0x00000018  T4      : 0x00000007  T5      : 0x0000003f  T6      : 0x3fffffff  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (698438) wifi:m f null
+
+W (698530) wifi:m f null
+
+W (698633) wifi:m f null
+
+W (698735) wifi:m f null
+
+W (698838) wifi:m f null
+
+W (698940) wifi:m f null
+
+W (699042) wifi:m f null
+
+W (699145) wifi:m f null
+
+W (699247) wifi:m f null
+
+W (699350) wifi:m f null
+
+W (699452) wifi:m f null
+
+W (699554) wifi:m f null
+
+W (699657) wifi:m f null
+
+W (699759) wifi:m f null
+
+W (699862) wifi:m f null
+
+W (699964) wifi:m f null
+
+W (700066) wifi:m f null
+
+W (700169) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (700271) wifi:m f null
+
+W (700374) wifi:m f null
+
+W (700476) wifi:m f null
+
+W (700578) wifi:m f null
+
+W (700681) wifi:m f null
+
+W (700783) wifi:m f null
+
+W (700886) wifi:m f null
+
+W (700988) wifi:m f null
+
+W (701090) wifi:m f null
+
+W (701158) wifi:m f null
+
+W (701193) wifi:m f null
+
+W (701295) wifi:m f null
+
+W (701398) wifi:m f null
+
+W (701500) wifi:m f null
+
+W (701602) wifi:m f null
+
+W (701705) wifi:m f null
+
+W (701807) wifi:m f null
+
+W (701909) wifi:m f null
+
+W (702012) wifi:m f null
+
+W (702114) wifi:m f null
+
+W (702217) wifi:m f null
+
+W (702319) wifi:m f null
+
+W (702421) wifi:m f null
+
+W (702524) wifi:m f null
+
+W (702626) wifi:m f null
+
+W (702729) wifi:m f null
+
+W (702831) wifi:m f null
+
+W (702933) wifi:m f null
+
+W (703036) wifi:m f null
+
+W (703138) wifi:m f null
+
+W (703241) wifi:m f null
+
+W (703343) wifi:m f null
+
+W (703446) wifi:m f null
+
+W (703548) wifi:m f null
+
+W (703650) wifi:m f null
+
+W (703753) wifi:m f null
+
+W (703855) wifi:m f null
+
+W (703958) wifi:m f null
+
+W (704060) wifi:m f null
+
+W (704162) wifi:m f null
+
+W (704265) wifi:m f null
+
+W (704367) wifi:m f null
+
+W (704470) wifi:m f null
+
+W (704572) wifi:m f null
+
+W (704674) wifi:m f null
+
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] id=21 name=坏图_损坏的文件.jpg path=/sdcard/photos/坏图_损坏的文件.jpg size=2052
+[SD] id=22 name=测试图片一.jpg path=/sdcard/photos/测试图片一.jpg size=16940
+[SD] id=23 name=测试图片三.jpg path=/sdcard/photos/测试图片三.jpg size=24953
+[SD] id=24 name=测试图片二.jpg path=/sdcard/photos/测试图片二.jpg size=28335
+[SD] id=25 name=渐进式_不支持.jpg path=/sdcard/photos/渐进式_不支持.jpg size=26157
+[SD] id=26 name=空文件_0字节.jpg path=/sdcard/photos/空文件_0字节.jpg size=0
+[SD] id=27 name=过大_超过8MB限制.jpg path=/sdcard/photos/过大_超过8MB限制.jpg size=8392704
+[SD] scan done: 27 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=27
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (705391) wifi:m f null
+
+W (705494) wifi:m f null
+
+W (705596) wifi:m f null
+
+W (705698) wifi:m f null
+
+W (705801) wifi:m f null
+
+W (705903) wifi:m f null
+
+W (706006) wifi:m f null
+
+W (706108) wifi:m f null
+
+W (706210) wifi:m f null
+
+W (706313) wifi:m f null
+
+W (706415) wifi:m f null
+
+W (706518) wifi:m f null
+
+W (706620) wifi:m f null
+
+W (706722) wifi:m f null
+
+W (706825) wifi:m f null
+
+W (706927) wifi:m f null
+
+W (707029) wifi:m f null
+
+W (707132) wifi:m f null
+
+W (707234) wifi:m f null
+
+W (707337) wifi:m f null
+
+W (707439) wifi:m f null
+
+W (707542) wifi:m f null
+
+W (707644) wifi:m f null
+
+W (707746) wifi:m f null
+
+W (707849) wifi:m f null
+
+W (707951) wifi:m f null
+
+W (708054) wifi:m f null
+
+W (708156) wifi:m f null
+
+W (708258) wifi:m f null
+
+W (708361) wifi:m f null
+
+E (708421) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (708421) task_wdt:  - IDLE1 (CPU 1)
+E (708421) task_wdt: Tasks currently running:
+E (708421) task_wdt: CPU 0: lvgl
+E (708421) task_wdt: CPU 1: album_dec
+E (708421) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x400df014  RA      : 0x400dedc8  SP      : 0x2f076cb0  GP      : 0x2f01a088  
+TP      : 0x2f077030  T0      : 0x40318388  T1      : 0x2e006b5c  T2      : 0x0000000f  
+S0/FP   : 0x0000fbca  S1      : 0x00000000  A0      : 0x50650144  A1      : 0x2e006a70  
+A2      : 0x00001000  A3      : 0x0000050c  A4      : 0x2e007774  A5      : 0x00000001  
+A6      : 0x00000000  A7      : 0x00000004  S2      : 0x00000019  S3      : 0x50391b83  
+S4      : 0x000000ff  S5      : 0x000001ec  S6      : 0x00000010  S7      : 0x2e005a30  
+S8      : 0x2e006a70  S9      : 0x00000018  S10     : 0x00000001  S11     : 0x2e006a70  
+T3      : 0x403183c8  T4      : 0x00000007  T5      : 0x0000003f  T6      : 0x3fffffff  
+MSTATUS : 0x00001889  MTVEC   : 0x2f000003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+W (708463) wifi:m f null
+
+W (708566) wifi:m f null
+
+W (708668) wifi:m f null
+
+W (708770) wifi:m f null
+
+W (708873) wifi:m f null
+
+W (708975) wifi:m f null
+
+W (709078) wifi:m f null
+
+W (709180) wifi:m f null
+
+W (709282) wifi:m f null
+
+W (709385) wifi:m f null
+
+W (709487) wifi:m f null
+
+W (709590) wifi:m f null
+
+W (709692) wifi:m f null
+
+W (709794) wifi:m f null
+
+W (709897) wifi:m f null
+
+W (709999) wifi:m f null
+
+W (710102) wifi:m f null
+
+W (710204) wifi:m f null
+
+[AUDIO] STAT state=2 track=8 vol=27 min_heap=6560392 err_cnt=0 pos=0s dur=3s ch=1/1 sleep=0s
+W (710306) wifi:m f null
+
+W (710409) wifi:m f null
+
+W (710511) wifi:m f null
+
+W (710614) wifi:m f null
+
+W (710716) wifi:m f null
+
+W (710818) wifi:m f null
+
+W (710921) wifi:m f null
+
+[SD] id=1 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=2 name=测试书籍一.txt path=/sdcard/books/测试书籍一.txt size=139
+[SD] id=3 name=测试书籍三.txt path=/sdcard/books/测试书籍三.txt size=136
+[SD] id=4 name=测试书籍二.txt path=/sdcard/books/测试书籍二.txt size=108
+[SD] id=5 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 5 file(s) in books
+W (711023) wifi:m f null
+
+W (711126) wifi:m f null
+
+W (711228) wifi:m f null
+
+W (711330) wifi:m f null
+
+W (711433) wifi:m f null
+
+W (711535) wifi:m f null
+
+W (711638) wifi:m f null
+
+W (711740) wifi:m f null
+
+W (711842) wifi:m f null
+
+W (711945) wifi:m f null
+
+W (712047) wifi:m f null
+
+W (712149) wifi:m f null
+
+W (712252) wifi:m f null
+
+W (712354) wifi:m f null
+
+W (712457) wifi:m f null
+
+W (712559) wifi:m f null
+
+W (712661) wifi:m f null
+
+W (712764) wifi:m f null
+
+W (712866) wifi:m f null
+
+W (712969) wifi:m f null
+
+W (713071) wifi:m f null
+
+W (713173) wifi:m f null
+
+W (713276) wifi:m f null
+
+
+abort() was called at PC 0x2f002c85 on core 0
+Core  0 register dump:
+MEPC    : 0x2f014034  RA      : 0x2f013fee  SP      : 0x2f03d5e0  GP      : 0x2f01a088  
+TP      : 0x2f03d9d0  T0      : 0x37363534  T1      : 0x7271706f  T2      : 0x33323130  
+S0/FP   : 0x2f03d61c  S1      : 0x2f03d61c  A0      : 0x2f03d61c  A1      : 0x2f03d5fe  
+A2      : 0x00000000  A3      : 0x2f02e000  A4      : 0x00000001  A5      : 0x2f02e000  
+A6      : 0x2f03d5c9  A7      : 0x76757473  S2      : 0x2f03d600  S3      : 0x00000001  
+S4      : 0x00010000  S5      : 0x504092f8  S6      : 0x2f022c60  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x6e6d6c6b  T4      : 0x6a696867  T5      : 0x66656463  T6      : 0x62613938  
+MSTATUS : 0x00011881  MTVEC   : 0x2f000003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000000  
+
+Stack memory:
+2f03d5e0: 0x00000003 0x2f02e000 0x2f03d61c 0x2f0128f4 0x00000003 0x2f02e000 0x2f07b294 0x2f000030
+2f03d600: 0x30306632 0x35386332 0x00000000 0x2f01f848 0x2f03d600 0x2f01f864 0x2f03d5fc 0x726f6261
+2f03d620: 0x20292874 0x20736177 0x6c6c6163 0x61206465 0x43502074 0x32783020 0x32303066 0x20353863
+2f03d640: 0x63206e6f 0x2065726f 0x00000030 0x402a0000 0x2f0385c0 0x504092f8 0x5040930c 0x2f002c88
+2f03d660: 0x00000001 0x504092f8 0x2f021000 0x4029ab3e 0x2f0385c0 0x2f03d7d4 0x504092f8 0x4029ae38
+2f03d680: 0x000ade2c 0x00000000 0x00000000 0x00000002 0x504092f8 0x2f03d7d4 0x2f022c90 0x40030b1e
+2f03d6a0: 0x00000000 0x2f079828 0x2f045164 0x2f0385c0 0x00000000 0x00000048 0x2f079828 0x400524ba
+2f03d6c0: 0x504092f8 0x2f079828 0x2f079828 0x0000002c 0x00000000 0x2f03d6f8 0x2f03d7d4 0x00000000
+2f03d6e0: 0x504092f8 0x00000048 0x2f079828 0x00000000 0xffff7fff 0x00000000 0x000000c8 0x00000000
+2f03d700: 0x2f07d364 0x000000ff 0x00000000 0x4001708a 0x000ade2c 0x00000000 0x00000004 0x00000002
+2f03d720: 0x00000080 0x2f079828 0x2f079828 0x40050940 0x00003000 0x00000000 0x00000000 0x00000000
+2f03d740: 0x2f03d7d4 0x2f079828 0x0000000b 0x40050b0a 0x00000900 0x2f03d81c 0x00000000 0x40078ac4
+2f03d760: 0x00000001 0x00000001 0x00000004 0x2f07aeec 0x00000001 0x00000001 0x00000004 0x00000001
+2f03d780: 0x00000001 0x2f079828 0x00000000 0x2f02da5c 0x000ade2c 0x00000000 0x00000004 0x00000002
+2f03d7a0: 0x00000001 0x2f079828 0x2f03d7d4 0x40052396 0x2f02e000 0x2f07f004 0x00000001 0x2f0385c0
+2f03d7c0: 0x2f03d830 0x00000000 0x2f07eed0 0x400524ba 0x00000000 0x2f079828 0x2f079828 0x0000000a
+2f03d7e0: 0x00000000 0x2f07eed0 0x00000000 0x00000000 0x00000001 0x00000000 0x2f07eed0 0x40073696
+2f03d800: 0x00000000 0x2f07eed0 0x0000000a 0x2f07eed0 0x00000000 0x00000000 0x2f07eed0 0x4007467c
+2f03d820: 0x00000004 0x00000004 0x00000004 0x00000001 0x00000004 0x00000004 0x00000000 0x00000000
+2f03d840: 0x000ade1d 0x00000000 0x00000000 0x00000000 0x2f02e000 0x2f07d318 0x2f03d874 0x40078bb6
+2f03d860: 0x2f02e000 0x0000003c 0x00000000 0x00000800 0x000ade2c 0x00000001 0x00000004 0x00000002
+2f03d880: 0x2f07eed0 0x2f03d8e0 0x2f07ed8c 0x40046884 0x00000000 0x00000000 0x00000001 0x00000800
+2f03d8a0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000001 0x2f02da5c 0x2f07eed0 0x40074b96
+2f03d8c0: 0x00000000 0x2f079828 0x2f079828 0x40053c44 0x2f014354 0x402b17d2 0x2f03d950 0x2f01a088
+2f03d8e0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f03d900: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x000000ff 0x0000005b 0x00000000
+2f03d920: 0x00000000 0x00000000 0x000ade2d 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f03d940: 0x000ade2c 0x00000001 0xffffffff 0x2f02dad8 0x2f02da5c 0x2f07f034 0x2f07d3c0 0x4007af40
+2f03d960: 0x00000000 0x00000003 0x00000001 0x000003e8 0x10624dd3 0x0000000f 0x2f02d970 0x40041c1e
+2f03d980: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f03d9a0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+2f03d9c0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000005 0x2f019de8 0x2f019d98 0x2f019d48
+
+
+
+ELF file SHA256: 766f4b5a1
+
+Rebooting...
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0xc (SW_CPU_RESET),boot:0x79 (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x2f000b86
+Core1 Saved PC:0x400ed5f6
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (32) boot: ESP-IDF v6.1 2nd stage bootloader
+I (32) boot: compile time Dec 23 2026 18:08:08
+I (32) boot: Multicore bootloader
+I (34) boot: chip revision: v0.0
+I (35) boot: efuse block revision: v0.1
+I (38) qio_mode: Enabling default flash chip QIO
+I (43) boot.esp32s31: SPI Speed      : 80MHz
+I (47) boot.esp32s31: SPI Mode       : QIO
+I (50) boot.esp32s31: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (62) boot: ## Label            Usage          Type ST Offset   Length
+I (68) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (74) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (81) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (87) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (94) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (100) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (107) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (115) boot: End of partition table
+I (119) esp_image: segment 0: paddr=00020020 vaddr=402c0020 size=91544h (595268) map
+I (201) esp_image: segment 1: paddr=000b156c vaddr=2f000000 size=0eaach ( 60076) load
+I (212) esp_image: segment 2: paddr=000c0020 vaddr=40000020 size=2b2270h (2826864) map
+I (568) esp_image: segment 3: paddr=00372298 vaddr=2f00eaac size=0adach ( 44460) load
+I (577) esp_image: segment 4: paddr=0037d04c vaddr=2f019880 size=06ca8h ( 27816) load
+I (589) boot: Loaded app from partition at offset 0x20000
+I (589) boot: Disabling RNG early entropy source...
+I (600) oct_psram: vendor id    : 0x0d (AP)
+I (601) oct_psram: Latency      : 0x01 (Fixed)
+I (601) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (602) oct_psram: dev id       : 0x03 (generation 4)
+I (606) oct_psram: density      : 0x05 (128 Mbit)
+I (611) oct_psram: good-die     : 0x06 (Pass)
+I (615) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (620) oct_psram: BurstType    : 0x00 ( Wrap)
+I (624) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (628) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (633) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (638) oct_psram: DriveStrength: 0x00 (1/1)
+I (642) MSPI Timing: Enter psram timing tuning
+I (793) esp_psram: Found 16MB PSRAM device
+I (794) esp_psram: Speed: 250MHz
+I (794) oct_psram: psram CS IO is dedicated
+I (795) cpu_start: Multicore app
+I (807) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (808) cpu_start: Pro cpu start user code
+I (808) cpu_start: cpu freq: 320000000 Hz
+I (810) app_init: Application information:
+I (813) app_init: Project name:     player
+I (817) app_init: App version:      0.6.0-w12
+I (821) app_init: Compile time:     Dec 29 2026 16:29:46
+I (826) app_init: ELF file SHA256:  766f4b5a1...
+I (831) app_init: ESP-IDF:          v6.1-dirty
+I (835) efuse_init: Min chip rev:     v0.0
+I (839) efuse_init: Max chip rev:     v0.99 
+I (843) efuse_init: Chip rev:         v0.0
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (853) heap_init: At 2F02EF20 len 0004C090 (304 KiB): RAM
+I (858) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (863) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (869) esp_psram: Adding pool of 16362K of PSRAM memory to heap allocator
+I (875) spi_flash: detected chip: generic
+I (879) spi_flash: flash io: qio
+I (882) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (888) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (894) oct_psram: psram CS IO is dedicated
+I (898) coexist: coex firmware version: a830d28
+I (903) coexist: coexist rom version cdcf52b
+I (907) main_task: Started on CPU0
+I (918) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (919) main_task: Calling app_main()
+I (940) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (948) S31-Korvo: RGB LCD initialized
+I (948) esp_lvgl:adapter: Decoder initialized successfully
+I (949) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (954) esp_lvgl:bridge_v9: Initializing hardware resources
+I (957) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (963) esp_lvgl:bridge: Initializing hardware resources
+I (968) esp_lvgl:bridge: Hardware resources initialized successfully
+I (975) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (979) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (985) S31-Korvo: GT1151 touch initialized
+W (989) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (999) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1007) esp_lvgl:adapter: LVGL task started successfully
+I (1028) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1029) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1032) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1038) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1043) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1049) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1095) ui_fonts: loaded font sc16.bin: 881912 bytes, line_height=20
+I (1137) ui_fonts: loaded font sc22.bin: 1594480 bytes, line_height=26
+I (1220) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1305) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1305) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+W (1391) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1392) S31-Korvo: Audio I2S initialized
+I (1393) BTDM_INIT: BTDM version [39ed4dc]
+W (1396) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1409) BREDR_INIT: BT controller compile version [beae498]
+I (1498) BTDM_INIT: BTDM controller init OK
+I (1498) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1567) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1647) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1648) BT_AUD_AVRC_CT: CT init success
+W (1648) BT_BTC: A2DP Enable with AVRC
+W (1650) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1662) BT_AUD_HOST_BDROID: GAP event: 10
+I (1662) BT_AUD_HOST_BDROID: GAP event: 10
+I (1666) BT_AUD_HOST_BDROID: GAP event: 10
+I (1670) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1676) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1681) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1685) BT_AUD_A2D_SRC: A2DP source initialized
+I (1690) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=0)
+I (1705) pp: pp rom version: 395df10
+I (1707) net80211: net80211 rom version: 395df10
+I (1708) main_task: Returned from app_main()
+I (1713) wifi:wifi driver task: 2f06386c, prio:23, stack:6656, core=0
+I (1729) wifi:wifi firmware version: e12a754
+I (1729) wifi:wifi certification version: v7.0
+I (1730) wifi:config NVS flash: enabled
+I (1733) wifi:config nano formatting: disabled
+I (1737) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (1744) wifi:Init data frame dynamic rx buffer num: 32
+I (1749) wifi:Init dynamic rx mgmt buffer num: 5
+I (1753) wifi:Init management short buffer num: 8
+I (1758) wifi:Init static tx buffer num: 2
+I (1761) wifi:Init tx cache buffer num: 8
+I (1765) wifi:Init static tx FG buffer num: 2
+I (1769) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (1775) wifi:Init static rx buffer num: 2
+I (1779) wifi:Init dynamic rx buffer num: 32
+I (1783) wifi_init: accept mbox: 6
+I (1786) wifi_init: tcpip mbox: 32
+I (1789) wifi_init: udp mbox: 6
+I (1792) wifi_init: tcp mbox: 6
+I (1795) wifi_init: tcp tx win: 5760
+I (1798) wifi_init: tcp rx win: 5760
+I (1802) wifi_init: tcp mss: 1440
+I (1805) wifi_init: WiFi/LWIP prefer SPIRAM
+I (1806) ES8389: Work in Slave mode
+I (1809) wifi:Set ps type: 0, coexist: 0
+
+I (1823) ES8389: Clock source: BCLK PIN
+I (1833) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1833) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1833) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1844) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=测试音频一.mp3 path=/sdcard/music/测试音频一.mp3 size=36018
+[SD] id=7 name=测试音频三.mp3 path=/sdcard/music/测试音频三.mp3 size=36018
+[SD] id=8 name=测试音频二.mp3 path=/sdcard/music/测试音频二.mp3 size=36018
+[SD] id=9 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=10 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=11 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=12 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=13 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=14 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=15 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 15 file(s) in music
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] rescan done: mount_ok=1 tracks=15 message=ok
+W (2051) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2059) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2064) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2069) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2074) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2080) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2085) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2090) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2095) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2100) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2105) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2110) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2115) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2121) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2126) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2131) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2137) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2143) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2150) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2156) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2162) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2168) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2175) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2181) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2187) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2193) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2200) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2204) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] RESUME bookmark: id=8 file=测试音频二.mp3 pos=1s vol=27
+I (2214) wifi:new:<8,0>, old:<1,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (2225) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2231) wifi:state: init -> auth (0xb0)
+I (2237) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f06691c-0x2f06691c, wk:0, run:0]
+I (2241) wifi:state: auth -> assoc (0x0)
+I (2247) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f06620c-0x2f06620c, wk:0, run:0]
+I (2253) wifi:Association refused temporarily time 1000, comeback time 1100 (TUs)
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (3387) wifi:state: assoc -> assoc (0x0)
+I (3413) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (3413) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (3421) wifi:state: assoc -> run (0x10)
+I (3425) wifi:(trc)phytype:CBW20-SGI, snr:66, maxRate:144, highestRateIdx:0
+W (3431) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (3440) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:66, ampduState:wait operational
+I (3451) wifi:ifidx:0, rssi:-23, nf:-89, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (3461) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (3483) wifi:connected with 汐殇的nova 11, aid = 23, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (3483) wifi:security: WPA2-PSK, phy: bgn, rssi: -23, cipher(pairwise:0x3, group:0x3), pmf:1
+I (3491) wifi:pm start, type: 0, twt_start:0
+
+I (3493) wifi:pm start, type:0, aid:0x17, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (3505) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (3524) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4544) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-26
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-29 17:02:38 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409616 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s

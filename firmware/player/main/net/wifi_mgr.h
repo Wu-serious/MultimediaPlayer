@@ -60,6 +60,10 @@ void wifi_mgr_force_reconnect(void);
 
 void wifi_mgr_get_snapshot(wifi_mgr_snapshot_t *out);
 
+/* W12：相册等离线重负载场景临时暂停/恢复 WiFi（不改变用户开关状态/NVS） */
+void wifi_mgr_suspend(void);
+void wifi_mgr_resume(void);
+
 #ifdef __cplusplus
 }
 #endif
