@@ -144,7 +144,7 @@ dependencies:
       type: service
     version: 1.4.6
   espressif/esp_codec_dev:
-    component_hash: 4a9eec3f5f3b485cad783b05e7f4de66db84439bbedfea5c287c21512af1a03b
+    component_hash: a54edb1b701eac1599aed8213ec3daabf3b0558583274c89fcd11aa138061b86
     dependencies:
     - name: espressif/usb_host_uac
       registry_url: https://components.espressif.com
@@ -158,7 +158,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 2.0.0-rc2
+    version: 2.0.0
   espressif/esp_h264:
     component_hash: a31e639db74308bcef555cf93a56b7f23a1959336e840603deca810319e007f4
     dependencies:
@@ -474,12 +474,12 @@ dependencies:
       type: service
     version: 1.2.0
   espressif/gmf_core:
-    component_hash: 6b10fcb859de2f4fb2d5ee74bb375576d54fcea9b8ac3fd89c82fe10607281ae
+    component_hash: 48dd90085949d061d3886ee5a3cf0b70c1f15ef14cba1113c9d2988749682af4
     dependencies: []
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.2.0
+    version: 1.2.1
   espressif/gmf_fft:
     component_hash: de42f5953b90989ca6588bacd69b0908c7265f4f1eaea8b1d3f163e705661bd4
     dependencies: []
@@ -488,7 +488,7 @@ dependencies:
       type: service
     version: 1.1.0
   espressif/gmf_io:
-    component_hash: 1eb672ff58711b67ef8177a61df6a6621649ac7ec3702d75cda311aad7a2d4e1
+    component_hash: 62ad0d546009e7b1a4eefabde096019a1407f8afbe65f798abeabcfe3021c800
     dependencies:
     - name: espressif/esp_codec_dev
       registry_url: https://components.espressif.com
@@ -501,7 +501,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.2.0
+    version: 1.2.1
   espressif/gmf_loader:
     component_hash: ade7e5cb6025b8adc8d77953f3bd32e72a9aba75414722cc623787c9c67203e2
     dependencies:

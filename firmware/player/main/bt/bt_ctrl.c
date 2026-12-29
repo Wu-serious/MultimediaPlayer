@@ -22,12 +22,33 @@
 #include "esp_bt_audio_host.h"
 #include "esp_bt_audio_media.h"
 #include "esp_bt_audio_vol.h"
+#include "nvs.h"
 
 #define BT_TAG "[BT]"
+
+#define BT_NVS_NS       "settings"
+#define BT_KEY_ON       "bt_on"
+#define BT_KEY_SAVED    "bt_saved"
+#define BT_AUTO_STACK   3072
+
+typedef struct {
+    uint8_t addr[6];
+    char    name[BT_DEV_NAME_LEN];
+} bt_saved_dev_t;
+
+typedef struct {
+    uint8_t        count;
+    uint8_t        last[6];
+    bt_saved_dev_t dev[BT_SAVED_MAX];
+} bt_saved_store_t;
 
 static bt_snapshot_t  s_snap;
 static portMUX_TYPE   s_mux = portMUX_INITIALIZER_UNLOCKED;
 static bool           s_inited = false;
+static bool           s_power_on = true;       /* 设置页蓝牙开关（NVS 持久化，默认开） */
+static bool           s_manual_disc = false;   /* 主动断开：不触发掉线自动回连 */
+static bool           s_auto_busy = false;
+static bt_saved_store_t s_saved;
 
 /* W07：无名远端设备名称主动查询记录（最多跟踪 16 个地址） */
 static struct {
@@ -55,6 +76,134 @@ static void fmt_addr(const uint8_t addr[6], char *out, size_t sz)
 static bool addr_eq(const uint8_t *a, const uint8_t *b)
 {
     return memcmp(a, b, 6) == 0;
+}
+
+/* ---------- 开关状态与已配对设备持久化（NVS namespace "settings"） ---------- */
+
+static void bt_nvs_save_on(bool on)
+{
+    nvs_handle_t h;
+    if (nvs_open(BT_NVS_NS, NVS_READWRITE, &h) == ESP_OK) {
+        nvs_set_u8(h, BT_KEY_ON, on ? 1 : 0);
+        nvs_commit(h);
+        nvs_close(h);
+    }
+}
+
+static void saved_load(void)
+{
+    memset(&s_saved, 0, sizeof(s_saved));
+    nvs_handle_t h;
+    if (nvs_open(BT_NVS_NS, NVS_READONLY, &h) != ESP_OK) return;
+    size_t len = sizeof(s_saved);
+    if (nvs_get_blob(h, BT_KEY_SAVED, &s_saved, &len) == ESP_OK) {
+        if (s_saved.count > BT_SAVED_MAX) s_saved.count = BT_SAVED_MAX;
+    } else {
+        memset(&s_saved, 0, sizeof(s_saved));
+    }
+    nvs_close(h);
+}
+
+static void saved_save(void)
+{
+    bt_saved_store_t tmp;
+    portENTER_CRITICAL(&s_mux);
+    tmp = s_saved;
+    portEXIT_CRITICAL(&s_mux);
+    nvs_handle_t h;
+    if (nvs_open(BT_NVS_NS, NVS_READWRITE, &h) == ESP_OK) {
+        nvs_set_blob(h, BT_KEY_SAVED, &tmp, sizeof(tmp));
+        nvs_commit(h);
+        nvs_close(h);
+    }
+}
+
+/* 连接成功后记录到已配对列表（按 MAC 去重，最近连接的置为 last） */
+static void saved_remember(const uint8_t addr[6], const char *name)
+{
+    portENTER_CRITICAL(&s_mux);
+    int slot = -1;
+    for (int i = 0; i < s_saved.count; i++) {
+        if (addr_eq(s_saved.dev[i].addr, addr)) { slot = i; break; }
+    }
+    if (slot < 0) {
+        if (s_saved.count < BT_SAVED_MAX) {
+            slot = s_saved.count++;
+        } else {
+            slot = BT_SAVED_MAX - 1;
+            /* 淘汰最旧（把最后一项往后移，新设备放尾部）——保持简单：覆盖最后一项 */
+        }
+    }
+    memcpy(s_saved.dev[slot].addr, addr, 6);
+    if (name && name[0]) {
+        snprintf(s_saved.dev[slot].name, sizeof(s_saved.dev[slot].name), "%s", name);
+    } else if (s_saved.dev[slot].name[0] == '\0') {
+        snprintf(s_saved.dev[slot].name, sizeof(s_saved.dev[slot].name), "蓝牙设备");
+    }
+    memcpy(s_saved.last, addr, 6);
+    s_snap.generation++;
+    portEXIT_CRITICAL(&s_mux);
+    saved_save();
+}
+
+static esp_err_t bt_connect_addr(uint8_t addr[6])
+{
+    char addr_s[18];
+    fmt_addr(addr, addr_s, sizeof(addr_s));
+    printf("%s CONNECT addr=%s\r\n", BT_TAG, addr_s);
+    s_manual_disc = false;
+    return esp_bt_audio_classic_connect(ESP_BT_AUDIO_CLASSIC_ROLE_A2DP_SRC, addr);
+}
+
+static void bt_auto_connect_task(void *arg)
+{
+    int delay_ms = (int)(intptr_t)arg;
+    vTaskDelay(pdMS_TO_TICKS(delay_ms));
+    for (int attempt = 0; attempt < 3; attempt++) {
+        bool on, conn;
+        uint8_t addr[6] = {0};
+        char name[BT_DEV_NAME_LEN] = "";
+        portENTER_CRITICAL(&s_mux);
+        on = s_power_on && s_inited;
+        conn = s_snap.connected;
+        if (s_saved.count > 0) {
+            int idx = -1;
+            for (int i = 0; i < s_saved.count; i++) {
+                if (addr_eq(s_saved.dev[i].addr, s_saved.last)) { idx = i; break; }
+            }
+            if (idx < 0) idx = s_saved.count - 1;
+            memcpy(addr, s_saved.dev[idx].addr, 6);
+            snprintf(name, sizeof(name), "%s", s_saved.dev[idx].name);
+        }
+        portEXIT_CRITICAL(&s_mux);
+        if (!on || conn || addr[0] == 0) break;
+        char addr_s[18];
+        fmt_addr(addr, addr_s, sizeof(addr_s));
+        printf("%s AUTO CONNECT %s (%s) attempt=%d\r\n", BT_TAG, name, addr_s, attempt + 1);
+        bt_connect_addr(addr);
+        vTaskDelay(pdMS_TO_TICKS(4000));
+    }
+    portENTER_CRITICAL(&s_mux);
+    s_auto_busy = false;
+    portEXIT_CRITICAL(&s_mux);
+    vTaskDelete(NULL);
+}
+
+static void bt_auto_connect_schedule(int delay_ms)
+{
+    portENTER_CRITICAL(&s_mux);
+    if (s_auto_busy || !s_power_on || !s_inited || s_snap.connected || s_saved.count <= 0) {
+        portEXIT_CRITICAL(&s_mux);
+        return;
+    }
+    s_auto_busy = true;
+    portEXIT_CRITICAL(&s_mux);
+    if (xTaskCreate(bt_auto_connect_task, "bt_auto", BT_AUTO_STACK,
+                    (void *)(intptr_t)delay_ms, 3, NULL) != pdPASS) {
+        portENTER_CRITICAL(&s_mux);
+        s_auto_busy = false;
+        portEXIT_CRITICAL(&s_mux);
+    }
 }
 
 /* 按 MAC 去重：已存在则更新名称与 RSSI，否则追加。
@@ -159,12 +308,13 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
         fmt_addr(c->addr, addr, sizeof(addr));
         printf("%s CONN %s addr=%s tech=%d\r\n",
                BT_TAG, c->connected ? "connected" : "disconnected", addr, (int)c->tech);
+        char saved_name[BT_DEV_NAME_LEN] = "";
         portENTER_CRITICAL(&s_mux);
         s_snap.connected = c->connected;
         if (c->connected) {
             memcpy(s_snap.conn_bda, c->addr, 6);
             snprintf(s_snap.conn_addr, sizeof(s_snap.conn_addr), "%s", addr);
-            /* 从已发现列表回填设备名 */
+            /* 从已发现列表或已配对列表回填设备名 */
             s_snap.conn_name[0] = '\0';
             for (int i = 0; i < s_snap.dev_count; i++) {
                 if (addr_eq(s_snap.devs[i].addr, c->addr)) {
@@ -173,13 +323,29 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
                     break;
                 }
             }
+            if (s_snap.conn_name[0] == '\0') {
+                for (int i = 0; i < s_saved.count; i++) {
+                    if (addr_eq(s_saved.dev[i].addr, c->addr)) {
+                        snprintf(s_snap.conn_name, sizeof(s_snap.conn_name), "%s",
+                                 s_saved.dev[i].name);
+                        break;
+                    }
+                }
+            }
+            snprintf(saved_name, sizeof(saved_name), "%s", s_snap.conn_name);
+            s_manual_disc = false;
         } else {
             s_snap.conn_addr[0] = '\0';
             s_snap.conn_name[0] = '\0';
         }
         s_snap.generation++;
+        bool was_manual = s_manual_disc;
+        bool was_on = s_power_on;
         portEXIT_CRITICAL(&s_mux);
         if (c->connected) {
+            if (saved_name[0] || s_saved.count < BT_SAVED_MAX) {
+                saved_remember(c->addr, saved_name);
+            }
             /* A2DP 链路建立后主动启动媒体通道，触发 SOURCE/MEDIA stream 分配 */
             esp_err_t mr = esp_bt_audio_media_start(ESP_BT_AUDIO_CLASSIC_ROLE_A2DP_SRC, NULL);
             printf("%s media_start ret=%s\r\n", BT_TAG, esp_err_to_name(mr));
@@ -192,6 +358,10 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
             s_a2dp_codec_valid = false;
             if (s_route_cb) {
                 s_route_cb(BT_ROUTE_DISCONNECTED, s_route_ctx);
+            }
+            if (was_on && !was_manual) {
+                printf("%s link lost, auto reconnect in 3s\r\n", BT_TAG);
+                bt_auto_connect_schedule(3000);
             }
         }
         break;
@@ -267,6 +437,16 @@ esp_err_t bt_ctrl_init(void)
         return ESP_OK;
     }
 
+    /* 读取 NVS：蓝牙开关状态（默认开）与已配对设备 */
+    nvs_handle_t h;
+    uint8_t on_v = 1;
+    if (nvs_open(BT_NVS_NS, NVS_READONLY, &h) == ESP_OK) {
+        if (nvs_get_u8(h, BT_KEY_ON, &on_v) != ESP_OK) on_v = 1;
+        nvs_close(h);
+    }
+    s_power_on = (on_v != 0);
+    saved_load();
+
     esp_bt_controller_config_t bt_cfg = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
     esp_err_t ret = esp_bt_controller_init(&bt_cfg);
     if (ret != ESP_OK) {
@@ -299,21 +479,29 @@ esp_err_t bt_ctrl_init(void)
         return ret;
     }
 
-    /* A2DP Source：可连接、不被发现（耳机主动连板子/板子按 MAC 连耳机） */
-    ret = esp_bt_audio_classic_set_scan_mode(true, false);
+    s_inited = true;
+    portENTER_CRITICAL(&s_mux);
+    s_snap.power_on = s_power_on;
+    s_snap.generation++;
+    portEXIT_CRITICAL(&s_mux);
+
+    /* A2DP Source：开关打开时可连接、不被发现；关闭时软关闭（不可连接、停扫描/断连） */
+    ret = esp_bt_audio_classic_set_scan_mode(s_power_on, false);
     if (ret != ESP_OK) {
         printf("%s set_scan_mode failed: %s\r\n", BT_TAG, esp_err_to_name(ret));
-        return ret;
     }
 
-    s_inited = true;
-    printf("%s init OK (A2DP Source, dev=S31-Player)\r\n", BT_TAG);
+    printf("%s init OK (A2DP Source, dev=S31-Player, power=%d, saved=%d)\r\n",
+           BT_TAG, s_power_on ? 1 : 0, (int)s_saved.count);
+    if (s_power_on && s_saved.count > 0) {
+        bt_auto_connect_schedule(2500);
+    }
     return ESP_OK;
 }
 
 esp_err_t bt_ctrl_scan_start(void)
 {
-    if (!s_inited) {
+    if (!s_inited || !s_power_on) {
         return ESP_ERR_INVALID_STATE;
     }
     portENTER_CRITICAL(&s_mux);
@@ -335,7 +523,7 @@ esp_err_t bt_ctrl_scan_stop(void)
 
 esp_err_t bt_ctrl_connect(int idx)
 {
-    if (!s_inited) {
+    if (!s_inited || !s_power_on) {
         return ESP_ERR_INVALID_STATE;
     }
     portENTER_CRITICAL(&s_mux);
@@ -352,6 +540,7 @@ esp_err_t bt_ctrl_connect(int idx)
     char addr_s[18];
     fmt_addr(addr, addr_s, sizeof(addr_s));
     printf("%s CONNECT idx=%d name=%s addr=%s\r\n", BT_TAG, idx, name, addr_s);
+    s_manual_disc = false;
     return esp_bt_audio_classic_connect(ESP_BT_AUDIO_CLASSIC_ROLE_A2DP_SRC, addr);
 }
 
@@ -371,6 +560,7 @@ esp_err_t bt_ctrl_disconnect(void)
     fmt_addr(addr, addr_s, sizeof(addr_s));
     portEXIT_CRITICAL(&s_mux);
     printf("%s DISCONNECT addr=%s\r\n", BT_TAG, addr_s);
+    s_manual_disc = true;
     /* 先同步停掉蓝牙 GMF 管线，确保协议栈释放 stream 时没有任何 GMF 任务在写入 */
     if (s_guard_cb) {
         s_guard_cb();
@@ -388,7 +578,90 @@ void bt_ctrl_get_snapshot(bt_snapshot_t *out)
     }
     portENTER_CRITICAL(&s_mux);
     memcpy(out, &s_snap, sizeof(*out));
+    out->power_on = s_power_on;
+    out->saved_count = s_saved.count;
+    for (int i = 0; i < s_saved.count && i < BT_SAVED_MAX; i++) {
+        memset(&out->saved[i], 0, sizeof(out->saved[i]));
+        memcpy(out->saved[i].addr, s_saved.dev[i].addr, 6);
+        snprintf(out->saved[i].name, sizeof(out->saved[i].name), "%s", s_saved.dev[i].name);
+    }
     portEXIT_CRITICAL(&s_mux);
+}
+
+bool bt_ctrl_is_on(void)
+{
+    bool on;
+    portENTER_CRITICAL(&s_mux);
+    on = s_power_on;
+    portEXIT_CRITICAL(&s_mux);
+    return on;
+}
+
+esp_err_t bt_ctrl_set_power(bool on)
+{
+    if (!s_inited) return ESP_ERR_INVALID_STATE;
+    if (s_power_on == on) {
+        return ESP_OK;
+    }
+    s_power_on = on;
+    portENTER_CRITICAL(&s_mux);
+    s_snap.power_on = on;
+    s_snap.generation++;
+    portEXIT_CRITICAL(&s_mux);
+    bt_nvs_save_on(on);
+    printf("%s switch %s\r\n", BT_TAG, on ? "ON" : "OFF");
+
+    if (!on) {
+        s_manual_disc = true;
+        if (s_snap.discovering) {
+            bt_ctrl_scan_stop();
+        }
+        if (s_snap.connected) {
+            bt_ctrl_disconnect();
+        }
+        esp_bt_audio_classic_set_scan_mode(false, false);
+        portENTER_CRITICAL(&s_mux);
+        s_snap.discovering = false;
+        s_snap.dev_count = 0;
+        s_snap.generation++;
+        portEXIT_CRITICAL(&s_mux);
+    } else {
+        s_manual_disc = false;
+        esp_err_t ret = esp_bt_audio_classic_set_scan_mode(true, false);
+        if (ret != ESP_OK) {
+            printf("%s set_scan_mode(true) failed: %s\r\n", BT_TAG, esp_err_to_name(ret));
+        }
+        bt_auto_connect_schedule(500);
+    }
+    return ESP_OK;
+}
+
+esp_err_t bt_ctrl_connect_saved(int idx)
+{
+    if (!s_inited || !s_power_on) return ESP_ERR_INVALID_STATE;
+    uint8_t addr[6];
+    char name[BT_DEV_NAME_LEN] = "";
+    bool connected = false;
+    uint8_t conn_bda[6] = {0};
+    portENTER_CRITICAL(&s_mux);
+    if (idx < 0 || idx >= s_saved.count) {
+        portEXIT_CRITICAL(&s_mux);
+        return ESP_ERR_INVALID_ARG;
+    }
+    memcpy(addr, s_saved.dev[idx].addr, 6);
+    snprintf(name, sizeof(name), "%s", s_saved.dev[idx].name);
+    connected = s_snap.connected;
+    memcpy(conn_bda, s_snap.conn_bda, 6);
+    portEXIT_CRITICAL(&s_mux);
+    if (connected && addr_eq(conn_bda, addr)) {
+        return bt_ctrl_disconnect();
+    }
+    char addr_s[18];
+    fmt_addr(addr, addr_s, sizeof(addr_s));
+    printf("%s CONNECT saved idx=%d name=%s addr=%s\r\n", BT_TAG, idx, name, addr_s);
+    memcpy(s_saved.last, addr, 6);
+    saved_save();
+    return bt_connect_addr(addr);
 }
 
 void bt_ctrl_set_route_cb(bt_route_cb_t cb, void *ctx)

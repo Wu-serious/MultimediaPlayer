@@ -1,0 +1,6 @@
+certs/
+serve/firmware_b.bin
+serve/active.txt
+serve/media/
+__pycache__/
+server.log

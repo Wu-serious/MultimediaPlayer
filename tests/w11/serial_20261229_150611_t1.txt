@@ -1,0 +1,803 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-29T15:06:11
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402b0020 size=90ed4h (593620) map
+I (212) esp_image: segment 1: paddr=000b0efc vaddr=2f000000 size=0f11ch ( 61724) load
+I (225) esp_image: segment 2: paddr=000c0020 vaddr=40000020 size=2af968h (2816360) map
+I (662) esp_image: segment 3: paddr=0036f990 vaddr=2f00f11c size=0a73ch ( 42812) load
+I (671) esp_image: segment 4: paddr=0037a0d4 vaddr=2f019880 size=06ca0h ( 27808) load
+I (684) boot: Loaded app from partition at offset 0x20000
+I (685) boot: Disabling RNG early entropy source...
+I (696) oct_psram: vendor id    : 0x0d (AP)
+I (696) oct_psram: Latency      : 0x01 (Fixed)
+I (696) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (697) oct_psram: dev id       : 0x03 (generation 4)
+I (701) oct_psram: density      : 0x05 (128 Mbit)
+I (706) oct_psram: good-die     : 0x06 (Pass)
+I (710) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (715) oct_psram: BurstType    : 0x00 ( Wrap)
+I (719) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (723) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (728) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (733) oct_psram: DriveStrength: 0x00 (1/1)
+I (737) MSPI Timing: Enter psram timing tuning
+I (889) esp_psram: Found 16MB PSRAM device
+I (889) esp_psram: Speed: 250MHz
+I (890) oct_psram: psram CS IO is dedicated
+I (890) cpu_start: Multicore app
+I (903) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (903) cpu_start: Pro cpu start user code
+I (903) cpu_start: cpu freq: 320000000 Hz
+I (905) app_init: Application information:
+I (909) app_init: Project name:     player
+I (913) app_init: App version:      0.6.0-w11
+I (917) app_init: Compile time:     Dec 29 2026 15:03:53
+I (922) app_init: ELF file SHA256:  571e03a4d...
+I (926) app_init: ESP-IDF:          v6.1-dirty
+I (930) efuse_init: Min chip rev:     v0.0
+I (934) efuse_init: Max chip rev:     v0.99 
+I (938) efuse_init: Chip rev:         v0.0
+I (942) heap_init: Initializing. RAM available for dynamic allocation:
+I (948) heap_init: At 2F02ED10 len 0004C2A0 (304 KiB): RAM
+I (953) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (959) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (964) esp_psram: Adding pool of 16362K of PSRAM memory to heap allocator
+I (971) spi_flash: detected chip: generic
+I (974) spi_flash: flash io: qio
+I (978) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (984) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (990) oct_psram: psram CS IO is dedicated
+I (994) coexist: coex firmware version: a830d28
+I (998) coexist: coexist rom version cdcf52b
+I (1003) main_task: Started on CPU0
+I (1014) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1015) main_task: Calling app_main()
+I (1033) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (1040) S31-Korvo: RGB LCD initialized
+I (1041) esp_lvgl:adapter: Decoder initialized successfully
+I (1041) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1047) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1050) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1056) esp_lvgl:bridge: Initializing hardware resources
+I (1062) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1068) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1073) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1079) S31-Korvo: GT1151 touch initialized
+W (1083) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1093) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1101) esp_lvgl:adapter: LVGL task started successfully
+I (1122) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1123) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1126) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1132) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1137) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1143) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1189) ui_fonts: loaded font sc16.bin: 881912 bytes, line_height=20
+I (1231) ui_fonts: loaded font sc22.bin: 1594480 bytes, line_height=26
+I (1315) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1399) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1400) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+W (1490) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1491) S31-Korvo: Audio I2S initialized
+I (1494) BTDM_INIT: BTDM version [39ed4dc]
+W (1496) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1509) BREDR_INIT: BT controller compile version [beae498]
+I (1594) BTDM_INIT: BTDM controller init OK
+I (1595) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1661) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1733) ES8389: Work in Slave mode
+I (1741) ES8389: Clock source: BCLK PIN
+I (1742) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1742) BT_AUD_AVRC_CT: CT init success
+W (1743) BT_BTC: A2DP Enable with AVRC
+W (1746) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1750) ES8389: Reference signal: Enabled
+I (1759) BT_AUD_HOST_BDROID: GAP event: 10
+[SD] rescan start
+I (1763) BT_AUD_HOST_BDROID: GAP event: 10
+I (1764) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1768) BT_AUD_HOST_BDROID: GAP event: 10
+I (1774) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (I (1789) SD_HOST: src_freq_hz: 500000000
+1778) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1797) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1759) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1808) BT_AUD_A2D_SRC: A2DP source initialized
+I (1812) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=0)
+I (1828) pp: pp rom version: 395df10
+I (1829) net80211: net80211 rom version: 395df10
+I (1834) main_task: Returned from app_main()
+I (1835) wifi:wifi driver task: 2f063880, prio:23, stack:6656, core=0
+I (1850) wifi:wifi firmware version: e12a754
+I (1850) wifi:wifi certification version: v7.0
+Name: SDABC
+I (1852) wifi:Type: SDHC
+config NVS flash: enabled
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+I (1857) wifi:[SD] static DMA buf 4096B ready
+config nano formatting: disabled[SD] mounted at /sdcard
+
+I (1878) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+I (1885) wifi:Init data frame dynamic rx buffer num: 32[SD] rescan done: mount_ok=1 tracks=12 message=ok
+
+I (2006) wifi:Init dynamic rx mgmt buffer num: 5
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=269s vol=27
+I (2010) wifi:Init management short buffer num: 8
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (2022) wifi:Init static tx buffer num: 2
+I (2033) wifi:Init tx cache buffer num: 8
+I (2036) wifi:Init static tx FG buffer num: 2
+I (2040) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (2046) wifi:Init static rx buffer num: 2
+I (2050) wifi:Init dynamic rx buffer num: 32
+I (2022) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0323c8-0x2f0323c8, wk:0, run:0]
+I (2022) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f0321d4-0x2f0321d4, wk:0, run:0]
+I (2055) wifi_init: accept mbox: 6
+I (2072) wifi_init: tcpip mbox: 32
+I (2075) wifi_init: udp mbox: 6
+I (2078) wifi_init: tcp mbox: 6
+I (2081) wifi_init: tcp tx win: 5760
+I (2085) wifi_init: tcp rx win: 5760
+I (2088) wifi_init: tcp mss: 1440
+I (2091) wifi_init: WiFi/LWIP prefer SPIRAM
+I (2095) wifi:Set ps type: 0, coexist: 0
+
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+W (2105) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2108) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2114) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2119) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2124) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2129) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2134) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2139) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2144) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2149) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2154) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2160) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2165) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2170) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2175) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2180) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2186) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2193) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2199) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2205) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2211) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2218) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2224) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2230) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2236) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2243) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2250) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2253) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (2264) wifi:new:<3,0>, old:<1,0>, ap:<255,255>, sta:<3,0>, prof:1, snd_ch_cfg:0x0
+I (2268) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2274) wifi:state: init -> auth (0xb0)
+I (2283) wifi:state: auth -> assoc (0x0)
+I (2293) wifi:Association refused temporarily time 1000, comeback time 1100 (TUs)
+I (3420) wifi:state: assoc -> assoc (0x0)
+I (3442) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (3443) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (3450) wifi:state: assoc -> run (0x10)
+I (3454) wifi:(trc)phytype:CBW20-SGI, snr:54, maxRate:144, highestRateIdx:0
+W (3460) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (3469) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:54, ampduState:wait operational
+I (3480) wifi:ifidx:0, rssi:-41, nf:-95, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (3491) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (3510) wifi:connected with 汐殇的nova 11, aid = 21, channel 3, BW20, bssid = 12:08:66:ac:77:da
+I (3510) wifi:security: WPA2-PSK, phy: bgn, rssi: -41, cipher(pairwise:0x3, group:0x3), pmf:1
+I (3517) wifi:pm start, type: 0, twt_start:0
+
+I (3520) wifi:pm start, type:0, aid:0x15, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (3531) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (3594) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4647) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-40
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-29 15:06:19 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421276 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421236 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421108 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13409156 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://example.com/manifest.json
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13326224 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (552745) esp-x509-crt-bundle: Certificate validated
+[RES] manifest ERR st=5: 资源清单服务器返回 HTTP 404
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch OFF
+I (557825) wifi:state: run -> init (0x0)
+I (557827) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (557827) wifi:pm stop, total sleep time: 0 us / 554296167 us
+
+I (557832) wifi:flush txq
+I (557833) wifi:stop sw txq
+I (557836) wifi:lmac stop hw txq
+[WIFI] off
+[WIFI] disconnected reason=8
+[WIFI] switch ON
+W (558346) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (558346) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (558347) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (558351) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (558357) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (558362) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (558367) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (558373) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (558378) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (558383) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (558389) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (558394) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (558399) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (558404) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (558410) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (558415) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (558421) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (558428) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (558434) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (558441) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (558447) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (558454) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (558460) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (558466) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (558473) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (558479) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (558487) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (558490) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (558500) wifi:new:<3,0>, old:<1,0>, ap:<255,255>, sta:<3,0>, prof:1, snd_ch_cfg:0x0
+I (558505) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (558512) wifi:state: init -> auth (0xb0)
+I (558523) wifi:state: auth -> assoc (0x0)
+I (558556) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (558556) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (558564) wifi:state: assoc -> run (0x10)
+I (558568) wifi:(trc)phytype:CBW20-SGI, snr:45, maxRate:144, highestRateIdx:0
+W (558574) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (558583) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:45, ampduState:wait operational
+I (558595) wifi:ifidx:0, rssi:-42, nf:-87, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (558605) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (558638) wifi:connected with 汐殇的nova 11, aid = 22, channel 3, BW20, bssid = 12:08:66:ac:77:da
+I (558638) wifi:security: WPA2-PSK, phy: bgn, rssi: -42, cipher(pairwise:0x3, group:0x3), pmf:1
+I (558646) wifi:pm start, type: 0, twt_start:0
+
+I (558649) wifi:pm start, type:0, aid:0x16, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (558660) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (558706) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (559712) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-44
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch OFF
+I (681780) wifi:state: run -> init (0x0)
+I (681798) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (681798) wifi:pm stop, total sleep time: 0 us / 123138120 us
+
+I (681800) wifi:flush txq
+I (681801) wifi:stop sw txq
+I (681803) wifi:lmac stop hw txq
+[WIFI] off
+[WIFI] disconnected reason=8
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch ON
+W (682449) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (682449) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (682450) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (682454) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (682460) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (682465) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (682470) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (682476) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (682481) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (682486) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (682492) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (682497) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (682502) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (682507) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (682513) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (682518) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (682524) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (682531) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (682537) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (682544) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (682550) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (682557) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (682563) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (682569) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (682576) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (682582) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (682590) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (682593) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (682603) wifi:new:<3,0>, old:<1,0>, ap:<255,255>, sta:<3,0>, prof:1, snd_ch_cfg:0x0
+I (682608) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (682615) wifi:state: init -> auth (0xb0)
+I (682624) wifi:state: auth -> assoc (0x0)
+I (682659) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (682659) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (682667) wifi:state: assoc -> run (0x10)
+I (682671) wifi:(trc)phytype:CBW20-SGI, snr:43, maxRate:144, highestRateIdx:0
+W (682677) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (682686) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:43, ampduState:wait operational
+I (682698) wifi:ifidx:0, rssi:-44, nf:-87, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (682708) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (682728) wifi:connected with 汐殇的nova 11, aid = 23, channel 3, BW20, bssid = 12:08:66:ac:77:da
+I (682728) wifi:security: WPA2-PSK, phy: bgn, rssi: -44, cipher(pairwise:0x3, group:0x3), pmf:1
+I (682736) wifi:pm start, type: 0, twt_start:0
+
+I (682738) wifi:pm start, type:0, aid:0x17, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (682750) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (682815) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (683831) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-40
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch OFF
+I (688105) wifi:state: run -> init (0x0)
+I (688107) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (688107) wifi:pm stop, total sleep time: 0 us / 5357236 us
+
+I (688112) wifi:flush txq
+I (688113) wifi:stop sw txq
+I (688116) wifi:lmac stop hw txq
+[WIFI] off
+[WIFI] disconnected reason=8
+[WIFI] switch ON
+W (690891) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (690891) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (690892) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (690896) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (690902) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (690907) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (690912) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (690918) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (690923) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (690928) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (690934) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (690939) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (690944) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (690949) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (690955) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (690960) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (690966) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (690973) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (690979) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (690986) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (690992) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (690999) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (691005) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (691011) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (691018) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (691024) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (691032) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (691035) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (691111) wifi:new:<3,0>, old:<1,0>, ap:<255,255>, sta:<3,0>, prof:1, snd_ch_cfg:0x0
+I (691112) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (691115) wifi:state: init -> auth (0xb0)
+I (691127) wifi:state: auth -> assoc (0x0)
+I (691157) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (691157) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (691165) wifi:state: assoc -> run (0x10)
+I (691169) wifi:(trc)phytype:CBW20-SGI, snr:66, maxRate:144, highestRateIdx:0
+W (691175) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (691184) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:66, ampduState:wait operational
+I (691196) wifi:ifidx:0, rssi:-21, nf:-87, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (691206) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (691228) wifi:connected with 汐殇的nova 11, aid = 24, channel 3, BW20, bssid = 12:08:66:ac:77:da
+I (691228) wifi:security: WPA2-PSK, phy: bgn, rssi: -21, cipher(pairwise:0x3, group:0x3), pmf:1
+I (691236) wifi:pm start, type: 0, twt_start:0
+
+I (691239) wifi:pm start, type:0, aid:0x18, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (691250) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (691314) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (692333) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-20
+I (694651) wifi:state: run -> init (0x1a0)
+I (694653) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (694653) wifi:pm stop, total sleep time: 0 us / 3403333 us
+
+[WIFI] disconnected reason=1
+[WIFI] retry in 1s (attempt 1)
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (698071) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=201
+[WIFI] retry in 2s (attempt 2)
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (702682) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=201
+[WIFI] retry in 4s (attempt 3)
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (709095) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=201
+[WIFI] retry in 8s (attempt 4)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (719506) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=201
+[WIFI] retry in 8s (attempt 5)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] auto-reconnect
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (728360) wifi:new:<8,0>, old:<3,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (728360) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (728364) wifi:state: init -> auth (0xb0)
+I (728374) wifi:state: auth -> assoc (0x0)
+I (728429) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (728429) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (728437) wifi:state: assoc -> run (0x10)
+I (728441) wifi:(trc)phytype:CBW20-SGI, snr:63, maxRate:144, highestRateIdx:0
+W (728448) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (728456) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:63, ampduState:wait operational
+I (728468) wifi:ifidx:0, rssi:-26, nf:-89, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (728478) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (728551) wifi:connected with 汐殇的nova 11, aid = 2, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (728552) wifi:security: WPA2-PSK, phy: bgn, rssi: -26, cipher(pairwise:0x3, group:0x3), pmf:1
+I (728563) wifi:pm start, type: 0, twt_start:0
+
+I (728563) wifi:pm start, type:0, aid:0x2, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (728573) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (728590) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (729637) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-26
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch OFF
+I (781797) wifi:state: run -> init (0x0)
+I (781799) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (781799) wifi:pm stop, total sleep time: 0 us / 53225850 us
+
+I (781834) wifi:flush txq
+I (781834) wifi:stop sw txq
+I (781834) wifi:lmac stop hw txq
+[WIFI] off
+[WIFI] disconnected reason=8
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[WIFI] switch ON
+W (796855) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (796855) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (796856) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (796861) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (796866) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (796871) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (796876) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (796882) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (796887) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (796892) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (796898) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (796903) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (796908) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (796913) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (796919) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (796924) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (796930) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (796937) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (796943) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (796950) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (796956) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (796963) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (796969) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (796975) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (796982) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (796988) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (796996) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (796999) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (797009) wifi:new:<8,0>, old:<1,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (797014) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (797021) wifi:state: init -> auth (0xb0)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+I (797031) wifi:state: auth -> assoc (0x0)
+I (797060) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (797060) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (797068) wifi:state: assoc -> run (0x10)
+I (797072) wifi:(trc)phytype:CBW20-SGI, snr:69, maxRate:144, highestRateIdx:0
+W (797078) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (797087) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:69, ampduState:wait operational
+I (797099) wifi:ifidx:0, rssi:-20, nf:-89, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (797109) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (797129) wifi:connected with 汐殇的nova 11, aid = 5, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (797129) wifi:security: WPA2-PSK, phy: bgn, rssi: -20, cipher(pairwise:0x3, group:0x3), pmf:1
+I (797137) wifi:pm start, type: 0, twt_start:0
+
+I (797139) wifi:pm start, type:0, aid:0x5, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (797151) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (797198) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (798205) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-20
+[WIFI] switch OFF
+I (799602) wifi:state: run -> init (0x0)
+I (799604) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (799604) wifi:pm stop, total sleep time: 0 us / 2453389 us
+
+I (799649) wifi:flush txq
+I (799649) wifi:stop sw txq
+I (799649) wifi:lmac stop hw txq
+[WIFI] off
+[WIFI] disconnected reason=8
+[WIFI] switch ON
+W (800194) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (800194) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (800195) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (800199) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (800205) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (800210) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (800215) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (800221) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (800226) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (800231) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (800237) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (800242) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (800247) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (800252) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (800258) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (800263) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (800269) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (800276) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (800282) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (800289) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (800295) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (800302) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (800308) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (800314) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (800321) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (800327) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (800335) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (800338) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (800349) wifi:new:<8,0>, old:<1,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (800353) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (800360) wifi:state: init -> auth (0xb0)
+I (800369) wifi:state: auth -> assoc (0x0)
+I (800396) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (800396) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (800404) wifi:state: assoc -> run (0x10)
+I (800408) wifi:(trc)phytype:CBW20-SGI, snr:70, maxRate:144, highestRateIdx:0
+W (800414) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (800423) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:70, ampduState:wait operational
+I (800435) wifi:ifidx:0, rssi:-19, nf:-89, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (800445) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (800465) wifi:connected with 汐殇的nova 11, aid = 6, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (800465) wifi:security: WPA2-PSK, phy: bgn, rssi: -19, cipher(pairwise:0x3, group:0x3), pmf:1
+I (800473) wifi:pm start, type: 0, twt_start:0
+
+I (800476) wifi:pm start, type:0, aid:0x6, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (800487) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (800496) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (801595) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-19
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13289516 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
