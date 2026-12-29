@@ -142,6 +142,33 @@ static void scale_nn(const uint16_t *src, uint32_t src_stride, uint32_t sw, uint
     }
 }
 
+/* 渐进式 JPEG（SOF2/SOF6/SOF10/SOF14）软件解码路径在缩略图缩放下极慢/卡死，直接判为不支持 */
+static bool jpeg_is_progressive(const uint8_t *src, int len)
+{
+    if (!src || len < 4 || src[0] != 0xFF || src[1] != 0xD8) return false;
+    int i = 2;
+    while (i + 3 < len) {
+        if (src[i] != 0xFF) {
+            i++;
+            continue;
+        }
+        while (i + 1 < len && src[i + 1] == 0xFF) i++;
+        if (i + 1 >= len) break;
+        uint8_t m = src[i + 1];
+        if (m == 0xD8 || m == 0xD9 || m == 0x01 || (m >= 0xD0 && m <= 0xD7)) {
+            i += 2;
+            continue;
+        }
+        if (m == 0xDA) break;
+        if (i + 3 >= len) break;
+        int ln = ((int)src[i + 2] << 8) | (int)src[i + 3];
+        if (ln < 2) break;
+        if (m == 0xC2 || m == 0xC6 || m == 0xCA || m == 0xCE) return true;
+        i += 2 + ln;
+    }
+    return false;
+}
+
 /* 只解析 JPEG 头拿原图宽高 */
 static bool jpeg_parse_wh(const uint8_t *src, int len, uint32_t *w, uint32_t *h)
 {
@@ -247,7 +274,7 @@ static photo_status_t decode_path_to_buf(const char *path, uint8_t *dst,
     }
 
     uint32_t sw = 0, sh = 0;
-    if (!jpeg_parse_wh(src, (int)fsz, &sw, &sh)) {
+    if (!jpeg_parse_wh(src, (int)fsz, &sw, &sh) || jpeg_is_progressive(src, (int)fsz)) {
         heap_caps_free(src);
         return PHOTO_ERR_CORRUPT;
     }
@@ -343,7 +370,8 @@ static photo_status_t decode_path_to_buf(const char *path, uint8_t *dst,
      * 缩放 / 原尺寸解码只要几十毫秒，故统一避开任意比例缩放。 */
     uint32_t cand_w = 0, cand_h = 0;
     int divisor = 0;                 /* 1=原尺寸解码，2/4/8=硬件 1/2、1/4、1/8 缩放 */
-    for (int f = 8; f >= 1; f >>= 1) {
+    /* W12: 1/8 软件缩放在本板 CPU0/WiFi 场景下异常慢，统一限制最深 1/4 */
+    for (int f = 4; f >= 1; f >>= 1) {
         uint32_t cw, ch;
         if (f == 1) {
             cw = sw; ch = sh;        /* 原尺寸：按真实宽高分配，避免 mul8_floor 截断溢出 */
@@ -438,7 +466,7 @@ photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
     }
 
     uint32_t sw = 0, sh = 0;
-    if (!jpeg_parse_wh(src, (int)fsz, &sw, &sh)) {
+    if (!jpeg_parse_wh(src, (int)fsz, &sw, &sh) || jpeg_is_progressive(src, (int)fsz)) {
         heap_caps_free(src);
         return PHOTO_ERR_CORRUPT;
     }
@@ -479,7 +507,8 @@ photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
     /* 软件兜底：取最大 2 的幂次缩放（中间尺寸仍 ≥ 缩略图且 ≤ 上限） */
     uint32_t cand_w = 0, cand_h = 0;
     int divisor = 0;
-    for (int f = 8; f >= 1; f >>= 1) {
+    /* W12: 1/8 软件缩放在本板 CPU0/WiFi 场景下异常慢，统一限制最深 1/4 */
+    for (int f = 4; f >= 1; f >>= 1) {
         uint32_t cw, ch;
         if (f == 1) {
             cw = sw; ch = sh;

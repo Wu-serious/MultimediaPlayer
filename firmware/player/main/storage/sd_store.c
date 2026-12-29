@@ -85,6 +85,22 @@ void sd_store_path(const char *subdir, const char *name, char *out, size_t out_s
     }
 }
 
+esp_err_t sd_store_ensure_dir(const char *subdir)
+{
+    if (!s_mounted || !subdir || !*subdir) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    char path[SD_STORE_PATH_LEN];
+    sd_store_path(subdir, "", path, sizeof(path));
+    size_t n = strlen(path);
+    if (n > 1 && path[n - 1] == '/') path[n - 1] = '\0';
+    struct stat st;
+    if (stat(path, &st) == 0) {
+        return S_ISDIR(st.st_mode) ? ESP_OK : ESP_FAIL;
+    }
+    return (mkdir(path, 0777) == 0) ? ESP_OK : ESP_FAIL;
+}
+
 void sd_store_music_path(const char *name, char *out, size_t out_sz)
 {
     sd_store_path(s_music_subdir, name, out, out_sz);

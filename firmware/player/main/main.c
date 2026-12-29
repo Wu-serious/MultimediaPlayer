@@ -5,6 +5,7 @@
 #include "wifi_mgr.h"
 #include "resource_manifest.h"
 #include "ota_update.h"
+#include "download_mgr.h"
 #include "nvs_flash.h"
 
 void app_main(void)
@@ -29,4 +30,5 @@ void app_main(void)
     wifi_mgr_init();       /* 设置页/W11：Wi-Fi 管理器（开关持久化/自动连接/扫描/SNTP） */
     resource_manifest_init(); /* W11：HTTPS 资源清单缓存 */
     ota_update_init();        /* W11：最小 HTTPS OTA */
+    download_mgr_init();      /* W12：资源下载与离线入库 */
 }

@@ -71,6 +71,44 @@ static bool junk_value(const char *s)
     return false;
 }
 
+/* 拒绝双重乱码：原 GBK 中文标题被当作 Latin-1 再编码成 UTF-16/UTF-8 时，
+ * 会出现连续多个 U+0080~U+00FF 字符（如 "Õ¾³¤ËØ²Ä"）；正常欧美标题不会连续出现 */
+static bool looks_mojibake_latin1(const char *s)
+{
+    const unsigned char *q = (const unsigned char *)s;
+    int run = 0, latin1 = 0, visible = 0;
+    while (*q) {
+        uint32_t cp = 0;
+        int len = 1;
+        if (*q < 0x80) {
+            cp = *q;
+        } else if ((*q & 0xE0) == 0xC0 && q[1]) {
+            cp = ((uint32_t)(q[0] & 0x1F) << 6) | (uint32_t)(q[1] & 0x3F);
+            len = 2;
+        } else if ((*q & 0xF0) == 0xE0 && q[1] && q[2]) {
+            cp = ((uint32_t)(q[0] & 0x0F) << 12) | ((uint32_t)(q[1] & 0x3F) << 6) |
+                 (uint32_t)(q[2] & 0x3F);
+            len = 3;
+        } else if ((*q & 0xF8) == 0xF0 && q[1] && q[2] && q[3]) {
+            cp = ((uint32_t)(q[0] & 0x07) << 18) | ((uint32_t)(q[1] & 0x3F) << 12) |
+                 ((uint32_t)(q[2] & 0x3F) << 6) | (uint32_t)(q[3] & 0x3F);
+            len = 4;
+        } else {
+            cp = *q;
+        }
+        if (cp >= 0x80 && cp <= 0xFF) {
+            latin1++;
+            run++;
+            if (run >= 4) return true;
+        } else if (cp > 0x20) {
+            run = 0;
+            visible++;
+        }
+        q += len;
+    }
+    return latin1 >= 4 && latin1 * 2 >= visible;
+}
+
 static void utf8_put(char *out, size_t out_sz, size_t *pos, uint32_t cp)
 {
     if (cp < 0x80) {
@@ -178,7 +216,7 @@ static bool decode_frame_text(const uint8_t *body, size_t len, char *out, size_t
                       || s[sl - 1] == '\r' || s[sl - 1] == '\n')) {
         s[--sl] = '\0';
     }
-    if (sl == 0 || junk_value(s)) {
+    if (sl == 0 || junk_value(s) || looks_mojibake_latin1(s)) {
         return false;
     }
     if (sl >= out_sz) {

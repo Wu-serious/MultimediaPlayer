@@ -37,6 +37,9 @@ bool      sd_store_is_mounted(void);
 /* 拼接完整路径：<mount>/<subdir>/<name>；subdir 为 NULL/空时 <mount>/<name> */
 void sd_store_path(const char *subdir, const char *name, char *out, size_t out_sz);
 
+/* 确保子目录存在（不存在则 mkdir；已存在视为成功） */
+esp_err_t sd_store_ensure_dir(const char *subdir);
+
 /* 按当前音乐实际所在目录（music/ 或回退根目录）拼出完整路径，供 UI 读 ID3/LRC */
 void sd_store_music_path(const char *name, char *out, size_t out_sz);
 

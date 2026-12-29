@@ -8,6 +8,7 @@
 #include "freertos/task.h"
 
 #include "esp_event.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_timer.h"
@@ -51,6 +52,9 @@ static bool s_cmd_connect = false;
 static bool s_cmd_disconnect = false;
 static bool s_cmd_scan_start = false;
 static bool s_cmd_scan_stop = false;
+static bool s_cmd_suspend = false;
+static bool s_cmd_resume = false;
+static bool s_suspended = false;
 
 static void ss_set_state(wifi_mgr_state_t st, const char *err)
 {
@@ -147,6 +151,10 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
     }
 }
 
+static esp_netif_t *s_sta_netif = NULL;
+static esp_event_handler_instance_t s_wifi_evt_inst = NULL;
+static esp_event_handler_instance_t s_ip_evt_inst = NULL;
+
 static bool net_init_once(void)
 {
     if (s_wifi_inited) return true;
@@ -160,17 +168,33 @@ static bool net_init_once(void)
         printf("%s event loop failed: %s\r\n", TAG, esp_err_to_name(ret));
         return false;
     }
-    esp_netif_create_default_wifi_sta();
+    /* 只创建一次 netif：若首次 esp_wifi_init 因内存不足失败，重复调用
+     * esp_netif_create_default_wifi_sta() 会因重复 key 触发 assert 重启 */
+    if (!s_sta_netif) {
+        s_sta_netif = esp_netif_create_default_wifi_sta();
+    }
+    if (!s_sta_netif) {
+        printf("%s create default wifi sta netif failed\r\n", TAG);
+        return false;
+    }
     wifi_init_config_t wcfg = WIFI_INIT_CONFIG_DEFAULT();
+    /* 运行时开启 WiFi 时内部内存碎片化，适当减少 WiFi 缓冲数以降低连续内存需求 */
+    if (!s_wifi_inited && s_ss.on) {
+        wcfg.dynamic_rx_buf_num = 16;   /* 默认 32，减半降低运行时初始化内存需求（static_rx 保持合法值 2） */
+        wcfg.mgmt_sbuf_num = 6;
+    }
     ret = esp_wifi_init(&wcfg);
     if (ret != ESP_OK) {
-        printf("%s wifi init failed: %s\r\n", TAG, esp_err_to_name(ret));
+        printf("%s wifi init failed: %s (int=%u dma=%u largest_dma=%u)\r\n", TAG, esp_err_to_name(ret),
+               (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+               (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA),
+               (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
         return false;
     }
     esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
-                                        wifi_event_handler, NULL, NULL);
+                                        wifi_event_handler, NULL, &s_wifi_evt_inst);
     esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
-                                        wifi_event_handler, NULL, NULL);
+                                        wifi_event_handler, NULL, &s_ip_evt_inst);
     esp_wifi_set_mode(WIFI_MODE_STA);
     esp_wifi_set_ps(WIFI_PS_NONE);
     s_wifi_inited = true;
@@ -223,6 +247,24 @@ static void task_stop_wifi(void)
         esp_wifi_stop();
         s_wifi_started = false;
     }
+    /* 完整 deinit 并销毁 netif：关闭 WiFi 后释放驱动/缓冲/内部 RAM，
+     * 避免残留驱动状态拖慢相册软件解码，也保证下次开启重新干净初始化 */
+    if (s_wifi_inited) {
+        if (s_wifi_evt_inst) {
+            esp_event_handler_instance_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, s_wifi_evt_inst);
+            s_wifi_evt_inst = NULL;
+        }
+        if (s_ip_evt_inst) {
+            esp_event_handler_instance_unregister(IP_EVENT, IP_EVENT_STA_GOT_IP, s_ip_evt_inst);
+            s_ip_evt_inst = NULL;
+        }
+        esp_wifi_deinit();
+        s_wifi_inited = false;
+    }
+    if (s_sta_netif) {
+        esp_netif_destroy(s_sta_netif);
+        s_sta_netif = NULL;
+    }
     s_connected = false;
     s_retry = 0;
     s_retry_at_us = 0;
@@ -272,6 +314,10 @@ static void task_handle_disconnected(void)
     taskEXIT_CRITICAL(&s_mux);
     manual = s_manual_disc;
     if (!on) return;
+    if (s_suspended) {
+        ss_set_state(WIFI_MGR_STATE_OFF, NULL);
+        return;
+    }
     if (manual) {
         ss_set_state(WIFI_MGR_STATE_FAILED, "已断开");
         return;
@@ -343,15 +389,19 @@ static void task_handle_scan_done(void)
     printf("%s scan done ap=%d\r\n", TAG, cnt);
 }
 
+static bool ensure_net_init(void)
+{
+    if (s_wifi_inited) return true;
+    if (!net_init_once()) {
+        ss_set_state(WIFI_MGR_STATE_FAILED, "WiFi 初始化失败");
+        return false;
+    }
+    return true;
+}
+
 static void wifi_mgr_task(void *arg)
 {
     (void)arg;
-
-    if (!net_init_once()) {
-        ss_set_state(WIFI_MGR_STATE_FAILED, "WiFi 初始化失败");
-        vTaskDelete(NULL);
-        return;
-    }
 
     /* 凭证优先级：SD 卡 /config/wifi.txt（等待 SD 挂载最多 8s）> NVS 保存的上次网络 */
     char sd_ssid[WIFI_MGR_SSID_LEN] = "";
@@ -395,11 +445,12 @@ static void wifi_mgr_task(void *arg)
     taskEXIT_CRITICAL(&s_mux);
     if (on) {
         if (have_creds) {
-            task_start_connect();
+            if (ensure_net_init()) task_start_connect();
         } else {
             ss_set_state(WIFI_MGR_STATE_NO_CFG, "未配置 WiFi");
         }
     } else {
+        /* WiFi 关闭时不做 esp_wifi_init：不占内存/不启动 RF，避免影响离线功能 */
         ss_set_state(WIFI_MGR_STATE_OFF, NULL);
     }
 
@@ -416,6 +467,8 @@ static void wifi_mgr_task(void *arg)
         c_disc = s_cmd_disconnect; s_cmd_disconnect = false;
         c_scan = s_cmd_scan_start; s_cmd_scan_start = false;
         c_scan_stop = s_cmd_scan_stop; s_cmd_scan_stop = false;
+        bool c_suspend = s_cmd_suspend; s_cmd_suspend = false;
+        bool c_resume = s_cmd_resume; s_cmd_resume = false;
         taskEXIT_CRITICAL(&s_mux);
 
         if (c_toggle) {
@@ -425,7 +478,7 @@ static void wifi_mgr_task(void *arg)
             if (on) {
                 s_manual_disc = false;
                 s_retry = 0;
-                task_start_connect();
+                if (ensure_net_init()) task_start_connect();
             } else {
                 s_manual_disc = false;
                 task_stop_wifi();
@@ -450,7 +503,7 @@ static void wifi_mgr_task(void *arg)
             taskENTER_CRITICAL(&s_mux);
             on = s_ss.on;
             taskEXIT_CRITICAL(&s_mux);
-            if (on) task_start_connect();
+            if (on && ensure_net_init()) task_start_connect();
         }
         if (c_scan_stop) {
             if (s_wifi_started) esp_wifi_scan_stop();
@@ -462,13 +515,40 @@ static void wifi_mgr_task(void *arg)
             taskENTER_CRITICAL(&s_mux);
             on = s_ss.on;
             taskEXIT_CRITICAL(&s_mux);
-            if (on && s_wifi_started) {
+            if (on && ensure_net_init()) {
                 esp_err_t sr = esp_wifi_scan_start(NULL, false);
                 printf("%s scan start ret=%s\r\n", TAG, esp_err_to_name(sr));
                 if (sr != ESP_OK) {
                     taskENTER_CRITICAL(&s_mux);
                     s_ss.scanning = false;
                     taskEXIT_CRITICAL(&s_mux);
+                }
+            }
+        }
+
+        if (c_suspend) {
+            taskENTER_CRITICAL(&s_mux);
+            on = s_ss.on;
+            taskEXIT_CRITICAL(&s_mux);
+            if (on && !s_suspended) {
+                task_stop_wifi();
+                s_suspended = true;
+                s_retry = 0;
+                s_retry_at_us = 0;
+                printf("%s suspended for offline load\r\n", TAG);
+            }
+        }
+        if (c_resume) {
+            if (s_suspended) {
+                s_suspended = false;
+                taskENTER_CRITICAL(&s_mux);
+                on = s_ss.on;
+                taskEXIT_CRITICAL(&s_mux);
+                if (on && ensure_net_init()) {
+                    s_manual_disc = false;
+                    s_retry = 0;
+                    task_start_connect();
+                    printf("%s resumed\r\n", TAG);
                 }
             }
         }
@@ -488,7 +568,7 @@ static void wifi_mgr_task(void *arg)
             taskENTER_CRITICAL(&s_mux);
             on = s_ss.on;
             taskEXIT_CRITICAL(&s_mux);
-            if (on && !s_manual_disc && !s_connected) {
+            if (on && !s_manual_disc && !s_connected && !s_suspended) {
                 printf("%s auto-reconnect\r\n", TAG);
                 task_start_connect();
             } else {
@@ -580,6 +660,22 @@ void wifi_mgr_disconnect(void)
 void wifi_mgr_force_reconnect(void)
 {
     wifi_mgr_connect_saved();
+}
+
+void wifi_mgr_suspend(void)
+{
+    taskENTER_CRITICAL(&s_mux);
+    s_cmd_suspend = true;
+    taskEXIT_CRITICAL(&s_mux);
+    if (s_evt) xEventGroupSetBits(s_evt, EV_CMD);
+}
+
+void wifi_mgr_resume(void)
+{
+    taskENTER_CRITICAL(&s_mux);
+    s_cmd_resume = true;
+    taskEXIT_CRITICAL(&s_mux);
+    if (s_evt) xEventGroupSetBits(s_evt, EV_CMD);
 }
 
 void wifi_mgr_get_snapshot(wifi_mgr_snapshot_t *out)

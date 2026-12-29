@@ -11,6 +11,7 @@ idf_component_register(SRCS "main.c"
                             "net/wifi_mgr.c"
                             "net/resource_manifest.c"
                             "net/ota_update.c"
+                            "net/download_mgr.c"
                             "wav/wav.c"
                             "bt/bt_ctrl.c"
                             "books/reader.c"
@@ -22,7 +23,7 @@ idf_component_register(SRCS "main.c"
                              esp_wifi esp_netif esp_event lwip
                              esp_bt_audio
                              esp_timer espressif__esp_new_jpeg esp_driver_jpeg
-                             esp_http_client app_update mbedtls espressif__cjson)
+                             esp_http_client app_update mbedtls espressif__cjson fatfs)
 
 # W08：把 assets/ 下的字库、封面打包成 assets 分区镜像（mmap_assets 格式），
 # 并生成 mmap_generate_assets.h 资源清单；FLASH_IN_PROJECT 让 flash 目标附带烧写该分区。
