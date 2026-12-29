@@ -2,7 +2,9 @@
 #include "ui.h"
 #include "audio.h"
 #include "bt_ctrl.h"
-#include "time_sync.h"
+#include "wifi_mgr.h"
+#include "resource_manifest.h"
+#include "ota_update.h"
 #include "nvs_flash.h"
 
 void app_main(void)
@@ -23,6 +25,8 @@ void app_main(void)
     bsp_display_start_with_config(&disp_cfg);   /* LCD + LVGL + 触摸 */
     ui_init();             /* 先建好界面，避免被高优先级音频任务抢占 */
     audio_init();          /* 音频任务 + 命令队列 */
-    bt_ctrl_init();        /* W07：蓝牙栈（A2DP Source），扫描/连接由 UI 触发 */
-    time_sync_start();     /* W08：后台 WiFi+SNTP 对时，成功后关闭 WiFi；失败时钟显示 --:-- */
+    bt_ctrl_init();        /* W07/设置页：蓝牙栈（A2DP Source），读 NVS 开关/已配对并自动回连 */
+    wifi_mgr_init();       /* 设置页/W11：Wi-Fi 管理器（开关持久化/自动连接/扫描/SNTP） */
+    resource_manifest_init(); /* W11：HTTPS 资源清单缓存 */
+    ota_update_init();        /* W11：最小 HTTPS OTA */
 }

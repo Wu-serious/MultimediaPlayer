@@ -34,9 +34,11 @@ static bool s_vinyl_ok = false;
 static lv_image_dsc_t s_icon_music_dsc;
 static lv_image_dsc_t s_icon_ebook_dsc;
 static lv_image_dsc_t s_icon_album_dsc;
+static lv_image_dsc_t s_icon_settings_dsc;
 static bool s_icon_music_ok = false;
 static bool s_icon_ebook_ok = false;
 static bool s_icon_album_ok = false;
+static bool s_icon_settings_ok = false;
 
 static lv_image_dsc_t s_gif_cat_dsc;
 static bool s_gif_cat_ok = false;
@@ -227,6 +229,8 @@ esp_err_t ui_fonts_init(void)
                                     ICON_W, ICON_H, &s_icon_ebook_dsc);
     s_icon_album_ok = bind_rgb565a8(MMAP_ASSETS_ICON_ALBUM_BIN, "icon_album.bin",
                                     ICON_W, ICON_H, &s_icon_album_dsc);
+    s_icon_settings_ok = bind_rgb565a8(MMAP_ASSETS_ICON_SETTINGS_BIN, "icon_settings.bin",
+                                       ICON_W, ICON_H, &s_icon_settings_dsc);
 
     /* 桌面 GIF：包装成 image dsc，data 直接指向 assets 分区里的 GIF 原始字节 */
     {
@@ -250,8 +254,9 @@ esp_err_t ui_fonts_init(void)
     s_bg_desktop_ok = decode_jpeg_asset(MMAP_ASSETS_BG_DESKTOP_BIN, "bg_desktop.bin",
                                         BG_W, BG_H, &s_bg_desktop_dsc);
 
-    ESP_LOGI(TAG, "UI assets ready (vinyl=%d icons=%d/%d/%d gif=%d bg=%d/%d)",
+    ESP_LOGI(TAG, "UI assets ready (vinyl=%d icons=%d/%d/%d/%d gif=%d bg=%d/%d)",
              (int)s_vinyl_ok, (int)s_icon_music_ok, (int)s_icon_ebook_ok, (int)s_icon_album_ok,
+             (int)s_icon_settings_ok,
              (int)s_gif_cat_ok, (int)s_bg_loading_ok, (int)s_bg_desktop_ok);
     return ESP_OK;
 }
@@ -314,6 +319,11 @@ const lv_image_dsc_t *ui_asset_icon_ebook(void)
 const lv_image_dsc_t *ui_asset_icon_album(void)
 {
     return s_icon_album_ok ? &s_icon_album_dsc : NULL;
+}
+
+const lv_image_dsc_t *ui_asset_icon_settings(void)
+{
+    return s_icon_settings_ok ? &s_icon_settings_dsc : NULL;
 }
 
 const lv_image_dsc_t *ui_asset_gif_cat(void)

@@ -48,6 +48,7 @@ const lv_image_dsc_t *ui_asset_bg_desktop(void);
 const lv_image_dsc_t *ui_asset_icon_music(void);
 const lv_image_dsc_t *ui_asset_icon_ebook(void);
 const lv_image_dsc_t *ui_asset_icon_album(void);
+const lv_image_dsc_t *ui_asset_icon_settings(void);
 
 /** 桌面 GIF 原始字节（lv_gif_set_src 用的 image dsc 包装，data 指向 assets mmap） */
 const lv_image_dsc_t *ui_asset_gif_cat(void);

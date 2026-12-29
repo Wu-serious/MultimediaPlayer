@@ -13,8 +13,8 @@
 
 #include "esp_mmap_assets.h"
 
-#define MMAP_ASSETS_FILES           13
-#define MMAP_ASSETS_CHECKSUM        0x2035
+#define MMAP_ASSETS_FILES           14
+#define MMAP_ASSETS_CHECKSUM        0x90DB
 
 enum MMAP_ASSETS_LISTS {
     MMAP_ASSETS_BG_DESKTOP_BIN = 0,        /*!< bg_desktop.bin */
@@ -27,7 +27,8 @@ enum MMAP_ASSETS_LISTS {
     MMAP_ASSETS_ICON_ALBUM_BIN = 7,        /*!< icon_album.bin */
     MMAP_ASSETS_ICON_EBOOK_BIN = 8,        /*!< icon_ebook.bin */
     MMAP_ASSETS_ICON_MUSIC_BIN = 9,        /*!< icon_music.bin */
-    MMAP_ASSETS_SC16_BIN = 10,        /*!< sc16.bin */
-    MMAP_ASSETS_SC22_BIN = 11,        /*!< sc22.bin */
-    MMAP_ASSETS_VINYL_DISC_BIN = 12,        /*!< vinyl_disc.bin */
+    MMAP_ASSETS_ICON_SETTINGS_BIN = 10,        /*!< icon_settings.bin */
+    MMAP_ASSETS_SC16_BIN = 11,        /*!< sc16.bin */
+    MMAP_ASSETS_SC22_BIN = 12,        /*!< sc22.bin */
+    MMAP_ASSETS_VINYL_DISC_BIN = 13,        /*!< vinyl_disc.bin */
 };

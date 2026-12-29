@@ -6,6 +6,9 @@
 #include "sd_store.h"
 #include "audio.h"
 #include "bt_ctrl.h"
+#include "wifi_mgr.h"
+#include "resource_manifest.h"
+#include "ota_update.h"
 #include "reader.h"
 #include "photo_cache.h"
 #include "esp_timer.h"
@@ -55,6 +58,21 @@
 #define COL_ERR       0xD32F2F
 #define COL_BTN       0x1D5C8A
 
+/* 设置页 / 蓝牙页 / WiFi 页：亮色主题（浅蓝白底 + 白卡片 + 蓝强调，照模拟器 ui_test2） */
+#define COL_SET_BG_TOP  0xF5F8FC
+#define COL_SET_BG_BOT  0xE4EEF9
+#define COL_SET_CARD    0xFFFFFF
+#define COL_SET_ROW     0xEDF4FC
+#define COL_SET_CARD_BD 0xC6D8EC
+#define COL_SET_TEXT    0x1E2A38
+#define COL_SET_DIM     0x5E7288
+#define COL_SET_HL      0x1E88E5
+#define COL_SET_HL2     0x38A3DF
+#define COL_SET_HL_DK   0xD3E7FB
+#define COL_SET_OK      0x2E9E5B
+#define COL_SET_WARN    0xD97A00
+#define COL_SET_SW_OFF  0xB9C9DA
+
 #define UI_W 800
 #define UI_H 480
 
@@ -95,6 +113,9 @@ static lv_obj_t *s_loading_scr = NULL;
 static lv_obj_t *s_home_scr    = NULL;
 static lv_obj_t *s_player_scr  = NULL;
 static lv_obj_t *s_bt_scr      = NULL;
+static lv_obj_t *s_set_scr     = NULL;   /* 设置页 */
+static lv_obj_t *s_wifi_scr    = NULL;   /* WiFi 页 */
+static lv_obj_t *s_res_scr     = NULL;   /* 在线资源页（W11） */
 static lv_obj_t *s_list_scr    = NULL;
 static lv_obj_t *s_ebook_scr   = NULL;   /* 电子书目录（6 行可视滚动选书） */
 static lv_obj_t *s_reader_scr  = NULL;   /* 小说阅读页 */
@@ -106,13 +127,17 @@ static void ui_refresh(void);
 
 /* ---- 时钟 / 加载 / 主界面 ---- */
 static lv_obj_t *s_home_clock = NULL;
-#define MAX_CLK_LABELS 8
+#define MAX_CLK_LABELS 12
 static lv_obj_t *s_clk_labs[MAX_CLK_LABELS];
 static int       s_clk_cnt = 0;
 static lv_timer_t *s_clock_timer = NULL;
 static lv_timer_t *s_load_timer = NULL;
 static lv_obj_t *s_home_gif = NULL;
 static bool      s_gif_running = false;
+static lv_obj_t *s_home_wifi_ic = NULL;
+static bool      s_home_wifi_shown = false;
+static lv_obj_t *s_home_bt_ic = NULL;
+static bool      s_home_bt_shown = false;
 static lv_obj_t *s_home_toast = NULL;
 static lv_timer_t *s_toast_timer = NULL;
 
@@ -151,9 +176,22 @@ static lv_timer_t *s_disc_timer = NULL;
 static lv_obj_t *s_list_card = NULL;
 static lv_obj_t *s_list_rows[AUDIO_MAX_TRACKS];
 static int       s_list_row_count = 0;
-static lv_obj_t *s_bt_status = NULL;
-static lv_obj_t *s_bt_list   = NULL;
-static lv_obj_t *s_bt_rows[BT_MAX_DEVICES];
+/* ---- 设置 / WiFi / 蓝牙页（亮色主题，首次进入懒创建） ---- */
+static lv_obj_t *s_wifi_switch = NULL, *s_wifi_knob = NULL, *s_wifi_state_lab = NULL;
+static lv_obj_t *s_wifi_body = NULL;
+static lv_obj_t *s_wifi_saved_row = NULL, *s_wifi_saved_lab = NULL;
+static lv_obj_t *s_wifi_avail_tip = NULL, *s_wifi_scan_btn = NULL, *s_wifi_scan_lab = NULL;
+static lv_obj_t *s_wifi_avail_box = NULL;
+static lv_obj_t *s_wifi_avail_rows[4];
+static lv_obj_t *s_wifi_avail_labs[4];
+static wifi_mgr_snapshot_t s_wifi_snap;
+static char s_wifi_hint[64] = "";
+static bool s_wifi_was_scanning = false;
+
+static lv_obj_t *s_bt_switch = NULL, *s_bt_knob = NULL, *s_bt_state_lab = NULL;
+static lv_obj_t *s_bt_body = NULL;
+static lv_obj_t *s_bt_paired_box = NULL, *s_bt_avail_box = NULL;
+static lv_obj_t *s_bt_avail_tip = NULL, *s_bt_scan_btn = NULL, *s_bt_scan_lab = NULL;
 
 /* ---- 电子书目录页 ---- */
 static lv_obj_t *s_ebook_list = NULL;
@@ -296,7 +334,6 @@ static char     s_last_time_tot[16] = "";
 static char     s_last_clock[16]    = "";
 static char     s_last_clock_ss[16] = "";
 static char     s_last_sleep_note[48] = "";
-static char     s_last_bt_status[128] = "";
 
 /* ---- W08：歌名/歌手（ID3 标签优先，回退 LRC [ti:]/[ar:] 与文件名） ---- */
 static int      s_meta_track     = -2;
@@ -1050,119 +1087,1046 @@ static void list_back_cb(lv_event_t *e)
 }
 
 /* ============================================================
- *  蓝牙页（真实扫描/连接）
+ *  设置页 / WiFi 页 / 蓝牙页（亮色主题，照模拟器 ui_test2；首次进入懒创建）
+ *    状态与自动连接由 wifi_mgr / bt_ctrl 完成，这里只做界面与回调
  * ============================================================ */
-static void bt_dev_click_cb(lv_event_t *e)
+static void build_settings_screen(void);
+static void build_wifi_screen(void);
+static void build_bt_screen(void);
+static void build_resource_screen(void);
+static void wifi_page_refresh(void);
+static void bt_page_refresh(void);
+static void resource_page_refresh(void);
+static void settings_open(void);
+static void wifi_open(void);
+static void bt_open(void);
+static void res_open(void);
+static void set_res_cb(lv_event_t *e);
+
+static void set_label_if_changed(lv_obj_t *lab, const char *txt)
 {
-    int idx = (int)(intptr_t)lv_event_get_user_data(e);
-    bt_ctrl_connect(idx);
+    if (!lab || !txt) return;
+    const char *cur = lv_label_get_text(lab);
+    if (!cur || strcmp(cur, txt) != 0) {
+        lv_label_set_text(lab, txt);
+    }
 }
 
-static void bt_rebuild_list(void)
+static void set_light_theme(lv_obj_t *scr)
 {
-    if (!s_bt_list) {
-        return;
-    }
-    lv_obj_clean(s_bt_list);
-    memset(s_bt_rows, 0, sizeof(s_bt_rows));
+    lv_obj_set_size(scr, UI_W, UI_H);
+    lv_obj_set_style_bg_color(scr, lv_color_hex(COL_SET_BG_TOP), 0);
+    lv_obj_set_style_bg_grad_color(scr, lv_color_hex(COL_SET_BG_BOT), 0);
+    lv_obj_set_style_bg_grad_dir(scr, LV_GRAD_DIR_VER, 0);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(scr, 0, 0);
+    lv_obj_set_style_border_width(scr, 0, 0);
+    lv_obj_set_scroll_dir(scr, LV_DIR_NONE);
+    lv_obj_set_clickable(scr, true);
+}
 
-    if (s_bt_snap.dev_count <= 0) {
-        lv_obj_t *lab = lv_label_create(s_bt_list);
-        lv_label_set_text(lab, s_bt_snap.discovering ? "正在搜索附近蓝牙设备..."
-                          : "未发现设备，点击“扫描”搜索耳机");
-        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
-        lv_obj_set_style_text_color(lab, lv_color_hex(COL_DIM), 0);
+static lv_obj_t *make_light_back_btn(lv_obj_t *scr, lv_event_cb_t cb)
+{
+    lv_obj_t *b = lv_btn_create(scr);
+    lv_obj_set_size(b, 44, 44);
+    lv_obj_set_pos(b, 18, 12);
+    lv_obj_set_style_bg_opa(b, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(b, 0, 0);
+    lv_obj_set_style_shadow_width(b, 0, 0);
+    lv_obj_set_style_pad_all(b, 0, 0);
+    lv_obj_set_style_radius(b, LV_RADIUS_CIRCLE, 0);
+    lv_obj_t *l = lv_label_create(b);
+    lv_label_set_text(l, LV_SYMBOL_LEFT);
+    lv_obj_set_style_text_font(l, FONT_ICON, 0);
+    lv_obj_set_style_text_color(l, lv_color_hex(COL_SET_TEXT), 0);
+    lv_obj_set_style_text_opa(l, LV_OPA_80, 0);
+    lv_obj_center(l);
+    lv_obj_add_event_cb(b, cb, LV_EVENT_CLICKED, NULL);
+    return b;
+}
+
+static lv_obj_t *make_light_title(lv_obj_t *scr, const char *text)
+{
+    lv_obj_t *t = lv_label_create(scr);
+    lv_label_set_text(t, text);
+    lv_obj_set_size(t, 300, 30);
+    lv_obj_set_pos(t, 250, 20);
+    lv_obj_set_style_text_align(t, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(t, FONT_CN22, 0);
+    lv_obj_set_style_text_color(t, lv_color_hex(COL_SET_TEXT), 0);
+    return t;
+}
+
+static lv_obj_t *make_light_card(lv_obj_t *parent, int x, int y, int w, int h)
+{
+    lv_obj_t *o = lv_obj_create(parent);
+    lv_obj_set_pos(o, x, y);
+    lv_obj_set_size(o, w, h);
+    lv_obj_set_style_bg_color(o, lv_color_hex(COL_SET_CARD), 0);
+    lv_obj_set_style_bg_opa(o, LV_OPA_60, 0);
+    lv_obj_set_style_border_color(o, lv_color_hex(COL_SET_CARD_BD), 0);
+    lv_obj_set_style_border_width(o, 1, 0);
+    lv_obj_set_style_radius(o, 14, 0);
+    lv_obj_set_style_shadow_width(o, 0, 0);
+    lv_obj_set_style_pad_all(o, 0, 0);
+    lv_obj_set_scroll_dir(o, LV_DIR_NONE);
+    lv_obj_set_clickable(o, false);
+    return o;
+}
+
+static void make_light_switch_row(lv_obj_t *scr, const char *sym, const char *name,
+                                  lv_obj_t **out_sw, lv_obj_t **out_knob, lv_obj_t **out_lab,
+                                  lv_event_cb_t cb)
+{
+    lv_obj_t *row = make_light_card(scr, 60, 62, 680, 68);
+    lv_obj_t *ic = lv_label_create(row);
+    lv_label_set_text(ic, sym);
+    lv_obj_set_style_text_font(ic, FONT_ICON, 0);
+    lv_obj_set_style_text_color(ic, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_set_pos(ic, 22, 22);
+
+    lv_obj_t *nm = lv_label_create(row);
+    lv_label_set_text(nm, name);
+    lv_obj_set_style_text_font(nm, FONT_CN22, 0);
+    lv_obj_set_style_text_color(nm, lv_color_hex(COL_SET_TEXT), 0);
+    lv_obj_set_pos(nm, 56, 20);
+
+    lv_obj_t *st = lv_label_create(row);
+    lv_label_set_text(st, "已关闭");
+    lv_obj_set_style_text_font(st, FONT_CN16, 0);
+    lv_obj_set_style_text_color(st, lv_color_hex(COL_SET_DIM), 0);
+    lv_obj_align(st, LV_ALIGN_RIGHT_MID, -96, 0);
+
+    lv_obj_t *sw = lv_btn_create(row);
+    lv_obj_set_size(sw, 56, 30);
+    lv_obj_align(sw, LV_ALIGN_RIGHT_MID, -18, 0);
+    lv_obj_set_style_bg_color(sw, lv_color_hex(COL_SET_SW_OFF), 0);
+    lv_obj_set_style_bg_opa(sw, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(sw, lv_color_hex(COL_SET_CARD_BD), 0);
+    lv_obj_set_style_border_width(sw, 1, 0);
+    lv_obj_set_style_radius(sw, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_shadow_width(sw, 0, 0);
+    lv_obj_set_style_pad_all(sw, 0, 0);
+    lv_obj_add_event_cb(sw, cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *knob = lv_obj_create(sw);
+    lv_obj_set_size(knob, 22, 22);
+    lv_obj_set_pos(knob, 4, 3);
+    lv_obj_set_style_bg_color(knob, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_bg_opa(knob, LV_OPA_COVER, 0);
+    lv_obj_set_style_radius(knob, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_border_width(knob, 0, 0);
+    lv_obj_set_style_shadow_width(knob, 0, 0);
+    lv_obj_set_style_pad_all(knob, 0, 0);
+    lv_obj_set_scroll_dir(knob, LV_DIR_NONE);
+    lv_obj_set_clickable(knob, false);
+
+    *out_sw = sw;
+    *out_knob = knob;
+    *out_lab = st;
+}
+
+static void light_switch_apply(lv_obj_t *sw, lv_obj_t *knob, lv_obj_t *lab, bool on)
+{
+    if (sw) {
+        lv_obj_set_style_bg_color(sw, lv_color_hex(on ? COL_SET_HL2 : COL_SET_SW_OFF), 0);
+        lv_obj_set_style_border_color(sw, lv_color_hex(on ? COL_SET_HL : COL_SET_CARD_BD), 0);
+    }
+    if (knob) lv_obj_set_x(knob, on ? 26 : 4);
+    if (lab) {
+        lv_label_set_text(lab, on ? "已开启" : "已关闭");
+        lv_obj_set_style_text_color(lab, lv_color_hex(on ? COL_SET_OK : COL_SET_DIM), 0);
+    }
+}
+
+/* ---- 设置页 ---- */
+static void set_back_cb(lv_event_t *e)
+{
+    (void)e;
+    lv_screen_load_anim(s_home_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void set_wifi_cb(lv_event_t *e)
+{
+    (void)e;
+    wifi_open();
+}
+
+static void set_bt_cb(lv_event_t *e)
+{
+    (void)e;
+    bt_open();
+}
+
+static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const char *name,
+                                const char *sub, lv_event_cb_t cb)
+{
+    lv_obj_t *row = make_light_card(scr, 60, y, 680, 72);
+    lv_obj_add_flag(row, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(row, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_bg_opa(row, LV_OPA_60, 0);
+    lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_HL_DK), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_opa(row, LV_OPA_COVER, LV_STATE_PRESSED);
+    lv_obj_add_event_cb(row, cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *ic = lv_obj_create(row);
+    lv_obj_set_pos(ic, 18, 14);
+    lv_obj_set_size(ic, 44, 44);
+    lv_obj_set_style_bg_color(ic, lv_color_hex(COL_SET_HL_DK), 0);
+    lv_obj_set_style_bg_opa(ic, LV_OPA_COVER, 0);
+    lv_obj_set_style_radius(ic, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_border_width(ic, 0, 0);
+    lv_obj_set_style_shadow_width(ic, 0, 0);
+    lv_obj_set_style_pad_all(ic, 0, 0);
+    lv_obj_set_scroll_dir(ic, LV_DIR_NONE);
+    lv_obj_set_clickable(ic, false);
+    lv_obj_t *il = lv_label_create(ic);
+    lv_label_set_text(il, sym);
+    lv_obj_set_style_text_font(il, FONT_ICON, 0);
+    lv_obj_set_style_text_color(il, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_center(il);
+
+    lv_obj_t *nm = lv_label_create(row);
+    lv_label_set_text(nm, name);
+    lv_obj_set_pos(nm, 78, 14);
+    lv_obj_set_style_text_font(nm, FONT_CN22, 0);
+    lv_obj_set_style_text_color(nm, lv_color_hex(COL_SET_TEXT), 0);
+
+    lv_obj_t *sb = lv_label_create(row);
+    lv_label_set_text(sb, sub);
+    lv_obj_set_pos(sb, 78, 42);
+    lv_obj_set_style_text_font(sb, FONT_CN16, 0);
+    lv_obj_set_style_text_color(sb, lv_color_hex(COL_SET_DIM), 0);
+
+    lv_obj_t *ar = lv_label_create(row);
+    lv_label_set_text(ar, LV_SYMBOL_RIGHT);
+    lv_obj_set_style_text_font(ar, FONT_ICON, 0);
+    lv_obj_set_style_text_color(ar, lv_color_hex(COL_SET_DIM), 0);
+    lv_obj_align(ar, LV_ALIGN_RIGHT_MID, -22, 0);
+}
+
+static void build_settings_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_set_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, set_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "设置");
+    make_settings_entry(scr, 84, LV_SYMBOL_WIFI, "WiFi", "管理 WiFi 开关与网络", set_wifi_cb);
+    make_settings_entry(scr, 172, LV_SYMBOL_BLUETOOTH, "蓝牙", "管理蓝牙开关与设备", set_bt_cb);
+    make_settings_entry(scr, 260, LV_SYMBOL_DOWNLOAD, "在线资源", "资源清单与固件升级", set_res_cb);
+}
+
+/* ---- WiFi 页 ---- */
+static void wifi_back_cb(lv_event_t *e)
+{
+    (void)e;
+    lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void wifi_switch_cb(lv_event_t *e)
+{
+    (void)e;
+    wifi_mgr_set_on(!wifi_mgr_is_on());
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    wifi_page_refresh();
+}
+
+static void wifi_scan_cb(lv_event_t *e)
+{
+    (void)e;
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    if (s_wifi_snap.scanning) {
+        wifi_mgr_scan_stop();
+    } else {
+        s_wifi_hint[0] = '\0';
+        wifi_mgr_scan_start();
+    }
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    wifi_page_refresh();
+}
+
+static void wifi_saved_click_cb(lv_event_t *e)
+{
+    (void)e;
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    if (s_wifi_snap.state == WIFI_MGR_STATE_CONNECTED) {
+        wifi_mgr_disconnect();
+    } else {
+        wifi_mgr_connect_saved();
+    }
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    wifi_page_refresh();
+}
+
+static void wifi_avail_click_cb(lv_event_t *e)
+{
+    int i = (int)(intptr_t)lv_event_get_user_data(e);
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    if (i < 0 || i >= s_wifi_snap.ap_count) return;
+    const char *ssid = s_wifi_snap.aps[i].ssid;
+    if (s_wifi_snap.ssid[0] && strcmp(ssid, s_wifi_snap.ssid) == 0) {
+        if (s_wifi_snap.state == WIFI_MGR_STATE_CONNECTED) wifi_mgr_disconnect();
+        else wifi_mgr_connect_saved();
+    } else {
+        snprintf(s_wifi_hint, sizeof(s_wifi_hint), "请在配置文件中添加该网络：%s", ssid);
+    }
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    wifi_page_refresh();
+}
+
+static void wifi_page_refresh(void)
+{
+    if (!s_wifi_scr) return;
+    wifi_mgr_snapshot_t *w = &s_wifi_snap;
+    bool on = w->on;
+    light_switch_apply(s_wifi_switch, s_wifi_knob, s_wifi_state_lab, on);
+    if (s_wifi_body) lv_obj_set_hidden(s_wifi_body, !on);
+    if (!on) {
+        s_wifi_hint[0] = '\0';
+        s_wifi_was_scanning = false;
         return;
     }
-    for (int i = 0; i < s_bt_snap.dev_count && i < BT_MAX_DEVICES; i++) {
-        const bt_device_t *d = &s_bt_snap.devs[i];
-        char name_disp[BT_DEV_NAME_LEN + 8];
-        if (d->name[0]) {
-            snprintf(name_disp, sizeof(name_disp), "%s", d->name);
+    bool connected = (w->state == WIFI_MGR_STATE_CONNECTED && w->ip[0]);
+    bool connecting = (w->state == WIFI_MGR_STATE_CONNECTING);
+    if (s_wifi_saved_row && s_wifi_saved_lab) {
+        lv_obj_set_style_bg_color(s_wifi_saved_row,
+            lv_color_hex(connected ? COL_SET_HL_DK : COL_SET_CARD), 0);
+        lv_obj_set_style_border_color(s_wifi_saved_row,
+            lv_color_hex(connected ? COL_SET_HL : COL_SET_CARD_BD), 0);
+        lv_obj_set_style_bg_opa(s_wifi_saved_row, connected ? LV_OPA_COVER : LV_OPA_60, 0);
+        char b[96];
+        if (w->ssid[0] == '\0') {
+            snprintf(b, sizeof(b), "未配置网络（编辑 config/wifi.txt）");
+        } else if (connected) {
+            snprintf(b, sizeof(b), "%.32s   已连接", w->ssid);
+        } else if (connecting) {
+            snprintf(b, sizeof(b), "%.32s   正在连接…", w->ssid);
         } else {
-            snprintf(name_disp, sizeof(name_disp), "未知设备-%02x%02x", d->addr[4], d->addr[5]);
+            snprintf(b, sizeof(b), "%.32s", w->ssid);
         }
-        bool is_conn = s_bt_snap.connected
-                       && memcmp(d->addr, s_bt_snap.conn_bda, 6) == 0;
+        set_label_if_changed(s_wifi_saved_lab, b);
+    }
+    /* 可用网络：滤掉已保存网络，最多显示 4 行 */
+    int shown = 0;
+    for (int i = 0; i < w->ap_count && shown < 4; i++) {
+        if (w->ssid[0] && strcmp(w->aps[i].ssid, w->ssid) == 0) continue;
+        char b[80];
+        snprintf(b, sizeof(b), "%s   %ddBm", w->aps[i].ssid, w->aps[i].rssi);
+        if (s_wifi_avail_labs[shown]) set_label_if_changed(s_wifi_avail_labs[shown], b);
+        if (s_wifi_avail_rows[shown]) lv_obj_set_hidden(s_wifi_avail_rows[shown], false);
+        shown++;
+    }
+    for (int k = shown; k < 4; k++) {
+        if (s_wifi_avail_rows[k]) lv_obj_set_hidden(s_wifi_avail_rows[k], true);
+    }
+    if (s_wifi_avail_box) lv_obj_set_hidden(s_wifi_avail_box, !(shown > 0 && !w->scanning));
 
-        lv_obj_t *row = lv_btn_create(s_bt_list);
-        lv_obj_set_size(row, 744, 50);
-        lv_obj_set_style_bg_color(row, lv_color_hex(is_conn ? COL_HL_DK : COL_CARD), 0);
-        lv_obj_set_style_bg_opa(row, LV_OPA_60, 0);
+    if (s_wifi_was_scanning && !w->scanning) s_wifi_hint[0] = '\0';
+    s_wifi_was_scanning = w->scanning;
+    if (s_wifi_avail_tip) {
+        char b[96];
+        uint32_t col = COL_SET_DIM;
+        if (w->scanning) {
+            snprintf(b, sizeof(b), "扫描中…");
+            col = COL_SET_WARN;
+        } else if (s_wifi_hint[0]) {
+            snprintf(b, sizeof(b), "%.80s", s_wifi_hint);
+            col = COL_SET_WARN;
+        } else if (w->state == WIFI_MGR_STATE_NO_CFG) {
+            snprintf(b, sizeof(b), "未配置网络：请在 config/wifi.txt 填写");
+            col = COL_SET_WARN;
+        } else if (w->state == WIFI_MGR_STATE_FAILED && w->last_error[0]) {
+            snprintf(b, sizeof(b), "%.80s", w->last_error);
+            col = COL_SET_WARN;
+        } else if (w->ap_count > 0) {
+            snprintf(b, sizeof(b), "发现 %d 个网络", w->ap_count);
+        } else {
+            snprintf(b, sizeof(b), "点击扫描搜索附近网络");
+        }
+        set_label_if_changed(s_wifi_avail_tip, b);
+        lv_obj_set_style_text_color(s_wifi_avail_tip, lv_color_hex(col), 0);
+    }
+    if (s_wifi_scan_lab) {
+        set_label_if_changed(s_wifi_scan_lab, w->scanning ? "停止" : "扫描");
+    }
+}
+
+static void build_wifi_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_wifi_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, wifi_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "WiFi");
+
+    make_light_switch_row(scr, LV_SYMBOL_WIFI, "WiFi",
+                          &s_wifi_switch, &s_wifi_knob, &s_wifi_state_lab, wifi_switch_cb);
+
+    s_wifi_body = lv_obj_create(scr);
+    lv_obj_set_pos(s_wifi_body, 60, 138);
+    lv_obj_set_size(s_wifi_body, 680, 338);
+    lv_obj_set_style_bg_opa(s_wifi_body, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_wifi_body, 0, 0);
+    lv_obj_set_style_radius(s_wifi_body, 0, 0);
+    lv_obj_set_style_pad_all(s_wifi_body, 0, 0);
+    lv_obj_set_style_shadow_width(s_wifi_body, 0, 0);
+    lv_obj_set_scroll_dir(s_wifi_body, LV_DIR_NONE);
+    lv_obj_set_clickable(s_wifi_body, false);
+
+    lv_obj_t *pt = lv_label_create(s_wifi_body);
+    lv_label_set_text(pt, "已保存网络");
+    lv_obj_set_pos(pt, 2, 0);
+    lv_obj_set_style_text_font(pt, FONT_CN16, 0);
+    lv_obj_set_style_text_color(pt, lv_color_hex(COL_SET_HL), 0);
+
+    lv_obj_t *srow = lv_btn_create(s_wifi_body);
+    lv_obj_set_pos(srow, 0, 26);
+    lv_obj_set_size(srow, 680, 36);
+    lv_obj_set_style_bg_color(srow, lv_color_hex(COL_SET_CARD), 0);
+    lv_obj_set_style_bg_opa(srow, LV_OPA_60, 0);
+    lv_obj_set_style_border_color(srow, lv_color_hex(COL_SET_CARD_BD), 0);
+    lv_obj_set_style_border_width(srow, 1, 0);
+    lv_obj_set_style_radius(srow, 10, 0);
+    lv_obj_set_style_shadow_width(srow, 0, 0);
+    lv_obj_set_style_pad_all(srow, 0, 0);
+    lv_obj_add_event_cb(srow, wifi_saved_click_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *sic = lv_label_create(srow);
+    lv_label_set_text(sic, LV_SYMBOL_WIFI);
+    lv_obj_set_style_text_font(sic, FONT_ICON, 0);
+    lv_obj_set_style_text_color(sic, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_set_style_text_opa(sic, LV_OPA_70, 0);
+    lv_obj_align(sic, LV_ALIGN_LEFT_MID, 16, 0);
+    lv_obj_t *sl = lv_label_create(srow);
+    lv_label_set_text(sl, "");
+    lv_obj_set_style_text_font(sl, FONT_CN16, 0);
+    lv_obj_set_style_text_color(sl, lv_color_hex(COL_SET_TEXT), 0);
+    lv_obj_align(sl, LV_ALIGN_LEFT_MID, 46, 0);
+    s_wifi_saved_row = srow;
+    s_wifi_saved_lab = sl;
+
+    lv_obj_t *at = lv_label_create(s_wifi_body);
+    lv_label_set_text(at, "可用网络");
+    lv_obj_set_pos(at, 2, 156);
+    lv_obj_set_style_text_font(at, FONT_CN16, 0);
+    lv_obj_set_style_text_color(at, lv_color_hex(COL_SET_HL), 0);
+
+    s_wifi_avail_tip = lv_label_create(s_wifi_body);
+    lv_label_set_text(s_wifi_avail_tip, "点击扫描搜索附近网络");
+    lv_obj_set_pos(s_wifi_avail_tip, 86, 158);
+    lv_obj_set_style_text_font(s_wifi_avail_tip, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_wifi_avail_tip, lv_color_hex(COL_SET_DIM), 0);
+
+    s_wifi_scan_btn = make_card_btn(s_wifi_body, "扫描",
+                                    lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_wifi_scan_btn, 96, 32);
+    lv_obj_set_pos(s_wifi_scan_btn, 584, 148);
+    lv_obj_set_style_radius(s_wifi_scan_btn, 17, 0);
+    lv_obj_add_event_cb(s_wifi_scan_btn, wifi_scan_cb, LV_EVENT_CLICKED, NULL);
+    s_wifi_scan_lab = lv_obj_get_child(s_wifi_scan_btn, 0);
+
+    s_wifi_avail_box = lv_obj_create(s_wifi_body);
+    lv_obj_set_pos(s_wifi_avail_box, 0, 188);
+    lv_obj_set_size(s_wifi_avail_box, 680, 122);
+    lv_obj_set_style_bg_opa(s_wifi_avail_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_wifi_avail_box, 0, 0);
+    lv_obj_set_style_radius(s_wifi_avail_box, 0, 0);
+    lv_obj_set_style_pad_all(s_wifi_avail_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_wifi_avail_box, 0, 0);
+    lv_obj_set_scroll_dir(s_wifi_avail_box, LV_DIR_NONE);
+    lv_obj_set_clickable(s_wifi_avail_box, false);
+
+    for (int i = 0; i < 4; i++) {
+        lv_obj_t *row = lv_btn_create(s_wifi_avail_box);
+        lv_obj_set_pos(row, 0, i * 29);
+        lv_obj_set_size(row, 680, 26);
+        lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_CARD), 0);
+        lv_obj_set_style_bg_opa(row, LV_OPA_40, 0);
         lv_obj_set_style_border_width(row, 0, 0);
         lv_obj_set_style_radius(row, 8, 0);
         lv_obj_set_style_shadow_width(row, 0, 0);
         lv_obj_set_style_pad_all(row, 0, 0);
-
-        char txt[128];
-        snprintf(txt, sizeof(txt), "%02d  %s   %02x:%02x:%02x:%02x:%02x:%02x   %lddBm",
-                 i + 1, name_disp,
-                 d->addr[0], d->addr[1], d->addr[2], d->addr[3], d->addr[4], d->addr[5],
-                 (long)d->rssi);
+        lv_obj_add_event_cb(row, wifi_avail_click_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
         lv_obj_t *lab = lv_label_create(row);
-        lv_label_set_text(lab, txt);
+        lv_label_set_text(lab, "");
         lv_obj_set_style_text_font(lab, FONT_CN16, 0);
-        lv_obj_set_style_text_color(lab, lv_color_hex(COL_TEXT), 0);
-        lv_obj_align(lab, LV_ALIGN_LEFT_MID, 12, 0);
-        lv_obj_add_event_cb(row, bt_dev_click_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-        s_bt_rows[i] = row;
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_TEXT), 0);
+        lv_obj_align(lab, LV_ALIGN_LEFT_MID, 16, 0);
+        s_wifi_avail_rows[i] = row;
+        s_wifi_avail_labs[i] = lab;
     }
 }
 
-static void bt_refresh(void)
+/* ---- 蓝牙页 ---- */
+static void bt_back_cb(lv_event_t *e)
 {
-    if (s_bt_snap.generation != s_bt_last_gen) {
-        s_bt_last_gen = s_bt_snap.generation;
-        bt_rebuild_list();
-    }
-    if (!s_bt_status) {
-        return;
-    }
-    char buf[128];
-    uint32_t col = COL_DIM;
-    if (s_bt_snap.connected) {
-        snprintf(buf, sizeof(buf), "已连接：%s (%s)",
-                 s_bt_snap.conn_name[0] ? s_bt_snap.conn_name : "耳机",
-                 s_bt_snap.conn_addr);
-        col = COL_OK;
-    } else if (s_bt_snap.discovering) {
-        snprintf(buf, sizeof(buf), "正在扫描... 已发现 %d 台设备", s_bt_snap.dev_count);
-        col = COL_WARN;
-    } else if (s_bt_snap.dev_count > 0) {
-        snprintf(buf, sizeof(buf), "扫描完成，发现 %d 台设备，点击连接", s_bt_snap.dev_count);
-    } else {
-        snprintf(buf, sizeof(buf), "蓝牙空闲 - 点击扫描搜索耳机");
-    }
-    if (strcmp(buf, s_last_bt_status) != 0) {
-        snprintf(s_last_bt_status, sizeof(s_last_bt_status), "%s", buf);
-        lv_label_set_text(s_bt_status, buf);
-    }
-    lv_obj_set_style_text_color(s_bt_status, lv_color_hex(col), 0);
+    (void)e;
+    lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void bt_switch_cb(lv_event_t *e)
+{
+    (void)e;
+    bt_ctrl_set_power(!bt_ctrl_is_on());
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    bt_page_refresh();
 }
 
 static void bt_scan_cb(lv_event_t *e)
 {
     (void)e;
-    bt_ctrl_scan_start();
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    if (s_bt_snap.discovering) bt_ctrl_scan_stop();
+    else bt_ctrl_scan_start();
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    bt_page_refresh();
 }
 
-static void bt_stop_cb(lv_event_t *e)
+static void bt_saved_click_cb(lv_event_t *e)
 {
-    (void)e;
-    bt_ctrl_scan_stop();
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    bt_ctrl_connect_saved(idx);
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    bt_page_refresh();
 }
 
-static void bt_disconnect_cb(lv_event_t *e)
+static void bt_avail_click_cb(lv_event_t *e)
 {
-    (void)e;
-    bt_ctrl_disconnect();
+    int dev_idx = (int)(intptr_t)lv_event_get_user_data(e);
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    if (dev_idx < 0 || dev_idx >= s_bt_snap.dev_count) return;
+    bool is_conn = s_bt_snap.connected
+                   && memcmp(s_bt_snap.devs[dev_idx].addr, s_bt_snap.conn_bda, 6) == 0;
+    if (is_conn) bt_ctrl_disconnect();
+    else bt_ctrl_connect(dev_idx);
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    bt_page_refresh();
 }
 
-static void bt_back_cb(lv_event_t *e)
+static bool bt_addr_saved(const uint8_t addr[6])
+{
+    for (int i = 0; i < s_bt_snap.saved_count && i < BT_SAVED_MAX; i++) {
+        if (memcmp(s_bt_snap.saved[i].addr, addr, 6) == 0) return true;
+    }
+    return false;
+}
+
+static void bt_rebuild_rows(void)
+{
+    if (!s_bt_paired_box || !s_bt_avail_box) return;
+    lv_obj_clean(s_bt_paired_box);
+    lv_obj_clean(s_bt_avail_box);
+
+    /* 已配对/保存设备（最多 BT_SAVED_MAX 行） */
+    if (s_bt_snap.saved_count <= 0) {
+        lv_obj_t *lab = lv_label_create(s_bt_paired_box);
+        lv_label_set_text(lab, "暂无已配对设备，扫描后点击连接");
+        lv_obj_set_pos(lab, 8, 10);
+        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_DIM), 0);
+    } else {
+        for (int i = 0; i < s_bt_snap.saved_count && i < BT_SAVED_MAX; i++) {
+            const bt_device_t *d = &s_bt_snap.saved[i];
+            bool conn = s_bt_snap.connected
+                        && memcmp(d->addr, s_bt_snap.conn_bda, 6) == 0;
+            lv_obj_t *row = lv_btn_create(s_bt_paired_box);
+            lv_obj_set_pos(row, 0, i * 38);
+            lv_obj_set_size(row, 680, 34);
+            lv_obj_set_style_bg_color(row, lv_color_hex(conn ? COL_SET_HL_DK : COL_SET_CARD), 0);
+            lv_obj_set_style_bg_opa(row, conn ? LV_OPA_COVER : LV_OPA_60, 0);
+            lv_obj_set_style_border_color(row, lv_color_hex(conn ? COL_SET_HL : COL_SET_CARD_BD), 0);
+            lv_obj_set_style_border_width(row, 1, 0);
+            lv_obj_set_style_radius(row, 10, 0);
+            lv_obj_set_style_shadow_width(row, 0, 0);
+            lv_obj_set_style_pad_all(row, 0, 0);
+            lv_obj_add_event_cb(row, bt_saved_click_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+            lv_obj_t *ic = lv_label_create(row);
+            lv_label_set_text(ic, LV_SYMBOL_BLUETOOTH);
+            lv_obj_set_style_text_font(ic, FONT_ICON, 0);
+            lv_obj_set_style_text_color(ic, lv_color_hex(COL_SET_HL), 0);
+            lv_obj_set_style_text_opa(ic, LV_OPA_70, 0);
+            lv_obj_align(ic, LV_ALIGN_LEFT_MID, 16, 0);
+            lv_obj_t *lab = lv_label_create(row);
+            char b[64];
+            snprintf(b, sizeof(b), "%s%s", d->name[0] ? d->name : "蓝牙设备",
+                     conn ? "   已连接" : "");
+            lv_label_set_text(lab, b);
+            lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+            lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_TEXT), 0);
+            lv_obj_align(lab, LV_ALIGN_LEFT_MID, 46, 0);
+        }
+    }
+
+    /* 可用设备：滤掉已配对设备，最多 4 行 */
+    int shown = 0;
+    bool show_box = s_bt_snap.power_on && !s_bt_snap.discovering && s_bt_snap.dev_count > 0;
+    if (show_box) {
+        for (int i = 0; i < s_bt_snap.dev_count && i < BT_MAX_DEVICES && shown < 4; i++) {
+            const bt_device_t *d = &s_bt_snap.devs[i];
+            if (bt_addr_saved(d->addr)) continue;
+            bool conn = s_bt_snap.connected
+                        && memcmp(d->addr, s_bt_snap.conn_bda, 6) == 0;
+            lv_obj_t *row = lv_btn_create(s_bt_avail_box);
+            lv_obj_set_pos(row, 0, shown * 29);
+            lv_obj_set_size(row, 680, 26);
+            lv_obj_set_style_bg_color(row, lv_color_hex(conn ? COL_SET_HL_DK : COL_SET_CARD), 0);
+            lv_obj_set_style_bg_opa(row, conn ? LV_OPA_COVER : LV_OPA_40, 0);
+            lv_obj_set_style_border_width(row, 0, 0);
+            lv_obj_set_style_radius(row, 8, 0);
+            lv_obj_set_style_shadow_width(row, 0, 0);
+            lv_obj_set_style_pad_all(row, 0, 0);
+            lv_obj_add_event_cb(row, bt_avail_click_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+            lv_obj_t *lab = lv_label_create(row);
+            char name_disp[BT_DEV_NAME_LEN + 16];
+            if (d->name[0]) {
+                snprintf(name_disp, sizeof(name_disp), "%s   %lddBm", d->name, (long)d->rssi);
+            } else {
+                snprintf(name_disp, sizeof(name_disp), "未知设备-%02x%02x   %lddBm",
+                         d->addr[4], d->addr[5], (long)d->rssi);
+            }
+            lv_label_set_text(lab, name_disp);
+            lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+            lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_TEXT), 0);
+            lv_obj_align(lab, LV_ALIGN_LEFT_MID, 16, 0);
+            shown++;
+        }
+    }
+    lv_obj_set_hidden(s_bt_avail_box, shown == 0);
+}
+
+static void bt_page_refresh(void)
+{
+    if (!s_bt_scr) return;
+    bt_snapshot_t *b = &s_bt_snap;
+    bool on = b->power_on;
+    light_switch_apply(s_bt_switch, s_bt_knob, s_bt_state_lab, on);
+    if (s_bt_body) lv_obj_set_hidden(s_bt_body, !on);
+    if (!on) return;
+
+    if (b->generation != s_bt_last_gen) {
+        s_bt_last_gen = b->generation;
+        bt_rebuild_rows();
+    }
+
+    if (s_bt_avail_tip) {
+        char tip[64];
+        uint32_t col = COL_SET_DIM;
+        if (b->discovering) {
+            snprintf(tip, sizeof(tip), "扫描中…");
+            col = COL_SET_WARN;
+        } else if (b->dev_count > 0) {
+            snprintf(tip, sizeof(tip), "发现 %d 个设备", b->dev_count);
+        } else {
+            snprintf(tip, sizeof(tip), "点击扫描搜索附近设备");
+        }
+        set_label_if_changed(s_bt_avail_tip, tip);
+        lv_obj_set_style_text_color(s_bt_avail_tip, lv_color_hex(col), 0);
+    }
+    if (s_bt_scan_lab) {
+        set_label_if_changed(s_bt_scan_lab, b->discovering ? "停止" : "扫描");
+    }
+}
+
+static void build_bt_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_bt_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, bt_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "蓝牙");
+
+    make_light_switch_row(scr, LV_SYMBOL_BLUETOOTH, "蓝牙",
+                          &s_bt_switch, &s_bt_knob, &s_bt_state_lab, bt_switch_cb);
+
+    s_bt_body = lv_obj_create(scr);
+    lv_obj_set_pos(s_bt_body, 60, 138);
+    lv_obj_set_size(s_bt_body, 680, 338);
+    lv_obj_set_style_bg_opa(s_bt_body, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_bt_body, 0, 0);
+    lv_obj_set_style_radius(s_bt_body, 0, 0);
+    lv_obj_set_style_pad_all(s_bt_body, 0, 0);
+    lv_obj_set_style_shadow_width(s_bt_body, 0, 0);
+    lv_obj_set_scroll_dir(s_bt_body, LV_DIR_NONE);
+    lv_obj_set_clickable(s_bt_body, false);
+
+    lv_obj_t *pt = lv_label_create(s_bt_body);
+    lv_label_set_text(pt, "已配对设备");
+    lv_obj_set_pos(pt, 2, 0);
+    lv_obj_set_style_text_font(pt, FONT_CN16, 0);
+    lv_obj_set_style_text_color(pt, lv_color_hex(COL_SET_HL), 0);
+
+    s_bt_paired_box = lv_obj_create(s_bt_body);
+    lv_obj_set_pos(s_bt_paired_box, 0, 26);
+    lv_obj_set_size(s_bt_paired_box, 680, 150);
+    lv_obj_set_style_bg_opa(s_bt_paired_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_bt_paired_box, 0, 0);
+    lv_obj_set_style_radius(s_bt_paired_box, 0, 0);
+    lv_obj_set_style_pad_all(s_bt_paired_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_bt_paired_box, 0, 0);
+    lv_obj_set_scroll_dir(s_bt_paired_box, LV_DIR_NONE);
+    lv_obj_set_clickable(s_bt_paired_box, false);
+
+    lv_obj_t *at = lv_label_create(s_bt_body);
+    lv_label_set_text(at, "可用设备");
+    lv_obj_set_pos(at, 2, 184);
+    lv_obj_set_style_text_font(at, FONT_CN16, 0);
+    lv_obj_set_style_text_color(at, lv_color_hex(COL_SET_HL), 0);
+
+    s_bt_avail_tip = lv_label_create(s_bt_body);
+    lv_label_set_text(s_bt_avail_tip, "点击扫描搜索附近设备");
+    lv_obj_set_pos(s_bt_avail_tip, 86, 186);
+    lv_obj_set_style_text_font(s_bt_avail_tip, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_bt_avail_tip, lv_color_hex(COL_SET_DIM), 0);
+
+    s_bt_scan_btn = make_card_btn(s_bt_body, "扫描",
+                                  lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_bt_scan_btn, 96, 32);
+    lv_obj_set_pos(s_bt_scan_btn, 584, 176);
+    lv_obj_set_style_radius(s_bt_scan_btn, 17, 0);
+    lv_obj_add_event_cb(s_bt_scan_btn, bt_scan_cb, LV_EVENT_CLICKED, NULL);
+    s_bt_scan_lab = lv_obj_get_child(s_bt_scan_btn, 0);
+
+    s_bt_avail_box = lv_obj_create(s_bt_body);
+    lv_obj_set_pos(s_bt_avail_box, 0, 214);
+    lv_obj_set_size(s_bt_avail_box, 680, 120);
+    lv_obj_set_style_bg_opa(s_bt_avail_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_bt_avail_box, 0, 0);
+    lv_obj_set_style_radius(s_bt_avail_box, 0, 0);
+    lv_obj_set_style_pad_all(s_bt_avail_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_bt_avail_box, 0, 0);
+    lv_obj_set_scroll_dir(s_bt_avail_box, LV_DIR_NONE);
+    lv_obj_set_clickable(s_bt_avail_box, false);
+
+    s_bt_last_gen = 0xFFFFFFFFu;
+}
+
+static void settings_open(void)
+{
+    if (!s_set_scr) build_settings_screen();
+    lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
+}
+
+static void wifi_open(void)
+{
+    if (!s_wifi_scr) build_wifi_screen();
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+    wifi_page_refresh();
+    lv_screen_load_anim(s_wifi_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
+}
+
+static void bt_open(void)
+{
+    if (!s_bt_scr) build_bt_screen();
+    bt_ctrl_get_snapshot(&s_bt_snap);
+    bt_page_refresh();
+    lv_screen_load_anim(s_bt_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
+}
+
+/* ============================================================
+ *  在线资源页（W11：HTTPS 资源清单 + 显示 + 最小 OTA）
+ *    入口：设置 → 在线资源；首次进入懒创建
+ * ============================================================ */
+static lv_obj_t *s_res_net_lab = NULL;
+static lv_obj_t *s_res_url_lab = NULL;
+static lv_obj_t *s_res_refresh_btn = NULL;
+static lv_obj_t *s_res_status_lab = NULL;
+static lv_obj_t *s_res_list_box = NULL;
+static lv_obj_t *s_res_ota_lab = NULL;
+static lv_obj_t *s_res_ota_btn = NULL;
+static res_item_t s_res_fw;
+static bool     s_res_has_fw = false;
+static uint32_t s_res_seen_serial = 0xFFFFFFFFu;
+static bool     s_res_seen_busy = false;
+static int      s_res_seen_status = -999;
+
+static void set_res_cb(lv_event_t *e)
 {
     (void)e;
-    lv_screen_load(s_player_scr);
-    ui_refresh();
+    res_open();
+}
+
+static void res_back_cb(lv_event_t *e)
+{
+    (void)e;
+    lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void res_refresh_cb(lv_event_t *e)
+{
+    (void)e;
+    resource_manifest_refresh();
+    resource_page_refresh();
+}
+
+static void res_ota_cb(lv_event_t *e)
+{
+    (void)e;
+    if (!s_res_has_fw || ota_update_is_busy()) return;
+    ota_update_start(&s_res_fw);
+    resource_page_refresh();
+}
+
+static void res_rebuild_list(void)
+{
+    if (!s_res_list_box) return;
+    lv_obj_clean(s_res_list_box);
+    int n = resource_manifest_count();
+    if (n <= 0) {
+        lv_obj_t *lab = lv_label_create(s_res_list_box);
+        lv_label_set_text(lab, "暂无资源，点击上方“刷新清单”获取");
+        lv_obj_set_pos(lab, 12, 12);
+        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_DIM), 0);
+        return;
+    }
+    for (int i = 0; i < n && i < RES_MANIFEST_MAX_ITEMS; i++) {
+        res_item_t it;
+        if (!resource_manifest_get_item(i, &it)) continue;
+        lv_obj_t *row = lv_obj_create(s_res_list_box);
+        lv_obj_set_pos(row, 0, i * 64);
+        lv_obj_set_size(row, 660, 58);
+        lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_CARD), 0);
+        lv_obj_set_style_bg_opa(row, LV_OPA_60, 0);
+        lv_obj_set_style_border_color(row, lv_color_hex(COL_SET_CARD_BD), 0);
+        lv_obj_set_style_border_width(row, 1, 0);
+        lv_obj_set_style_radius(row, 10, 0);
+        lv_obj_set_style_shadow_width(row, 0, 0);
+        lv_obj_set_style_pad_all(row, 0, 0);
+        lv_obj_set_scroll_dir(row, LV_DIR_NONE);
+        lv_obj_set_clickable(row, false);
+
+        lv_obj_t *nm = lv_label_create(row);
+        lv_label_set_text(nm, it.name);
+        lv_obj_set_pos(nm, 16, 4);
+        lv_obj_set_size(nm, 560, 28);
+        lv_label_set_long_mode(nm, LV_LABEL_LONG_MODE_DOTS);
+        lv_obj_set_style_text_font(nm, FONT_CN22, 0);
+        lv_obj_set_style_text_color(nm, lv_color_hex(COL_SET_TEXT), 0);
+
+        lv_obj_t *ty = lv_label_create(row);
+        lv_label_set_text(ty, it.type_name);
+        lv_obj_set_style_text_font(ty, FONT_CN16, 0);
+        lv_obj_set_style_text_color(ty, lv_color_hex(COL_SET_HL), 0);
+        lv_obj_align(ty, LV_ALIGN_TOP_RIGHT, -16, 8);
+
+        char b[128];
+        unsigned long kb = (unsigned long)((it.size + 1023u) / 1024u);
+        if (it.type == RES_TYPE_FIRMWARE && it.version[0]) {
+            snprintf(b, sizeof(b), "%.23s · v%.23s · %lu KB",
+                     it.id, it.version, kb);
+        } else {
+            snprintf(b, sizeof(b), "%.23s · %lu KB", it.id, kb);
+        }
+        lv_obj_t *sub = lv_label_create(row);
+        lv_label_set_text(sub, b);
+        lv_obj_set_pos(sub, 16, 32);
+        lv_obj_set_size(sub, 620, 20);
+        lv_label_set_long_mode(sub, LV_LABEL_LONG_MODE_DOTS);
+        lv_obj_set_style_text_font(sub, FONT_CN16, 0);
+        lv_obj_set_style_text_color(sub, lv_color_hex(COL_SET_DIM), 0);
+    }
+    lv_obj_scroll_to_y(s_res_list_box, 0, LV_ANIM_OFF);
+}
+
+static void res_update_fw_item(void)
+{
+    s_res_has_fw = false;
+    int n = resource_manifest_count();
+    for (int i = 0; i < n; i++) {
+        res_item_t it;
+        if (resource_manifest_get_item(i, &it) && it.type == RES_TYPE_FIRMWARE) {
+            s_res_fw = it;
+            s_res_has_fw = true;
+            break;
+        }
+    }
+}
+
+static void resource_page_refresh(void)
+{
+    if (!s_res_scr) return;
+    wifi_mgr_snapshot_t w;
+    wifi_mgr_get_snapshot(&w);
+    bool net_ok = w.on && w.state == WIFI_MGR_STATE_CONNECTED && w.ip[0] != '\0';
+    if (s_res_net_lab) {
+        char b[96];
+        if (!w.on) snprintf(b, sizeof(b), "WiFi：已关闭（请到 设置→WiFi 打开）");
+        else if (net_ok) snprintf(b, sizeof(b), "WiFi：已连接 %.32s（%.15s）", w.ssid, w.ip);
+        else if (w.state == WIFI_MGR_STATE_CONNECTING) snprintf(b, sizeof(b), "WiFi：正在连接 %.32s…", w.ssid);
+        else snprintf(b, sizeof(b), "WiFi：未连接（请到 设置→WiFi 连接）");
+        set_label_if_changed(s_res_net_lab, b);
+        lv_obj_set_style_text_color(s_res_net_lab,
+            lv_color_hex(net_ok ? COL_SET_OK : COL_SET_WARN), 0);
+    }
+    if (s_res_url_lab) {
+        set_label_if_changed(s_res_url_lab, resource_manifest_url());
+    }
+
+    bool busy = resource_manifest_is_busy();
+    res_status_t rst = resource_manifest_last_status();
+    uint32_t serial = resource_manifest_serial();
+    if (s_res_status_lab) {
+        char b[160];
+        uint32_t col = COL_SET_DIM;
+        if (busy) {
+            snprintf(b, sizeof(b), "正在获取资源清单…");
+            col = COL_SET_WARN;
+        } else if (rst != RES_OK) {
+            snprintf(b, sizeof(b), "%.150s", resource_manifest_last_error());
+            col = COL_SET_WARN;
+        } else if (resource_manifest_count() > 0) {
+            snprintf(b, sizeof(b), "资源清单获取成功：共 %d 项 · 版本 %lu",
+                     resource_manifest_count(), (unsigned long)resource_manifest_version());
+            col = COL_SET_OK;
+        } else {
+            snprintf(b, sizeof(b), "尚未获取资源清单，点击“刷新清单”");
+        }
+        set_label_if_changed(s_res_status_lab, b);
+        lv_obj_set_style_text_color(s_res_status_lab, lv_color_hex(col), 0);
+    }
+    if (s_res_seen_serial != serial || s_res_seen_busy != busy || s_res_seen_status != (int)rst) {
+        s_res_seen_serial = serial;
+        s_res_seen_busy = busy;
+        s_res_seen_status = (int)rst;
+        res_rebuild_list();
+        res_update_fw_item();
+    }
+
+    ota_snapshot_t o;
+    ota_update_get_snapshot(&o);
+    const char *cur = ota_update_current_version();
+    if (s_res_ota_lab) {
+        char b[160];
+        uint32_t col = COL_SET_DIM;
+        if (o.state == OTA_STATE_RUNNING || ota_update_is_busy()) {
+            if (o.progress >= 0) {
+                snprintf(b, sizeof(b), "%.60s（%d%%）", o.message, o.progress);
+            } else {
+                snprintf(b, sizeof(b), "%.90s", o.message);
+            }
+            col = COL_SET_WARN;
+        } else if (o.state == OTA_STATE_FAILED) {
+            snprintf(b, sizeof(b), "升级失败：%.90s", o.message);
+            col = COL_SET_WARN;
+        } else if (o.state == OTA_STATE_SUCCESS) {
+            snprintf(b, sizeof(b), "%.90s", o.message);
+            col = COL_SET_OK;
+        } else if (s_res_has_fw) {
+            if (strcmp(s_res_fw.version, cur) == 0) {
+                snprintf(b, sizeof(b), "当前固件 v%.23s 已是最新版本", cur);
+                col = COL_SET_OK;
+            } else {
+                unsigned long kb = (unsigned long)((s_res_fw.size + 1023u) / 1024u);
+                snprintf(b, sizeof(b), "发现新固件 v%.23s（%lu KB），当前 v%.23s",
+                         s_res_fw.version, kb, cur);
+            }
+        } else {
+            snprintf(b, sizeof(b), "当前固件版本：v%.23s（清单中无固件项）", cur);
+        }
+        set_label_if_changed(s_res_ota_lab, b);
+        lv_obj_set_style_text_color(s_res_ota_lab, lv_color_hex(col), 0);
+    }
+    if (s_res_ota_btn) {
+        bool show = s_res_has_fw && !ota_update_is_busy()
+                    && strcmp(s_res_fw.version, cur) != 0
+                    && o.state != OTA_STATE_SUCCESS;
+        lv_obj_set_hidden(s_res_ota_btn, !show);
+    }
+    if (s_res_refresh_btn) {
+        lv_obj_t *lab = lv_obj_get_child(s_res_refresh_btn, 0);
+        if (lab) set_label_if_changed(lab, busy ? "获取中…" : "刷新清单");
+    }
+}
+
+static void build_resource_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_res_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, res_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "在线资源");
+
+    /* 顶部：网络状态 + 清单地址 + 刷新按钮 */
+    lv_obj_t *net_card = make_light_card(scr, 60, 62, 680, 66);
+    s_res_net_lab = lv_label_create(net_card);
+    lv_label_set_text(s_res_net_lab, "WiFi：检测中…");
+    lv_obj_set_pos(s_res_net_lab, 16, 8);
+    lv_obj_set_size(s_res_net_lab, 520, 22);
+    lv_label_set_long_mode(s_res_net_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_res_net_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_res_net_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    s_res_url_lab = lv_label_create(net_card);
+    lv_label_set_text(s_res_url_lab, resource_manifest_url());
+    lv_obj_set_pos(s_res_url_lab, 16, 34);
+    lv_obj_set_size(s_res_url_lab, 520, 20);
+    lv_label_set_long_mode(s_res_url_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_res_url_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_res_url_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    s_res_refresh_btn = make_card_btn(net_card, "刷新清单",
+                                      lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_res_refresh_btn, 112, 34);
+    lv_obj_set_pos(s_res_refresh_btn, 680 - 112 - 14, 16);
+    lv_obj_set_style_radius(s_res_refresh_btn, 17, 0);
+    lv_obj_add_event_cb(s_res_refresh_btn, res_refresh_cb, LV_EVENT_CLICKED, NULL);
+
+    s_res_status_lab = lv_label_create(scr);
+    lv_label_set_text(s_res_status_lab, "");
+    lv_obj_set_pos(s_res_status_lab, 62, 134);
+    lv_obj_set_size(s_res_status_lab, 676, 22);
+    lv_label_set_long_mode(s_res_status_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_res_status_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_res_status_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    s_res_list_box = lv_obj_create(scr);
+    lv_obj_set_pos(s_res_list_box, 60, 160);
+    lv_obj_set_size(s_res_list_box, 680, 210);
+    lv_obj_set_style_bg_opa(s_res_list_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_res_list_box, 0, 0);
+    lv_obj_set_style_radius(s_res_list_box, 0, 0);
+    lv_obj_set_style_pad_all(s_res_list_box, 0, 0);
+    lv_obj_set_style_shadow_width(s_res_list_box, 0, 0);
+    lv_obj_set_scroll_dir(s_res_list_box, LV_DIR_VER);
+    lv_obj_set_scrollbar_mode(s_res_list_box, LV_SCROLLBAR_MODE_ON);
+    lv_obj_set_scroll_elastic(s_res_list_box, true);
+    lv_obj_set_scroll_momentum(s_res_list_box, true);
+    lv_obj_set_clickable(s_res_list_box, true);
+    lv_obj_set_style_bg_color(s_res_list_box, lv_color_hex(COL_SET_HL), LV_PART_SCROLLBAR);
+    lv_obj_set_style_bg_opa(s_res_list_box, LV_OPA_60, LV_PART_SCROLLBAR);
+    lv_obj_set_style_width(s_res_list_box, 5, LV_PART_SCROLLBAR);
+    lv_obj_set_style_radius(s_res_list_box, 3, LV_PART_SCROLLBAR);
+
+    lv_obj_t *ota_card = make_light_card(scr, 60, 380, 680, 78);
+    s_res_ota_lab = lv_label_create(ota_card);
+    lv_label_set_text(s_res_ota_lab, "");
+    lv_obj_set_pos(s_res_ota_lab, 16, 12);
+    lv_obj_set_size(s_res_ota_lab, 620, 22);
+    lv_label_set_long_mode(s_res_ota_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_res_ota_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_res_ota_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    s_res_ota_btn = make_card_btn(ota_card, "立即升级",
+                                  lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_res_ota_btn, 136, 40);
+    lv_obj_set_pos(s_res_ota_btn, 680 - 136 - 14, 26);
+    lv_obj_set_style_radius(s_res_ota_btn, 20, 0);
+    lv_obj_add_event_cb(s_res_ota_btn, res_ota_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_hidden(s_res_ota_btn, true);
+}
+
+static void res_open(void)
+{
+    if (!s_res_scr) build_resource_screen();
+    if (!resource_manifest_is_busy()) {
+        resource_manifest_refresh();
+    }
+    resource_page_refresh();
+    lv_screen_load_anim(s_res_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
 }
 
 /* ============================================================
@@ -1172,6 +2136,24 @@ static void ui_refresh(void)
 {
     audio_get_snapshot(&s_snap);
     bt_ctrl_get_snapshot(&s_bt_snap);
+    wifi_mgr_get_snapshot(&s_wifi_snap);
+
+    /* 桌面右上角 WiFi 图标：已连接才显示 */
+    if (s_home_wifi_ic) {
+        bool wifi_conn = s_wifi_snap.on && (s_wifi_snap.state == WIFI_MGR_STATE_CONNECTED);
+        if (wifi_conn != s_home_wifi_shown) {
+            s_home_wifi_shown = wifi_conn;
+            lv_obj_set_hidden(s_home_wifi_ic, !wifi_conn);
+        }
+    }
+    /* 桌面右上角蓝牙图标：已连接耳机才显示（在 WiFi 图标左侧） */
+    if (s_home_bt_ic) {
+        bool bt_conn = s_bt_snap.connected;
+        if (bt_conn != s_home_bt_shown) {
+            s_home_bt_shown = bt_conn;
+            lv_obj_set_hidden(s_home_bt_ic, !bt_conn);
+        }
+    }
 
     lv_obj_t *act = lv_screen_active();
 
@@ -1190,7 +2172,11 @@ static void ui_refresh(void)
     if (act == s_list_scr) {
         list_refresh();
     } else if (act == s_bt_scr) {
-        bt_refresh();
+        bt_page_refresh();
+    } else if (act == s_wifi_scr) {
+        wifi_page_refresh();
+    } else if (act == s_res_scr) {
+        resource_page_refresh();
     } else if (act == s_reader_scr) {
         book_tick();
     } else if (act == s_player_scr) {
@@ -1287,13 +2273,6 @@ static void subpage_back_home_cb(lv_event_t *e)
 {
     (void)e;
     lv_screen_load_anim(s_home_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
-}
-
-static void goto_bt_cb(lv_event_t *e)
-{
-    (void)e;
-    lv_screen_load(s_bt_scr);
-    ui_refresh();
 }
 
 /* ============================================================
@@ -1422,6 +2401,12 @@ static void home_album_cb(lv_event_t *e)
     (void)e;
     /* 进入相册先显示目录页，选图后再进浏览页 */
     album_list_open();
+}
+
+static void home_settings_cb(lv_event_t *e)
+{
+    (void)e;
+    settings_open();
 }
 
 /* 加载页：2.4 秒后淡入主界面 */
@@ -1564,10 +2549,36 @@ static void build_home_screen(void)
         s_home_gif = lv_gif_create(scr);
         lv_gif_set_src(s_home_gif, gif_dsc);
         lv_obj_set_size(s_home_gif, 104, 104);
-        lv_obj_set_pos(s_home_gif, UI_W - 104 - 14, 10);
+        lv_obj_set_pos(s_home_gif, 14, 10);
         lv_gif_pause(s_home_gif);
         s_gif_running = false;
     }
+
+    /* 右上角 WiFi 状态图标：仅当 WiFi 已连接时显示 */
+    s_home_wifi_ic = lv_label_create(scr);
+    lv_label_set_text(s_home_wifi_ic, LV_SYMBOL_WIFI);
+    lv_obj_set_style_text_font(s_home_wifi_ic, FONT_ICON, 0);
+    lv_obj_set_style_text_color(s_home_wifi_ic, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_outline_stroke_width(s_home_wifi_ic, 2, 0);
+    lv_obj_set_style_text_outline_stroke_color(s_home_wifi_ic, lv_color_hex(0x0A1A2E), 0);
+    lv_obj_set_style_text_outline_stroke_opa(s_home_wifi_ic, LV_OPA_70, 0);
+    lv_obj_set_style_transform_scale(s_home_wifi_ic, 256, 0);
+    lv_obj_align(s_home_wifi_ic, LV_ALIGN_TOP_RIGHT, -20, 24);
+    lv_obj_set_hidden(s_home_wifi_ic, true);
+    s_home_wifi_shown = false;
+
+    /* 右上角蓝牙状态图标：仅当已连接耳机时显示（在 WiFi 图标左侧） */
+    s_home_bt_ic = lv_label_create(scr);
+    lv_label_set_text(s_home_bt_ic, LV_SYMBOL_BLUETOOTH);
+    lv_obj_set_style_text_font(s_home_bt_ic, FONT_ICON, 0);
+    lv_obj_set_style_text_color(s_home_bt_ic, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_outline_stroke_width(s_home_bt_ic, 2, 0);
+    lv_obj_set_style_text_outline_stroke_color(s_home_bt_ic, lv_color_hex(0x0A1A2E), 0);
+    lv_obj_set_style_text_outline_stroke_opa(s_home_bt_ic, LV_OPA_70, 0);
+    lv_obj_set_style_transform_scale(s_home_bt_ic, 256, 0);
+    lv_obj_align(s_home_bt_ic, LV_ALIGN_TOP_RIGHT, -48, 24);
+    lv_obj_set_hidden(s_home_bt_ic, true);
+    s_home_bt_shown = false;
 
     /* 桌面分页：屏幕可接收空白处按压/滑动事件；切回桌面时默认第 1 页 */
     lv_obj_set_clickable(scr, true);
@@ -1596,10 +2607,13 @@ static void build_home_screen(void)
                                            ui_asset_icon_ebook(), "电子书");
     lv_obj_t *ic_album = make_desktop_icon(s_home_layer, home_cell_x(2), home_cell_y(0),
                                            ui_asset_icon_album(), "相册");
+    lv_obj_t *ic_settings = make_desktop_icon(s_home_layer, home_cell_x(3), home_cell_y(0),
+                                              ui_asset_icon_settings(), "设置");
 
     lv_obj_add_event_cb(ic_music, home_music_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(ic_ebook, home_ebook_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(ic_album, home_album_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_event_cb(ic_settings, home_settings_cb, LV_EVENT_CLICKED, NULL);
 
     /* 底部页码指示点（第 2 页无图标，仅背景/时钟/GIF 常驻） */
     for (int i = 0; i < 2; i++) {
@@ -1669,9 +2683,6 @@ static void build_player_screen(void)
     lv_obj_set_pos(s_sleep_note, 214, 27);
     lv_obj_set_style_text_font(s_sleep_note, FONT_CN16, 0);
     lv_obj_set_style_text_color(s_sleep_note, lv_color_hex(COL_HL), 0);
-
-    lv_obj_t *bt_entry = make_sym_btn(scr, LV_SYMBOL_BLUETOOTH, 740, 34, 44, LV_OPA_70, NULL);
-    lv_obj_add_event_cb(bt_entry, goto_bt_cb, LV_EVENT_CLICKED, NULL);
 
     /* ----- 左侧：黑胶唱片 + 唱臂 ----- */
     lv_obj_t *cover = lv_obj_create(scr);
@@ -2000,58 +3011,6 @@ static void build_list_screen(void)
     lv_obj_set_style_bg_opa(s_list_card, LV_OPA_60, LV_PART_SCROLLBAR);
     lv_obj_set_style_width(s_list_card, 5, LV_PART_SCROLLBAR);
     lv_obj_set_style_radius(s_list_card, 3, LV_PART_SCROLLBAR);
-}
-
-/* ============================================================
- *  构建：蓝牙页
- * ============================================================ */
-static void build_bt_screen(void)
-{
-    lv_obj_t *scr = lv_obj_create(NULL);
-    s_bt_scr = scr;
-    style_screen(scr);
-
-    add_clock_label(scr, 24, 13);
-    lv_obj_t *tl = lv_label_create(scr);
-    lv_label_set_text(tl, "蓝牙 - A2DP");
-    lv_obj_set_pos(tl, 100, 12);
-    lv_obj_set_style_text_font(tl, FONT_CN22, 0);
-    lv_obj_set_style_text_color(tl, lv_color_hex(COL_TEXT), 0);
-
-    lv_obj_t *back = make_card_btn(scr, "返回", lv_color_hex(COL_HL_DK), lv_color_hex(COL_HL));
-    lv_obj_set_size(back, 90, 32);
-    lv_obj_set_pos(back, UI_W - 114, 14);
-    lv_obj_add_event_cb(back, bt_back_cb, LV_EVENT_CLICKED, NULL);
-
-    s_bt_status = lv_label_create(scr);
-    lv_label_set_text(s_bt_status, "蓝牙空闲 - 点击扫描搜索耳机");
-    lv_obj_set_pos(s_bt_status, 24, 56);
-    lv_obj_set_style_text_font(s_bt_status, FONT_CN16, 0);
-    lv_obj_set_style_text_color(s_bt_status, lv_color_hex(COL_DIM), 0);
-
-    s_bt_list = lv_obj_create(scr);
-    lv_obj_set_pos(s_bt_list, 20, 88);
-    lv_obj_set_size(s_bt_list, 760, 300);
-    style_card(s_bt_list, COL_CARD, COL_CARD_BD);
-    lv_obj_set_style_pad_row(s_bt_list, 6, 0);
-    lv_obj_set_flex_flow(s_bt_list, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_scroll_dir(s_bt_list, LV_DIR_VER);
-    lv_obj_set_scrollbar_mode(s_bt_list, LV_SCROLLBAR_MODE_AUTO);
-
-    lv_obj_t *b_scan = make_card_btn(scr, "扫描", lv_color_hex(COL_HL_DK), lv_color_hex(COL_HL));
-    lv_obj_set_size(b_scan, 170, 46);
-    lv_obj_set_pos(b_scan, 24, 408);
-    lv_obj_add_event_cb(b_scan, bt_scan_cb, LV_EVENT_CLICKED, NULL);
-
-    lv_obj_t *b_stop = make_card_btn(scr, "停止", lv_color_hex(COL_BTN), lv_color_hex(COL_TEXT));
-    lv_obj_set_size(b_stop, 170, 46);
-    lv_obj_set_pos(b_stop, 210, 408);
-    lv_obj_add_event_cb(b_stop, bt_stop_cb, LV_EVENT_CLICKED, NULL);
-
-    lv_obj_t *b_disc = make_card_btn(scr, "断开连接", lv_color_hex(COL_BTN), lv_color_hex(COL_TEXT));
-    lv_obj_set_size(b_disc, 350, 46);
-    lv_obj_set_pos(b_disc, 396, 408);
-    lv_obj_add_event_cb(b_disc, bt_disconnect_cb, LV_EVENT_CLICKED, NULL);
 }
 
 /* ============================================================
@@ -4019,7 +4978,6 @@ void ui_init(void)
     build_ebook_screen();
     build_reader_screen();
     build_player_screen();
-    build_bt_screen();
     build_list_screen();
 
     /* 启动先停留在加载页，2.4 秒后自动淡入主界面 */

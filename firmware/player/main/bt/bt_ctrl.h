@@ -15,6 +15,7 @@
 
 #define BT_MAX_DEVICES    16
 #define BT_DEV_NAME_LEN   32
+#define BT_SAVED_MAX      4
 
 /* W07 输出路由事件：交给 audio 层处理扬声器/耳机二选一与断连暂停。
    回调在 BT 事件任务上下文运行，实现方应只投递队列/置标志，不直接操作 GMF。 */
@@ -33,6 +34,7 @@ typedef struct {
 } bt_device_t;
 
 typedef struct {
+    bool         power_on;          /* 设置页蓝牙开关状态（NVS 持久化） */
     bool         discovering;       /* 正在扫描 */
     bool         connected;         /* 已连接耳机 */
     uint8_t      conn_bda[6];       /* 已连接设备原始 MAC */
@@ -40,19 +42,29 @@ typedef struct {
     char         conn_name[BT_DEV_NAME_LEN];
     int          dev_count;         /* 已发现设备数 */
     bt_device_t  devs[BT_MAX_DEVICES];
+    int          saved_count;       /* 已配对/保存设备数（最近连接的在前） */
+    bt_device_t  saved[BT_SAVED_MAX];
     uint32_t     generation;        /* 列表/状态变化计数，供 UI 判断是否需要重绘 */
 } bt_snapshot_t;
 
-/* 初始化 BT controller + Bluedroid host + esp_bt_audio（A2DP Source），应在 app_main 调用一次 */
+/* 初始化 BT controller + Bluedroid host + esp_bt_audio（A2DP Source），应在 app_main 调用一次；
+   读取 NVS 保存的开关状态与已配对设备，开关为开时自动回连上次设备 */
 esp_err_t bt_ctrl_init(void);
 
-/* 启动/停止经典蓝牙设备发现 */
+/* 设置页蓝牙开关：持久化到 NVS；关闭时停止扫描、断开连接，打开时自动回连上次设备 */
+esp_err_t bt_ctrl_set_power(bool on);
+bool bt_ctrl_is_on(void);
+
+/* 启动/停止经典蓝牙设备发现（仅在蓝牙开关打开时有效） */
 esp_err_t bt_ctrl_scan_start(void);
 esp_err_t bt_ctrl_scan_stop(void);
 
 /* 按发现列表下标连接 / 断开当前连接 */
 esp_err_t bt_ctrl_connect(int idx);
 esp_err_t bt_ctrl_disconnect(void);
+
+/* 点击已配对设备：已连接则断开，否则连接该设备 */
+esp_err_t bt_ctrl_connect_saved(int idx);
 
 /* 线程安全地读取状态快照（事件回调在 BT 任务上下文运行） */
 void bt_ctrl_get_snapshot(bt_snapshot_t *out);
