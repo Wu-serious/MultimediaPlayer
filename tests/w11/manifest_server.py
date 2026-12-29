@@ -3,6 +3,7 @@
 
 用法：
   python manifest_server.py --port 8443
+  python manifest_server.py --port 8443 --root ../w12/serve   # 指定静态根目录（W12 测试）
   python manifest_server.py --port 8443 --cert certs/server.crt --key certs/server.key
 
 路由：
@@ -25,8 +26,8 @@ CERT = os.path.join(ROOT, "certs", "server.crt")
 KEY = os.path.join(ROOT, "certs", "server.key")
 
 
-def read_active():
-    p = os.path.join(SERVE, "active.txt")
+def read_active(root=None):
+    p = os.path.join(root or SERVE, "active.txt")
     try:
         with open(p, "r", encoding="utf-8") as f:
             name = f.read().strip()
@@ -67,8 +68,9 @@ class Handler(BaseHTTPRequestHandler):
                     "  /firmware_b.bin\n").encode("utf-8")
             self.send_bytes(200, body, "text/plain; charset=utf-8")
             return
+        root = getattr(self.server, "root", SERVE)
         if path == "/manifest.json":
-            name = read_active()
+            name = read_active(root)
             rel = os.path.join("cases", name if name.endswith(".json") else name + ".json")
         elif path.startswith("/cases/"):
             rel = path.lstrip("/")
@@ -79,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_bytes(404, b"not found\n", "text/plain")
             return
-        full = safe_join(SERVE, rel)
+        full = safe_join(root, rel)
         if not full or not os.path.isfile(full):
             sys.stdout.write("[HTTPS] MISS %s (case=%s)\n" % (path, name or "-"))
             sys.stdout.flush()
@@ -106,17 +108,19 @@ def main():
     ap.add_argument("--port", type=int, default=8443)
     ap.add_argument("--cert", default=CERT)
     ap.add_argument("--key", default=KEY)
+    ap.add_argument("--root", default=SERVE, help="静态根目录（默认 tests/w11/serve）")
     args = ap.parse_args()
     if not os.path.isfile(args.cert) or not os.path.isfile(args.key):
         sys.stderr.write("缺少证书，请先运行: bash gen_cert.sh <PC局域网IP>\n")
         sys.exit(1)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
+    httpd.root = os.path.abspath(args.root)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(args.cert, args.key)
     httpd.socket = ctx.wrap_socket(httpd.socket, server_side=True)
-    sys.stdout.write("[HTTPS] listening https://%s:%d  active=%s\n" % (
-        args.host, args.port, read_active()))
+    sys.stdout.write("[HTTPS] listening https://%s:%d  root=%s active=%s\n" % (
+        args.host, args.port, httpd.root, read_active(httpd.root)))
     sys.stdout.flush()
     try:
         httpd.serve_forever()

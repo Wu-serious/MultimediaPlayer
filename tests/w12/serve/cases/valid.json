@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "w12_music_01",
+      "type": "music",
+      "name": "测试音频一",
+      "url": "https://{HOST}/media/w12_music_01.mp3",
+      "size": 36018,
+      "sha256": "f0d021c5747caae2841e2154dd82b91734227c302f566da97085fef6ddeb9a28",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_music_02",
+      "type": "music",
+      "name": "测试音频二",
+      "url": "https://{HOST}/media/w12_music_02.mp3",
+      "size": 36018,
+      "sha256": "f0d021c5747caae2841e2154dd82b91734227c302f566da97085fef6ddeb9a28",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_music_03",
+      "type": "music",
+      "name": "测试音频三",
+      "url": "https://{HOST}/media/w12_music_03.mp3",
+      "size": 36018,
+      "sha256": "f0d021c5747caae2841e2154dd82b91734227c302f566da97085fef6ddeb9a28",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_book_01",
+      "type": "book",
+      "name": "测试书籍一",
+      "url": "https://{HOST}/media/w12_book_01.txt",
+      "size": 139,
+      "sha256": "b666d5e0b51ccac8ad4c22a593d47da504faece5864a7c80d5d81a953983ca26",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_book_02",
+      "type": "book",
+      "name": "测试书籍二",
+      "url": "https://{HOST}/media/w12_book_02.txt",
+      "size": 108,
+      "sha256": "e52c00963effb2cceacd49a9d4b63a11fb5b8632fa6df0307f07f06ae5414a06",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_book_03",
+      "type": "book",
+      "name": "测试书籍三",
+      "url": "https://{HOST}/media/w12_book_03.txt",
+      "size": 136,
+      "sha256": "772909c135e6d3cadca93eeb0c13fe7cf9af9ea422059b80f333aee142c5f3b2",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_photo_01",
+      "type": "photo",
+      "name": "测试图片一",
+      "url": "https://{HOST}/media/w12_photo_01.jpg",
+      "size": 16940,
+      "sha256": "cd97f4e847e62fda45c20503993d26da602328419f422d01e75819efce870b73",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_photo_02",
+      "type": "photo",
+      "name": "测试图片二",
+      "url": "https://{HOST}/media/w12_photo_02.jpg",
+      "size": 28335,
+      "sha256": "4926ec8774811ac31ce64ab2309e3435cc21b7e7720fad36a4f95282a77de755",
+      "version": "1.0"
+    },
+    {
+      "id": "w12_photo_03",
+      "type": "photo",
+      "name": "测试图片三",
+      "url": "https://{HOST}/media/w12_photo_03.jpg",
+      "size": 24953,
+      "sha256": "70253f2c694fca0ee77a9f5e2f6a65e4fe726b8f81130726b5e1ea4826e52aeb",
+      "version": "1.0"
+    }
+  ]
+}
