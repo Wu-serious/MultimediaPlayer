@@ -1,0 +1,467 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-29T15:48:14
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x79 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00500000
+I (101) boot:  6 assets           Unknown data     01 82 00d20000 002e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402b0020 size=90f14h (593684) map
+I (212) esp_image: segment 1: paddr=000b0f3c vaddr=2f000000 size=0f0dch ( 61660) load
+I (225) esp_image: segment 2: paddr=000c0020 vaddr=40000020 size=2af8ech (2816236) map
+I (662) esp_image: segment 3: paddr=0036f914 vaddr=2f00f0dc size=0a77ch ( 42876) load
+I (671) esp_image: segment 4: paddr=0037a098 vaddr=2f019880 size=06ca0h ( 27808) load
+I (684) boot: Loaded app from partition at offset 0x20000
+I (685) boot: Disabling RNG early entropy source...
+I (696) oct_psram: vendor id    : 0x0d (AP)
+I (696) oct_psram: Latency      : 0x01 (Fixed)
+I (696) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (697) oct_psram: dev id       : 0x03 (generation 4)
+I (701) oct_psram: density      : 0x05 (128 Mbit)
+I (706) oct_psram: good-die     : 0x06 (Pass)
+I (710) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (715) oct_psram: BurstType    : 0x00 ( Wrap)
+I (719) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (723) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (728) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (733) oct_psram: DriveStrength: 0x00 (1/1)
+I (737) MSPI Timing: Enter psram timing tuning
+I (889) esp_psram: Found 16MB PSRAM device
+I (889) esp_psram: Speed: 250MHz
+I (890) oct_psram: psram CS IO is dedicated
+I (890) cpu_start: Multicore app
+I (903) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (903) cpu_start: Pro cpu start user code
+I (903) cpu_start: cpu freq: 320000000 Hz
+I (905) app_init: Application information:
+I (909) app_init: Project name:     player
+I (913) app_init: App version:      0.6.0-w11
+I (917) app_init: Compile time:     Dec 29 2026 15:03:53
+I (922) app_init: ELF file SHA256:  db34230bd...
+I (926) app_init: ESP-IDF:          v6.1-dirty
+I (930) efuse_init: Min chip rev:     v0.0
+I (934) efuse_init: Max chip rev:     v0.99 
+I (938) efuse_init: Chip rev:         v0.0
+I (942) heap_init: Initializing. RAM available for dynamic allocation:
+I (948) heap_init: At 2F02ED10 len 0004C2A0 (304 KiB): RAM
+I (953) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (959) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (964) esp_psram: Adding pool of 16362K of PSRAM memory to heap allocator
+I (971) spi_flash: detected chip: generic
+I (974) spi_flash: flash io: qio
+I (978) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (984) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (990) oct_psram: psram CS IO is dedicated
+I (994) coexist: coex firmware version: a830d28
+I (998) coexist: coexist rom version cdcf52b
+I (1003) main_task: Started on CPU0
+I (1014) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1015) main_task: Calling app_main()
+I (1033) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (1040) S31-Korvo: RGB LCD initialized
+I (1041) esp_lvgl:adapter: Decoder initialized successfully
+I (1041) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1047) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1049) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1056) esp_lvgl:bridge: Initializing hardware resources
+I (1061) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1068) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1073) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1078) S31-Korvo: GT1151 touch initialized
+W (1082) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1092) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1101) esp_lvgl:adapter: LVGL task started successfully
+I (1105) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1122) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1123) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1126) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1131) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1137) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1184) ui_fonts: loaded font sc16.bin: 881912 bytes, line_height=20
+I (1225) ui_fonts: loaded font sc22.bin: 1594480 bytes, line_height=26
+I (1309) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1393) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1394) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+W (1483) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1484) S31-Korvo: Audio I2S initialized
+I (1485) BTDM_INIT: BTDM version [39ed4dc]
+W (1488) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1501) BREDR_INIT: BT controller compile version [beae498]
+I (1571) BTDM_INIT: BTDM controller init OK
+I (1571) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1638) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1718) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1719) BT_AUD_AVRC_CT: CT init success
+W (1719) BT_BTC: A2DP Enable with AVRC
+W (1721) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1733) BT_AUD_HOST_BDROID: GAP event: 10
+I (1733) BT_AUD_HOST_BDROID: GAP event: 10
+I (1737) BT_AUD_HOST_BDROID: GAP event: 10
+I (1741) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1746) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1751) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1756) BT_AUD_A2D_SRC: A2DP source initialized
+I (1761) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=0)
+I (1775) main_task: Returned from app_main()
+I (1776) pp: pp rom version: 395df10
+I (1782) net80211: net80211 rom version: 395df10
+I (1787) wifi:wifi driver task: 2f03296c, prio:23, stack:6656, core=0
+I (1799) wifi:wifi firmware version: e12a754
+I (1799) wifi:wifi certification version: v7.0
+I (1800) wifi:config NVS flash: enabled
+I (1804) wifi:config nano formatting: disabled
+I (1808) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (1815) wifi:Init data frame dynamic rx buffer num: 32
+I (1819) wifi:Init dynamic rx mgmt buffer num: 5
+I (1824) wifi:Init management short buffer num: 8
+I (1828) wifi:Init static tx buffer num: 2
+I (1832) wifi:Init tx cache buffer num: 8
+I (1836) wifi:Init static tx FG buffer num: 2
+I (1840) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (1846) wifi:Init static rx buffer num: 2
+I (1850) wifi:Init dynamic rx buffer num: 32
+I (1854) wifi_init: accept mbox: 6
+I (1857) wifi_init: tcpip mbox: 32
+I (1860) wifi_init: udp mbox: 6
+I (1863) wifi_init: tcp mbox: 6
+I (1866) wifi_init: tcp tx win: 5760
+I (1869) wifi_init: tcp rx win: 5760
+I (1872) wifi_init: tcp mss: 1440
+I (1875) wifi_init: WiFi/LWIP prefer SPIRAM
+I (1880) wifi:Set ps type: 0, coexist: 0
+
+I (1899) ES8389: Work in Slave mode
+I (1906) ES8389: Clock source: BCLK PIN
+I (1916) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (1917) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (1917) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (1927) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+W (2111) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2119) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2125) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2130) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2135) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2140) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2145) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2150) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2155) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2160) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2165) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2171) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2176) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2181) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2186) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2191) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2197) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2204) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2210) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2216) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2222) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2229) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2235) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2241) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2247) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2254) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2261) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2264) wifi:enable tsf
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] RESUME bookmark: id=11 file=陶喆-爱我还是他.mp3 pos=269s vol=27
+I (2274) wifi:new:<8,0>, old:<1,0>, ap:<255,255>, sta:<8,0>, prof:1, snd_ch_cfg:0x0
+I (2286) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2292) wifi:state: init -> auth (0xb0)
+I (2299) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f066678-0x2f066678, wk:0, run:0]
+I (2301) wifi:state: auth -> assoc (0x0)
+I (2308) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x2f068a48-0x2f068a48, wk:0, run:0]
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (2317) wifi:Association refused temporarily time 1000, comeback time 1100 (TUs)
+I (3455) wifi:state: assoc -> assoc (0x0)
+I (3477) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (3477) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (3485) wifi:state: assoc -> run (0x10)
+I (3488) wifi:(trc)phytype:CBW20-SGI, snr:64, maxRate:144, highestRateIdx:0
+W (3495) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (3503) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:64, ampduState:wait operational
+I (3515) wifi:ifidx:0, rssi:-31, nf:-95, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (3525) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (3550) wifi:connected with 汐殇的nova 11, aid = 11, channel 8, BW20, bssid = 12:08:66:ac:77:da
+I (3551) wifi:security: WPA2-PSK, phy: bgn, rssi: -31, cipher(pairwise:0x3, group:0x3), pmf:1
+I (3558) wifi:pm start, type: 0, twt_start:0
+
+I (3561) wifi:pm start, type:0, aid:0xb, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (3572) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (3646) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4661) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-30
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421312 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[TIME] synced: 2026-12-29 15:48:23 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421312 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421312 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13421312 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (26223) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (26224) esp-tls: Failed to open new connection
+E (26224) transport_base: Failed to open a new connection
+E (26228) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13287084 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (27477) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (27478) esp-tls: Failed to open new connection
+E (27478) transport_base: Failed to open a new connection
+E (27483) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (28348) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (28348) esp-tls: Failed to open new connection
+E (28348) transport_base: Failed to open a new connection
+E (28353) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (28876) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (28876) esp-tls: Failed to open new connection
+E (28876) transport_base: Failed to open a new connection
+E (28881) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (30464) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (30464) esp-tls: Failed to open new connection
+E (30464) transport_base: Failed to open a new connection
+E (30469) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (30653) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (30653) esp-tls: Failed to open new connection
+E (30653) transport_base: Failed to open a new connection
+E (30658) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (30809) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (30810) esp-tls: Failed to open new connection
+E (30810) transport_base: Failed to open a new connection
+E (30815) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282888 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (34015) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (34016) esp-tls: Failed to open new connection
+E (34016) transport_base: Failed to open a new connection
+E (34021) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (35199) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (35199) esp-tls: Failed to open new connection
+E (35199) transport_base: Failed to open a new connection
+E (35204) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+E (35831) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x2700
+E (35831) esp-tls: Failed to open new connection
+E (35831) transport_base: Failed to open a new connection
+E (35836) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ok items=4 ver=1
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13282884 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=7: 资源清单格式错误（JSON 解析失败）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（第 1 项缺少 id/type/name/url）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（第 1 项类型非法：video）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（第 1 项 url 不是 https）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=9: 资源清单为空（items 没有内容）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（id 重复：music_001）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13278448 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] manifest ERR st=10: 资源清单项数过多（33 > 32）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（固件项缺少 version）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=8: 资源清单格式错误（第 1 项 size 非法）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=7: 资源清单格式错误（缺少 version/items 字段）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ERR st=11: 资源清单过大（超过 64 KB）
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[RES] ca.pem loaded 1158 bytes
+[RES] manifest ok items=4 ver=1
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13274620 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "music_001",
+      "type": "video",
+      "name": "测试歌曲（示例）",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "book_001",
+      "type": "book",
+      "name": "测试电子书（示例）",
+      "url": "https://{HOST}/media/demo.txt",
+      "size": 512
+    },
+    {
+      "id": "photo_001",
+      "type": "photo",
+      "name": "测试图片（示例）",
+      "url": "https://{HOST}/media/demo.jpg",
+      "size": 2048
+    },
+    {
+      "id": "fw_player",
+      "type": "firmware",
+      "name": "播放器固件",
+      "url": "https://{HOST}/firmware_b.bin",
+      "size": 3542432,
+      "version": "0.6.1-w11",
+      "sha256": "fd367b577e04eeb6b3b4f15aacfa888a8ecb3f6741f4c9f20f6fe57ebddf6a81"
+    }
+  ]
+}

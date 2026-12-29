@@ -1,0 +1,153 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-29T15:39:17
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+E (387863) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (387863) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (387867) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (387876) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+E (387886) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (387895) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (387901) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (387910) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+I (388293) esp-x509-crt-bundle: No matching trusted root certificate found
+E (388293) esp-x509-crt-bundle: Failed to verify certificate
+E (388295) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x3000
+E (388300) esp-tls: Failed to open new connection
+E (388305) transport_base: Failed to open a new connection
+E (388310) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+E (393084) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393084) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (393088) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393097) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+E (393107) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393116) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (393122) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393131) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+I (393162) esp-x509-crt-bundle: No matching trusted root certificate found
+E (393162) esp-x509-crt-bundle: Failed to verify certificate
+E (393164) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x3000
+E (393169) esp-tls: Failed to open new connection
+E (393173) transport_base: Failed to open a new connection
+E (393179) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+E (393968) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393968) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (393972) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (393980) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+E (393991) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (394000) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (394006) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (394014) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+I (394340) esp-x509-crt-bundle: No matching trusted root certificate found
+E (394340) esp-x509-crt-bundle: Failed to verify certificate
+E (394341) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x3000
+E (394347) esp-tls: Failed to open new connection
+E (394351) transport_base: Failed to open a new connection
+E (394357) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+E (570596) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (570596) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (570600) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (570609) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+E (570619) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (570628) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+E (570634) sdmmc_cmd: sdmmc_read_sectors_dma: sdmmc_send_cmd returned 0x107, failed to get status (0x107)
+E (570643) diskio_sdmmc: sdmmc_read_blocks failed (0x107)
+I (570671) esp-x509-crt-bundle: No matching trusted root certificate found
+E (570671) esp-x509-crt-bundle: Failed to verify certificate
+E (570672) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x3000
+E (570678) esp-tls: Failed to open new connection
+E (570682) transport_base: Failed to open a new connection
+E (570688) HTTP_CLIENT: Connection failed, sock < 0
+[RES] manifest ERR st=6: HTTPS 请求失败（网络/证书/证书时间）：ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=27 min_heap=13290364 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s

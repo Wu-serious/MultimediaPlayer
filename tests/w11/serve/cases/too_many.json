@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "item_00",
+      "type": "music",
+      "name": "歌曲 0",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_01",
+      "type": "music",
+      "name": "歌曲 1",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_02",
+      "type": "music",
+      "name": "歌曲 2",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_03",
+      "type": "music",
+      "name": "歌曲 3",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_04",
+      "type": "music",
+      "name": "歌曲 4",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_05",
+      "type": "music",
+      "name": "歌曲 5",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_06",
+      "type": "music",
+      "name": "歌曲 6",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_07",
+      "type": "music",
+      "name": "歌曲 7",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_08",
+      "type": "music",
+      "name": "歌曲 8",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_09",
+      "type": "music",
+      "name": "歌曲 9",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_10",
+      "type": "music",
+      "name": "歌曲 10",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_11",
+      "type": "music",
+      "name": "歌曲 11",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_12",
+      "type": "music",
+      "name": "歌曲 12",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_13",
+      "type": "music",
+      "name": "歌曲 13",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_14",
+      "type": "music",
+      "name": "歌曲 14",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_15",
+      "type": "music",
+      "name": "歌曲 15",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_16",
+      "type": "music",
+      "name": "歌曲 16",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_17",
+      "type": "music",
+      "name": "歌曲 17",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_18",
+      "type": "music",
+      "name": "歌曲 18",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_19",
+      "type": "music",
+      "name": "歌曲 19",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_20",
+      "type": "music",
+      "name": "歌曲 20",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_21",
+      "type": "music",
+      "name": "歌曲 21",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_22",
+      "type": "music",
+      "name": "歌曲 22",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_23",
+      "type": "music",
+      "name": "歌曲 23",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_24",
+      "type": "music",
+      "name": "歌曲 24",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_25",
+      "type": "music",
+      "name": "歌曲 25",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_26",
+      "type": "music",
+      "name": "歌曲 26",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_27",
+      "type": "music",
+      "name": "歌曲 27",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_28",
+      "type": "music",
+      "name": "歌曲 28",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_29",
+      "type": "music",
+      "name": "歌曲 29",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_30",
+      "type": "music",
+      "name": "歌曲 30",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_31",
+      "type": "music",
+      "name": "歌曲 31",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    },
+    {
+      "id": "item_32",
+      "type": "music",
+      "name": "歌曲 32",
+      "url": "https://{HOST}/media/demo.mp3",
+      "size": 1024
+    }
+  ]
+}
