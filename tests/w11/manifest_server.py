@@ -11,13 +11,19 @@
   GET /cases/<name>.json   直接返回指定用例
   GET /firmware_b.bin      返回待 OTA 固件 B
   GET /media/<file>        返回任意测试媒体文件（可选）
+  W13 故障注入（仅本地测试）：
+    GET /fault/abort/<file>?bytes=N   发 N 字节后直接断开连接（模拟断网/截断，默认 N=总长一半）
+    GET /fault/stall/<file>           连接建立后不发任何数据直接挂起（模拟服务器无响应）
+    GET /fault/slow/<file>?bps=65536  按指定速率缓慢发送（模拟弱网，供取消测试）
 文本中的 {HOST} 会替换为请求 Host 头（例如 192.168.1.20:8443），便于生成清单 URL。
 """
 import argparse
 import os
+import socket
 import ssl
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -58,9 +64,78 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def fault_headers(self, length):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Length", str(length))
+        self.end_headers()
+
+    def fault_file(self, rel, mode):
+        """W13 故障注入：rel 相对 root（不含前导 /）；mode ∈ abort/stall/slow"""
+        root = getattr(self.server, "root", SERVE)
+        full = safe_join(root, rel.lstrip("/"))
+        if not full or not os.path.isfile(full):
+            sys.stdout.write("[FAULT] MISS %s (root=%s)\n" % (rel, root))
+            sys.stdout.flush()
+            self.send_bytes(404, b"not found\n", "text/plain")
+            return
+        data = open(full, "rb").read()
+        qs = {}
+        if "?" in self.path:
+            for p in self.path.split("?", 1)[1].split("&"):
+                if "=" in p:
+                    k, v = p.split("=", 1)
+                    qs[k] = v
+        sys.stdout.write("[FAULT] %s %s full=%s (%d bytes)\n" % (mode, rel, full, len(data)))
+        sys.stdout.flush()
+        if mode == "stall":
+            self.fault_headers(len(data))
+            # 挂起不发送任何数据，等客户端超时/取消（连接由对端关闭）
+            try:
+                while True:
+                    pass
+            except Exception:
+                pass
+            return
+        if mode == "abort":
+            n = int(qs.get("bytes", len(data) // 2))
+            n = max(0, min(n, len(data)))
+            self.fault_headers(len(data))
+            self.wfile.write(data[:n])
+            self.wfile.flush()
+            # 直接断开：不发送剩余数据，也不 FIN（模拟网络中断）
+            try:
+                self.connection.shutdown(socket.SHUT_RDWR)
+            except Exception:
+                pass
+            self.close_connection = True
+            return
+        if mode == "slow":
+            bps = int(qs.get("bps", 65536))
+            chunk = max(1024, bps // 8)
+            self.fault_headers(len(data))
+            for i in range(0, len(data), chunk):
+                try:
+                    self.wfile.write(data[i:i + chunk])
+                    self.wfile.flush()
+                except Exception:
+                    sys.stdout.write("[FAULT] slow client gone %s\n" % rel)
+                    sys.stdout.flush()
+                    return
+                time.sleep(chunk / float(bps))
+            return
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         name = None
+        if path.startswith("/fault/"):
+            parts = [p for p in path.split("/") if p]
+            # /fault/<mode>/<file...>
+            if len(parts) >= 3 and parts[1] in ("abort", "stall", "slow"):
+                self.fault_file("/".join(parts[2:]), parts[1])
+            else:
+                self.send_bytes(404, b"bad fault path\n", "text/plain")
+            return
         if path in ("/", "/index.html"):
             body = ("W11 test server\n"
                     "  /manifest.json -> active case (serve/active.txt)\n"

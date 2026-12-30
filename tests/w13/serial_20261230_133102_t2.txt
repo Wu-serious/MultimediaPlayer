@@ -1,0 +1,354 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-30T13:31:02
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388676 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (17433) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (17434) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (17434) BT_AUD_HOST_BDROID: GAP event: 16
+W (17437) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (17442) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (17449) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=2
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (20463) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (20470) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388676 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (24468) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (25590) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (25590) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (25590) BT_AUD_HOST_BDROID: GAP event: 16
+W (25593) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (25598) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (25606) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=3
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388676 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (28472) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (28479) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388676 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (33599) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (33599) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (33600) BT_AUD_HOST_BDROID: GAP event: 16
+W (33603) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (33607) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (33615) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=4
+[AUDIO] BT disconnected handled, route=speaker
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[NET] ca.pem loaded 1158 bytes
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (36628) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (36635) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[RES] manifest ok items=1 ver=1
+[DL] index loaded entries=9
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (40633) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (41755) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (41755) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (41755) BT_AUD_HOST_BDROID: GAP event: 16
+W (41758) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (41763) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (41771) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=5
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (44637) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (44644) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] start id=w12_music_01 type=音乐 name=测试音频一（新版） size=3221225472
+[DL] state -> RUNNING id=w12_music_01
+[DL] space check fail: need=3145792 avail=1059 (free=30277872, test limit)
+[DL] state -> FAILED id=w12_music_01
+[DL] FAIL id=w12_music_01: SD 卡剩余空间不足（需 3145792 KB，剩余 1059 KB）
+W (49763) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (49778) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (49763) BT_AUD_HOST_BDROID: GAP event: 16
+W (49787) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (49791) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (49799) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (52812) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (52819) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (56817) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (57938) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (57939) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (57939) BT_AUD_HOST_BDROID: GAP event: 16
+W (57942) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (57947) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (57954) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=7
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (60821) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (60828) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (65947) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (65947) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (65948) BT_AUD_HOST_BDROID: GAP event: 16
+W (65951) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (65956) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (65963) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=8
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (68976) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (68983) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (72981) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (74102) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (74102) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (74103) BT_AUD_HOST_BDROID: GAP event: 16
+W (74106) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (74111) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (74118) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=9
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (76985) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (76992) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (82112) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (82112) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (82112) BT_AUD_HOST_BDROID: GAP event: 16
+W (82116) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (82120) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (82128) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=10
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (85141) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (85148) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (89146) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (90267) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (90267) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (90268) BT_AUD_HOST_BDROID: GAP event: 16
+W (90271) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (90276) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (90283) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=11
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (93150) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (93157) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (98276) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (98276) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (98277) BT_AUD_HOST_BDROID: GAP event: 16
+W (98280) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (98284) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (98292) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=12
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (101305) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (101312) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (105310) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (106431) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (106431) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (106432) BT_AUD_HOST_BDROID: GAP event: 16
+W (106435) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (106440) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (106447) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=13
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (109314) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (109321) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (114441) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (114441) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (114442) BT_AUD_HOST_BDROID: GAP event: 16
+W (114445) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (114450) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (114457) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=14
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (117471) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (117478) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (121476) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (122597) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (122598) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (122598) BT_AUD_HOST_BDROID: GAP event: 16
+W (122601) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (122606) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (122614) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=15
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (125480) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (125487) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (130607) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (130607) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (130607) BT_AUD_HOST_BDROID: GAP event: 16
+W (130611) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (130616) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (130623) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=16
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (133637) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (133644) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (137642) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (138763) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (138764) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (138764) BT_AUD_HOST_BDROID: GAP event: 16
+W (138767) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (138772) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (138780) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=17
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (141646) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (141653) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (146772) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (146773) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (146773) BT_AUD_HOST_BDROID: GAP event: 16
+W (146776) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (146781) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (146789) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=18
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (149802) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (149809) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (153807) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (154928) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (154929) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (154929) BT_AUD_HOST_BDROID: GAP event: 16
+W (154932) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (154937) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (154945) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[BT] link lost, auto reconnect in 3s
+[AUDIO] cmd=101 arg=0 total=19
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (157811) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (157818) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13261444 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s

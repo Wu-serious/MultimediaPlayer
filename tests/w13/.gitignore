@@ -1,0 +1,7 @@
+serve/active.txt
+__pycache__/
+*.log
+probe_*.txt
+*_probe.txt
+serial_*.txt
+!serial_20261230_*.txt
