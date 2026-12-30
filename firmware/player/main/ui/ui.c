@@ -1873,6 +1873,7 @@ static lv_obj_t *s_res_refresh_btn = NULL;
 static lv_obj_t *s_res_status_lab = NULL;
 static lv_obj_t *s_res_list_box = NULL;
 static lv_obj_t *s_res_dl_lab = NULL;      /* W12：下载状态/进度行 */
+static lv_obj_t *s_res_cancel_btn = NULL;  /* W13：下载中取消按钮 */
 static lv_obj_t *s_res_row_sub[RES_MANIFEST_MAX_ITEMS];
 static res_item_t s_res_rows[RES_MANIFEST_MAX_ITEMS];
 static int       s_res_list_count = 0;
@@ -1908,6 +1909,13 @@ static void res_row_cb(lv_event_t *e)
     if (it.type == RES_TYPE_FIRMWARE || it.type == RES_TYPE_UNKNOWN) return;
     download_mgr_start(&it);
     resource_page_refresh();
+}
+
+/* W13：下载中取消 */
+static void res_cancel_cb(lv_event_t *e)
+{
+    (void)e;
+    download_mgr_cancel();
 }
 
 /* 可下载资源项数量（不含固件项） */
@@ -1946,8 +1954,9 @@ static void res_update_row_status(int idx, const res_item_t *it)
     } else if (download_mgr_is_downloaded(it->id)) {
         snprintf(st, sizeof(st), "已下载");
         col = COL_SET_OK;
-    } else if (ds.state == DL_STATE_FAILED && strcmp(ds.active_id, it->id) == 0) {
-        snprintf(st, sizeof(st), "下载失败·点击重试");
+    } else if ((ds.state == DL_STATE_FAILED || ds.state == DL_STATE_CANCELLED) &&
+               strcmp(ds.active_id, it->id) == 0) {
+        snprintf(st, sizeof(st), ds.state == DL_STATE_CANCELLED ? "已取消·点击重试" : "下载失败·点击重试");
         col = COL_SET_WARN;
     } else {
         snprintf(st, sizeof(st), "点击下载");
@@ -2121,12 +2130,23 @@ static void resource_page_refresh(void)
                 snprintf(b, sizeof(b), "下载失败：%.100s", ds.message);
                 col = COL_SET_WARN;
                 break;
+            case DL_STATE_CANCELLED:
+                snprintf(b, sizeof(b), "已取消：%.36s，可点击重试", ds.active_name);
+                col = COL_SET_WARN;
+                break;
             default:
                 snprintf(b, sizeof(b), "点击上方资源行下载音乐/电子书/图片");
                 break;
         }
         set_label_if_changed(s_res_dl_lab, b);
         lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(col), 0);
+    }
+
+    /* W13：下载中显示「取消」按钮 */
+    if (s_res_cancel_btn) {
+        bool dl_busy = download_mgr_is_busy();
+        bool show = (ds.state == DL_STATE_RUNNING || ds.state == DL_STATE_VERIFY) && dl_busy;
+        lv_obj_set_hidden(s_res_cancel_btn, !show);
     }
 
     if (s_res_refresh_btn) {
@@ -2197,14 +2217,22 @@ static void build_resource_screen(void)
     lv_obj_set_style_width(s_res_list_box, 5, LV_PART_SCROLLBAR);
     lv_obj_set_style_radius(s_res_list_box, 3, LV_PART_SCROLLBAR);
 
-    /* 下载状态行 @62,434 */
+    /* 下载状态行 @62,434；右侧留取消按钮 */
     s_res_dl_lab = lv_label_create(scr);
     lv_label_set_text(s_res_dl_lab, "点击上方资源行下载音乐/电子书/图片");
     lv_obj_set_pos(s_res_dl_lab, 62, 434);
-    lv_obj_set_size(s_res_dl_lab, 676, 22);
+    lv_obj_set_size(s_res_dl_lab, 570, 22);
     lv_label_set_long_mode(s_res_dl_lab, LV_LABEL_LONG_MODE_DOTS);
     lv_obj_set_style_text_font(s_res_dl_lab, FONT_CN16, 0);
     lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    /* W13：下载中取消按钮（默认隐藏） */
+    s_res_cancel_btn = make_card_btn(scr, "取消", lv_color_hex(0xC0392B), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_res_cancel_btn, 96, 30);
+    lv_obj_set_pos(s_res_cancel_btn, 644, 430);
+    lv_obj_set_style_radius(s_res_cancel_btn, 15, 0);
+    lv_obj_add_event_cb(s_res_cancel_btn, res_cancel_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_hidden(s_res_cancel_btn, true);
 
     resource_page_refresh();
 }
@@ -2517,6 +2545,21 @@ static void ui_refresh(void)
     audio_get_snapshot(&s_snap);
     bt_ctrl_get_snapshot(&s_bt_snap);
     wifi_mgr_get_snapshot(&s_wifi_snap);
+
+    /* W13：运行期插卡检测——SD 未挂载且当前在在线资源页时，每 2s 尝试重挂一次；
+     * 挂载成功后自动重新拉取清单，避免「先开机后插卡」拿到空配置报 404。 */
+    {
+        static uint32_t s_sd_probe_tick = 0;
+        uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000);
+        if (s_res_scr && lv_screen_active() == s_res_scr && !sd_store_is_mounted() &&
+            now_ms - s_sd_probe_tick > 2000) {
+            s_sd_probe_tick = now_ms;
+            if (sd_store_mount() == ESP_OK) {
+                printf("[RES] SD card hot-mounted, refresh manifest\r\n");
+                if (!resource_manifest_is_busy()) resource_manifest_refresh();
+            }
+        }
+    }
 
     /* 桌面右上角 WiFi 图标：已连接才显示 */
     if (s_home_wifi_ic) {

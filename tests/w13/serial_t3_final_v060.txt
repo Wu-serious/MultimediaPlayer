@@ -1,0 +1,232 @@
+# serial_logger: port=COM7 baud=115200 started=2026-12-30T14:59:37
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (26300) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (26307) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (30305) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (31427) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (31428) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (31428) BT_AUD_HOST_BDROID: GAP event: 16
+W (31431) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (31436) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (31443) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=3
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (34310) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (34317) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] auto connect backoff 30000 ms before round 3
+W (39437) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (39438) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (39438) BT_AUD_HOST_BDROID: GAP event: 16
+W (39441) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (39446) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (39454) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=4
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (68315) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (68322) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (72320) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+W (73443) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (73443) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (73444) BT_AUD_HOST_BDROID: GAP event: 16
+W (73446) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (73451) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (73459) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=5
+[AUDIO] BT disconnected handled, route=speaker
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (76325) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (76332) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13388436 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BT] auto connect paused after 3 rounds (toggle BT or connect manually to retry)
+W (81452) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (81453) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (81453) BT_AUD_HOST_BDROID: GAP event: 16
+W (81456) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (81461) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (81468) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected handled, route=speaker
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13380488 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[NET] ca.pem loaded 1158 bytes
+[RES] manifest ok items=3 ver=1
+[DL] index loaded entries=11
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[NET] ca.pem loaded 1158 bytes
+[RES] manifest ok items=3 ver=1
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[RES] fetch url=https://192.168.43.130:8443/manifest.json
+[NET] ca.pem loaded 1158 bytes
+[RES] manifest ok items=3 ver=1
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] start id=w13_retry_a type=电子书 name=重试验收测试A size=2097220
+[DL] state -> RUNNING id=w13_retry_a
+[NET] ca.pem loaded 1158 bytes
+[DL] progress id=w13_retry_a 0% (4096/2097220)
+[DL] progress id=w13_retry_a 10% (212992/2097220)
+[DL] state -> CANCELLED id=w13_retry_a
+[DL] FAIL id=w13_retry_a: 已取消下载
+[DL] start id=w13_retry_a type=电子书 name=重试验收测试A size=2097220
+[DL] state -> RUNNING id=w13_retry_a
+[NET] ca.pem loaded 1158 bytes
+[DL] progress id=w13_retry_a 0% (4096/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_a 10% (212992/2097220)
+[DL] progress id=w13_retry_a 20% (421888/2097220)
+[DL] progress id=w13_retry_a 30% (630784/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_a 40% (839680/2097220)
+[DL] progress id=w13_retry_a 50% (1052672/2097220)
+[DL] progress id=w13_retry_a 60% (1261568/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_a 70% (1470464/2097220)
+[DL] progress id=w13_retry_a 80% (1679360/2097220)
+[DL] progress id=w13_retry_a 90% (1888256/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_a 100% (2097220/2097220)
+[DL] state -> VERIFY id=w13_retry_a total=2097220
+[DL] sha256 ok id=w13_retry_a
+[DL] state -> DONE id=w13_retry_a
+[DL] done id=w13_retry_a type=电子书 path=/sdcard/books/重试验收测试A.txt size=2097220 sha256=ok
+[DL] start id=w13_retry_b type=电子书 name=重试验收测试B size=2097220
+[DL] state -> RUNNING id=w13_retry_b
+[NET] ca.pem loaded 1158 bytes
+[DL] progress id=w13_retry_b 0% (4096/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_b 10% (212992/2097220)
+[DL] progress id=w13_retry_b 20% (421888/2097220)
+[DL] state -> CANCELLED id=w13_retry_b
+[DL] FAIL id=w13_retry_b: 已取消下载
+[DL] start id=w13_retry_b type=电子书 name=重试验收测试B size=2097220
+[DL] state -> RUNNING id=w13_retry_b
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_b 0% (4096/2097220)
+[DL] progress id=w13_retry_b 10% (212992/2097220)
+[DL] progress id=w13_retry_b 20% (421888/2097220)
+[DL] progress id=w13_retry_b 30% (630784/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_b 40% (839680/2097220)
+[DL] progress id=w13_retry_b 50% (1052672/2097220)
+[DL] progress id=w13_retry_b 60% (1261568/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_b 70% (1470464/2097220)
+[DL] progress id=w13_retry_b 80% (1679360/2097220)
+[DL] progress id=w13_retry_b 90% (1888256/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_b 100% (2097220/2097220)
+[DL] state -> VERIFY id=w13_retry_b total=2097220
+[DL] sha256 ok id=w13_retry_b
+[DL] state -> DONE id=w13_retry_b
+[DL] done id=w13_retry_b type=电子书 path=/sdcard/books/重试验收测试B.txt size=2097220 sha256=ok
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] start id=w13_retry_c type=电子书 name=重试验收测试C size=2097220
+[DL] state -> RUNNING id=w13_retry_c
+[NET] ca.pem loaded 1158 bytes
+[DL] progress id=w13_retry_c 0% (4096/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_c 10% (212992/2097220)
+[DL] progress id=w13_retry_c 20% (421888/2097220)
+[DL] state -> CANCELLED id=w13_retry_c
+[DL] FAIL id=w13_retry_c: 已取消下载
+[DL] start id=w13_retry_c type=电子书 name=重试验收测试C size=2097220
+[DL] state -> RUNNING id=w13_retry_c
+[NET] ca.pem loaded 1158 bytes
+[DL] progress id=w13_retry_c 0% (4096/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_c 10% (212992/2097220)
+[DL] progress id=w13_retry_c 20% (421888/2097220)
+[DL] progress id=w13_retry_c 30% (630784/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_c 40% (839680/2097220)
+[DL] progress id=w13_retry_c 50% (1052672/2097220)
+[DL] progress id=w13_retry_c 60% (1261568/2097220)
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] progress id=w13_retry_c 70% (1470464/2097220)
+[DL] progress id=w13_retry_c 80% (1679360/2097220)
+[DL] progress id=w13_retry_c 90% (1888256/2097220)
+[DL] progress id=w13_retry_c 100% (2097220/2097220)
+[DL] state -> VERIFY id=w13_retry_c total=2097220
+[DL] sha256 ok id=w13_retry_c
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[DL] state -> DONE id=w13_retry_c
+[DL] done id=w13_retry_c type=电子书 path=/sdcard/books/重试验收测试C.txt size=2097220 sha256=ok
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[SD] id=1 name=PMF验证测试书.txt path=/sdcard/books/PMF验证测试书.txt size=2097220
+[SD] id=2 name=大文件测试书.txt path=/sdcard/books/大文件测试书.txt size=2097220
+[SD] id=3 name=山河小记 - 测试作者.txt path=/sdcard/books/山河小记 - 测试作者.txt size=34845
+[SD] id=4 name=测试书籍一.txt path=/sdcard/books/测试书籍一.txt size=139
+[SD] id=5 name=测试书籍三.txt path=/sdcard/books/测试书籍三.txt size=136
+[SD] id=6 name=测试书籍二.txt path=/sdcard/books/测试书籍二.txt size=108
+[SD] id=7 name=重试验收测试A.txt path=/sdcard/books/重试验收测试A.txt size=2097220
+[SD] id=8 name=重试验收测试B.txt path=/sdcard/books/重试验收测试B.txt size=2097220
+[SD] id=9 name=重试验收测试C.txt path=/sdcard/books/重试验收测试C.txt size=2097220
+[SD] id=10 name=长夜将明 - 测试作者.txt path=/sdcard/books/长夜将明 - 测试作者.txt size=1033101
+[SD] scan done: 10 file(s) in books
+[BOOK] paged 测试书籍一.txt: 139 bytes -> 1 pages, 0 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 测试书籍一.txt in 0 ms
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=13262328 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 重试验收测试A.txt: 2097220 bytes -> 2453 pages, 0 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 重试验收测试A.txt in 836 ms
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 1 done in 219 ms
+[UI] flip -> page 2 done in 219 ms
+[BOOK] bookmark saved: book=重试验收测试A.txt page=3/2453
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 重试验收测试B.txt: 2097220 bytes -> 2453 pages, 0 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 重试验收测试B.txt in 834 ms
+[UI] flip -> page 1 done in 218 ms
+[BOOK] bookmark saved: book=重试验收测试B.txt page=2/2453
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[UI] flip -> page 2 done in 218 ms
+[BOOK] bookmark saved: book=重试验收测试B.txt page=3/2453
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[BOOK] paged 重试验收测试C.txt: 2097220 bytes -> 2453 pages, 0 chapters (max_lines=9 max_w=694 line_h=20)
+[BOOK] opened 重试验收测试C.txt in 833 ms
+[UI] flip -> page 1 done in 220 ms
+[UI] flip -> page 2 done in 218 ms
+[BOOK] bookmark saved: book=重试验收测试C.txt page=3/2453
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12767288 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12765896 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12765832 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s
+[AUDIO] STAT state=0 track=0 vol=39 min_heap=12765832 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s

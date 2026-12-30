@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "w13_slow_01",
+      "type": "book",
+      "name": "大文件测试书",
+      "url": "https://{HOST}/fault/slow/media/w13_book_big.txt?bps=65536",
+      "size": 2097220,
+      "sha256": "8059436853429bb9089bac8e5cc31d2141a2eb289287fe0716ea30c5815fc8de",
+      "version": "1.0"
+    }
+  ]
+}

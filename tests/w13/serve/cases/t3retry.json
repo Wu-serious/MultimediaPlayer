@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "w13_retry_a",
+      "type": "book",
+      "name": "重试验收测试A",
+      "url": "https://{HOST}/fault/slow/media/w13_book_big.txt?bps=131072",
+      "size": 2097220,
+      "sha256": "8059436853429bb9089bac8e5cc31d2141a2eb289287fe0716ea30c5815fc8de",
+      "version": "1.0"
+    },
+    {
+      "id": "w13_retry_b",
+      "type": "book",
+      "name": "重试验收测试B",
+      "url": "https://{HOST}/fault/slow/media/w13_book_big.txt?bps=131072",
+      "size": 2097220,
+      "sha256": "8059436853429bb9089bac8e5cc31d2141a2eb289287fe0716ea30c5815fc8de",
+      "version": "1.0"
+    },
+    {
+      "id": "w13_retry_c",
+      "type": "book",
+      "name": "重试验收测试C",
+      "url": "https://{HOST}/fault/slow/media/w13_book_big.txt?bps=131072",
+      "size": 2097220,
+      "sha256": "8059436853429bb9089bac8e5cc31d2141a2eb289287fe0716ea30c5815fc8de",
+      "version": "1.0"
+    }
+  ]
+}

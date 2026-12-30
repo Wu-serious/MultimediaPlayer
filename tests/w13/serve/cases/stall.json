@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "w13_stall_01",
+      "type": "music",
+      "name": "无响应测试曲",
+      "url": "https://{HOST}/fault/stall/media/w13_music_abort.mp3",
+      "size": 36018,
+      "sha256": "f0d021c5747caae2841e2154dd82b91734227c302f566da97085fef6ddeb9a28",
+      "version": "1.0"
+    }
+  ]
+}

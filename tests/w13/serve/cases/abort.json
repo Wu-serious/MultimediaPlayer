@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "w13_abort_01",
+      "type": "music",
+      "name": "断网测试曲一",
+      "url": "https://{HOST}/fault/abort/media/w13_music_abort.mp3?bytes=18009",
+      "size": 36018,
+      "sha256": "f0d021c5747caae2841e2154dd82b91734227c302f566da97085fef6ddeb9a28",
+      "version": "1.0"
+    }
+  ]
+}

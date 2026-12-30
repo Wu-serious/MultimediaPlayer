@@ -12,12 +12,12 @@
 
 #include "esp_err.h"
 #include "esp_heap_caps.h"
-#include "esp_crt_bundle.h"
 #include "esp_http_client.h"
 #include "esp_vfs_fat.h"
 #include "psa/crypto.h"
 
 #include "audio.h"
+#include "net_common.h"
 #include "sd_store.h"
 #include "time_sync.h"
 #include "wifi_mgr.h"
@@ -30,6 +30,12 @@
 #define DL_INDEX_TMP "downloads.tmp"
 #define DL_CHUNK 4096
 #define DL_FREE_MARGIN (64u * 1024u)
+/* W13：读超时分级——单次读最多等 3s；无数据累计 45s 判超时；连接失败重试 2 次 */
+#define DL_READ_TIMEOUT_MS 3000
+#define DL_IDLE_TIMEOUT_MS 45000
+#define DL_CONNECT_RETRY 2
+/* W13：测试用剩余空间上限文件（单位 KB，仅测试模拟空间不足） */
+#define DL_TEST_LIMIT_FILE "dl_test_limit.txt"
 
 typedef struct {
     char       id[24];
@@ -44,6 +50,7 @@ static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
 static download_snapshot_t s_ss;
 static volatile bool s_busy = false;
 static volatile bool s_cancel = false;
+static bool s_cleanup_done = false;   /* W13：残留清理只做一次 */
 
 static dl_entry_t *s_idx = NULL;
 static int         s_idx_count = 0;
@@ -75,6 +82,7 @@ void download_mgr_init(void)
     s_ss.progress = 0;
     s_busy = false;
     s_cancel = false;
+    s_cleanup_done = false;
     s_idx_count = 0;
     s_idx_loaded = false;
     if (!s_idx) {
@@ -383,6 +391,101 @@ static void bytes_to_hex(const uint8_t *in, size_t n, char *out, size_t cap)
     out[k] = '\0';
 }
 
+/* ---------------- W13：容量检查 ---------------- */
+
+/* 读取测试用剩余空间上限（/config/dl_test_limit.txt，单位 KB，仅测试用） */
+static bool dl_test_limit(uint32_t *kb_out)
+{
+    if (!kb_out || !sd_store_is_mounted()) return false;
+    char path[SD_STORE_PATH_LEN];
+    sd_store_path(SD_STORE_DIR_CONFIG, DL_TEST_LIMIT_FILE, path, sizeof(path));
+    FILE *fp = fopen(path, "rb");
+    if (!fp) return false;
+    char buf[32];
+    size_t n = fread(buf, 1, sizeof(buf) - 1, fp);
+    fclose(fp);
+    buf[n] = '\0';
+    if (n == 0) return false;
+    long kb = strtol(buf, NULL, 10);
+    if (kb <= 0) return false;
+    *kb_out = (uint32_t)kb;
+    return true;
+}
+
+/* W13：容量预检。同 ID 覆盖时旧文件空间可复用（avail = limit + 旧文件大小）。
+ * 返回 false 时 out 为中文提示（含所需/可用）。 */
+static bool dl_space_check(const res_item_t *item, const dl_entry_t *old,
+                           char *out, size_t out_sz)
+{
+    uint64_t need = (uint64_t)item->size + DL_FREE_MARGIN;
+    uint64_t total_b = 0, free_b = 0;
+    if (esp_vfs_fat_info(SD_STORE_MOUNT_POINT, &total_b, &free_b) != ESP_OK) {
+        snprintf(out, out_sz, "无法获取 SD 卡剩余空间");
+        return false;
+    }
+    uint64_t limit_b = free_b;
+    uint32_t test_kb = 0;
+    if (dl_test_limit(&test_kb)) {
+        /* 测试模拟：剩余空间上限压到 test_kb KB */
+        uint64_t lim = (uint64_t)test_kb * 1024u;
+        if (lim < limit_b) limit_b = lim;
+    }
+    uint64_t avail = limit_b;
+    if (old && old->filename[0]) {
+        char old_path[SD_STORE_PATH_LEN];
+        const char *dir = type_dir((res_type_t)old->type);
+        if (dir) {
+            sd_store_path(dir, old->filename, old_path, sizeof(old_path));
+            struct stat st;
+            if (stat(old_path, &st) == 0) {
+                avail += (uint64_t)st.st_size;   /* 覆盖同 ID：旧文件空间可复用 */
+            }
+        }
+    }
+    if (avail < need) {
+        snprintf(out, out_sz,
+                 "SD 卡剩余空间不足（需 %llu KB，剩余 %llu KB）",
+                 (unsigned long long)(need / 1024u),
+                 (unsigned long long)(avail / 1024u));
+        printf("%s space check fail: need=%llu avail=%llu (free=%llu%s)\r\n", TAG,
+               (unsigned long long)(need / 1024u),
+               (unsigned long long)(avail / 1024u),
+               (unsigned long long)(free_b / 1024u),
+               test_kb ? ", test limit" : "");
+        return false;
+    }
+    return true;
+}
+
+/* W13：剩余空间不足原因（供 UI 预检提示；空间足够返回 false） */
+bool download_mgr_space_hint(const res_item_t *item, char *out, size_t cap)
+{
+    if (!item || !out || cap == 0) return false;
+    dl_entry_t old;
+    bool has_old = idx_get(item->id, &old);
+    return dl_space_check(item, has_old ? &old : NULL, out, cap);
+}
+
+/* ---------------- W13：启动清理残留临时文件 ---------------- */
+
+static void dl_cleanup_stale(void)
+{
+    if (s_cleanup_done) return;
+    s_cleanup_done = true;
+    if (!sd_store_is_mounted()) return;
+    const char *tmp_names[] = { DL_TMP_NAME, DL_INDEX_TMP };
+    for (int i = 0; i < 2; i++) {
+        char path[SD_STORE_PATH_LEN];
+        sd_store_path(SD_STORE_DIR_CONFIG, tmp_names[i], path, sizeof(path));
+        struct stat st;
+        if (stat(path, &st) == 0) {
+            remove(path);
+            printf("%s cleanup stale %s (%lld bytes)\r\n", TAG, tmp_names[i],
+                   (long long)st.st_size);
+        }
+    }
+}
+
 /* ---------------- 下载任务 ---------------- */
 
 static void dl_task(void *arg)
@@ -393,9 +496,11 @@ static void dl_task(void *arg)
     char fname[SD_STORE_NAME_LEN] = "";
     char tmp_path[SD_STORE_PATH_LEN] = "";
     char final_path[SD_STORE_PATH_LEN] = "";
+    char bak_path[SD_STORE_PATH_LEN] = "";
     const char *dir = type_dir(item.type);
     bool fp_open = false;
     bool tmp_created = false;
+    bool bak_created = false;
     FILE *fp = NULL;
     esp_http_client_handle_t cli = NULL;
     char *ca = NULL;
@@ -413,6 +518,7 @@ static void dl_task(void *arg)
     s_ss.total = item.size;
     snprintf(s_ss.active_path, sizeof(s_ss.active_path), "%s", "");
     dl_set_state(DL_STATE_RUNNING, 0, "准备下载…");
+    printf("%s state -> RUNNING id=%s\r\n", TAG, item.id);
 
     if (!dir || item.type == RES_TYPE_FIRMWARE || item.type == RES_TYPE_UNKNOWN) {
         snprintf(err, sizeof(err), "不支持下载该类型资源");
@@ -422,27 +528,17 @@ static void dl_task(void *arg)
         snprintf(err, sizeof(err), "资源地址必须为 https");
         goto fail;
     }
-    wifi_mgr_snapshot_t w;
-    wifi_mgr_get_snapshot(&w);
-    if (!w.on || w.state != WIFI_MGR_STATE_CONNECTED || w.ip[0] == '\0') {
-        snprintf(err, sizeof(err), "WiFi 未连接，无法下载");
+    if (!net_require_online(err, sizeof(err))) {
         goto fail;
     }
     if (!sd_store_is_mounted()) {
         snprintf(err, sizeof(err), "SD 卡未挂载，无法下载");
         goto fail;
     }
-    if (!time_sync_synced()) {
-        int waited = 0;
-        while (!time_sync_synced() && waited < 5000) {
-            vTaskDelay(pdMS_TO_TICKS(200));
-            waited += 200;
-        }
-        if (!time_sync_synced()) {
-            snprintf(err, sizeof(err), "系统时间未同步，暂时无法校验证书");
-            goto fail;
-        }
+    if (!net_time_ready(5000, err, sizeof(err))) {
+        goto fail;
     }
+    dl_cleanup_stale();
 
     /* 先暂停播放再下载 */
     audio_snapshot_t a;
@@ -514,30 +610,32 @@ static void dl_task(void *arg)
         }
     }
 
-    /* 基础容量检查（W13 再细化空间不足/旧文件保护） */
-    uint64_t total_b = 0, free_b = 0;
-    if (item.size > 0 && esp_vfs_fat_info(SD_STORE_MOUNT_POINT, &total_b, &free_b) == ESP_OK) {
-        if (free_b < (uint64_t)item.size + DL_FREE_MARGIN) {
-            snprintf(err, sizeof(err), "SD 卡剩余空间不足");
-            goto fail;
-        }
+    /* W13：容量检查（覆盖同 ID 时旧文件空间可复用；含测试限制文件） */
+    if (!dl_space_check(&item, has_old ? &old : NULL, err, sizeof(err))) {
+        goto fail;
     }
 
-    ca = resource_manifest_load_ca();
     esp_http_client_config_t cfg = {0};
     cfg.url = item.url;
     cfg.method = HTTP_METHOD_GET;
-    cfg.timeout_ms = 10000;
+    cfg.timeout_ms = DL_READ_TIMEOUT_MS;
     cfg.buffer_size = 2048;
     cfg.buffer_size_tx = 1024;
-    if (ca) cfg.cert_pem = ca;
-    else cfg.crt_bundle_attach = esp_crt_bundle_attach;
+    net_http_config_with_ca(&cfg, &ca);
     cli = esp_http_client_init(&cfg);
     if (!cli) {
         snprintf(err, sizeof(err), "HTTP 客户端创建失败");
         goto fail;
     }
     esp_err_t er = esp_http_client_open(cli, 0);
+    int connect_attempts = 1;
+    while (er != ESP_OK && connect_attempts <= DL_CONNECT_RETRY && !s_cancel) {
+        printf("%s connect retry %d/%d: %s\r\n", TAG, connect_attempts,
+               DL_CONNECT_RETRY, esp_err_to_name(er));
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        er = esp_http_client_open(cli, 0);
+        connect_attempts++;
+    }
     if (er != ESP_OK) {
         snprintf(err, sizeof(err), "下载连接失败：%s", esp_err_to_name(er));
         goto fail;
@@ -579,19 +677,44 @@ static void dl_task(void *arg)
     uint64_t total = 0;
     int last_pct = -1;
     int last_log_pct = -1;
+    uint32_t idle_ms = 0;            /* W13：无数据累计时长（取消快速生效） */
+    uint64_t last_space_check = 0;   /* W13：每 1MB 复查一次剩余空间 */
     for (;;) {
         if (s_cancel) {
             snprintf(err, sizeof(err), "已取消下载");
             goto fail;
         }
         int r = esp_http_client_read(cli, (char *)buf, DL_CHUNK);
+        if (r == -ESP_ERR_HTTP_EAGAIN) {
+            /* 单次读超时：取消优先；无数据累计超 DL_IDLE_TIMEOUT_MS 才判超时 */
+            if (s_cancel) {
+                snprintf(err, sizeof(err), "已取消下载");
+                goto fail;
+            }
+            idle_ms += DL_READ_TIMEOUT_MS;
+            if (idle_ms >= DL_IDLE_TIMEOUT_MS) {
+                snprintf(err, sizeof(err), "下载超时（%d 秒无数据）", DL_IDLE_TIMEOUT_MS / 1000);
+                goto fail;
+            }
+            printf("%s read timeout, idle %lu ms\r\n", TAG, (unsigned long)idle_ms);
+            continue;
+        }
         if (r < 0) {
+            if (r == -ESP_ERR_TIMEOUT && esp_http_client_is_complete_data_received(cli)) {
+                break;   /* 数据已收完，仅超时收尾 */
+            }
             snprintf(err, sizeof(err), "下载中断：%s", esp_err_to_name((esp_err_t)r));
             goto fail;
         }
-        if (r == 0) break;
+        idle_ms = 0;
+        if (r == 0) {
+            /* 读不到更多数据：区分正常结束与中途截断 */
+            if (esp_http_client_is_complete_data_received(cli)) break;
+            snprintf(err, sizeof(err), "下载中断：连接提前关闭");
+            goto fail;
+        }
         if (fwrite(buf, 1, (size_t)r, fp) != (size_t)r) {
-            snprintf(err, sizeof(err), "写入 SD 卡失败");
+            snprintf(err, sizeof(err), "写入 SD 卡失败（空间不足或介质错误）");
             goto fail;
         }
         if (want_sha && psa_hash_update(&sha_op, buf, (size_t)r) != PSA_SUCCESS) {
@@ -599,6 +722,26 @@ static void dl_task(void *arg)
             goto fail;
         }
         total += (uint64_t)r;
+        /* W13：循环复查剩余空间（每 1MB），防止实际长度大于清单导致写爆 */
+        if (item.size > 0 && total - last_space_check >= 1024u * 1024u) {
+            last_space_check = total;
+            uint64_t tb = 0, fb = 0;
+            if (esp_vfs_fat_info(SD_STORE_MOUNT_POINT, &tb, &fb) == ESP_OK) {
+                uint64_t limit = fb;
+                uint32_t test_kb = 0;
+                if (dl_test_limit(&test_kb) && (uint64_t)test_kb * 1024u < limit) {
+                    limit = (uint64_t)test_kb * 1024u;
+                }
+                uint64_t remain = (uint64_t)item.size - total;
+                if (limit < remain + DL_FREE_MARGIN) {
+                    snprintf(err, sizeof(err),
+                             "SD 卡剩余空间不足（已下载 %llu KB，剩余 %llu KB）",
+                             (unsigned long long)(total / 1024u),
+                             (unsigned long long)(limit / 1024u));
+                    goto fail;
+                }
+            }
+        }
         int pct = -1;
         if (item.size > 0) pct = (int)(total * 100ULL / (uint64_t)item.size);
         else if (clen > 0) pct = (int)(total * 100ULL / (uint64_t)clen);
@@ -626,6 +769,8 @@ static void dl_task(void *arg)
     fp_open = false;
 
     dl_set_state(DL_STATE_VERIFY, 95, "校验文件…");
+    printf("%s state -> VERIFY id=%s total=%llu\r\n", TAG, item.id,
+           (unsigned long long)total);
     if (item.size > 0 && total != (uint64_t)item.size) {
         snprintf(err, sizeof(err), "文件大小不符（下载 %llu / 清单 %lu）",
                  (unsigned long long)total, (unsigned long)item.size);
@@ -648,12 +793,30 @@ static void dl_task(void *arg)
         }
         printf("%s sha256 ok id=%s\r\n", TAG, item.id);
     }
-    remove(final_path);
+    /* W13：旧文件先改名 .bak 保护，rename 成功后再删除；失败回滚 */
+    if (path_exists(final_path)) {
+        snprintf(bak_path, sizeof(bak_path), "%s.bak", final_path);
+        if (rename(final_path, bak_path) == 0) {
+            bak_created = true;
+        } else {
+            remove(final_path);
+        }
+    }
     if (rename(tmp_path, final_path) != 0) {
         snprintf(err, sizeof(err), "保存文件失败");
+        if (bak_created) {
+            remove(final_path);
+            rename(bak_path, final_path);
+            bak_created = false;
+        }
         goto fail;
     }
     tmp_created = false;
+    if (bak_created) {
+        remove(bak_path);
+        bak_created = false;
+        printf("%s old file backup removed id=%s\r\n", TAG, item.id);
+    }
 
     dl_entry_t ne;
     memset(&ne, 0, sizeof(ne));
@@ -675,6 +838,7 @@ static void dl_task(void *arg)
     snprintf(s_ss.message, sizeof(s_ss.message), "下载完成");
     s_ss.serial++;
     taskEXIT_CRITICAL(&s_mux);
+    printf("%s state -> DONE id=%s\r\n", TAG, item.id);
     printf("%s done id=%s type=%s path=%s size=%llu sha256=%s\r\n", TAG, item.id,
            item.type_name, final_path, (unsigned long long)total,
            want_sha ? "ok" : "skipped");
@@ -695,16 +859,24 @@ fail:
         esp_http_client_cleanup(cli);
     }
     if (fp_open && fp) fclose(fp);
+    /* W13：失败/取消一律清理临时文件；.bak 回滚保护旧文件 */
     if (tmp_created) remove(tmp_path);
+    if (bak_created) {
+        remove(final_path);
+        rename(bak_path, final_path);
+        printf("%s rollback old file id=%s\r\n", TAG, item.id);
+    }
     if (buf) free(buf);
     if (ca) free(ca);
+    if (s_cancel) {
+        dl_set_state(DL_STATE_CANCELLED, -1, "已取消下载");
+        printf("%s state -> CANCELLED id=%s\r\n", TAG, item.id);
+    } else {
+        dl_set_state(DL_STATE_FAILED, -1, err);
+        printf("%s state -> FAILED id=%s\r\n", TAG, item.id);
+    }
     printf("%s FAIL id=%s: %s\r\n", TAG, item.id, err);
-    taskENTER_CRITICAL(&s_mux);
-    s_ss.state = DL_STATE_FAILED;
-    s_ss.progress = -1;
-    snprintf(s_ss.message, sizeof(s_ss.message), "%s", err);
     s_ss.serial++;
-    taskEXIT_CRITICAL(&s_mux);
     s_busy = false;
     vTaskDelete(NULL);
     (void)skipped;
@@ -714,6 +886,7 @@ bool download_mgr_start(const res_item_t *item)
 {
     if (!item || s_busy || !item->id[0]) return false;
     if (item->type == RES_TYPE_FIRMWARE || item->type == RES_TYPE_UNKNOWN) return false;
+    dl_cleanup_stale();   /* W13：首次下载前清理残留临时文件 */
     res_item_t *arg = (res_item_t *)malloc(sizeof(res_item_t));
     if (!arg) return false;
     *arg = *item;
