@@ -135,7 +135,8 @@ static void saved_remember(const uint8_t addr[6], const char *name)
         }
     }
     memcpy(s_saved.dev[slot].addr, addr, 6);
-    if (name && name[0]) {
+    /* 占位名「蓝牙设备」不算有效名字：不覆盖已保存的真名，也不据此写死 */
+    if (name && name[0] && strcmp(name, "蓝牙设备") != 0) {
         snprintf(s_saved.dev[slot].name, sizeof(s_saved.dev[slot].name), "%s", name);
     } else if (s_saved.dev[slot].name[0] == '\0') {
         snprintf(s_saved.dev[slot].name, sizeof(s_saved.dev[slot].name), "蓝牙设备");
@@ -215,6 +216,7 @@ static void device_collect(const uint8_t addr[6], const char *name, int32_t rssi
     if (!addr || memcmp(addr, zero_bda, 6) == 0) {
         return;
     }
+    bool saved_changed = false;
     portENTER_CRITICAL(&s_mux);
     int slot = -1;
     for (int i = 0; i < s_snap.dev_count; i++) {
@@ -236,9 +238,28 @@ static void device_collect(const uint8_t addr[6], const char *name, int32_t rssi
         if (rssi != 0) {
             s_snap.devs[slot].rssi = rssi;
         }
+        /* 真名到达时回填已配对列表（占位名/空名→真名）与当前连接设备名 */
+        if (name && name[0] != '\0' && strcmp(name, "蓝牙设备") != 0) {
+            for (int i = 0; i < s_saved.count; i++) {
+                if (addr_eq(s_saved.dev[i].addr, addr)) {
+                    if (s_saved.dev[i].name[0] == '\0' || strcmp(s_saved.dev[i].name, "蓝牙设备") == 0) {
+                        snprintf(s_saved.dev[i].name, sizeof(s_saved.dev[i].name), "%s", name);
+                        saved_changed = true;
+                    }
+                    break;
+                }
+            }
+            if (s_snap.connected && addr_eq(s_snap.conn_bda, addr) &&
+                (s_snap.conn_name[0] == '\0' || strcmp(s_snap.conn_name, "蓝牙设备") == 0)) {
+                snprintf(s_snap.conn_name, sizeof(s_snap.conn_name), "%s", name);
+            }
+        }
         s_snap.generation++;
     }
     portEXIT_CRITICAL(&s_mux);
+    if (saved_changed) {
+        saved_save();
+    }
 }
 
 static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void *user_data)
@@ -345,6 +366,12 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
         if (c->connected) {
             if (saved_name[0] || s_saved.count < BT_SAVED_MAX) {
                 saved_remember(c->addr, saved_name);
+            }
+            /* 名字为空或仍是占位名：主动向对端读一次名称，回来后经 DEVICE_DISCOVERED
+               事件回填已配对列表与当前连接名（组件会把 READ_REMOTE_NAME_EVT 转发过来） */
+            if (saved_name[0] == '\0' || strcmp(saved_name, "蓝牙设备") == 0) {
+                esp_err_t nr = esp_bt_gap_read_remote_name((uint8_t *)c->addr);
+                printf("%s READ NAME on connect addr=%s ret=%s\r\n", BT_TAG, addr, esp_err_to_name(nr));
             }
             /* A2DP 链路建立后主动启动媒体通道，触发 SOURCE/MEDIA stream 分配 */
             esp_err_t mr = esp_bt_audio_media_start(ESP_BT_AUDIO_CLASSIC_ROLE_A2DP_SRC, NULL);

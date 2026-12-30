@@ -117,6 +117,7 @@ static lv_obj_t *s_bt_scr      = NULL;
 static lv_obj_t *s_set_scr     = NULL;   /* 设置页 */
 static lv_obj_t *s_wifi_scr    = NULL;   /* WiFi 页 */
 static lv_obj_t *s_res_scr     = NULL;   /* 在线资源页（W11） */
+static lv_obj_t *s_fw_scr      = NULL;   /* 固件管理与升级页（W11 OTA，独立入口） */
 static lv_obj_t *s_list_scr    = NULL;
 static lv_obj_t *s_ebook_scr   = NULL;   /* 电子书目录（6 行可视滚动选书） */
 static lv_obj_t *s_reader_scr  = NULL;   /* 小说阅读页 */
@@ -1095,14 +1096,18 @@ static void build_settings_screen(void);
 static void build_wifi_screen(void);
 static void build_bt_screen(void);
 static void build_resource_screen(void);
+static void build_firmware_screen(void);
 static void wifi_page_refresh(void);
 static void bt_page_refresh(void);
 static void resource_page_refresh(void);
+static void fw_page_refresh(void);
 static void settings_open(void);
 static void wifi_open(void);
 static void bt_open(void);
 static void res_open(void);
+static void fw_open(void);
 static void set_res_cb(lv_event_t *e);
+static void set_fw_cb(lv_event_t *e);
 
 static void set_label_if_changed(lv_obj_t *lab, const char *txt)
 {
@@ -1259,8 +1264,30 @@ static void set_bt_cb(lv_event_t *e)
     bt_open();
 }
 
+/* 圆形“上箭头”固件图标（对应模拟器 make_fw_icon） */
+static lv_obj_t *make_fw_icon(lv_obj_t *parent, int x, int y, int size)
+{
+    lv_obj_t *ring = lv_obj_create(parent);
+    lv_obj_set_pos(ring, x, y);
+    lv_obj_set_size(ring, size, size);
+    lv_obj_set_style_bg_opa(ring, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_color(ring, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_set_style_border_width(ring, 2, 0);
+    lv_obj_set_style_radius(ring, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_shadow_width(ring, 0, 0);
+    lv_obj_set_style_pad_all(ring, 0, 0);
+    lv_obj_set_scroll_dir(ring, LV_DIR_NONE);
+    lv_obj_set_clickable(ring, false);
+    lv_obj_t *lab = lv_label_create(ring);
+    lv_label_set_text(lab, LV_SYMBOL_UP);
+    lv_obj_set_style_text_font(lab, FONT_ICON, 0);
+    lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_center(lab);
+    return ring;
+}
+
 static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const char *name,
-                                const char *sub, lv_event_cb_t cb)
+                                const char *sub, lv_event_cb_t cb, bool ring_icon)
 {
     lv_obj_t *row = make_light_card(scr, 60, y, 680, 72);
     lv_obj_add_flag(row, LV_OBJ_FLAG_CLICKABLE);
@@ -1270,22 +1297,26 @@ static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const cha
     lv_obj_set_style_bg_opa(row, LV_OPA_COVER, LV_STATE_PRESSED);
     lv_obj_add_event_cb(row, cb, LV_EVENT_CLICKED, NULL);
 
-    lv_obj_t *ic = lv_obj_create(row);
-    lv_obj_set_pos(ic, 18, 14);
-    lv_obj_set_size(ic, 44, 44);
-    lv_obj_set_style_bg_color(ic, lv_color_hex(COL_SET_HL_DK), 0);
-    lv_obj_set_style_bg_opa(ic, LV_OPA_COVER, 0);
-    lv_obj_set_style_radius(ic, LV_RADIUS_CIRCLE, 0);
-    lv_obj_set_style_border_width(ic, 0, 0);
-    lv_obj_set_style_shadow_width(ic, 0, 0);
-    lv_obj_set_style_pad_all(ic, 0, 0);
-    lv_obj_set_scroll_dir(ic, LV_DIR_NONE);
-    lv_obj_set_clickable(ic, false);
-    lv_obj_t *il = lv_label_create(ic);
-    lv_label_set_text(il, sym);
-    lv_obj_set_style_text_font(il, FONT_ICON, 0);
-    lv_obj_set_style_text_color(il, lv_color_hex(COL_SET_HL), 0);
-    lv_obj_center(il);
+    if (ring_icon) {
+        make_fw_icon(row, 18, 14, 44);
+    } else {
+        lv_obj_t *ic = lv_obj_create(row);
+        lv_obj_set_pos(ic, 18, 14);
+        lv_obj_set_size(ic, 44, 44);
+        lv_obj_set_style_bg_color(ic, lv_color_hex(COL_SET_HL_DK), 0);
+        lv_obj_set_style_bg_opa(ic, LV_OPA_COVER, 0);
+        lv_obj_set_style_radius(ic, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_border_width(ic, 0, 0);
+        lv_obj_set_style_shadow_width(ic, 0, 0);
+        lv_obj_set_style_pad_all(ic, 0, 0);
+        lv_obj_set_scroll_dir(ic, LV_DIR_NONE);
+        lv_obj_set_clickable(ic, false);
+        lv_obj_t *il = lv_label_create(ic);
+        lv_label_set_text(il, sym);
+        lv_obj_set_style_text_font(il, FONT_ICON, 0);
+        lv_obj_set_style_text_color(il, lv_color_hex(COL_SET_HL), 0);
+        lv_obj_center(il);
+    }
 
     lv_obj_t *nm = lv_label_create(row);
     lv_label_set_text(nm, name);
@@ -1314,9 +1345,10 @@ static void build_settings_screen(void)
     make_light_back_btn(scr, set_back_cb);
     add_dark_clock_label(scr, 66, 22);
     make_light_title(scr, "设置");
-    make_settings_entry(scr, 84, LV_SYMBOL_WIFI, "WiFi", "管理 WiFi 开关与网络", set_wifi_cb);
-    make_settings_entry(scr, 172, LV_SYMBOL_BLUETOOTH, "蓝牙", "管理蓝牙开关与设备", set_bt_cb);
-    make_settings_entry(scr, 260, LV_SYMBOL_DOWNLOAD, "在线资源", "资源清单与固件升级", set_res_cb);
+    make_settings_entry(scr, 84, LV_SYMBOL_WIFI, "WiFi", "管理 WiFi 开关与网络", set_wifi_cb, false);
+    make_settings_entry(scr, 172, LV_SYMBOL_BLUETOOTH, "蓝牙", "管理蓝牙开关与设备", set_bt_cb, false);
+    make_settings_entry(scr, 260, LV_SYMBOL_DOWNLOAD, "在线资源", "资源清单与文件下载", set_res_cb, false);
+    make_settings_entry(scr, 348, LV_SYMBOL_UP, "固件管理与升级", "检查更新与固件升级", set_fw_cb, true);
 }
 
 /* ---- WiFi 页 ---- */
@@ -1650,9 +1682,14 @@ static void bt_rebuild_rows(void)
             lv_obj_set_style_text_opa(ic, LV_OPA_70, 0);
             lv_obj_align(ic, LV_ALIGN_LEFT_MID, 16, 0);
             lv_obj_t *lab = lv_label_create(row);
-            char b[64];
-            snprintf(b, sizeof(b), "%s%s", d->name[0] ? d->name : "蓝牙设备",
-                     conn ? "   已连接" : "");
+            char b[80];
+            char nm[BT_DEV_NAME_LEN];
+            if (d->name[0] && strcmp(d->name, "蓝牙设备") != 0) {
+                snprintf(nm, sizeof(nm), "%s", d->name);
+            } else {
+                snprintf(nm, sizeof(nm), "未知设备-%02x%02x", d->addr[4], d->addr[5]);
+            }
+            snprintf(b, sizeof(b), "%s%s", nm, conn ? "   已连接" : "");
             lv_label_set_text(lab, b);
             lv_obj_set_style_text_font(lab, FONT_CN16, 0);
             lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_TEXT), 0);
@@ -1827,7 +1864,7 @@ static void bt_open(void)
 }
 
 /* ============================================================
- *  在线资源页（W11：HTTPS 资源清单 + 显示 + 最小 OTA）
+ *  在线资源页（W11/W12：HTTPS 资源清单 + 资源下载；不含固件升级）
  *    入口：设置 → 在线资源；首次进入懒创建
  * ============================================================ */
 static lv_obj_t *s_res_net_lab = NULL;
@@ -1836,12 +1873,9 @@ static lv_obj_t *s_res_refresh_btn = NULL;
 static lv_obj_t *s_res_status_lab = NULL;
 static lv_obj_t *s_res_list_box = NULL;
 static lv_obj_t *s_res_dl_lab = NULL;      /* W12：下载状态/进度行 */
-static lv_obj_t *s_res_ota_lab = NULL;
-static lv_obj_t *s_res_ota_btn = NULL;
 static lv_obj_t *s_res_row_sub[RES_MANIFEST_MAX_ITEMS];
+static res_item_t s_res_rows[RES_MANIFEST_MAX_ITEMS];
 static int       s_res_list_count = 0;
-static res_item_t s_res_fw;
-static bool     s_res_has_fw = false;
 static uint32_t s_res_seen_serial = 0xFFFFFFFFu;
 static bool     s_res_seen_busy = false;
 static int      s_res_seen_status = -999;
@@ -1865,23 +1899,29 @@ static void res_refresh_cb(lv_event_t *e)
     resource_page_refresh();
 }
 
-static void res_ota_cb(lv_event_t *e)
-{
-    (void)e;
-    if (!s_res_has_fw || ota_update_is_busy() || download_mgr_is_busy()) return;
-    ota_update_start(&s_res_fw);
-    resource_page_refresh();
-}
-
 static void res_row_cb(lv_event_t *e)
 {
     int idx = (int)(intptr_t)lv_event_get_user_data(e);
     if (ota_update_is_busy() || download_mgr_is_busy()) return;
-    res_item_t it;
-    if (!resource_manifest_get_item(idx, &it)) return;
+    if (idx < 0 || idx >= s_res_list_count) return;
+    res_item_t it = s_res_rows[idx];
     if (it.type == RES_TYPE_FIRMWARE || it.type == RES_TYPE_UNKNOWN) return;
     download_mgr_start(&it);
     resource_page_refresh();
+}
+
+/* 可下载资源项数量（不含固件项） */
+static int res_downloadable_count(void)
+{
+    int n = resource_manifest_count(), c = 0;
+    for (int i = 0; i < n; i++) {
+        res_item_t it;
+        if (resource_manifest_get_item(i, &it) && it.type != RES_TYPE_FIRMWARE
+            && it.type != RES_TYPE_UNKNOWN) {
+            c++;
+        }
+    }
+    return c;
 }
 
 /* 更新单行副标题：W12 下载状态（已下载/下载中/失败/点击下载） */
@@ -1891,34 +1931,28 @@ static void res_update_row_status(int idx, const res_item_t *it)
     char b[128];
     unsigned long kb = (unsigned long)((it->size + 1023u) / 1024u);
     uint32_t col = COL_SET_DIM;
-    if (it->type == RES_TYPE_FIRMWARE) {
-        if (it->version[0]) snprintf(b, sizeof(b), "%.23s · v%.23s · %lu KB",
-                                     it->id, it->version, kb);
-        else snprintf(b, sizeof(b), "%.23s · %lu KB", it->id, kb);
-    } else {
-        download_snapshot_t ds;
-        download_mgr_get_snapshot(&ds);
-        bool active = (ds.state == DL_STATE_RUNNING || ds.state == DL_STATE_VERIFY) &&
-                      strcmp(ds.active_id, it->id) == 0;
-        char st[32];
-        if (active) {
-            if (ds.state == DL_STATE_RUNNING) {
-                snprintf(st, sizeof(st), "下载中 %d%%", ds.progress < 0 ? 0 : ds.progress);
-            } else {
-                snprintf(st, sizeof(st), "校验中…");
-            }
-            col = COL_SET_WARN;
-        } else if (download_mgr_is_downloaded(it->id)) {
-            snprintf(st, sizeof(st), "已下载");
-            col = COL_SET_OK;
-        } else if (ds.state == DL_STATE_FAILED && strcmp(ds.active_id, it->id) == 0) {
-            snprintf(st, sizeof(st), "下载失败·点击重试");
-            col = COL_SET_WARN;
+    download_snapshot_t ds;
+    download_mgr_get_snapshot(&ds);
+    bool active = (ds.state == DL_STATE_RUNNING || ds.state == DL_STATE_VERIFY) &&
+                  strcmp(ds.active_id, it->id) == 0;
+    char st[32];
+    if (active) {
+        if (ds.state == DL_STATE_RUNNING) {
+            snprintf(st, sizeof(st), "下载中 %d%%", ds.progress < 0 ? 0 : ds.progress);
         } else {
-            snprintf(st, sizeof(st), "点击下载");
+            snprintf(st, sizeof(st), "校验中…");
         }
-        snprintf(b, sizeof(b), "%.23s · %lu KB · %s", it->id, kb, st);
+        col = COL_SET_WARN;
+    } else if (download_mgr_is_downloaded(it->id)) {
+        snprintf(st, sizeof(st), "已下载");
+        col = COL_SET_OK;
+    } else if (ds.state == DL_STATE_FAILED && strcmp(ds.active_id, it->id) == 0) {
+        snprintf(st, sizeof(st), "下载失败·点击重试");
+        col = COL_SET_WARN;
+    } else {
+        snprintf(st, sizeof(st), "点击下载");
     }
+    snprintf(b, sizeof(b), "%.23s · %lu KB · %s", it->id, kb, st);
     set_label_if_changed(s_res_row_sub[idx], b);
     lv_obj_set_style_text_color(s_res_row_sub[idx], lv_color_hex(col), 0);
 }
@@ -1926,9 +1960,8 @@ static void res_update_row_status(int idx, const res_item_t *it)
 static void res_update_row_statuses(void)
 {
     for (int i = 0; i < s_res_list_count && i < RES_MANIFEST_MAX_ITEMS; i++) {
-        res_item_t it;
-        if (s_res_row_sub[i] && resource_manifest_get_item(i, &it)) {
-            res_update_row_status(i, &it);
+        if (s_res_row_sub[i]) {
+            res_update_row_status(i, &s_res_rows[i]);
         }
     }
 }
@@ -1940,19 +1973,13 @@ static void res_rebuild_list(void)
     for (int i = 0; i < RES_MANIFEST_MAX_ITEMS; i++) s_res_row_sub[i] = NULL;
     int n = resource_manifest_count();
     s_res_list_count = 0;
-    if (n <= 0) {
-        lv_obj_t *lab = lv_label_create(s_res_list_box);
-        lv_label_set_text(lab, "暂无资源，点击上方“刷新清单”获取");
-        lv_obj_set_pos(lab, 12, 12);
-        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
-        lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_DIM), 0);
-        return;
-    }
-    for (int i = 0; i < n && i < RES_MANIFEST_MAX_ITEMS; i++) {
+    int shown = 0;
+    for (int i = 0; i < n && shown < RES_MANIFEST_MAX_ITEMS; i++) {
         res_item_t it;
         if (!resource_manifest_get_item(i, &it)) continue;
+        if (it.type == RES_TYPE_FIRMWARE || it.type == RES_TYPE_UNKNOWN) continue;
         lv_obj_t *row = lv_obj_create(s_res_list_box);
-        lv_obj_set_pos(row, 0, i * 64);
+        lv_obj_set_pos(row, 0, shown * 64);
         lv_obj_set_size(row, 660, 58);
         lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_CARD), 0);
         lv_obj_set_style_bg_opa(row, LV_OPA_60, 0);
@@ -1962,12 +1989,9 @@ static void res_rebuild_list(void)
         lv_obj_set_style_shadow_width(row, 0, 0);
         lv_obj_set_style_pad_all(row, 0, 0);
         lv_obj_set_scroll_dir(row, LV_DIR_NONE);
-        bool clickable = (it.type != RES_TYPE_FIRMWARE && it.type != RES_TYPE_UNKNOWN);
-        lv_obj_set_clickable(row, clickable);
-        if (clickable) {
-            lv_obj_add_event_cb(row, res_row_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-            lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_HL_DK), LV_STATE_PRESSED);
-        }
+        lv_obj_set_clickable(row, true);
+        lv_obj_add_event_cb(row, res_row_cb, LV_EVENT_CLICKED, (void *)(intptr_t)shown);
+        lv_obj_set_style_bg_color(row, lv_color_hex(COL_SET_HL_DK), LV_STATE_PRESSED);
 
         lv_obj_t *nm = lv_label_create(row);
         lv_label_set_text(nm, it.name);
@@ -1983,40 +2007,28 @@ static void res_rebuild_list(void)
         lv_obj_set_style_text_color(ty, lv_color_hex(COL_SET_HL), 0);
         lv_obj_align(ty, LV_ALIGN_TOP_RIGHT, -16, 8);
 
-        char b[128];
-        unsigned long kb = (unsigned long)((it.size + 1023u) / 1024u);
-        if (it.type == RES_TYPE_FIRMWARE && it.version[0]) {
-            snprintf(b, sizeof(b), "%.23s · v%.23s · %lu KB",
-                     it.id, it.version, kb);
-        } else {
-            snprintf(b, sizeof(b), "%.23s · %lu KB", it.id, kb);
-        }
         lv_obj_t *sub = lv_label_create(row);
-        lv_label_set_text(sub, b);
+        lv_label_set_text(sub, "");
         lv_obj_set_pos(sub, 16, 32);
         lv_obj_set_size(sub, 620, 20);
         lv_label_set_long_mode(sub, LV_LABEL_LONG_MODE_DOTS);
         lv_obj_set_style_text_font(sub, FONT_CN16, 0);
         lv_obj_set_style_text_color(sub, lv_color_hex(COL_SET_DIM), 0);
-        s_res_row_sub[i] = sub;
+        s_res_row_sub[shown] = sub;
+        s_res_rows[shown] = it;
+        shown++;
     }
-    s_res_list_count = n;
-    res_update_row_statuses();
+    s_res_list_count = shown;
+    if (shown == 0) {
+        lv_obj_t *lab = lv_label_create(s_res_list_box);
+        lv_label_set_text(lab, "暂无资源，点击上方“刷新清单”获取");
+        lv_obj_set_pos(lab, 12, 12);
+        lv_obj_set_style_text_font(lab, FONT_CN16, 0);
+        lv_obj_set_style_text_color(lab, lv_color_hex(COL_SET_DIM), 0);
+    } else {
+        res_update_row_statuses();
+    }
     lv_obj_scroll_to_y(s_res_list_box, 0, LV_ANIM_OFF);
-}
-
-static void res_update_fw_item(void)
-{
-    s_res_has_fw = false;
-    int n = resource_manifest_count();
-    for (int i = 0; i < n; i++) {
-        res_item_t it;
-        if (resource_manifest_get_item(i, &it) && it.type == RES_TYPE_FIRMWARE) {
-            s_res_fw = it;
-            s_res_has_fw = true;
-            break;
-        }
-    }
 }
 
 static void resource_page_refresh(void)
@@ -2045,15 +2057,20 @@ static void resource_page_refresh(void)
     if (s_res_status_lab) {
         char b[160];
         uint32_t col = COL_SET_DIM;
+        int dc = res_downloadable_count();
         if (busy) {
             snprintf(b, sizeof(b), "正在获取资源清单…");
             col = COL_SET_WARN;
         } else if (rst != RES_OK) {
             snprintf(b, sizeof(b), "%.150s", resource_manifest_last_error());
             col = COL_SET_WARN;
-        } else if (resource_manifest_count() > 0) {
+        } else if (dc > 0) {
             snprintf(b, sizeof(b), "资源清单获取成功：共 %d 项 · 版本 %lu",
-                     resource_manifest_count(), (unsigned long)resource_manifest_version());
+                     dc, (unsigned long)resource_manifest_version());
+            col = COL_SET_OK;
+        } else if (resource_manifest_count() > 0) {
+            snprintf(b, sizeof(b), "资源清单获取成功：共 0 项可下载资源 · 版本 %lu",
+                     (unsigned long)resource_manifest_version());
             col = COL_SET_OK;
         } else {
             snprintf(b, sizeof(b), "尚未获取资源清单，点击“刷新清单”");
@@ -2066,7 +2083,6 @@ static void resource_page_refresh(void)
         s_res_seen_busy = busy;
         s_res_seen_status = (int)rst;
         res_rebuild_list();
-        res_update_fw_item();
     }
 
     res_update_row_statuses();
@@ -2113,46 +2129,6 @@ static void resource_page_refresh(void)
         lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(col), 0);
     }
 
-    ota_snapshot_t o;
-    ota_update_get_snapshot(&o);
-    const char *cur = ota_update_current_version();
-    if (s_res_ota_lab) {
-        char b[160];
-        uint32_t col = COL_SET_DIM;
-        if (o.state == OTA_STATE_RUNNING || ota_update_is_busy()) {
-            if (o.progress >= 0) {
-                snprintf(b, sizeof(b), "%.60s（%d%%）", o.message, o.progress);
-            } else {
-                snprintf(b, sizeof(b), "%.90s", o.message);
-            }
-            col = COL_SET_WARN;
-        } else if (o.state == OTA_STATE_FAILED) {
-            snprintf(b, sizeof(b), "升级失败：%.90s", o.message);
-            col = COL_SET_WARN;
-        } else if (o.state == OTA_STATE_SUCCESS) {
-            snprintf(b, sizeof(b), "%.90s", o.message);
-            col = COL_SET_OK;
-        } else if (s_res_has_fw) {
-            if (strcmp(s_res_fw.version, cur) == 0) {
-                snprintf(b, sizeof(b), "当前固件 v%.23s 已是最新版本", cur);
-                col = COL_SET_OK;
-            } else {
-                unsigned long kb = (unsigned long)((s_res_fw.size + 1023u) / 1024u);
-                snprintf(b, sizeof(b), "发现新固件 v%.23s（%lu KB），当前 v%.23s",
-                         s_res_fw.version, kb, cur);
-            }
-        } else {
-            snprintf(b, sizeof(b), "当前固件版本：v%.23s（清单中无固件项）", cur);
-        }
-        set_label_if_changed(s_res_ota_lab, b);
-        lv_obj_set_style_text_color(s_res_ota_lab, lv_color_hex(col), 0);
-    }
-    if (s_res_ota_btn) {
-        bool show = s_res_has_fw && !ota_update_is_busy()
-                    && strcmp(s_res_fw.version, cur) != 0
-                    && o.state != OTA_STATE_SUCCESS;
-        lv_obj_set_hidden(s_res_ota_btn, !show);
-    }
     if (s_res_refresh_btn) {
         lv_obj_t *lab = lv_obj_get_child(s_res_refresh_btn, 0);
         if (lab) set_label_if_changed(lab, busy ? "获取中…" : "刷新清单");
@@ -2168,7 +2144,7 @@ static void build_resource_screen(void)
     add_dark_clock_label(scr, 66, 22);
     make_light_title(scr, "在线资源");
 
-    /* 顶部：网络状态 + 清单地址 + 刷新按钮 */
+    /* 顶部：网络状态 + 清单地址 + 刷新按钮（680x66 @60,62） */
     lv_obj_t *net_card = make_light_card(scr, 60, 62, 680, 66);
     s_res_net_lab = lv_label_create(net_card);
     lv_label_set_text(s_res_net_lab, "WiFi：检测中…");
@@ -2193,6 +2169,7 @@ static void build_resource_screen(void)
     lv_obj_set_style_radius(s_res_refresh_btn, 17, 0);
     lv_obj_add_event_cb(s_res_refresh_btn, res_refresh_cb, LV_EVENT_CLICKED, NULL);
 
+    /* 状态行 @62,134 */
     s_res_status_lab = lv_label_create(scr);
     lv_label_set_text(s_res_status_lab, "");
     lv_obj_set_pos(s_res_status_lab, 62, 134);
@@ -2201,9 +2178,10 @@ static void build_resource_screen(void)
     lv_obj_set_style_text_font(s_res_status_lab, FONT_CN16, 0);
     lv_obj_set_style_text_color(s_res_status_lab, lv_color_hex(COL_SET_DIM), 0);
 
+    /* 可滚动资源列表（680x262 @60,160） */
     s_res_list_box = lv_obj_create(scr);
     lv_obj_set_pos(s_res_list_box, 60, 160);
-    lv_obj_set_size(s_res_list_box, 680, 184);
+    lv_obj_set_size(s_res_list_box, 680, 262);
     lv_obj_set_style_bg_opa(s_res_list_box, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_res_list_box, 0, 0);
     lv_obj_set_style_radius(s_res_list_box, 0, 0);
@@ -2219,30 +2197,16 @@ static void build_resource_screen(void)
     lv_obj_set_style_width(s_res_list_box, 5, LV_PART_SCROLLBAR);
     lv_obj_set_style_radius(s_res_list_box, 3, LV_PART_SCROLLBAR);
 
+    /* 下载状态行 @62,434 */
     s_res_dl_lab = lv_label_create(scr);
     lv_label_set_text(s_res_dl_lab, "点击上方资源行下载音乐/电子书/图片");
-    lv_obj_set_pos(s_res_dl_lab, 62, 350);
+    lv_obj_set_pos(s_res_dl_lab, 62, 434);
     lv_obj_set_size(s_res_dl_lab, 676, 22);
     lv_label_set_long_mode(s_res_dl_lab, LV_LABEL_LONG_MODE_DOTS);
     lv_obj_set_style_text_font(s_res_dl_lab, FONT_CN16, 0);
     lv_obj_set_style_text_color(s_res_dl_lab, lv_color_hex(COL_SET_DIM), 0);
 
-    lv_obj_t *ota_card = make_light_card(scr, 60, 380, 680, 78);
-    s_res_ota_lab = lv_label_create(ota_card);
-    lv_label_set_text(s_res_ota_lab, "");
-    lv_obj_set_pos(s_res_ota_lab, 16, 12);
-    lv_obj_set_size(s_res_ota_lab, 620, 22);
-    lv_label_set_long_mode(s_res_ota_lab, LV_LABEL_LONG_MODE_DOTS);
-    lv_obj_set_style_text_font(s_res_ota_lab, FONT_CN16, 0);
-    lv_obj_set_style_text_color(s_res_ota_lab, lv_color_hex(COL_SET_DIM), 0);
-
-    s_res_ota_btn = make_card_btn(ota_card, "立即升级",
-                                  lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
-    lv_obj_set_size(s_res_ota_btn, 136, 40);
-    lv_obj_set_pos(s_res_ota_btn, 680 - 136 - 14, 26);
-    lv_obj_set_style_radius(s_res_ota_btn, 20, 0);
-    lv_obj_add_event_cb(s_res_ota_btn, res_ota_cb, LV_EVENT_CLICKED, NULL);
-    lv_obj_set_hidden(s_res_ota_btn, true);
+    resource_page_refresh();
 }
 
 static void res_open(void)
@@ -2253,6 +2217,296 @@ static void res_open(void)
     }
     resource_page_refresh();
     lv_screen_load_anim(s_res_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
+}
+
+/* ============================================================
+ *  固件管理与升级页（W11 最小 OTA，从在线资源页拆出独立入口）
+ *    入口：设置 → 固件管理与升级；首次进入懒创建
+ * ============================================================ */
+static lv_obj_t *s_fw_ver_lab = NULL;
+static lv_obj_t *s_fw_dev_lab = NULL;
+static lv_obj_t *s_fw_check_btn = NULL;
+static lv_obj_t *s_fw_status_lab = NULL;
+static lv_obj_t *s_fw_new_card = NULL;
+static lv_obj_t *s_fw_new_title = NULL;
+static lv_obj_t *s_fw_new_sub = NULL;
+static lv_obj_t *s_fw_upg_btn = NULL;
+static lv_obj_t *s_fw_bar = NULL;
+static lv_obj_t *s_fw_prog_lab = NULL;
+static lv_obj_t *s_fw_note_lab = NULL;
+static res_item_t s_fw_item;
+static bool s_fw_has_item = false;
+static uint32_t s_fw_seen_serial = 0xFFFFFFFFu;
+
+static void set_fw_cb(lv_event_t *e)
+{
+    (void)e;
+    fw_open();
+}
+
+static void fw_back_cb(lv_event_t *e)
+{
+    (void)e;
+    lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void fw_check_cb(lv_event_t *e)
+{
+    (void)e;
+    if (ota_update_is_busy() || resource_manifest_is_busy()) return;
+    resource_manifest_refresh();
+    fw_page_refresh();
+}
+
+static void fw_upgrade_cb(lv_event_t *e)
+{
+    (void)e;
+    if (!s_fw_has_item || ota_update_is_busy() || download_mgr_is_busy()) return;
+    ota_update_start(&s_fw_item);
+    fw_page_refresh();
+}
+
+static void fw_update_item(void)
+{
+    s_fw_has_item = false;
+    int n = resource_manifest_count();
+    for (int i = 0; i < n; i++) {
+        res_item_t it;
+        if (resource_manifest_get_item(i, &it) && it.type == RES_TYPE_FIRMWARE) {
+            s_fw_item = it;
+            s_fw_has_item = true;
+            break;
+        }
+    }
+}
+
+static void fw_page_refresh(void)
+{
+    if (!s_fw_scr) return;
+    uint32_t serial = resource_manifest_serial();
+    if (serial != s_fw_seen_serial) {
+        s_fw_seen_serial = serial;
+        fw_update_item();
+    }
+
+    ota_snapshot_t o;
+    ota_update_get_snapshot(&o);
+    const char *cur = ota_update_current_version();
+    bool checking = resource_manifest_is_busy();
+    res_status_t rst = resource_manifest_last_status();
+    bool upgrading = ota_update_is_busy() || o.state == OTA_STATE_RUNNING;
+    bool failed = (o.state == OTA_STATE_FAILED);
+    bool success = (o.state == OTA_STATE_SUCCESS);
+    bool has_newer = s_fw_has_item && strcmp(s_fw_item.version, cur) != 0;
+    char b[192];
+
+    if (s_fw_ver_lab) {
+        snprintf(b, sizeof(b), "当前固件版本：v%s", cur);
+        set_label_if_changed(s_fw_ver_lab, b);
+    }
+    if (s_fw_dev_lab) {
+        set_label_if_changed(s_fw_dev_lab, "设备：ESP32-S31-Korvo-1 · 固件包：factory_demo");
+    }
+    if (s_fw_check_btn) {
+        lv_obj_t *lab = lv_obj_get_child(s_fw_check_btn, 0);
+        if (lab) set_label_if_changed(lab, checking ? "检查中…" : "检查更新");
+        lv_obj_set_hidden(s_fw_check_btn, upgrading || success);
+    }
+
+    if (s_fw_status_lab) {
+        uint32_t col = COL_SET_DIM;
+        if (checking) {
+            snprintf(b, sizeof(b), "正在检查更新…");
+            col = COL_SET_WARN;
+        } else if (rst != RES_OK) {
+            snprintf(b, sizeof(b), "检查失败：%.120s", resource_manifest_last_error());
+            col = COL_SET_WARN;
+        } else if (upgrading) {
+            snprintf(b, sizeof(b), "正在升级到 v%.23s… 请勿断电", s_fw_item.version);
+            col = COL_SET_WARN;
+        } else if (failed) {
+            snprintf(b, sizeof(b), "升级失败：%.120s", o.message);
+            col = COL_SET_WARN;
+        } else if (success) {
+            snprintf(b, sizeof(b), "升级完成，正在重启到 v%.23s…", s_fw_item.version);
+            col = COL_SET_OK;
+        } else if (has_newer) {
+            unsigned long kb = (unsigned long)((s_fw_item.size + 1023u) / 1024u);
+            snprintf(b, sizeof(b), "发现新固件 v%.23s（%lu KB），可立即升级", s_fw_item.version, kb);
+            col = COL_SET_OK;
+        } else if (s_fw_has_item) {
+            snprintf(b, sizeof(b), "当前已是最新版本 v%.23s", cur);
+            col = COL_SET_OK;
+        } else if (resource_manifest_count() > 0) {
+            snprintf(b, sizeof(b), "当前固件版本 v%.23s（清单中无固件项）", cur);
+        } else {
+            snprintf(b, sizeof(b), "点击“检查更新”获取最新固件");
+        }
+        set_label_if_changed(s_fw_status_lab, b);
+        lv_obj_set_style_text_color(s_fw_status_lab, lv_color_hex(col), 0);
+    }
+
+    bool show_new = s_fw_has_item && (has_newer || upgrading || success || failed);
+    if (s_fw_new_card) lv_obj_set_hidden(s_fw_new_card, !show_new);
+    if (show_new) {
+        if (s_fw_new_title) {
+            snprintf(b, sizeof(b), "新固件 v%.23s", s_fw_item.version);
+            set_label_if_changed(s_fw_new_title, b);
+        }
+        if (s_fw_new_sub) {
+            if (success) {
+                set_label_if_changed(s_fw_new_sub, "升级完成，等待设备重启");
+            } else if (upgrading) {
+                if (o.progress >= 0) snprintf(b, sizeof(b), "正在升级… %d%%", o.progress);
+                else snprintf(b, sizeof(b), "正在升级…");
+                set_label_if_changed(s_fw_new_sub, b);
+            } else if (failed) {
+                snprintf(b, sizeof(b), "升级失败：%.60s", o.message);
+                set_label_if_changed(s_fw_new_sub, b);
+            } else {
+                unsigned long kb = (unsigned long)((s_fw_item.size + 1023u) / 1024u);
+                snprintf(b, sizeof(b), "%lu KB · 含最新资源与功能修复", kb);
+                set_label_if_changed(s_fw_new_sub, b);
+            }
+        }
+    }
+    if (s_fw_upg_btn) {
+        lv_obj_set_hidden(s_fw_upg_btn, !has_newer || upgrading || success);
+    }
+
+    int prog = o.progress < 0 ? 0 : (o.progress > 100 ? 100 : o.progress);
+    if (success) prog = 100;
+    bool show_bar = upgrading || success;
+    if (s_fw_bar) {
+        lv_obj_set_hidden(s_fw_bar, !show_bar);
+        if (show_bar) lv_bar_set_value(s_fw_bar, prog, LV_ANIM_OFF);
+    }
+    if (s_fw_prog_lab) {
+        if (show_bar) {
+            snprintf(b, sizeof(b), "升级进度：%d%%", prog);
+            set_label_if_changed(s_fw_prog_lab, b);
+            lv_obj_set_hidden(s_fw_prog_lab, false);
+        } else {
+            lv_obj_set_hidden(s_fw_prog_lab, true);
+        }
+    }
+    if (s_fw_note_lab) lv_obj_set_hidden(s_fw_note_lab, !show_bar);
+}
+
+static void build_firmware_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_fw_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, fw_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "固件管理与升级");
+
+    /* 当前版本卡片（680x112 @60,62）：图标 + 版本 + 设备信息 + 检查更新 */
+    lv_obj_t *ver_card = make_light_card(scr, 60, 62, 680, 112);
+    make_fw_icon(ver_card, 18, 20, 56);
+
+    s_fw_ver_lab = lv_label_create(ver_card);
+    lv_label_set_text(s_fw_ver_lab, "");
+    lv_obj_set_pos(s_fw_ver_lab, 90, 22);
+    lv_obj_set_size(s_fw_ver_lab, 560, 26);
+    lv_label_set_long_mode(s_fw_ver_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_ver_lab, FONT_CN22, 0);
+    lv_obj_set_style_text_color(s_fw_ver_lab, lv_color_hex(COL_SET_TEXT), 0);
+
+    s_fw_dev_lab = lv_label_create(ver_card);
+    lv_label_set_text(s_fw_dev_lab, "");
+    lv_obj_set_pos(s_fw_dev_lab, 90, 54);
+    lv_obj_set_size(s_fw_dev_lab, 440, 22);
+    lv_label_set_long_mode(s_fw_dev_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_dev_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_fw_dev_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    s_fw_check_btn = make_card_btn(ver_card, "检查更新",
+                                   lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_fw_check_btn, 112, 34);
+    lv_obj_set_pos(s_fw_check_btn, 680 - 112 - 16, 14);
+    lv_obj_set_style_radius(s_fw_check_btn, 17, 0);
+    lv_obj_add_event_cb(s_fw_check_btn, fw_check_cb, LV_EVENT_CLICKED, NULL);
+
+    /* 状态行 @62,190 */
+    s_fw_status_lab = lv_label_create(scr);
+    lv_label_set_text(s_fw_status_lab, "");
+    lv_obj_set_pos(s_fw_status_lab, 62, 190);
+    lv_obj_set_size(s_fw_status_lab, 676, 22);
+    lv_label_set_long_mode(s_fw_status_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_status_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_fw_status_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    /* 新版本卡片（680x96 @60,224）：标题 + 副标题 + 立即升级 */
+    s_fw_new_card = make_light_card(scr, 60, 224, 680, 96);
+
+    s_fw_new_title = lv_label_create(s_fw_new_card);
+    lv_label_set_text(s_fw_new_title, "");
+    lv_obj_set_pos(s_fw_new_title, 20, 16);
+    lv_obj_set_size(s_fw_new_title, 420, 30);
+    lv_label_set_long_mode(s_fw_new_title, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_new_title, FONT_CN22, 0);
+    lv_obj_set_style_text_color(s_fw_new_title, lv_color_hex(COL_SET_TEXT), 0);
+
+    s_fw_new_sub = lv_label_create(s_fw_new_card);
+    lv_label_set_text(s_fw_new_sub, "");
+    lv_obj_set_pos(s_fw_new_sub, 20, 52);
+    lv_obj_set_size(s_fw_new_sub, 420, 22);
+    lv_label_set_long_mode(s_fw_new_sub, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_new_sub, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_fw_new_sub, lv_color_hex(COL_SET_DIM), 0);
+
+    s_fw_upg_btn = make_card_btn(s_fw_new_card, "立即升级",
+                                 lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(s_fw_upg_btn, 136, 40);
+    lv_obj_set_pos(s_fw_upg_btn, 680 - 136 - 18, 28);
+    lv_obj_set_style_radius(s_fw_upg_btn, 20, 0);
+    lv_obj_add_event_cb(s_fw_upg_btn, fw_upgrade_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_hidden(s_fw_upg_btn, true);
+
+    /* 升级进度条（640x10 @80,350）+ 进度文字 + 说明 */
+    s_fw_bar = lv_bar_create(scr);
+    lv_obj_set_pos(s_fw_bar, 80, 350);
+    lv_obj_set_size(s_fw_bar, 640, 10);
+    lv_bar_set_range(s_fw_bar, 0, 100);
+    lv_bar_set_value(s_fw_bar, 0, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(s_fw_bar, lv_color_hex(COL_SET_HL_DK), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(s_fw_bar, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_fw_bar, 5, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(s_fw_bar, lv_color_hex(COL_SET_HL), LV_PART_INDICATOR);
+    lv_obj_set_style_bg_opa(s_fw_bar, LV_OPA_COVER, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_fw_bar, 5, LV_PART_INDICATOR);
+    lv_obj_set_hidden(s_fw_bar, true);
+
+    s_fw_prog_lab = lv_label_create(scr);
+    lv_label_set_text(s_fw_prog_lab, "");
+    lv_obj_set_pos(s_fw_prog_lab, 80, 368);
+    lv_obj_set_size(s_fw_prog_lab, 640, 22);
+    lv_obj_set_style_text_font(s_fw_prog_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_fw_prog_lab, lv_color_hex(COL_SET_HL), 0);
+    lv_obj_set_hidden(s_fw_prog_lab, true);
+
+    s_fw_note_lab = lv_label_create(scr);
+    lv_label_set_text(s_fw_note_lab, "升级期间请保持供电与 WiFi 连接，完成后设备会自动重启。");
+    lv_obj_set_pos(s_fw_note_lab, 80, 396);
+    lv_obj_set_size(s_fw_note_lab, 640, 22);
+    lv_label_set_long_mode(s_fw_note_lab, LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_style_text_font(s_fw_note_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_fw_note_lab, lv_color_hex(COL_SET_DIM), 0);
+    lv_obj_set_hidden(s_fw_note_lab, true);
+
+    fw_page_refresh();
+}
+
+static void fw_open(void)
+{
+    if (!s_fw_scr) build_firmware_screen();
+    if (!ota_update_is_busy() && !resource_manifest_is_busy()) {
+        resource_manifest_refresh();
+    }
+    fw_page_refresh();
+    lv_screen_load_anim(s_fw_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
 }
 
 /* ============================================================
@@ -2303,6 +2557,8 @@ static void ui_refresh(void)
         wifi_page_refresh();
     } else if (act == s_res_scr) {
         resource_page_refresh();
+    } else if (act == s_fw_scr) {
+        fw_page_refresh();
     } else if (act == s_reader_scr) {
         book_tick();
     } else if (act == s_player_scr) {
