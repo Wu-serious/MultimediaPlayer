@@ -48,6 +48,9 @@ static bool           s_inited = false;
 static bool           s_power_on = true;       /* 设置页蓝牙开关（NVS 持久化，默认开） */
 static bool           s_manual_disc = false;   /* 主动断开：不触发掉线自动回连 */
 static bool           s_auto_busy = false;
+static int            s_auto_rounds = 0;      /* 连续未连上的自动回连轮数（连上或手动操作清零） */
+static bool           s_ever_connected = false; /* 当前链路是否真正建立过（区分连接失败与已连接掉线） */
+#define BT_AUTO_MAX_ROUNDS 3                   /* 耳机不在线时最多尝试 3 轮（每轮 3 次），避免无限寻呼干扰 WiFi */
 static bt_saved_store_t s_saved;
 
 /* W07：无名远端设备名称主动查询记录（最多跟踪 16 个地址） */
@@ -160,30 +163,45 @@ static void bt_auto_connect_task(void *arg)
 {
     int delay_ms = (int)(intptr_t)arg;
     vTaskDelay(pdMS_TO_TICKS(delay_ms));
-    for (int attempt = 0; attempt < 3; attempt++) {
-        bool on, conn;
-        uint8_t addr[6] = {0};
-        char name[BT_DEV_NAME_LEN] = "";
-        portENTER_CRITICAL(&s_mux);
-        on = s_power_on && s_inited;
-        conn = s_snap.connected;
-        if (s_saved.count > 0) {
-            int idx = -1;
-            for (int i = 0; i < s_saved.count; i++) {
-                if (addr_eq(s_saved.dev[i].addr, s_saved.last)) { idx = i; break; }
+    for (int round = 0; round < BT_AUTO_MAX_ROUNDS; round++) {
+        for (int attempt = 0; attempt < 3; attempt++) {
+            bool on, conn;
+            uint8_t addr[6] = {0};
+            char name[BT_DEV_NAME_LEN] = "";
+            portENTER_CRITICAL(&s_mux);
+            on = s_power_on && s_inited;
+            conn = s_snap.connected;
+            if (s_saved.count > 0) {
+                int idx = -1;
+                for (int i = 0; i < s_saved.count; i++) {
+                    if (addr_eq(s_saved.dev[i].addr, s_saved.last)) { idx = i; break; }
+                }
+                if (idx < 0) idx = s_saved.count - 1;
+                memcpy(addr, s_saved.dev[idx].addr, 6);
+                snprintf(name, sizeof(name), "%s", s_saved.dev[idx].name);
             }
-            if (idx < 0) idx = s_saved.count - 1;
-            memcpy(addr, s_saved.dev[idx].addr, 6);
-            snprintf(name, sizeof(name), "%s", s_saved.dev[idx].name);
+            portEXIT_CRITICAL(&s_mux);
+            if (!on || conn || addr[0] == 0) goto done;
+            char addr_s[18];
+            fmt_addr(addr, addr_s, sizeof(addr_s));
+            printf("%s AUTO CONNECT %s (%s) round=%d attempt=%d\r\n",
+                   BT_TAG, name, addr_s, round + 1, attempt + 1);
+            bt_connect_addr(addr);
+            vTaskDelay(pdMS_TO_TICKS(4000));
         }
-        portEXIT_CRITICAL(&s_mux);
-        if (!on || conn || addr[0] == 0) break;
-        char addr_s[18];
-        fmt_addr(addr, addr_s, sizeof(addr_s));
-        printf("%s AUTO CONNECT %s (%s) attempt=%d\r\n", BT_TAG, name, addr_s, attempt + 1);
-        bt_connect_addr(addr);
-        vTaskDelay(pdMS_TO_TICKS(4000));
+        /* 一轮 3 次均未连上：退避后再试，最多 BT_AUTO_MAX_ROUNDS 轮后停止，避免持续寻呼占用射频影响 WiFi */
+        int next_round = round + 1;
+        s_auto_rounds = next_round;
+        if (next_round < BT_AUTO_MAX_ROUNDS) {
+            int backoff_ms = (next_round == 1) ? 10000 : 30000;
+            printf("%s auto connect backoff %d ms before round %d\r\n",
+                   BT_TAG, backoff_ms, next_round + 1);
+            vTaskDelay(pdMS_TO_TICKS(backoff_ms));
+        }
     }
+    printf("%s auto connect paused after %d rounds (toggle BT or connect manually to retry)\r\n",
+           BT_TAG, s_auto_rounds);
+done:
     portENTER_CRITICAL(&s_mux);
     s_auto_busy = false;
     portEXIT_CRITICAL(&s_mux);
@@ -360,6 +378,13 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
             s_snap.conn_name[0] = '\0';
         }
         s_snap.generation++;
+        bool was_connected = s_ever_connected;
+        if (c->connected) {
+            s_ever_connected = true;
+            s_auto_rounds = 0;
+        } else {
+            s_ever_connected = false;
+        }
         bool was_manual = s_manual_disc;
         bool was_on = s_power_on;
         portEXIT_CRITICAL(&s_mux);
@@ -386,7 +411,10 @@ static void bt_audio_event_cb(esp_bt_audio_event_t event, void *event_data, void
             if (s_route_cb) {
                 s_route_cb(BT_ROUTE_DISCONNECTED, s_route_ctx);
             }
-            if (was_on && !was_manual) {
+            if (was_on && !was_manual && was_connected) {
+                /* 仅已建立链路的意外掉线才做 3s 掉线回连；连接未成功（耳机不在线）交给
+                 * bt_auto_connect_task 的有限轮次+退避处理，避免两个循环叠加 */
+                s_auto_rounds = 0;
                 printf("%s link lost, auto reconnect in 3s\r\n", BT_TAG);
                 bt_auto_connect_schedule(3000);
             }
@@ -654,6 +682,7 @@ esp_err_t bt_ctrl_set_power(bool on)
         portEXIT_CRITICAL(&s_mux);
     } else {
         s_manual_disc = false;
+        s_auto_rounds = 0;
         esp_err_t ret = esp_bt_audio_classic_set_scan_mode(true, false);
         if (ret != ESP_OK) {
             printf("%s set_scan_mode(true) failed: %s\r\n", BT_TAG, esp_err_to_name(ret));
@@ -675,6 +704,7 @@ esp_err_t bt_ctrl_connect_saved(int idx)
         portEXIT_CRITICAL(&s_mux);
         return ESP_ERR_INVALID_ARG;
     }
+    s_auto_rounds = 0;
     memcpy(addr, s_saved.dev[idx].addr, 6);
     snprintf(name, sizeof(name), "%s", s_saved.dev[idx].name);
     connected = s_snap.connected;

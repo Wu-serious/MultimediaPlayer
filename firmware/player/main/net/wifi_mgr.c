@@ -222,16 +222,30 @@ static void task_start_connect(void)
     size_t pl = strnlen(pass, sizeof(wc.sta.password) - 1);
     memcpy(wc.sta.password, pass, pl);
     wc.sta.threshold.authmode = (pass[0] == '\0') ? WIFI_AUTH_OPEN : WIFI_AUTH_WPA2_PSK;
-    wc.sta.pmf_cfg.capable = true;
-    esp_wifi_set_config(WIFI_IF_STA, &wc);
+    /* W13：关闭 PMF，避免手机热点在 WiFi/蓝牙共存下 SA Query 管理帧丢包
+     * 触发 reason=209 SA_QUERY_TIMEOUT 主动断开 STA。
+     * 注意：IDF v6 中 pmf_cfg.capable 已废弃（只要 AP 支持就强制 PMF），
+     * 必须调用 esp_wifi_disable_pmf_config()；且该接口须在 set_config 之后、
+     * esp_wifi_start 之前调用，故每次连接配置前先 stop（若已 start）。 */
+    wc.sta.pmf_cfg.capable = false;
+    wc.sta.pmf_cfg.required = false;
+    wc.sta.disable_wpa3_compatible_mode = true;
+    esp_wifi_set_storage(WIFI_STORAGE_RAM);
+    if (s_wifi_started) {
+        esp_wifi_disconnect();
+        esp_wifi_stop();
+        s_wifi_started = false;
+    }
+    esp_wifi_set_ps(WIFI_PS_NONE);
+    esp_err_t cfr = esp_wifi_set_config(WIFI_IF_STA, &wc);
+    esp_err_t pfr = esp_wifi_disable_pmf_config(WIFI_IF_STA);
+    esp_err_t sr = esp_wifi_start();
+    s_wifi_started = (sr == ESP_OK);
+    printf("%s cfg ret=%s disable_pmf ret=%s start ret=%s\r\n",
+           TAG, esp_err_to_name(cfr), esp_err_to_name(pfr), esp_err_to_name(sr));
     if (!s_wifi_started) {
-        esp_err_t sr = esp_wifi_start();
-        if (sr != ESP_OK) {
-            printf("%s wifi start failed: %s\r\n", TAG, esp_err_to_name(sr));
-            ss_set_state(WIFI_MGR_STATE_FAILED, "WiFi 启动失败");
-            return;
-        }
-        s_wifi_started = true;
+        ss_set_state(WIFI_MGR_STATE_FAILED, "WiFi 启动失败");
+        return;
     }
     s_connected = false;
     s_retry_at_us = 0;

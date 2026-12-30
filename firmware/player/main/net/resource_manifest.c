@@ -13,7 +13,9 @@
 #include "esp_heap_caps.h"
 #include "esp_http_client.h"
 #include "esp_log.h"
+#include "nvs.h"
 
+#include "net_common.h"
 #include "sd_store.h"
 #include "time_sync.h"
 #include "wifi_mgr.h"
@@ -30,6 +32,28 @@ static res_status_t s_status = RES_OK;
 static char        s_error[128] = "";
 static volatile bool s_busy = false;
 static char        s_url[256] = RES_MANIFEST_URL_DEFAULT;
+#define RES_URL_NVS_NS "online_cfg"
+#define RES_URL_NVS_KEY "manifest_url"
+
+/* W13：把 SD 上的清单地址缓存到 NVS，避免不插卡启动时退回 example.com 报 404 */
+static void url_cache_save(const char *url)
+{
+    nvs_handle_t h;
+    if (nvs_open(RES_URL_NVS_NS, NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_str(h, RES_URL_NVS_KEY, url);
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+static bool url_cache_load(char *out, size_t cap)
+{
+    nvs_handle_t h;
+    if (nvs_open(RES_URL_NVS_NS, NVS_READONLY, &h) != ESP_OK) return false;
+    size_t len = cap;
+    bool ok = (nvs_get_str(h, RES_URL_NVS_KEY, out, &len) == ESP_OK && out[0] != '\0');
+    nvs_close(h);
+    return ok;
+}
 
 static bool read_sd_text(const char *name, char *out, size_t cap, size_t max_bytes)
 {
@@ -60,33 +84,8 @@ static bool read_sd_text(const char *name, char *out, size_t cap, size_t max_byt
 
 char *resource_manifest_load_ca(void)
 {
-    char path[SD_STORE_PATH_LEN];
-    sd_store_path(SD_STORE_DIR_CONFIG, "ca.pem", path, sizeof(path));
-    FILE *fp = fopen(path, "rb");
-    if (!fp) {
-        sd_store_path(NULL, "ca.pem", path, sizeof(path));
-        fp = fopen(path, "rb");
-    }
-    if (!fp) {
-        printf("%s ca.pem not found\r\n", TAG);
-        return NULL;
-    }
-    char *pem = (char *)heap_caps_malloc(8193, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    if (!pem) pem = (char *)malloc(8193);
-    if (!pem) {
-        fclose(fp);
-        return NULL;
-    }
-    size_t rd = fread(pem, 1, 8192, fp);
-    fclose(fp);
-    if (rd == 0) {
-        free(pem);
-        printf("%s ca.pem empty\r\n", TAG);
-        return NULL;
-    }
-    pem[rd] = '\0';
-    printf("%s ca.pem loaded %u bytes\r\n", TAG, (unsigned)rd);
-    return pem;
+    /* W13：CA 读取迁移到 net_common（与下载/OTA/在线音源共用） */
+    return net_load_ca();
 }
 
 const char *resource_manifest_url(void)
@@ -107,6 +106,13 @@ void resource_manifest_init(void)
     s_status = RES_OK;
     s_error[0] = '\0';
     s_busy = false;
+    /* 启动先读 NVS 缓存地址（SD 未挂载时的回退） */
+    char cached[256];
+    if (url_cache_load(cached, sizeof(cached)) &&
+        (strncmp(cached, "https://", 8) == 0 || strncmp(cached, "http://", 7) == 0)) {
+        snprintf(s_url, sizeof(s_url), "%s", cached);
+        printf("%s url from NVS cache: %s\r\n", TAG, s_url);
+    }
 }
 
 bool resource_manifest_is_busy(void)
@@ -253,6 +259,12 @@ static res_status_t parse_manifest(const char *text, res_item_t *items, int *out
             goto done;
         }
         snprintf(dst->type_name, sizeof(dst->type_name), "%s", type_cn);
+        /* W13：size 上限校验，避免 uint32_t 截断（截断成 0 会绕过容量检查） */
+        if (sz->valuedouble > (double)0xFFFFFFFFu) {
+            snprintf(err, err_sz, "资源清单格式错误（第 %d 项 size 超过 4GB 上限）", idx + 1);
+            st = RES_ERR_FIELD;
+            goto done;
+        }
         dst->size = (uint32_t)sz->valuedouble;
         if (strncmp(dst->url, "https://", 8) != 0) {
             snprintf(err, err_sz, "资源清单格式错误（第 %d 项 url 不是 https）", idx + 1);
@@ -307,6 +319,12 @@ static void manifest_task(void *arg)
         snprintf(url, sizeof(url), "%s", sd_url);
         taskENTER_CRITICAL(&s_mux);
         snprintf(s_url, sizeof(s_url), "%s", sd_url);
+        taskEXIT_CRITICAL(&s_mux);
+        url_cache_save(sd_url);   /* 写回 NVS 缓存 */
+    } else if (sd_store_is_mounted() && !s_url[0]) {
+        /* SD 已挂载但 online.txt 无效/缺失，且 NVS 也没缓存：明确提示配置缺失 */
+        taskENTER_CRITICAL(&s_mux);
+        snprintf(url, sizeof(url), "%s", s_url);
         taskEXIT_CRITICAL(&s_mux);
     } else {
         taskENTER_CRITICAL(&s_mux);
