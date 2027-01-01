@@ -17,5 +17,5 @@ include_directories("${CMAKE_CURRENT_LIST_DIR}/main/ui")
 # -Wstringop-truncation 误报（与 bt_audio 官方例程一致，关闭该告警）
 add_compile_options(-Wno-stringop-truncation)
 
-set(PROJECT_VER "0.6.0")
+set(PROJECT_VER "0.7.0")
 project(player)
