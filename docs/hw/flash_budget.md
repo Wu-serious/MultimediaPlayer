@@ -15,8 +15,8 @@
 | phy_init | data | phy | 0x11000 | 4 KB | 射频校准数据 |
 | ota_0 | app | ota_0 | 0x20000 | 4 MB | 应用槽 A（当前运行固件） |
 | ota_1 | app | ota_1 | 0x420000 | 4 MB | 应用槽 B（OTA 空中升级写入备用槽） |
-| models | data | spiffs | 0x820000 | 1 MB（0x100000，原 5 MB） | 语音模型预留区（W14 为多语言字库缩小） |
-| assets | data | spiffs | 0x920000 | 6.875 MB（0x6E0000，原 2.875 MB） | 字库（中/日/韩）、图片等 UI 资源 |
+| models | data | spiffs | 0x820000 | 3.875 MB（0x3E0000，原 1 MB / 5 MB） | 语音模型预留区（W15 字库压缩+合并 sc12→sc14 后扩至 3.875 MB） |
+| assets | data | spiffs | 0xC00000 | 4 MB（0x400000，原 6.875 MB） | 字库（中/日/韩，RLE 压缩 sc14/16/22）、图片等 UI 资源 |
 
 - 总计：16 MB（0x1000000），无空洞。
 - **双应用槽 + otadata** 是 W01 的硬性要求，用于后续 OTA 升级与失败回滚（新固件写入另一槽，启动失败可回切）。
@@ -59,7 +59,8 @@
 
 - **红线**：`player.bin` 超过 **3.48 MB**（单槽 85%）时先做组件裁剪（去未用字体/字库、关调试日志、`-Os`）。
 - **resources 类资源不放进应用槽**：图片、字库、语音模型一律放 `assets` / `models`，避免挤占 OTA 槽。
-- 语音模型预算目前未占用；2027-01-01（W14）为容纳中/日/韩字库（约 5.5 MB），`models` 由 5 MB 缩至 1 MB，`assets` 扩至 6.875 MB（起点 0x920000）。
+- 语音模型预算目前未占用；W14 为容纳中/日/韩字库（约 5.5 MB），`models` 一度由 5 MB 缩至 1 MB、`assets` 扩至 6.875 MB（起点 0x920000）。
+- 2027-01-01（W15）：字库启用 RLE 压缩（`CONFIG_LV_USE_FONT_COMPRESSED=y`，`gen_nm_fonts.py` 去 `--no-compress`）+ 合并 sc12→sc14（去掉 sc12.bin、27 处 `FONT_CN12` 改指 `FONT_CN14`），assets.bin 由 5.71 MB 降至 3.858 MB（余 145.6 KB）。分区重划为 `models` 3.875 MB（0x820000）+ `assets` 4 MB（0xC00000），既容纳 W15 唤醒词模型（int16 ~826 KB），也够 W16 命令词模型 `mn7_cn`（2.66 MB）。启动日志见 `tests/w15/serial_20270101_192842_w15_compressed_font.txt`（0 panic）。
 
 ## 4. 验证记录
 

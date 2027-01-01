@@ -1,19 +1,25 @@
 # -*- coding: utf-8 -*-
-"""gen_nm_fonts.py —— W14 多语言字库重生成（入库副本；依赖 lv_font_conv + 字体源文件，见下方路径常量）（汉字全集 + 日文假名/常用汉字 + 韩文常用音节）
+"""gen_nm_fonts.py —— 多语言字库重生成（入库副本；依赖 lv_font_conv + 字体源文件，见下方路径常量）（汉字全集 + 日文假名/常用汉字 + 韩文常用音节）
 
 背景：
 - 原 sc16/sc22 = GB2312 6763 汉字；sc12/sc14 = 仅 ui.c 字面量字符子集（63KB/82KB）。
   动态文本（昵称/歌名/歌手/专辑）中不在子集的字符会 fallback 到 sc16，字号变大（如「习」）。
 - 韩文/日文歌名、歌手名显示为方框（缺字形）。
 
-本脚本生成 4 套字号（12/14/16/22, 4bpp）统一字符集：
+本脚本生成 3 套字号（14/16/22, 4bpp, RLE 压缩）统一字符集：
   GB2312 全集 + 符号 + ASCII + ui.c 字符
   + 日文：平假名/片假名/半角片假名 + JIS X 0208 一级汉字（NotoSansSC）
   + 韩文：KS X 1001 常用 2350 音节（Malgun Gothic；NotoSansSC 无韩文）
 
+W15 分区优化：
+- 合并 sc12→sc14（原 sc12 的 28 处引用改指 FONT_CN14），去掉 sc12.bin；
+- 去掉 --no-compress 启用 RLE 压缩（需 LV_USE_FONT_COMPRESSED=y），
+  4 字号压缩后合计约 4.28 MB（省 1.13 MB），叠加去 sc12 后约 3.5 MB，
+  assets 分区由 6.875 MB 缩至 4 MB，models 由 1 MB 扩至 3.875 MB。
+
 用法：
-  python tools/gen_nm_fonts.py [--out DIR] [--only sc12,sc14,sc16,sc22]
-  默认输出到 firmware/player/assets/ 覆盖 sc12/sc14/sc16/sc22.bin
+  python tools/gen_nm_fonts.py [--out DIR] [--only sc14,sc16,sc22]
+  默认输出到 firmware/player/assets/ 覆盖 sc14/sc16/sc22.bin
 """
 import argparse
 import os
@@ -110,7 +116,6 @@ def run_conv(name: str, size: int, out_path: Path, sc_syms: str, kr_syms: str):
         "node", str(LV_FONT_CONV_JS),
         "--bpp", "4",
         "--size", str(size),
-        "--no-compress",
         "--format", "bin",
         "-o", str(out_path),
         "--font", str(NOTO_SC), "--symbols", sc_syms,
@@ -143,7 +148,7 @@ def main() -> int:
     kr_syms = "".join(sorted(kr_set, key=ord))
     print("字符集: SC/JP=%d KR=%d" % (len(sc_syms), len(kr_syms)))
 
-    jobs = [("sc12", 12), ("sc14", 14), ("sc16", 16), ("sc22", 22)]
+    jobs = [("sc14", 14), ("sc16", 16), ("sc22", 22)]
     only = [s.strip() for s in args.only.split(",") if s.strip()]
     for name, size in jobs:
         if only and name not in only:

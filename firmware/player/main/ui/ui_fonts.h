@@ -11,7 +11,7 @@ extern "C" {
  * @brief 挂载 assets 分区（mmap）并加载 UI 字库与图片资源。
  *
  * 需在 bsp_display_start() 之后、创建任何 LVGL 对象之前调用（ui_init 内、持锁后调用）。
- * assets 文件：en16/en20/en40/icon20/sc16/sc22.bin（字库），
+ * assets 文件：en16/en20/en40/icon20/sc14/sc16/sc22.bin（字库，RLE 压缩），
  *   vinyl_disc.bin、icon_music/ebook/album.bin（RGB565A8），
  *   bg_loading/bg_desktop.bin（JPEG，解到 PSRAM RGB565），gif_cat.bin（GIF 原始字节）。
  */
@@ -29,8 +29,7 @@ lv_font_t *ui_font_en40(void);
 /** 中文正文 16px（Noto Sans SC，GB2312 全集 + ASCII + 符号） */
 lv_font_t *ui_font_cn16(void);
 
-/** 中文小字 12px / 14px（Noto Sans SC，W14 网易云 UI 用的精简子集，缺字回退 16px） */
-lv_font_t *ui_font_cn12(void);
+/** 中文小字 14px（Noto Sans SC，全多语言字符集，缺字回退 16px；W15 合并原 12px 场景） */
 lv_font_t *ui_font_cn14(void);
 
 /** 中文标题/歌词 22px（Noto Sans SC） */

@@ -31,7 +31,6 @@ static lv_font_t *s_font_en20 = NULL;
 static lv_font_t *s_font_en40 = NULL;
 static lv_font_t *s_font_cn16 = NULL;
 static lv_font_t *s_font_cn22 = NULL;
-static lv_font_t *s_font_cn12 = NULL;
 static lv_font_t *s_font_cn14 = NULL;
 static lv_font_t *s_font_icon20 = NULL;
 
@@ -210,7 +209,6 @@ esp_err_t ui_fonts_init(void)
     s_font_icon20 = load_font_from_assets(MMAP_ASSETS_ICON20_BIN, "icon20.bin");
     s_font_cn16 = load_font_from_assets(MMAP_ASSETS_SC16_BIN, "sc16.bin");
     s_font_cn22 = load_font_from_assets(MMAP_ASSETS_SC22_BIN, "sc22.bin");
-    s_font_cn12 = load_font_from_assets(MMAP_ASSETS_SC12_BIN, "sc12.bin");
     s_font_cn14 = load_font_from_assets(MMAP_ASSETS_SC14_BIN, "sc14.bin");
 
     if (!s_font_en16 || !s_font_en20 || !s_font_en40 || !s_font_icon20 || !s_font_cn16 || !s_font_cn22) {
@@ -218,13 +216,12 @@ esp_err_t ui_fonts_init(void)
         return ESP_FAIL;
     }
 
-    /* 回退链：英文缺字 -> 中文 16（含 ASCII）-> 图标；中文 22 缺字 -> 英文 16；12/14 子集缺字 -> 中文 16 */
+    /* 回退链：英文缺字 -> 中文 16（含 ASCII）-> 图标；中文 22 缺字 -> 英文 16；14 缺字 -> 中文 16 */
     s_font_en16->fallback = s_font_cn16;
     s_font_en20->fallback = s_font_cn16;
     s_font_en40->fallback = s_font_en20;
     s_font_cn16->fallback = s_font_icon20;
     s_font_cn22->fallback = s_font_en16;
-    if (s_font_cn12) s_font_cn12->fallback = s_font_cn16 ? s_font_cn16 : s_font_en16;
     if (s_font_cn14) s_font_cn14->fallback = s_font_cn16 ? s_font_cn16 : s_font_en16;
 
     /* LVGL 默认字体 = en16（同时具备中文回退），替代全部内置 Montserrat */
@@ -291,11 +288,6 @@ lv_font_t *ui_font_en40(void)
 lv_font_t *ui_font_cn16(void)
 {
     return s_font_cn16;
-}
-
-lv_font_t *ui_font_cn12(void)
-{
-    return s_font_cn12 ? s_font_cn12 : s_font_cn16;
 }
 
 lv_font_t *ui_font_cn14(void)

@@ -5748,7 +5748,6 @@ static void album_list_open(void)
 #define NM_MAX_ROWS  260   /* W14 分页：详情列表最多 200 行 + 搜索/最近等 */
 #define NM_MINI_MAX  4
 
-#define FONT_CN12  ui_font_cn12()
 #define FONT_CN14  ui_font_cn14()
 
 /* 列表行引用（正在播放高亮 + 音柱） */
@@ -7353,7 +7352,7 @@ static void build_netease_play_screen(void)
     s_nm_pl_badge_bg = nm_box(scr, 36, 86, 158, 20, 0x000000, 10);
     lv_obj_set_style_bg_opa(s_nm_pl_badge_bg, LV_OPA_50, 0);
     lv_obj_set_hidden(s_nm_pl_badge_bg, true);
-    s_nm_pl_badge = nm_label(scr, "", 36, 88, 158, 16, FONT_CN12, 0xFFFFFF, LV_TEXT_ALIGN_CENTER);
+    s_nm_pl_badge = nm_label(scr, "", 36, 88, 158, 16, FONT_CN14, 0xFFFFFF, LV_TEXT_ALIGN_CENTER);
     lv_obj_set_hidden(s_nm_pl_badge, true);
 
     s_nm_pl_title = nm_label(scr, "未播放", 4, 278, 244, 32,
@@ -7591,10 +7590,10 @@ static void build_netease_detail_screen(void)
     s_nm_det_cover = nm_cover(scr, 16, 76, 120, "");
     s_nm_det_title = nm_label(scr, "加载中…", 152, 76, 560, 32, FONT_CN22, NM_TEXT, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(s_nm_det_title, LV_LABEL_LONG_MODE_DOTS);
-    s_nm_det_sub = nm_label(scr, "歌单曲目", 152, 112, 560, 18, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+    s_nm_det_sub = nm_label(scr, "歌单曲目", 152, 112, 560, 18, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(s_nm_det_sub, LV_LABEL_LONG_MODE_DOTS);
     s_nm_det_desc = nm_label(scr, "长按歌曲可缓存 / 喜欢 / 下一首播放", 152, 134, 560, 18,
-                             FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+                             FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
 
     lv_obj_t *pall = nm_box(scr, 152, 160, 124, 38, NM_RED, 19);
     lv_obj_set_clickable(pall, true);
@@ -7753,7 +7752,7 @@ static void build_netease_artist_screen(void)
     s_nm_art_ava = nm_cover(scr, 24, 70, 96, "");
     s_nm_artist_name = nm_label(scr, "歌手", 140, 70, 220, 32, FONT_CN22, NM_TEXT, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(s_nm_artist_name, LV_LABEL_LONG_MODE_DOTS);
-    s_nm_artist_meta = nm_label(scr, "正在加载…", 140, 108, 360, 18, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+    s_nm_artist_meta = nm_label(scr, "正在加载…", 140, 108, 360, 18, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(s_nm_artist_meta, LV_LABEL_LONG_MODE_DOTS);
 
     s_nm_follow_btn = nm_box(scr, 360, 74, 88, 34, NM_RED, 17);
@@ -8856,13 +8855,13 @@ static void nm_build_recommend(lv_obj_t *pg)
     int day = tmv ? tmv->tm_mday : 30;
     char dbuf[16];
     snprintf(dbuf, sizeof(dbuf), "%d月", mon);
-    nm_label(cal, dbuf, 0, 6, 58, 16, FONT_CN12, NM_RED, LV_TEXT_ALIGN_CENTER);
+    nm_label(cal, dbuf, 0, 6, 58, 16, FONT_CN14, NM_RED, LV_TEXT_ALIGN_CENTER);
     snprintf(dbuf, sizeof(dbuf), "%d", day);
     nm_label(cal, dbuf, 0, 20, 58, 42, FONT_EN40, NM_TEXT, LV_TEXT_ALIGN_CENTER);
 
     nm_label(hero, "每日推荐", 92, 22, 420, 26, FONT_CN16, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
     lv_obj_t *hsub = nm_label(hero, "根据你的口味每天更新 · 点击查看", 92, 54, 420, 18,
-                              FONT_CN12, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
+                              FONT_CN14, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
     lv_obj_set_style_text_opa(hsub, LV_OPA_80, 0);
 
     lv_obj_t *hplay = nm_box(hero, 716, 16, 36, 36, 0xFFFFFF, 18);
@@ -8874,7 +8873,7 @@ static void nm_build_recommend(lv_obj_t *pg)
 
     /* 为你推荐（横向滚动，真实 /personalized 数据） */
     nm_label(c, "为你推荐", 16, 128, 200, 26, FONT_CN16, NM_TEXT, LV_TEXT_ALIGN_LEFT);
-    lv_obj_t *more = nm_label(c, "更多", 720, 132, 64, 18, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_RIGHT);
+    lv_obj_t *more = nm_label(c, "更多", 720, 132, 64, 18, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_RIGHT);
     lv_obj_set_clickable(more, true);
     lv_obj_set_ext_click_area(more, 8);
     lv_obj_add_event_cb(more, nm_chip_cb, LV_EVENT_CLICKED, (void *)(intptr_t)1);
@@ -8937,7 +8936,7 @@ static void nm_build_playlists(lv_obj_t *pg)
     nm_label_center(lic, "♥", FONT_CN22, 0xFFFFFF);
     nm_label(liked, "我喜欢的音乐", 60, 12, 360, 24, FONT_CN16, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
     lv_obj_t *lsub = nm_label(liked, "喜欢的歌曲都会出现在这里", 60, 38, 360, 18,
-                              FONT_CN12, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
+                              FONT_CN14, 0xFFFFFF, LV_TEXT_ALIGN_LEFT);
     lv_obj_set_style_text_opa(lsub, LV_OPA_80, 0);
     lv_obj_t *lplay = nm_box(liked, 498, 18, 36, 36, 0xFFFFFF, 18);
     lv_obj_set_clickable(lplay, true);
@@ -8954,7 +8953,7 @@ static void nm_build_playlists(lv_obj_t *pg)
         lv_obj_set_clickable(chip, true);
         lv_obj_set_ext_click_area(chip, 4);
         lv_obj_add_event_cb(chip, nm_chip_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-        nm_label_center(chip, ft[i], FONT_CN12, i == 0 ? NM_RED : NM_SUB);
+        nm_label_center(chip, ft[i], FONT_CN14, i == 0 ? NM_RED : NM_SUB);
         s_nm_chip[i] = chip;
     }
 
@@ -8989,7 +8988,7 @@ static void nm_build_search(lv_obj_t *pg)
     lv_label_set_long_mode(s_nm_search_lbl, LV_LABEL_LONG_MODE_DOTS);
 
     nm_label(c, "历史搜索", 16, 70, 200, 20, FONT_CN14, NM_TEXT, LV_TEXT_ALIGN_LEFT);
-    s_nm_hist_clear = nm_label(c, "清除", 720, 72, 64, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_RIGHT);
+    s_nm_hist_clear = nm_label(c, "清除", 720, 72, 64, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_RIGHT);
     lv_obj_set_clickable(s_nm_hist_clear, true);
     lv_obj_set_ext_click_area(s_nm_hist_clear, 8);
     lv_obj_add_event_cb(s_nm_hist_clear, nm_hist_clear_cb, LV_EVENT_CLICKED, NULL);
@@ -8998,7 +8997,7 @@ static void nm_build_search(lv_obj_t *pg)
 
     /* 热搜榜（真实 /search/hot/detail） */
     nm_label(c, "热搜榜", 16, 148, 200, 24, FONT_CN16, NM_TEXT, LV_TEXT_ALIGN_LEFT);
-    nm_label(c, "实时热度", 620, 154, 164, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_RIGHT);
+    nm_label(c, "实时热度", 620, 154, 164, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_RIGHT);
     s_nm_hot_box = nm_cont(c, 0, 180, 800, 240);
 
     nm_label(c, "相关单曲", 16, 432, 200, 24, FONT_CN16, NM_TEXT, LV_TEXT_ALIGN_LEFT);
@@ -9042,15 +9041,15 @@ static void nm_build_account(lv_obj_t *pg)
     s_nm_acct_name = nm_label(card, "未登录", 100, 18, 400, 32, FONT_CN22, NM_TEXT, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(s_nm_acct_name, LV_LABEL_LONG_MODE_DOTS);
     lv_obj_t *pill = nm_box(card, 100, 56, 160, 24, NM_RED_PALE, 12);
-    s_nm_acct_pill_lbl = nm_label_center(pill, "未登录 · 扫码登录", FONT_CN12, NM_RED);
+    s_nm_acct_pill_lbl = nm_label_center(pill, "未登录 · 扫码登录", FONT_CN14, NM_RED);
     s_nm_acct_uid = nm_label(card, "点击「切换账号」扫码登录", 100, 88, 420, 16,
-                             FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+                             FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
 
     static const char *const slbl[3] = { "歌单", "关注", "粉丝" };
     for (int i = 0; i < 3; i++) {
         int sx = 540 + i * 72;
         s_nm_acct_stat[i] = nm_label(card, "—", sx, 30, 64, 24, FONT_CN16, NM_TEXT, LV_TEXT_ALIGN_CENTER);
-        nm_label(card, slbl[i], sx, 58, 64, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_CENTER);
+        nm_label(card, slbl[i], sx, 58, 64, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_CENTER);
     }
 
     static const char *const menu[4] = { "我的歌单", "最近播放", "我喜欢的音乐", "离线缓存" };
@@ -9080,7 +9079,7 @@ static void nm_build_account(lv_obj_t *pg)
     s_nm_logout_lbl = nm_label_center(btn2, "退出登录", FONT_CN14, NM_RED);
 
     nm_label(c, "账号数据来自网易云音乐；令牌与登录凭证仅保存在本机", 16, 302, 768, 16,
-             FONT_CN12, NM_SUB, LV_TEXT_ALIGN_CENTER);
+             FONT_CN14, NM_SUB, LV_TEXT_ALIGN_CENTER);
 }
 
 /* ============================================================
@@ -9106,7 +9105,7 @@ static void build_netease_screen(void)
     lv_obj_set_ext_click_area(chip, 6);
     lv_obj_add_event_cb(chip, nm_net_chip_cb, LV_EVENT_CLICKED, NULL);
     s_nm_net_dot = nm_box(chip, 10, 12, 8, 8, NM_MUTED, 4);
-    s_nm_net_lbl = nm_label(chip, "检测中", 24, 7, 94, 18, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+    s_nm_net_lbl = nm_label(chip, "检测中", 24, 7, 94, 18, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
 
     /* 胶囊分段控件 */
     lv_obj_t *segbar = nm_box(scr, 216, 57, 368, 44, NM_SOFT, 22);
@@ -9196,10 +9195,10 @@ static void nm_rebuild_rec_cards(void)
         lv_obj_set_style_bg_opa(badge, LV_OPA_50, 0);
         char bb[16];
         snprintf(bb, sizeof(bb), "%d首", s_om_tmp.rec_playlists[i].count);
-        nm_label_center(badge, bb, FONT_CN12, 0xFFFFFF);
+        nm_label_center(badge, bb, FONT_CN14, 0xFFFFFF);
         lv_obj_t *t = nm_label(item, s_om_tmp.rec_playlists[i].name, 0, 118, 112, 20, FONT_CN14, NM_TEXT, LV_TEXT_ALIGN_LEFT);
         lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_DOTS);
-        nm_label(item, "为你推荐", 0, 140, 112, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+        nm_label(item, "为你推荐", 0, 140, 112, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
     }
 }
 
@@ -9277,12 +9276,12 @@ static void nm_rebuild_playlists(void)
         lv_obj_set_style_bg_opa(badge, LV_OPA_50, 0);
         char bb[16];
         snprintf(bb, sizeof(bb), "%d首", s_nm_pls[i].count);
-        nm_label_center(badge, bb, FONT_CN12, 0xFFFFFF);
+        nm_label_center(badge, bb, FONT_CN14, 0xFFFFFF);
         lv_obj_t *t = nm_label(item, s_nm_pls[i].name, 5, 176, 170, 22, FONT_CN14, NM_TEXT, LV_TEXT_ALIGN_LEFT);
         lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_DOTS);
         char sb[24];
         snprintf(sb, sizeof(sb), "%d 首歌曲", s_nm_pls[i].count);
-        nm_label(item, sb, 5, 198, 170, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+        nm_label(item, sb, 5, 198, 170, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
     }
 }
 
@@ -9307,7 +9306,7 @@ static void nm_rebuild_search_screen(const om_snapshot_t *os)
     int y = 10;
     char tb[112];
     snprintf(tb, sizeof(tb), "%s · 共 %d 首 · 点击播放", os->list_title, n);
-    lv_obj_t *hl = nm_label(s_nm_sres_box, tb, 24, y, 752, 22, FONT_CN12, NM_MUTED, LV_TEXT_ALIGN_LEFT);
+    lv_obj_t *hl = nm_label(s_nm_sres_box, tb, 24, y, 752, 22, FONT_CN14, NM_MUTED, LV_TEXT_ALIGN_LEFT);
     lv_label_set_long_mode(hl, LV_LABEL_LONG_MODE_DOTS);
     y += 30;
     for (int i = 0; i < n; i++) {
@@ -9453,7 +9452,7 @@ static void nm_rebuild_artist_extra(void)
                 nm_cover(item, 0, 0, 148, "");
                 lv_obj_t *t = nm_label(item, s_om_tmp.albums[i].name, 0, 154, 148, 22, FONT_CN14, NM_TEXT, LV_TEXT_ALIGN_LEFT);
                 lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_DOTS);
-                nm_label(item, s_om_tmp.albums[i].sub, 0, 176, 148, 16, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_LEFT);
+                nm_label(item, s_om_tmp.albums[i].sub, 0, 176, 148, 16, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_LEFT);
             }
         }
     }
@@ -9482,7 +9481,7 @@ static void nm_rebuild_artist_extra(void)
                 lv_obj_set_clickable(fl, true);
                 lv_obj_set_ext_click_area(fl, 4);
                 lv_obj_add_event_cb(fl, nm_small_follow_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-                nm_label_center(fl, "主页", FONT_CN12, NM_RED);
+                nm_label_center(fl, "主页", FONT_CN14, NM_RED);
             }
         }
     }
@@ -9509,7 +9508,7 @@ static void nm_rebuild_hist_chips(void)
             lv_obj_set_clickable(chip, true);
             lv_obj_set_ext_click_area(chip, 4);
             lv_obj_add_event_cb(chip, nm_hist_kw_click_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-            lv_obj_t *l = nm_label_center(chip, kw, FONT_CN12, 0x5A5A60);
+            lv_obj_t *l = nm_label_center(chip, kw, FONT_CN14, 0x5A5A60);
             lv_label_set_long_mode(l, LV_LABEL_LONG_MODE_DOTS);
             x += w + 8;
         }
@@ -9521,7 +9520,7 @@ static void nm_rebuild_hist_chips(void)
             lv_obj_set_clickable(chip, true);
             lv_obj_set_ext_click_area(chip, 4);
             lv_obj_add_event_cb(chip, nm_search_kw_cb, LV_EVENT_CLICKED, (void *)kw[i]);
-            nm_label_center(chip, kw[i], FONT_CN12, 0x5A5A60);
+            nm_label_center(chip, kw[i], FONT_CN14, 0x5A5A60);
         }
     }
 }
@@ -9554,10 +9553,10 @@ static void nm_rebuild_hot_search(void)
         char sc[24];
         if (h->score >= 10000) snprintf(sc, sizeof(sc), "%.1f万", h->score / 10000.0);
         else snprintf(sc, sizeof(sc), "%d", h->score);
-        nm_label(row, sc, 608, 13, 104, 18, FONT_CN12, NM_SUB, LV_TEXT_ALIGN_RIGHT);
+        nm_label(row, sc, 608, 13, 104, 18, FONT_CN14, NM_SUB, LV_TEXT_ALIGN_RIGHT);
         if (h->tag) {
             lv_obj_t *tag = nm_box(row, 728, 13, 24, 18, h->tag == 1 ? NM_RED : 0xE08A00, 6);
-            nm_label_center(tag, h->tag == 1 ? "热" : "新", FONT_CN12, 0xFFFFFF);
+            nm_label_center(tag, h->tag == 1 ? "热" : "新", FONT_CN14, 0xFFFFFF);
         }
     }
 }
