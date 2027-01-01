@@ -58,11 +58,22 @@ void gmf_backend_set_volume(int vol);
 
 /* 当前活动管线是否处于 run/active（stop 后为 false，供恢复播放判断 resume 还是重新起播） */
 bool gmf_backend_is_running(void);
+/* W14：流式播放位置（IN IO 实际已消费字节 / 总字节）——网络瞬断时字节不增长，
+ * 位置随之停住，避免墙上时钟累计导致歌词与歌声错位 */
+uint64_t gmf_backend_get_in_pos_bytes(void);
+uint64_t gmf_backend_get_in_total_bytes(void);
 
 /* 返回运行期间采样到的最小空闲堆（字节） */
 uint32_t gmf_backend_min_free_heap(void);
 
 /* 返回累计 GMF 错误/欠载事件次数 */
 uint32_t gmf_backend_error_count(void);
+
+/* W14：停止全部本地/HTTP 管线并复位（幂等） */
+void gmf_backend_stop_all_pipes(void);
+/* W14：流式播放 HTTP/HTTPS 音频直链（按 MP3 解码；start_byte 用于过期重取后字节续播，0=从头） */
+esp_err_t gmf_backend_play_stream(const char *url, int track_index, uint32_t start_byte);
+/* W14：按本地文件扩展名播放本地音频（支持播放在线缓存 mp3） */
+esp_err_t gmf_backend_play_local_file(const char *path, int track_index, uint32_t start_byte);
 
 #endif

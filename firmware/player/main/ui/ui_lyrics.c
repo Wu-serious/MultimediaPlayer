@@ -7,6 +7,7 @@
 #include <strings.h>
 
 #include "sd_store.h"
+#include "esp_attr.h"
 
 /* 典型歌曲歌词 40~80 行，留一倍余量 */
 #define LYRIC_MAX_LINES   160
@@ -18,7 +19,7 @@ typedef struct {
     char    text[UI_LYRIC_TEXT_MAX];
 } lyric_line_t;
 
-static lyric_line_t s_lines[LYRIC_MAX_LINES];
+static EXT_RAM_BSS_ATTR lyric_line_t s_lines[LYRIC_MAX_LINES];   /* 16KB，放 PSRAM 省内部 RAM */
 static int          s_count = 0;
 static char         s_meta_title[64]  = "";
 static char         s_meta_artist[64] = "";
@@ -173,28 +174,16 @@ static bool parse_time_tag(const char *tag, int32_t *out_ms)
     return true;
 }
 
-ui_lyrics_status_t ui_lyrics_load_for_mp3(const char *mp3_name)
-{
-    s_count = 0;
-    s_meta_title[0] = '\0';
-    s_meta_artist[0] = '\0';
-    if (!mp3_name || !*mp3_name) {
-        return UI_LYRICS_NONE;
-    }
+static ui_lyrics_status_t parse_lrc_at(char *path, size_t path_cap, const char *base_only);
 
-    /* MP3 完整路径去掉扩展名，在同目录拼同名 .lrc（保证 MP3 与 LRC 同目录） */
-    char path[SD_STORE_PATH_LEN + 8];
-    snprintf(path, sizeof(path), "%s", mp3_name);
-    char *slash = strrchr(path, '/');
-    char *dot = strrchr(path, '.');
-    if (dot && (!slash || dot > slash)) {
-        *dot = '\0';
-    }
+static ui_lyrics_status_t parse_lrc_at(char *path, size_t path_cap, const char *base_only)
+{
+    (void)base_only;
     size_t base_len = strlen(path);
-    snprintf(path + base_len, sizeof(path) - base_len, ".lrc");
+    (void)base_len; (void)path_cap;
     FILE *fp = fopen(path, "rb");
-    if (!fp) {
-        snprintf(path + base_len, sizeof(path) - base_len, ".LRC");
+    if (!fp && base_only) {
+        snprintf(path, SD_STORE_PATH_LEN + 8, "%s.LRC", base_only);
         fp = fopen(path, "rb");
     }
     if (!fp) {
@@ -329,6 +318,33 @@ ui_lyrics_status_t ui_lyrics_load_for_mp3(const char *mp3_name)
     return UI_LYRICS_OK;
 }
 
+ui_lyrics_status_t ui_lyrics_load_lrc_path(const char *lrc_path_in)
+{
+    s_count = 0;
+    s_meta_title[0] = '\0';
+    s_meta_artist[0] = '\0';
+    if (!lrc_path_in || !*lrc_path_in) return UI_LYRICS_NONE;
+    char path[SD_STORE_PATH_LEN + 8];
+    snprintf(path, sizeof(path), "%s", lrc_path_in);
+    return parse_lrc_at(path, sizeof(path), NULL);
+}
+
+ui_lyrics_status_t ui_lyrics_load_for_mp3(const char *mp3_name)
+{
+    s_count = 0;
+    s_meta_title[0] = '\0';
+    s_meta_artist[0] = '\0';
+    if (!mp3_name || !*mp3_name) return UI_LYRICS_NONE;
+    char path[SD_STORE_PATH_LEN + 8];
+    snprintf(path, sizeof(path), "%s", mp3_name);
+    char *slash = strrchr(path, '/');
+    char *dot = strrchr(path, '.');
+    if (dot && (!slash || dot > slash)) *dot = '\0';
+    char base_only[SD_STORE_PATH_LEN + 8];
+    snprintf(base_only, sizeof(base_only), "%.*s.lrc", (int)(sizeof(base_only) - 5), path);
+    return parse_lrc_at(base_only, sizeof(base_only), base_only);
+}
+
 int ui_lyrics_index_at(int pos_ms)
 {
     int lo = 0, hi = s_count - 1, ans = -1;
@@ -343,3 +359,4 @@ int ui_lyrics_index_at(int pos_ms)
     }
     return ans;
 }
+

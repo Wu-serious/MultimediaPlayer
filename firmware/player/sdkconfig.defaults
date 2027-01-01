@@ -40,12 +40,18 @@ CONFIG_SPIRAM_MEMTEST=n
 CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
 # 小分配不再优先抢内部 RAM（默认 16384 会让 <16KB 的 malloc 先吃内部 RAM，
 # BT+WiFi 双栈后内部 RAM 不够分管理帧，wifi 报 m f probe req l=0）
-CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
+# W14 实机：1024 仍导致内部 RAM 余量不足（网易云页面+相册+蓝牙回连时
+# BT fixed_queue_new 拿不到 mutex 触发 assert、mbedtls 内部内存分配失败），
+# 改为 0：普通 malloc 一律优先 PSRAM，内部 RAM 留给 WiFi/BT/DMA/FreeRTOS 对象。
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
 # 给内部 RAM 留一点底，防止全被外部占满
 CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
 # 允许大块静态数组（.bss/.noinit）放 PSRAM
 CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
 CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y
+
+# ---- W14：主任务栈（ui_init 创建多屏 + PSRAM malloc 路径较深，默认 3584B 易溢出）----
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 
 # ---- 系统节拍 ----
 # 1 ms 一个 tick。默认 100 Hz 时 vTaskDelay(1) 就是 10 ms，
@@ -199,3 +205,25 @@ CONFIG_ESP_WIFI_DYNAMIC_RX_MGMT_BUFFER=y
 # CONFIG_ESP_WIFI_SLP_IRAM_OPT is not set
 
 CONFIG_ESP_TASK_WDT_TIMEOUT_S=10  # W10: 24MP 软解兜底约 5~7s，参考项目同为 10s
+
+# ---- W14：mbedTLS 内存改用默认 malloc（内部内存不足时可回落 PSRAM）----
+# 默认 INTERNAL 分配模式下，网易云 HTTPS 请求在内部 RAM 紧张时
+# mbedtls_ssl_setup 返回 -0x008D（ALLOC_FAILED），接口全部连接失败
+# CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC is not set
+CONFIG_MBEDTLS_DEFAULT_MEM_ALLOC=y
+
+# ---- W14: audio core isolation（在线播放免被 WiFi 下载抢占）----
+# WiFi/BT/lwIP 固定 core0；GMF 解码、HTTP/文件读取、codec 输出固定 core1 并提高优先级，
+# 避免浏览歌单（大 JSON/封面下载）时抢占音频任务造成欠载爆音
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+# CONFIG_LWIP_TCPIP_TASK_AFFINITY_NO_AFFINITY is not set
+CONFIG_GMF_IO_FILE_READER_TASK_CORE=1
+CONFIG_GMF_IO_FILE_READER_TASK_PRIORITY=9
+CONFIG_GMF_IO_HTTP_READER_TASK_CORE=1
+CONFIG_GMF_IO_HTTP_READER_TASK_PRIORITY=9
+CONFIG_GMF_IO_CODEC_DEV_TX_TASK_CORE=1
+CONFIG_GMF_IO_CODEC_DEV_TX_TASK_PRIORITY=9
+
+# ---- W14: codec out ring（输出环 16KB→64KB ≈370ms PCM，吸收解码/输出侧短暂停顿）----
+CONFIG_GMF_IO_CODEC_DEV_TX_IO_SIZE=8192
+CONFIG_GMF_IO_CODEC_DEV_TX_OUT_BUF_SIZE=65536

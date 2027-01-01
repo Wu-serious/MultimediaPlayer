@@ -9,8 +9,8 @@
 #   0x011000-0x012000  phy_init    4 KB  射频校准数据
 #   0x020000-0x420000  ota_0       4 MB  应用槽 A（按 0x10000 对齐）
 #   0x420000-0x820000  ota_1       4 MB  应用槽 B（OTA 写备用槽）
-#   0x820000-0xD20000  models      5 MB  语音模型区（W11~W13 使用）
-#   0xD20000-0x1000000 assets   2.875 MB  字库/UI 资源区
+#   0x820000-0x920000  models      1 MB  语音模型预留区（原 5 MB；W14 为容纳中/日/韩字库缩至 1 MB）
+#   0x920000-0x1000000 assets  6.875 MB  字库/UI 资源区（GB2312+日文假名/常用汉字+韩文常用音节）
 # 应用槽按 4 MB 预留：当前固件约 1.02 MB，留 15% 余量后单槽可用上限约 3.48 MB。
 
 # Name,     Type, SubType, Offset,    Size,     Flags
@@ -19,5 +19,5 @@ otadata,    data, ota,     0xf000,    0x2000,
 phy_init,   data, phy,     0x11000,   0x1000,
 ota_0,      app,  ota_0,   0x20000,   0x400000,
 ota_1,      app,  ota_1,   0x420000,  0x400000,
-models,     data, spiffs,  0x820000,  0x500000,
-assets,     data, spiffs,  0xd20000,  0x2e0000,
+models,     data, spiffs,  0x820000,  0x100000,
+assets,     data, spiffs,  0x920000,  0x6e0000,

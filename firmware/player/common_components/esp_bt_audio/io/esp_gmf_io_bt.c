@@ -22,6 +22,7 @@
 typedef struct {
     esp_gmf_io_t                  base;         /*!< The GMF bluetooth io handle */
     esp_bt_audio_stream_packet_t  packet;       /*!< Stream packet; data/size also hold discard scratch */
+    esp_bt_audio_stream_handle_t  packet_stream;/*!< W14: stream that owns the in-flight packet (survives clear_stream) */
     bool                          discard;      /*!< Discard writes instead of sending to stream */
     uint32_t                      pace_us;      /*!< Discard pace period in us, 0 to run free */
     int64_t                       pace_next_us; /*!< Time the next discarded frame is due */
@@ -201,12 +202,20 @@ static esp_gmf_err_io_t _bt_acquire_write(esp_gmf_io_handle_t handle, void *payl
     if (bt_io->discard) {
         return _bt_acquire_discard_packet(bt_io, pload, wanted_size);
     }
+    if (cfg->stream == NULL) {
+        /* W14：流已解绑（断链后 esp_bt_audio 即将销毁 stream），不再访问旧 stream 对象，直接丢弃 */
+        return _bt_acquire_discard_packet(bt_io, pload, wanted_size);
+    }
     if (_bt_owns_packet_data(bt_io)) {
         _bt_free_owned_packet_data(bt_io);
     }
     memset(&bt_io->packet, 0, sizeof(esp_bt_audio_stream_packet_t));
+    /* W14：记住本次 packet 所属的 stream 句柄。断链时上层会 clear_stream（cfg->stream=NULL）
+     * 以便后续 acquire 走丢弃；但已取到的 packet 仍必须还给原 stream 释放/计数。 */
+    bt_io->packet_stream = cfg->stream;
     esp_err_t ret = esp_bt_audio_stream_acquire_write(cfg->stream, &bt_io->packet, wanted_size);
     if (ret != ESP_OK) {
+        bt_io->packet_stream = NULL;
         ESP_LOGW(TAG, "Stream %p refused a write (ret=%d)", cfg->stream, ret);
         return _bt_acquire_discard_packet(bt_io, pload, wanted_size);
     }
@@ -229,9 +238,21 @@ static esp_gmf_err_io_t _bt_release_write(esp_gmf_io_handle_t handle, void *payl
     bt_io->packet.size = pload->valid_size;
     bt_io->packet.bad_frame = pload->meta_flag & ESP_GMF_META_FLAG_AUD_RECOVERY_PLC;
     bt_io->packet.is_done = pload->is_done;
-    esp_err_t ret = esp_bt_audio_stream_release_write(cfg->stream, &bt_io->packet, pdTICKS_TO_MS(block_ticks));
+    /* W14 关键修复：GMF 调用 release_write 传的是 portMAX_DELAY（永久阻塞）。耳机断链后 A2DP
+     * data_q 的消费任务已停，队列满时这里会永远卡住 → 管线任务停不下来 → stop 超时重试无限等
+     * → 音频任务永久卡死在 stop_bt_sync，之后所有点歌都没反应（实测）。
+     * 现在把等待钳到最多 200ms：超时即丢弃这一帧并释放缓冲，任务继续循环，能立刻响应 STOP。 */
+    int wait_ticks = block_ticks;
+    int max_ticks = pdMS_TO_TICKS(200);
+    if (wait_ticks < 0 || wait_ticks > max_ticks) wait_ticks = max_ticks;
+    esp_bt_audio_stream_handle_t st = bt_io->packet_stream;
+    bt_io->packet_stream = NULL;
+    esp_err_t ret = ESP_ERR_INVALID_STATE;
+    if (st) {
+        ret = esp_bt_audio_stream_release_write(st, &bt_io->packet, (uint32_t)pdTICKS_TO_MS(wait_ticks));
+    }
     if (ret != ESP_OK) {
-        ESP_LOGW(TAG, "Stream %p dropped a payload (ret=%d)", cfg->stream, ret);
+        ESP_LOGW(TAG, "Stream %p dropped a payload (ret=%d)", (void *)st, ret);
     }
     _bt_clear_payload(pload);
     memset(&bt_io->packet, 0, sizeof(esp_bt_audio_stream_packet_t));
@@ -307,6 +328,20 @@ esp_gmf_err_t esp_gmf_io_bt_set_stream(esp_gmf_io_handle_t io, esp_bt_audio_stre
         return ESP_GMF_ERR_FAIL;
     }
 
+    return ESP_GMF_ERR_OK;
+}
+
+esp_gmf_err_t esp_gmf_io_bt_clear_stream(esp_gmf_io_handle_t io)
+{
+    bt_io_stream_t *bt_io = NULL;
+    esp_gmf_err_t ret = _bt_writer_io(io, "Clear stream", &bt_io);
+    if (ret != ESP_GMF_ERR_OK) {
+        return ret;
+    }
+    bt_io_cfg_t *cfg = (bt_io_cfg_t *)OBJ_GET_CFG(io);
+    if (cfg) {
+        cfg->stream = NULL;
+    }
     return ESP_GMF_ERR_OK;
 }
 

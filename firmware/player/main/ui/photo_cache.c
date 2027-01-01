@@ -1,5 +1,8 @@
 #include "photo_cache.h"
 
+/* W14: PPA SRM 缩放开关（实测比软件 NN 慢，默认 0=关闭；代码保留在 photo_cache.c 内） */
+#define PC_USE_PPA_SCALE 0
+
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -7,7 +10,13 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_jpeg_dec.h"
+#include "esp_err.h"
 #include "driver/jpeg_decode.h"
+#if PC_USE_PPA_SCALE
+#include "driver/ppa.h"
+#endif
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #define TAG "photo_cache"
 
@@ -142,6 +151,334 @@ static void scale_nn(const uint16_t *src, uint32_t src_stride, uint32_t sw, uint
     }
 }
 
+
+static uint32_t pc_ms_now(void)
+{
+    return (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
+}
+
+/* PPA SRM 缩放：PPA scale 系数精度只有 1/16（frag 4bit），无法精确命中任意目标宽高，
+ * 所以先 PPA 缩到“>= 目标的最小 1/16 档位”中间图，再用最近邻微调到精确目标尺寸。
+ * 输出缓冲要求 64 字节对齐；目标很小时（缩略图）直接走软件更快。失败返回 false 由调用方回落软件。 */
+#define PC_PPA_MIN_OUT_PIXELS 100000u
+#if PC_USE_PPA_SCALE
+static ppa_client_handle_t s_ppa_srm = NULL;
+static bool s_ppa_disabled = false;
+
+static bool ppa_srm_scale(const uint16_t *src, uint32_t src_stride, uint32_t sw, uint32_t sh,
+                          uint16_t *dst, uint32_t dw, uint32_t dh)
+{
+    if (s_ppa_disabled || sw <= dw || sh <= dh) return false;
+    if (!s_ppa_srm) {
+        ppa_client_config_t cfg = {0};
+        cfg.oper_type = PPA_OPERATION_SRM;
+        cfg.max_pending_trans_num = 1;
+        cfg.data_burst_length = PPA_DATA_BURST_LENGTH_128;
+        if (ppa_register_client(&cfg, &s_ppa_srm) != ESP_OK || !s_ppa_srm) {
+            s_ppa_srm = NULL;
+            s_ppa_disabled = true;
+            ESP_LOGW(TAG, "PPA SRM client register failed, fallback to sw scale");
+            return false;
+        }
+    }
+    uint32_t kx = (uint32_t)(((uint64_t)dw * 16u + sw - 1u) / sw);
+    uint32_t ky = (uint32_t)(((uint64_t)dh * 16u + sh - 1u) / sh);
+    if (kx < 1) kx = 1;
+    if (ky < 1) ky = 1;
+    if (kx > 15 || ky > 15) return false;
+    uint32_t w_pp = (kx * sw) / 16u;
+    uint32_t h_pp = (ky * sh) / 16u;
+    if (w_pp < dw) w_pp = dw;
+    if (h_pp < dh) h_pp = dh;
+
+    bool direct = (w_pp == dw && h_pp == dh &&
+                   (((uintptr_t)dst & 63u) == 0) && (((dw * dh * 2u) & 63u) == 0));
+    uint8_t *ptmp = NULL;
+    uint32_t out_bytes;
+    if (direct) {
+        out_bytes = dw * dh * 2u;
+    } else {
+        out_bytes = (w_pp * h_pp * 2u + 63u) & ~63u;
+        ptmp = (uint8_t *)heap_caps_aligned_alloc(64, out_bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (!ptmp) return false;
+    }
+
+    ppa_srm_oper_config_t c = {0};
+    c.in.buffer = src;
+    c.in.pic_w = src_stride;
+    c.in.pic_h = sh;
+    c.in.block_w = sw;
+    c.in.block_h = sh;
+    c.in.srm_cm = PPA_SRM_COLOR_MODE_RGB565;
+    c.out.buffer = direct ? (void *)dst : (void *)ptmp;
+    c.out.buffer_size = out_bytes;
+    c.out.pic_w = direct ? dw : w_pp;
+    c.out.pic_h = direct ? dh : h_pp;
+    c.out.srm_cm = PPA_SRM_COLOR_MODE_RGB565;
+    c.rotation_angle = PPA_SRM_ROTATION_ANGLE_0;
+    c.scale_x = (float)kx / 16.0f;
+    c.scale_y = (float)ky / 16.0f;
+    c.alpha_update_mode = PPA_ALPHA_NO_CHANGE;
+    c.mode = PPA_TRANS_MODE_BLOCKING;
+
+    esp_err_t err = ppa_do_scale_rotate_mirror(s_ppa_srm, &c);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "PPA scale failed (%s), fallback to sw", esp_err_to_name(err));
+        s_ppa_disabled = true;
+        if (ptmp) heap_caps_free(ptmp);
+        return false;
+    }
+    if (!direct) {
+        scale_nn((const uint16_t *)ptmp, w_pp, w_pp, h_pp, dst, dw, dh);
+        heap_caps_free(ptmp);
+    }
+    return true;
+}
+
+#endif /* PC_USE_PPA_SCALE */
+
+static void scale_to(const uint16_t *src, uint32_t src_stride, uint32_t sw, uint32_t sh,
+                     uint16_t *dst, uint32_t dw, uint32_t dh, const char *what)
+{
+    uint32_t t0 = pc_ms_now();
+    bool ppa = false;
+#if PC_USE_PPA_SCALE
+    if ((uint64_t)dw * dh >= PC_PPA_MIN_OUT_PIXELS && (sw > dw || sh > dh)) {
+        ppa = ppa_srm_scale(src, src_stride, sw, sh, dst, dw, dh);
+    }
+#endif
+    if (!ppa) scale_nn(src, src_stride, sw, sh, dst, dw, dh);
+    uint32_t dt = pc_ms_now() - t0;
+    if (dt >= 3) {
+        ESP_LOGI(TAG, "scale %s %lux%lu->%lux%lu %s %lums", what ? what : "",
+                 (unsigned long)sw, (unsigned long)sh,
+                 (unsigned long)dw, (unsigned long)dh,
+                 ppa ? "ppa" : "sw", (unsigned long)dt);
+    }
+}
+
+/* ---------- 缩略图落盘缓存（/sdcard/photo_thumbs/t<hash>.thm） ---------- */
+#define PHOTO_THUMB_DIR    "photo_thumbs"
+#define PHOTO_THUMB_MAGIC  0x4D485452u   /* 'PTHM'+版本2：改算法时递增以作废旧缓存 */
+
+typedef struct {
+    uint32_t magic;
+    uint32_t src_size;
+    uint32_t src_mtime;
+    uint16_t w;
+    uint16_t h;
+    uint32_t data_len;
+    char     src_path[SD_STORE_PATH_LEN];
+} photo_thumb_hdr_t;
+
+static const char *pc_base_name(const char *p)
+{
+    const char *s = strrchr(p, '/');
+    return s ? s + 1 : p;
+}
+
+static uint32_t pc_fnv1a(const char *s)
+{
+    uint32_t h = 2166136261u;
+    while (s && *s) {
+        h ^= (uint8_t)*s++;
+        h *= 16777619u;
+    }
+    return h;
+}
+
+static void thumb_cache_path(const char *src_path, char *out, size_t cap)
+{
+    uint32_t h = pc_fnv1a(src_path);
+    snprintf(out, cap, "%s/%s/t%08lX.thm", SD_STORE_MOUNT_POINT, PHOTO_THUMB_DIR,
+             (unsigned long)h);
+}
+
+static bool thumb_cache_load(const char *path, uint32_t fsz, uint32_t mtime,
+                             uint16_t *dst, uint32_t tw, uint32_t th)
+{
+    char cp[128];
+    thumb_cache_path(path, cp, sizeof(cp));
+    FILE *fp = fopen(cp, "rb");
+    if (!fp) return false;
+    photo_thumb_hdr_t h;
+    bool ok = false;
+    if (fread(&h, 1, sizeof(h), fp) == sizeof(h) &&
+        h.magic == PHOTO_THUMB_MAGIC && h.src_size == fsz && h.src_mtime == mtime &&
+        h.w == (uint16_t)tw && h.h == (uint16_t)th &&
+        h.data_len == tw * th * 2u &&
+        strncmp(h.src_path, path, sizeof(h.src_path) - 1) == 0) {
+        ok = (fread(dst, 1, h.data_len, fp) == h.data_len);
+    }
+    fclose(fp);
+    return ok;
+}
+
+static void thumb_cache_save(const char *path, uint32_t fsz, uint32_t mtime,
+                             const uint16_t *src, uint32_t tw, uint32_t th)
+{
+    if (sd_store_ensure_dir(PHOTO_THUMB_DIR) != ESP_OK) return;
+    char cp[128], part[136];
+    thumb_cache_path(path, cp, sizeof(cp));
+    snprintf(part, sizeof(part), "%s.part", cp);
+    FILE *fp = fopen(part, "wb");
+    if (!fp) return;
+    photo_thumb_hdr_t h;
+    memset(&h, 0, sizeof(h));
+    h.magic = PHOTO_THUMB_MAGIC;
+    h.src_size = fsz;
+    h.src_mtime = mtime;
+    h.w = (uint16_t)tw;
+    h.h = (uint16_t)th;
+    h.data_len = tw * th * 2u;
+    strncpy(h.src_path, path, sizeof(h.src_path) - 1);
+    size_t n = h.data_len;
+    bool ok = (fwrite(&h, 1, sizeof(h), fp) == sizeof(h)) &&
+              (fwrite(src, 1, n, fp) == n);
+    if (fclose(fp) != 0) ok = false;
+    if (ok) {
+        remove(cp);
+        if (rename(part, cp) != 0) remove(part);
+    } else {
+        remove(part);
+    }
+}
+
+/* ---------- 全屏大图预览缓存（仅超大原图：/sdcard/photo_thumbs/p<hash>.pvw） ----------
+ * 12MP/24MP 原图无法硬件解码（输出 >5MB），每次打开都要软件解码 2.5~4.5s；
+ * 生成缩略图时本来已软解出 1/4 中间图，顺手按全屏尺寸（fit_dims）缩放存一份 RGB565 预览到 SD，
+ * 之后点开这些大图直接从 SD 读 0.6~0.77MB 原始像素（约 0.1~0.3s），不再重复解码。 */
+#define PHOTO_PREVIEW_MAGIC 0x31575650u   /* 'PVW1' */
+
+typedef struct {
+    uint32_t magic;
+    uint32_t src_size;
+    uint32_t src_mtime;
+    uint16_t w;
+    uint16_t h;
+    uint16_t src_w;
+    uint16_t src_h;
+    uint32_t data_len;
+    char     src_path[SD_STORE_PATH_LEN];
+} photo_prev_hdr_t;
+
+static void preview_cache_path(const char *src_path, char *out, size_t cap)
+{
+    uint32_t h = pc_fnv1a(src_path);
+    snprintf(out, cap, "%s/%s/p%08lX.pvw", SD_STORE_MOUNT_POINT, PHOTO_THUMB_DIR,
+             (unsigned long)h);
+}
+
+static bool preview_cache_load(const char *path, uint32_t fsz, uint32_t mtime,
+                               uint8_t *dst, uint32_t cap_bytes,
+                               uint32_t *w_out, uint32_t *h_out,
+                               uint32_t *sw_out, uint32_t *sh_out)
+{
+    char cp[128];
+    preview_cache_path(path, cp, sizeof(cp));
+    FILE *fp = fopen(cp, "rb");
+    if (!fp) return false;
+    photo_prev_hdr_t h;
+    bool ok = false;
+    if (fread(&h, 1, sizeof(h), fp) == sizeof(h) &&
+        h.magic == PHOTO_PREVIEW_MAGIC && h.src_size == fsz && h.src_mtime == mtime &&
+        h.w > 0 && h.h > 0 && h.w <= PHOTO_MAX_W && h.h <= PHOTO_MAX_H &&
+        h.data_len == (uint32_t)h.w * h.h * 2u && h.data_len <= cap_bytes &&
+        strncmp(h.src_path, path, sizeof(h.src_path) - 1) == 0) {
+        ok = (fread(dst, 1, h.data_len, fp) == h.data_len);
+        if (ok) {
+            if (w_out) *w_out = h.w;
+            if (h_out) *h_out = h.h;
+            if (sw_out) *sw_out = h.src_w;
+            if (sh_out) *sh_out = h.src_h;
+        }
+    }
+    fclose(fp);
+    return ok;
+}
+
+static void preview_cache_save(const char *path, uint32_t fsz, uint32_t mtime,
+                               const uint16_t *src, uint32_t w, uint32_t h,
+                               uint32_t src_w, uint32_t src_h)
+{
+    if (sd_store_ensure_dir(PHOTO_THUMB_DIR) != ESP_OK) return;
+    char cp[128], part[136];
+    preview_cache_path(path, cp, sizeof(cp));
+    snprintf(part, sizeof(part), "%s.part", cp);
+    FILE *fp = fopen(part, "wb");
+    if (!fp) return;
+    photo_prev_hdr_t hd;
+    memset(&hd, 0, sizeof(hd));
+    hd.magic = PHOTO_PREVIEW_MAGIC;
+    hd.src_size = fsz;
+    hd.src_mtime = mtime;
+    hd.w = (uint16_t)w;
+    hd.h = (uint16_t)h;
+    hd.src_w = (uint16_t)src_w;
+    hd.src_h = (uint16_t)src_h;
+    hd.data_len = w * h * 2u;
+    strncpy(hd.src_path, path, sizeof(hd.src_path) - 1);
+    bool ok = (fwrite(&hd, 1, sizeof(hd), fp) == sizeof(hd)) &&
+              (fwrite(src, 1, hd.data_len, fp) == hd.data_len);
+    if (fclose(fp) != 0) ok = false;
+    if (ok) {
+        remove(cp);
+        if (rename(part, cp) != 0) remove(part);
+    } else {
+        remove(part);
+    }
+}
+
+/* 硬件整张解码回退（仅缩略图软件缩放解码失败时使用） */
+static photo_status_t thumb_hw_decode(const uint8_t *src, size_t fsz,
+                                      uint32_t sw, uint32_t sh,
+                                      uint16_t *dst, uint32_t tw, uint32_t th)
+{
+    uint32_t hw_pw = (sw + 15u) & ~15u;
+    uint32_t hw_ph = (sh + 15u) & ~15u;
+    uint64_t hw_need = (uint64_t)hw_pw * hw_ph * 2u;
+    if (hw_need == 0 || hw_need > HW_JPEG_MAX_OUT) return PHOTO_ERR_TOO_LARGE;
+    if (!s_hw_jpeg) {
+        jpeg_decode_engine_cfg_t ecfg = {0};
+        ecfg.intr_priority = 0;
+        ecfg.timeout_ms = 3000;
+        if (jpeg_new_decoder_engine(&ecfg, &s_hw_jpeg) != ESP_OK) s_hw_jpeg = NULL;
+    }
+    if (!s_hw_jpeg) return PHOTO_ERR_CORRUPT;
+    uint8_t *hwbuf = (uint8_t *)heap_caps_aligned_alloc(64, (size_t)hw_need,
+                                                       MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!hwbuf) return PHOTO_ERR_NOMEM;
+    jpeg_decode_cfg_t dcfg = {0};
+    dcfg.output_format = JPEG_DECODE_OUT_FORMAT_RGB565;
+    dcfg.rgb_order = HW_JPEG_RGB_ORDER;
+    dcfg.conv_std = JPEG_YUV_RGB_CONV_STD_BT601;
+    uint32_t out_size = 0;
+    esp_err_t err = jpeg_decoder_process(s_hw_jpeg, &dcfg, (void *)src, (uint32_t)fsz,
+                                         hwbuf, (uint32_t)hw_need, &out_size);
+    if (err == ESP_OK) {
+        scale_nn((const uint16_t *)hwbuf, hw_pw, sw, sh, dst, tw, th);
+        heap_caps_free(hwbuf);
+        return PHOTO_OK;
+    }
+    heap_caps_free(hwbuf);
+    return PHOTO_ERR_CORRUPT;
+}
+
+/* 缩略图解码尺寸候选：按 2 的幂次缩放解码（1/4 / 1/8 / 1/2 / 1），要求不小于缩略图且不超缓冲上限 */
+static bool thumb_try_dim(uint32_t sw, uint32_t sh, uint32_t tw, uint32_t th, int f,
+                          uint32_t *cw, uint32_t *ch)
+{
+    uint32_t w = (f == 1) ? sw : mul8_ceil(sw / (uint32_t)f);
+    uint32_t h = (f == 1) ? sh : mul8_ceil(sh / (uint32_t)f);
+    if (w > sw) w = sw;
+    if (h > sh) h = sh;
+    if (f != 1 && (w < tw || h < th)) return false;   /* 缩放后比缩略图还小：不选，避免放大 */
+    if ((uint64_t)w * h * 2u > PHOTO_TMP_MAX_BYTES) return false;
+    *cw = w;
+    *ch = h;
+    return true;
+}
+
 /* 渐进式 JPEG（SOF2/SOF6/SOF10/SOF14）软件解码路径在缩略图缩放下极慢/卡死，直接判为不支持 */
 static bool jpeg_is_progressive(const uint8_t *src, int len)
 {
@@ -258,6 +595,24 @@ static photo_status_t decode_path_to_buf(const char *path, uint8_t *dst,
     if (st.st_size <= 0) return PHOTO_ERR_CORRUPT;
     if ((uint64_t)st.st_size > PHOTO_SRC_MAX_BYTES) return PHOTO_ERR_TOO_LARGE;
     size_t fsz = (size_t)st.st_size;
+    uint32_t mtime = (uint32_t)st.st_mtime;
+
+    /* 超大原图预览缓存命中：直接读 SD 的 800x480 RGB565，免软解 */
+    {
+        uint32_t pw = 0, ph = 0, psw = 0, psh = 0;
+        uint32_t pt0 = pc_ms_now();
+        if (preview_cache_load(path, (uint32_t)fsz, mtime, dst, PHOTO_SLOT_BYTES,
+                               &pw, &ph, &psw, &psh)) {
+            ESP_LOGI(TAG, "preview hit %s %lux%lu %lums", pc_base_name(path),
+                     (unsigned long)pw, (unsigned long)ph,
+                     (unsigned long)(pc_ms_now() - pt0));
+            *out_w = pw;
+            *out_h = ph;
+            if (orig_w) *orig_w = psw;
+            if (orig_h) *orig_h = psh;
+            return PHOTO_OK;
+        }
+    }
 
     uint8_t *src = heap_caps_malloc(fsz, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!src) return PHOTO_ERR_NOMEM;
@@ -334,8 +689,8 @@ static photo_status_t decode_path_to_buf(const char *path, uint8_t *dst,
                     esp_err_t err = jpeg_decoder_process(s_hw_jpeg, &dcfg, src, (uint32_t)fsz,
                                                          hwbuf, (uint32_t)hw_alloc, &out_size);
                     if (err == ESP_OK) {
-                        scale_nn((const uint16_t *)hwbuf, hw_pw, sw, sh,
-                                 (uint16_t *)dst, ow, oh);
+                        scale_to((const uint16_t *)hwbuf, hw_pw, sw, sh,
+                                 (uint16_t *)dst, ow, oh, "photo");
                         heap_caps_free(hwbuf);
                         heap_caps_free(src);
                         *out_w = ow;
@@ -432,15 +787,23 @@ static photo_status_t decode_path_to_buf(const char *path, uint8_t *dst,
     if (cand_w == ow && cand_h == oh) {
         memcpy(dst, tmp, tmp_len);   /* 尺寸正好，直接拷贝 */
     } else {
-        scale_nn((const uint16_t *)tmp, cand_w, cand_w, cand_h, (uint16_t *)dst, ow, oh);
+        scale_to((const uint16_t *)tmp, cand_w, cand_w, cand_h, (uint16_t *)dst, ow, oh, "photo");
     }
     heap_caps_free(tmp);
+    /* 超大原图（硬件解码输出 >5MB，走了软件解码）：把结果存为全屏预览缓存，下次秒开 */
+    if (hw_need > HW_JPEG_MAX_OUT) {
+        preview_cache_save(path, (uint32_t)fsz, mtime, (const uint16_t *)dst, ow, oh, sw, sh);
+    }
     *out_w = ow;
     *out_h = oh;
     return PHOTO_OK;
 }
 
-/* 相册目录缩略图：硬解/软解整张后最近邻缩到 tw×th */
+/* 相册目录缩略图：W14 优化
+ *  1) 落盘缓存命中直接读回（免读源文件/免解码）；
+ *  2) 未命中：优先软件 2 的幂次缩放解码（1/4，超出缓冲上限才 1/8），不再先硬解整张；
+ *     软解失败才回退硬件整张解码；
+ *  3) 解码结果 NN 到 tw×th（目标很小不走 PPA）并写回落盘缓存。 */
 photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
                                       uint32_t tw, uint32_t th)
 {
@@ -450,6 +813,14 @@ photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
     if (st.st_size <= 0) return PHOTO_ERR_CORRUPT;
     if ((uint64_t)st.st_size > PHOTO_SRC_MAX_BYTES) return PHOTO_ERR_TOO_LARGE;
     size_t fsz = (size_t)st.st_size;
+    uint32_t mtime = (uint32_t)st.st_mtime;
+    uint32_t t_start = pc_ms_now();
+
+    if (thumb_cache_load(path, (uint32_t)fsz, mtime, dst, tw, th)) {
+        ESP_LOGI(TAG, "thumb hit %s %lums", pc_base_name(path),
+                 (unsigned long)(pc_ms_now() - t_start));
+        return PHOTO_OK;
+    }
 
     uint8_t *src = heap_caps_malloc(fsz, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!src) return PHOTO_ERR_NOMEM;
@@ -471,65 +842,39 @@ photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
         return PHOTO_ERR_CORRUPT;
     }
 
-    /* 硬件优先 */
+    /* 中小图（硬件整张解码输出 ≤5MB）：硬件解码更快，优先硬件（实测 1080p 约 120ms，
+     * 比软件 1/4 解码 300ms 快一倍多）。超大原图（12MP/24MP）硬件整张放不下，
+     * 直接软件按 1/8 缩放解码（像素量再降 4 倍），1/8 不满足条件再退 1/4、1/2、原尺寸。 */
     uint32_t hw_pw = (sw + 15u) & ~15u;
     uint32_t hw_ph = (sh + 15u) & ~15u;
     uint64_t hw_need = (uint64_t)hw_pw * hw_ph * 2u;
     if (hw_need > 0 && hw_need <= HW_JPEG_MAX_OUT) {
-        if (!s_hw_jpeg) {
-            jpeg_decode_engine_cfg_t ecfg = {0};
-            ecfg.intr_priority = 0;
-            ecfg.timeout_ms = 3000;
-            if (jpeg_new_decoder_engine(&ecfg, &s_hw_jpeg) != ESP_OK) s_hw_jpeg = NULL;
-        }
-        if (s_hw_jpeg) {
-            uint8_t *hwbuf = (uint8_t *)heap_caps_aligned_alloc(64, (size_t)hw_need,
-                                                               MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-            if (hwbuf) {
-                jpeg_decode_cfg_t dcfg = {0};
-                dcfg.output_format = JPEG_DECODE_OUT_FORMAT_RGB565;
-                dcfg.rgb_order = HW_JPEG_RGB_ORDER;
-                dcfg.conv_std = JPEG_YUV_RGB_CONV_STD_BT601;
-                uint32_t out_size = 0;
-                esp_err_t err = jpeg_decoder_process(s_hw_jpeg, &dcfg, src, (uint32_t)fsz,
-                                                     hwbuf, (uint32_t)hw_need, &out_size);
-                if (err == ESP_OK) {
-                    scale_nn((const uint16_t *)hwbuf, hw_pw, sw, sh, dst, tw, th);
-                    heap_caps_free(hwbuf);
-                    heap_caps_free(src);
-                    return PHOTO_OK;
-                }
-                heap_caps_free(hwbuf);
-            }
+        photo_status_t hwres = thumb_hw_decode(src, fsz, sw, sh, dst, tw, th);
+        if (hwres == PHOTO_OK) {
+            heap_caps_free(src);
+            thumb_cache_save(path, (uint32_t)fsz, mtime, dst, tw, th);
+            ESP_LOGI(TAG, "thumb gen %s hw %lux%lu->%lux%lu %lums", pc_base_name(path),
+                     (unsigned long)sw, (unsigned long)sh,
+                     (unsigned long)tw, (unsigned long)th, (unsigned long)(pc_ms_now() - t_start));
+            return PHOTO_OK;
         }
     }
 
-    /* 软件兜底：取最大 2 的幂次缩放（中间尺寸仍 ≥ 缩略图且 ≤ 上限） */
-    uint32_t cand_w = 0, cand_h = 0;
     int divisor = 0;
-    /* W12: 1/8 软件缩放在本板 CPU0/WiFi 场景下异常慢，统一限制最深 1/4 */
-    for (int f = 4; f >= 1; f >>= 1) {
-        uint32_t cw, ch;
-        if (f == 1) {
-            cw = sw; ch = sh;
-        } else {
-            cw = mul8_ceil(sw / (uint32_t)f);
-            ch = mul8_ceil(sh / (uint32_t)f);
-            if (cw > sw) cw = sw;
-            if (ch > sh) ch = sh;
-        }
-        if (cw >= tw && ch >= th &&
-            (uint64_t)cw * ch * 2u <= PHOTO_TMP_MAX_BYTES) {
-            cand_w = cw; cand_h = ch; divisor = f;
-            break;
-        }
-    }
-    if (divisor == 0) {
+    uint32_t cand_w = 0, cand_h = 0;
+    /* 超大原图：软件缩放解码。优先 1/4（2027-01-01 实测 1/8 反而更慢：12MP 4.7s vs 3.6s，
+     * 与 W12 记录一致）；1/4 超出中间缓冲上限时才退 1/8，再退 1/2、原尺寸 */
+    if (thumb_try_dim(sw, sh, tw, th, 4, &cand_w, &cand_h)) divisor = 4;
+    else if (thumb_try_dim(sw, sh, tw, th, 8, &cand_w, &cand_h)) divisor = 8;
+    else if (thumb_try_dim(sw, sh, tw, th, 2, &cand_w, &cand_h)) divisor = 2;
+    else if (thumb_try_dim(sw, sh, tw, th, 1, &cand_w, &cand_h)) divisor = 1;
+    if (!divisor) {
         heap_caps_free(src);
         return PHOTO_ERR_TOO_LARGE;
     }
+
     size_t tmp_len = (size_t)cand_w * cand_h * 2u;
-    uint8_t *tmp = heap_caps_aligned_alloc(16, tmp_len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    uint8_t *tmp = heap_caps_aligned_alloc(64, tmp_len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!tmp) {
         heap_caps_free(src);
         return PHOTO_ERR_NOMEM;
@@ -543,17 +888,40 @@ photo_status_t photo_cache_make_thumb(const char *path, uint16_t *dst,
     } else {
         res = jpeg_decode_once(src, (int)fsz, true, cand_w, cand_h, tmp, tmp_len, &olen, NULL, NULL);
     }
-    heap_caps_free(src);
+    if (res == PHOTO_OK && olen != (uint32_t)cand_w * cand_h * 2u) res = PHOTO_ERR_CORRUPT;
+
     if (res != PHOTO_OK) {
+        /* 软件缩放解码失败：回退硬件整张解码 */
         heap_caps_free(tmp);
+        res = thumb_hw_decode(src, fsz, sw, sh, dst, tw, th);
+        heap_caps_free(src);
+        if (res == PHOTO_OK) thumb_cache_save(path, (uint32_t)fsz, mtime, dst, tw, th);
+        ESP_LOGI(TAG, "thumb %s hwfallback %s %lums", pc_base_name(path),
+                 res == PHOTO_OK ? "ok" : "fail", (unsigned long)(pc_ms_now() - t_start));
         return res;
     }
-    if (olen != (uint32_t)cand_w * cand_h * 2u) {
-        heap_caps_free(tmp);
-        return PHOTO_ERR_CORRUPT;
+    heap_caps_free(src);
+
+    scale_to((const uint16_t *)tmp, cand_w, cand_w, cand_h, dst, tw, th, "thumb");
+    /* 超大原图（硬件解码放不下）：顺带生成全屏预览缓存，之后全屏打开不再重复软解 */
+    if (hw_need > HW_JPEG_MAX_OUT && tmp) {
+        uint32_t pw = 0, ph = 0;
+        fit_dims(sw, sh, &pw, &ph);
+        if (pw > 0 && ph > 0 && pw <= PHOTO_MAX_W && ph <= PHOTO_MAX_H) {
+            size_t pv_len = (size_t)pw * ph * 2u;
+            uint16_t *pv = heap_caps_aligned_alloc(64, pv_len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+            if (pv) {
+                scale_nn((const uint16_t *)tmp, cand_w, cand_w, cand_h, pv, pw, ph);
+                preview_cache_save(path, (uint32_t)fsz, mtime, pv, pw, ph, sw, sh);
+                heap_caps_free(pv);
+            }
+        }
     }
-    scale_nn((const uint16_t *)tmp, cand_w, cand_w, cand_h, dst, tw, th);
     heap_caps_free(tmp);
+    thumb_cache_save(path, (uint32_t)fsz, mtime, dst, tw, th);
+    ESP_LOGI(TAG, "thumb gen %s div=%d %lux%lu->%lux%lu %lums", pc_base_name(path),
+             divisor, (unsigned long)sw, (unsigned long)sh,
+             (unsigned long)tw, (unsigned long)th, (unsigned long)(pc_ms_now() - t_start));
     return PHOTO_OK;
 }
 

@@ -22,6 +22,7 @@ void ui_lyrics_reset(void);
 /* 加载与 mp3_path（MP3 完整路径）同目录同名的 .lrc：
    查找 <mp3 所在目录>/<base>.lrc 与 .LRC；仅接受 UTF-8（可带 BOM） */
 ui_lyrics_status_t ui_lyrics_load_for_mp3(const char *mp3_path);
+ui_lyrics_status_t ui_lyrics_load_lrc_path(const char *lrc_path);
 
 int ui_lyrics_count(void);
 
@@ -31,6 +32,7 @@ int ui_lyrics_index_at(int pos_ms);
 
 /* 取第 idx 行文本；越界返回 NULL */
 const char *ui_lyrics_line(int idx);
+
 
 /* LRC 元数据标签 [ti:歌名] / [ar:歌手]（UTF-8，未出现或加载失败时为空串） */
 const char *ui_lyrics_title(void);

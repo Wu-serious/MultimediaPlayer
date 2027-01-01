@@ -76,6 +76,7 @@ typedef struct {
     esp_a2d_cie_sbc_t                 sbc;                /*!< Negotiated SBC codec capabilities/config */
     EventGroupHandle_t                events;             /*!< Event group used for task synchronization */
     TaskHandle_t                      task;               /*!< FreeRTOS task handle for send task */
+    bool                              stop_deferred;      /*!< W14: stop 时任务未按时退出，事件组延迟释放 */
     uint8_t                           core_id;            /*!< Send task core ID (0 or 1) */
     uint8_t                           prio;               /*!< Send task priority */
     uint32_t                          stack_size;         /*!< Send task stack size in bytes */
@@ -836,14 +837,23 @@ static void a2dp_src_stop_send()
 
     if (a2dp_src->events) {
         xEventGroupSetBits(a2dp_src->events, A2DP_SRC_EVT_EXITING);
-        xEventGroupWaitBits(a2dp_src->events, A2DP_SRC_EVT_EXITED,
-                            pdTRUE, pdTRUE, pdMS_TO_TICKS(2000));
-        if (a2dp_src->task) {
-            vTaskDelete(a2dp_src->task);
+        EventBits_t bits = xEventGroupWaitBits(a2dp_src->events, A2DP_SRC_EVT_EXITED,
+                                               pdTRUE, pdTRUE, pdMS_TO_TICKS(5000));
+        if (bits & A2DP_SRC_EVT_EXITED) {
+            vEventGroupDelete(a2dp_src->events);
+            a2dp_src->events = NULL;
             a2dp_src->task = NULL;
+            a2dp_src->stop_deferred = false;
+        } else {
+            /* W14 fix: 发送任务被底层阻塞（断链时 BTC 队列满/L2CAP 清理）且 5s 内未退出时，
+             * 绝不能 vTaskDelete——若任务此刻持有 FreeRTOS 自旋锁/OSI 锁，锁会被永久泄漏，
+             * 其他 CPU 任何进入临界区的任务都会自旋到中断看门狗超时（实测关耳机必现重启）。
+             * 保留事件组与任务句柄：任务在下层调用返回后会看到 EXITING 位自行退出并置 EXITED，
+             * 下次 stop/start 再做真正的清理。 */
+            ESP_LOGE(TAG, "A2DP src send task not exiting in 5s, defer cleanup (task=%p)",
+                     (void *)a2dp_src->task);
+            a2dp_src->stop_deferred = true;
         }
-        vEventGroupDelete(a2dp_src->events);
-        a2dp_src->events = NULL;
     }
 }
 
@@ -860,6 +870,10 @@ static esp_err_t a2dp_src_start_send(void)
             ESP_LOGE(TAG, "Failed to create A2DP src event group");
             return ESP_ERR_NO_MEM;
         }
+    }
+    if (a2dp_src->stop_deferred && a2dp_src->task) {
+        /* W14: 上次 stop 时任务尚未退出——这里不新建任务也不删旧任务，复用原任务 */
+        ESP_LOGW(TAG, "start_send with deferred cleanup: reuse task=%p", (void *)a2dp_src->task);
     }
     if (!a2dp_src->task) {
         BaseType_t ret = pdFAIL;

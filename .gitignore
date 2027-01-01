@@ -28,3 +28,6 @@ __pycache__/
 #   enableCCache 等构建必需配置（idf.currentSetup/idf.port 为本机值，换机需重设）。
 # - 保留 dependencies.lock 入库：锁定组件版本，保证可复现构建。
 # - sdkconfig 由 firmware/player/.gitignore 忽略；sdkconfig.defaults 入库。
+
+# W14 本地 token 编译配置（不入库）
+**/om_local_cfg.h

@@ -40,6 +40,7 @@ typedef struct _classic_stream {
     esp_bt_audio_stream_base_t                  base;         /*!< Base stream information */
     uint32_t                                    conn_handle;  /*!< Connection handle */
     const bt_audio_classic_stream_data_ops_t   *data_ops;    /*!< Profile-specific data buffer operations */
+    volatile int                                out_writes;   /*!< W14: outstanding acquired-write packets (destroy waits for 0) */
 } bt_audio_classic_stream_t;
 
 /**

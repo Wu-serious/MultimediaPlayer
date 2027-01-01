@@ -161,6 +161,7 @@ static esp_err_t bt_audio_classic_stream_acquire_write(esp_bt_audio_stream_handl
             packet->data = stream->data_ops->audio_buff_get_data(hf_buf);
             packet->size = wanted_size;
             packet->data_owner = hf_buf;
+            stream->out_writes++;
             break;
         }
         case ESP_BT_AUDIO_STREAM_PROFILE_CLASSIC_A2DP: {
@@ -175,6 +176,7 @@ static esp_err_t bt_audio_classic_stream_acquire_write(esp_bt_audio_stream_handl
             packet->data = a2dp_buf->data;
             packet->size = wanted_size;
             packet->data_owner = a2dp_buf;
+            stream->out_writes++;
 #endif  /* CONFIG_BT_A2DP_ENABLE */
             break;
         }
@@ -188,12 +190,14 @@ static esp_err_t bt_audio_classic_stream_acquire_write(esp_bt_audio_stream_handl
 static esp_err_t bt_audio_classic_stream_release_write(esp_bt_audio_stream_handle_t handle, esp_bt_audio_stream_packet_t *packet, uint32_t wait_ms)
 {
     esp_err_t ret = ESP_OK;
+    bool counted = false;
     bt_audio_classic_stream_t *stream = (bt_audio_classic_stream_t *)handle;
     if (!stream || !packet || !packet->data_owner) {
         ESP_LOGE(TAG, "Invalid args: stream=%p, packet=%p, packet->data_owner=%p", stream, packet, packet->data_owner);
         ret = ESP_ERR_INVALID_ARG;
         goto exit;
     }
+    counted = true;   /* W14：在队列发送真正结束后才递减（见 exit 处），否则 destroy 可能在 xQueueSend 中途释放队列 */
 
     if (!stream->conn_handle || stream->base.direction != ESP_BT_AUDIO_STREAM_DIR_SOURCE) {
         ESP_LOGE(TAG, "Invalid state: conn_handle=%p, direction=%d", stream->conn_handle, stream->base.direction);
@@ -215,6 +219,8 @@ static esp_err_t bt_audio_classic_stream_release_write(esp_bt_audio_stream_handl
 #ifdef CONFIG_BT_A2DP_ENABLE
             esp_a2d_audio_buff_t *a2dp_buf = (esp_a2d_audio_buff_t *)packet->data_owner;
             a2dp_buf->data_len = packet->size;
+            /* W14：队列等待上限 200ms（调用方可能传 portMAX_DELAY，断链后队列无消费者会永久卡死） */
+            if (wait_ms > 200) wait_ms = 200;
             ret = xQueueSend(stream->base.data_q, packet, pdMS_TO_TICKS(wait_ms)) == pdTRUE ? ESP_OK : ESP_ERR_TIMEOUT;
 #endif  /* CONFIG_BT_A2DP_ENABLE */
             break;
@@ -230,6 +236,9 @@ exit:
         bt_audio_classic_stream_free_data(stream, packet->data_owner);
         packet->data_owner = NULL;
         packet->data = NULL;
+    }
+    if (counted && stream) {
+        stream->out_writes--;   /* W14：与 acquire_write 配对——必须在 xQueueSend 完成后才递减 */
     }
     return ret;
 }
@@ -266,6 +275,19 @@ void bt_audio_classic_stream_destroy(bt_audio_classic_stream_t *stream)
 {
     ESP_LOGI(TAG, "stream release %p", stream);
     if (stream) {
+        /* W14 fix: GMF io_bt 写任务可能刚 acquire_write 拿到包还没 release——
+         * 此刻直接删队列/对象会让它在 xQueueSend 上访问已释放内存（FreeRTOS 锁被写坏，
+         * 其他 CPU 临界区自旋到中断看门狗超时重启）。先等在途写清零；等不到就延迟销毁（泄漏优于崩溃）。 */
+        if (stream->out_writes > 0) {
+            for (int w = 0; w < 300 && stream->out_writes > 0; w++) {
+                vTaskDelay(pdMS_TO_TICKS(10));
+            }
+        }
+        if (stream->out_writes > 0) {
+            ESP_LOGE(TAG, "destroy deferred: %d outstanding write(s), keep stream %p",
+                     stream->out_writes, (void *)stream);
+            return;
+        }
         esp_bt_audio_stream_packet_t msg = {0};
         if (stream->base.data_q) {
             while (xQueueReceive(stream->base.data_q, &msg, 0) == pdTRUE) {

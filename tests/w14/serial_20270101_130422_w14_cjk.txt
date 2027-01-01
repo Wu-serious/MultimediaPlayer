@@ -1,0 +1,681 @@
+# serial_logger: port=COM7 baud=115200 started=2027-01-01T13:04:22
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00100000
+I (101) boot:  6 assets           Unknown data     01 82 00920000 006e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402d0020 size=dd60ch (906764) map
+I (261) esp_image: segment 1: paddr=000fd634 vaddr=2f000000 size=029e4h ( 10724) load
+I (264) esp_image: segment 2: paddr=00100020 vaddr=40000020 size=2cccb4h (2935988) map
+I (719) esp_image: segment 3: paddr=003cccdc vaddr=2f0029e4 size=16e74h ( 93812) load
+I (738) esp_image: segment 4: paddr=003e3b58 vaddr=2f019880 size=06e88h ( 28296) load
+I (751) boot: Loaded app from partition at offset 0x20000
+I (752) boot: Disabling RNG early entropy source...
+I (763) oct_psram: vendor id    : 0x0d (AP)
+I (763) oct_psram: Latency      : 0x01 (Fixed)
+I (763) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (764) oct_psram: dev id       : 0x03 (generation 4)
+I (768) oct_psram: density      : 0x05 (128 Mbit)
+I (773) oct_psram: good-die     : 0x06 (Pass)
+I (777) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (782) oct_psram: BurstType    : 0x00 ( Wrap)
+I (786) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (790) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (795) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (800) oct_psram: DriveStrength: 0x00 (1/1)
+I (804) MSPI Timing: Enter psram timing tuning
+I (956) esp_psram: Found 16MB PSRAM device
+I (956) esp_psram: Speed: 250MHz
+I (957) oct_psram: psram CS IO is dedicated
+I (957) cpu_start: Multicore app
+I (970) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (970) cpu_start: Pro cpu start user code
+I (970) cpu_start: cpu freq: 320000000 Hz
+I (972) app_init: Application information:
+I (976) app_init: Project name:     player
+I (980) app_init: App version:      0.6.0
+I (983) app_init: Compile time:     Dec 31 2026 20:42:55
+I (988) app_init: ELF file SHA256:  9223ed537...
+I (993) app_init: ESP-IDF:          v6.1-dirty
+I (997) efuse_init: Min chip rev:     v0.0
+I (1001) efuse_init: Max chip rev:     v0.99 
+I (1005) efuse_init: Chip rev:         v0.0
+I (1009) heap_init: Initializing. RAM available for dynamic allocation:
+I (1015) heap_init: At 2F032790 len 00048820 (290 KiB): RAM
+I (1020) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1026) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1031) esp_psram: Adding pool of 16221K of PSRAM memory to heap allocator
+I (1038) spi_flash: detected chip: generic
+I (1042) spi_flash: flash io: qio
+I (1045) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1051) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1058) oct_psram: psram CS IO is dedicated
+I (1062) coexist: coex firmware version: a830d28
+I (1066) coexist: coexist rom version cdcf52b
+I (1070) main_task: Started on CPU0
+I (1081) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1081) main_task: Calling app_main()
+I (1102) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (1109) S31-Korvo: RGB LCD initialized
+I (1110) esp_lvgl:adapter: Decoder initialized successfully
+I (1110) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1115) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1118) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1125) esp_lvgl:bridge: Initializing hardware resources
+I (1130) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1137) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1142) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1147) S31-Korvo: GT1151 touch initialized
+W (1151) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1161) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1170) esp_lvgl:adapter: LVGL task started successfully
+I (1189) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1189) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1193) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1198) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1204) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1210) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1279) ui_fonts: loaded font sc16.bin: 1339376 bytes, line_height=21
+I (1344) ui_fonts: loaded font sc22.bin: 2403648 bytes, line_height=28
+I (1406) ui_fonts: loaded font sc12.bin: 851752 bytes, line_height=15
+I (1469) ui_fonts: loaded font sc14.bin: 1081680 bytes, line_height=18
+I (1553) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1637) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1637) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+[UI] fonts done, stack_hwm=7156
+[UI] loading done, stack_hwm=7092
+[UI] home done, stack_hwm=6932
+[UI] all screens done, stack_hwm=6932
+W (1704) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1705) S31-Korvo: Audio I2S initialized
+I (1708) BTDM_INIT: BTDM version [39ed4dc]
+W (1710) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1725) BREDR_INIT: BT controller compile version [beae498]
+I (1792) BTDM_INIT: BTDM controller init OK
+I (1793) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (1859) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (1938) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (1938) BT_AUD_AVRC_CT: CT init success
+W (1939) BT_BTC: A2DP Enable with AVRC
+W (1941) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (1952) BT_AUD_HOST_BDROID: GAP event: 10
+I (1953) BT_AUD_HOST_BDROID: GAP event: 10
+I (1957) BT_AUD_HOST_BDROID: GAP event: 10
+I (1961) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1966) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (1971) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (1976) BT_AUD_A2D_SRC: A2DP source initialized
+I (1981) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=1)
+[RES] url from NVS cache: https://192.168.43.130:8443/manifest.json
+[OM] cookie loaded from NVS (787 bytes)
+[OM] init base=https://192.168.43.130:8444 has_cookie=1 hist=0 recent=0
+[OM] WiFi 未连接，无法联网
+[OM] 账号校验请求失败（网络或接口不可达）
+I (2019) main_task: Returned from app_main()
+I (2057) ES8389: Work in Slave mode
+I (2064) ES8389: Clock source: BCLK PIN
+I (2074) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (2074) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (2074) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (2085) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+I (2205) pp: pp rom version: 395df10
+[SD] scan done: 12 file(s) in music
+I (2268) net80211: net80211 rom version: 395df10
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+I (2276) wifi:wifi driver task: 2f05db64, prio:23, stack:6656, core=0
+[AUDIO] RESUME bookmark: id=9 file=陶喆-找自己.mp3 pos=230s vol=28
+I (2293) wifi:wifi firmware version: e12a754
+I (2296) wifi:wifi certification version: v7.0
+I (2300) wifi:config NVS flash: enabled
+I (2304) wifi:config nano formatting: disabled
+I (2308) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (2315) wifi:Init data frame dynamic rx buffer num: 16
+I (2320) wifi:Init dynamic rx mgmt buffer num: 5
+I (2324) wifi:Init management short buffer num: 6
+I (2328) wifi:Init static tx buffer num: 2
+I (2332) wifi:Init tx cache buffer num: 8
+I (2336) wifi:Init static tx FG buffer num: 2
+I (2340) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (2346) wifi:Init static rx buffer num: 2
+I (2350) wifi:Init dynamic rx buffer num: 16
+I (2354) wifi_init: accept mbox: 6
+I (2357) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x503fe8e0-0x503fe8e0, wk:0, run:0]
+I (2356) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x503fbd6c-0x503fbd6c, wk:0, run:0]
+I (2357) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x503fc06c-0x503fc06c, wk:0, run:0]
+I (2356) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x503fbcec-0x503fbcec, wk:0, run:0]
+[AUDIO] HTTP stream pipelines ready (spk=0x503fe0f0 bt=0x50400964)
+I (2357) wifi_init: tcpip mbox: 32
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (2396) wifi_init: udp mbox: 6
+I (2406) wifi_init: tcp mbox: 6
+I (2409) wifi_init: tcp tx win: 5760
+I (2412) wifi_init: tcp rx win: 5760
+I (2415) wifi_init: tcp mss: 1440
+I (2418) wifi_init: WiFi/LWIP prefer SPIRAM
+I (2423) wifi:Set ps type: 0, coexist: 0
+
+I (2426) wifi:Set ps type: 0, coexist: 0
+
+I (2430) wifi:Disabled PMF config for STA
+W (2435) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2439) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2444) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2449) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2454) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2459) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2464) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2470) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2475) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2480) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2485) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2490) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2495) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2500) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2505) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2511) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2517) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2523) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2529) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2536) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2542) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2548) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2554) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2561) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2567) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2573) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2580) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2584) wifi:enable tsf
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (2840) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (2841) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2844) wifi:state: init -> auth (0xb0)
+I (2853) wifi:state: auth -> init (0x1c0)
+I (2853) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=202
+[WIFI] retry in 1s (attempt 1)
+[WIFI] auto-reconnect
+I (3863) wifi:flush txq
+I (3864) wifi:stop sw txq
+I (3864) wifi:lmac stop hw txq
+I (3864) wifi:Set ps type: 0, coexist: 0
+
+I (3865) wifi:Disabled PMF config for STA
+W (3869) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (3874) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (3879) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (3884) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (3889) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (3894) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (3899) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (3904) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (3909) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (3914) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (3920) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (3925) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (3930) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (3935) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (3940) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (3945) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (3951) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (3958) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (3964) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (3970) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (3976) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (3983) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (3989) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (3995) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (4001) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (4008) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (4015) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (4018) wifi:enable tsf
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (4034) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (4038) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (4045) wifi:state: init -> auth (0xb0)
+I (4054) wifi:state: auth -> assoc (0x0)
+I (4077) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (4077) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (4085) wifi:state: assoc -> run (0x10)
+I (4089) wifi:(trc)phytype:CBW20-SGI, snr:67, maxRate:144, highestRateIdx:0
+W (4095) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (4104) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:67, ampduState:wait operational
+I (4115) wifi:ifidx:0, rssi:-29, nf:-96, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (4125) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (4144) wifi:connected with 汐殇的nova 11, aid = 32, channel 2, BW20, bssid = 12:08:66:ac:77:da
+I (4145) wifi:security: WPA2-PSK, phy: bgn, rssi: -29, cipher(pairwise:0x3, group:0x3), pmf:0
+I (4151) wifi:pm start, type: 0, twt_start:0
+
+I (4155) wifi:pm start, type:0, aid:0x20, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (4166) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (4246) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (4494) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (4499) BT_APPL: reset flags
+I (4504) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (5252) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-29
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12691192 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152295 li=88064 dma=120287
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (8506) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[TIME] synced: 2027-01-01 13:04:31 (UTC+8)
+[NET] ca.pem loaded 1158 bytes
+W (9624) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (9624) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (9624) BT_AUD_HOST_BDROID: GAP event: 16
+W (9627) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (9632) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (9639) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=1
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[OM] api /__health -> http=200 bytes=204 1029ms
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (12511) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (12519) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=151643 li=86016 dma=119635
+[BT] auto connect backoff 10000 ms before round 2
+W (17639) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (17639) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (17639) BT_AUD_HOST_BDROID: GAP event: 16
+W (17643) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (17647) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (17656) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=2
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (26517) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (26524) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=151643 li=86016 dma=119635
+[OM] api /__health -> http=200 bytes=200 61ms (reuse)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (30522) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (31644) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (31645) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (31645) BT_AUD_HOST_BDROID: GAP event: 16
+W (31648) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (31653) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (31660) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=3
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (34527) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (34535) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=151643 li=86016 dma=119635
+[OM] api /__health -> http=200 bytes=200 26ms (reuse)
+[BT] auto connect backoff 30000 ms before round 3
+W (39654) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (39654) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (39655) BT_AUD_HOST_BDROID: GAP event: 16
+W (39658) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (39663) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (39670) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=4
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[OM] api /__health -> http=200 bytes=200 24ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=152735 li=86016 dma=120727
+[OM] api /__health -> http=200 bytes=200 22ms (reuse)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (68532) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (68540) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (72537) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12374568 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=151643 li=86016 dma=119635
+W (73659) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (73660) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (73660) BT_AUD_HOST_BDROID: GAP event: 16
+W (73663) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (73668) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (73675) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=5
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[OM] api /user/account -> http=200 bytes=2398 294ms (reuse)
+[OM] api /likelist?uid=612661935 -> http=200 bytes=8958 353ms (reuse)
+[OM] likelist loaded n=200
+[OM] 已登录：爱学习的杰尼龟
+[OM] 正在加载推荐内容…
+[OM] api /search/hot/detail -> http=200 bytes=2330 307ms (reuse)
+[OM] api /personalized?limit=8 -> http=200 bytes=2784 348ms (reuse)
+[OM] api /top/artists?limit=4&offset=0 -> http=200 bytes=1212 310ms (reuse)
+[OM] home hot=10 rec=8 artists=4
+[OM] 正在获取我的歌单…
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (76542) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (76549) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[OM] api /user/playlist?uid=612661935&limit=16&offset=0 -> http=200 bytes=25652 537ms (reuse)
+[OM] 点击歌单查看曲目
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11114600 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=151643 li=86016 dma=119635
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[OM] 正在加载歌单曲目…
+[BT] auto connect paused after 3 rounds (toggle BT or connect manually to retry)
+[OM] api /playlist/track/all?id=12873939698&limit=30&offset=0 -> http=200 bytes=13386 1269ms (reuse)
+W (81669) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (81670) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (81670) BT_AUD_HOST_BDROID: GAP event: 16
+W (81673) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (81678) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (81685) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[OM] api /playlist/detail?id=12873939698 -> http=200 bytes=510 767ms (reuse)
+[OM] 点击歌曲在线播放
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=10441168 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=146867 li=79872 dma=114859
+[OM] 正在加载歌单曲目…
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9272676 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /playlist/track/all?id=949222681&limit=30&offset=0 -> http=200 bytes=13342 1734ms (reuse)
+[OM] api /playlist/detail?id=949222681 -> http=200 bytes=552 1020ms (reuse)
+[OM] 点击歌曲在线播放
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 21ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=204 303ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 123ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=204 310ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 22ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 165ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155731 li=86016 dma=123723
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=204 305ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 62ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 34ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 22ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=206 2557ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=206 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 28ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155731 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 25ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 168ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=204 468ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 34ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 22ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 15ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 26ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=204 280ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155731 li=86016 dma=123723
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=9256824 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=155915 li=86016 dma=123907
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)

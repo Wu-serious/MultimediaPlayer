@@ -10,7 +10,7 @@
    - W05：书籍/章节模型、章内定位（MP3 帧索引）、跨章切换、首尾与末章边界
    - W06：NVS 进度保存/续播、睡眠定时
    - 统一状态：STOPPED / PLAYING / PAUSED / ERROR，UI 通过命令队列控制 */
-#define AUDIO_MAX_TRACKS     32      /* W04：支持 20+ 个有效文件 */
+#define AUDIO_MAX_TRACKS     200     /* W04 本地 32 → W14 分页在线列表最多 200 首（索引与 om 列表一致） */
 #define AUDIO_TRACK_NAME_MAX 48
 #define AUDIO_BOOK_NAME_MAX  24
 
@@ -33,6 +33,8 @@ typedef enum {
     AUDIO_CMD_SLEEP_CANCEL, /* 取消睡眠定时 */
     AUDIO_CMD_CYCLE_MODE,   /* 循环模式切换：连续播放(列表循环) <-> 单曲循环 */
     AUDIO_CMD_VOL_SET = 14, /* W08：直接设置音量（arg = 0~100，供音量条拖动） */
+    AUDIO_CMD_PLAY_LOCAL = 15, /* W14：明确播放本地曲目（arg = 本地列表下标，自动退出在线会话） */
+    AUDIO_PRIV_OM_PLAY = 103,  /* W14：内部命令，om_work_task 已备好播放参数，通知 audio_task 拉取起播 */
     /* W07：蓝牙路由内部命令（仅 bt_ctrl 回调投递，不对外由 UI 发送） */
     AUDIO_PRIV_BT_CONNECTED = 100,
     AUDIO_PRIV_BT_DISCONNECTED,
@@ -67,6 +69,10 @@ typedef struct {
     int           sleep_left_sec; /* 睡眠定时剩余秒，0=未设 */
     bool          bt_out;         /* W07：当前音频输出路由在蓝牙耳机（true）还是扬声器（false） */
     int           repeat_mode;    /* 循环模式：0=连续播放(音乐列表循环/书内连播)，1=单曲循环 */
+    /* W14：在线播放会话标志；true 时 names/track_count/current 指向在线歌单而非 SD 本地目录 */
+    bool          is_online;
+    char          online_id[20];
+    bool          online_cached;  /* 当前在线播放目标是否为已下载缓存文件 */
 } audio_snapshot_t;
 
 /* 初始化音频任务与命令队列（在 app_main 中调用一次，需在 ui_init 之后） */
@@ -78,10 +84,16 @@ void audio_send_cmd(audio_cmd_t cmd);
 /* 发送带参数的命令（定位秒数 / 定时分钟数 / 列表下标） */
 void audio_send_cmd_arg(audio_cmd_t cmd, int arg);
 
-/* 按列表下标播放指定曲目（0 起；线程安全、非阻塞） */
+/* 按列表下标播放指定曲目（0 起；线程安全、非阻塞）。当前处于在线歌单时切在线歌单内曲目 */
 void audio_play_index(int index);
+/* W14：明确播放 SD 本地音乐列表第 idx 首（自动退出在线播放会话并恢复本地列表快照） */
+void audio_play_local_index(int index);
 
 /* 读取状态快照（线程安全） */
 bool audio_get_snapshot(audio_snapshot_t *out);
+
+/* W14：当前是否正通过 WiFi 在线流式播放（播放中且扬声器输出）。
+ * 蓝牙自动重连任务用它避让：主动寻呼/SDP 抢 2.4G 射频，会让 HTTP 音频断供 0.3~1.8s。 */
+bool audio_wifi_stream_active(void);
 
 #endif

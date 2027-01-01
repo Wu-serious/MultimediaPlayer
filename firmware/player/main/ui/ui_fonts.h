@@ -29,8 +29,19 @@ lv_font_t *ui_font_en40(void);
 /** 中文正文 16px（Noto Sans SC，GB2312 全集 + ASCII + 符号） */
 lv_font_t *ui_font_cn16(void);
 
+/** 中文小字 12px / 14px（Noto Sans SC，W14 网易云 UI 用的精简子集，缺字回退 16px） */
+lv_font_t *ui_font_cn12(void);
+lv_font_t *ui_font_cn14(void);
+
 /** 中文标题/歌词 22px（Noto Sans SC） */
 lv_font_t *ui_font_cn22(void);
+
+/** W14 S1：按 key 读取 SD 封面缓存（/sdcard/online/cover/<key>.jpg），解码到 PSRAM 并 LRU 缓存；
+ *  未缓存/解码失败返回 NULL（调用方显示占位）。 */
+const lv_image_dsc_t *ui_cover_get(const char *key);
+
+/** W14 卡顿修复：仅查内存 LRU 缓存，不访问 SD、不解码；用于列表构建与逐帧绑定 */
+const lv_image_dsc_t *ui_cover_peek(const char *key);
 
 /** 图标 20px（FontAwesome，LV_SYMBOL_*） */
 lv_font_t *ui_font_icon20(void);

@@ -60,6 +60,12 @@ esp_gmf_err_t esp_gmf_io_bt_init(bt_io_cfg_t *config, esp_gmf_io_handle_t *io);
  *       - ESP_GMF_ERR_INVALID_STATE  Invalid state
  */
 esp_gmf_err_t esp_gmf_io_bt_set_stream(esp_gmf_io_handle_t io, esp_bt_audio_stream_handle_t stream);
+/**
+ * @brief  Clear the bound stream (writer will discard everything until set_stream again)
+ * @note   W14: call before esp_bt_audio destroys the stream, so the running pipeline
+ *         never dereferences a freed stream object.
+ */
+esp_gmf_err_t esp_gmf_io_bt_clear_stream(esp_gmf_io_handle_t io);
 
 /**
  * @brief  Discard writer payloads instead of sending them to a Bluetooth stream
