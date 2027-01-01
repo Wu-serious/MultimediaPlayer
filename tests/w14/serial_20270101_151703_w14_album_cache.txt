@@ -1,0 +1,817 @@
+# serial_logger: port=COM7 baud=115200 started=2027-01-01T15:17:04
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1 2nd stage bootloader
+I (26) boot: compile time Dec 23 2026 18:08:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (29) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (37) boot.esp32s31: SPI Speed      : 80MHz
+I (41) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (53) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (62) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (75) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (88) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 models           Unknown data     01 82 00820000 00100000
+I (101) boot:  6 assets           Unknown data     01 82 00920000 006e0000
+I (109) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402d0020 size=dd8cch (907468) map
+I (261) esp_image: segment 1: paddr=000fd8f4 vaddr=2f000000 size=02724h ( 10020) load
+I (264) esp_image: segment 2: paddr=00100020 vaddr=40000020 size=2ceea0h (2944672) map
+I (721) esp_image: segment 3: paddr=003ceec8 vaddr=2f002724 size=17134h ( 94516) load
+I (739) esp_image: segment 4: paddr=003e6004 vaddr=2f019880 size=08e10h ( 36368) load
+I (754) boot: Loaded app from partition at offset 0x20000
+I (755) boot: Disabling RNG early entropy source...
+I (766) oct_psram: vendor id    : 0x0d (AP)
+I (766) oct_psram: Latency      : 0x01 (Fixed)
+I (766) oct_psram: DriveStr.    : 0x00 (25 Ohm)
+I (767) oct_psram: dev id       : 0x03 (generation 4)
+I (772) oct_psram: density      : 0x05 (128 Mbit)
+I (776) oct_psram: good-die     : 0x06 (Pass)
+I (780) oct_psram: SRF          : 0x02 (Slow Refresh)
+I (785) oct_psram: BurstType    : 0x00 ( Wrap)
+I (789) oct_psram: BurstLen     : 0x03 (2048 Byte)
+I (794) oct_psram: BitMode      : 0x00 (X8 Mode)
+I (798) oct_psram: Readlatency  : 0x06 (18 cycles@Fixed)
+I (803) oct_psram: DriveStrength: 0x00 (1/1)
+I (807) MSPI Timing: Enter psram timing tuning
+I (959) esp_psram: Found 16MB PSRAM device
+I (959) esp_psram: Speed: 250MHz
+I (960) oct_psram: psram CS IO is dedicated
+I (960) cpu_start: Multicore app
+I (977) cpu_start: GPIO 59 and 58 are used as console UART I/O pins
+I (977) cpu_start: Pro cpu start user code
+I (977) cpu_start: cpu freq: 320000000 Hz
+I (979) app_init: Application information:
+I (983) app_init: Project name:     player
+I (987) app_init: App version:      0.6.0
+I (990) app_init: Compile time:     Jan  1 2027 14:20:15
+I (995) app_init: ELF file SHA256:  eb261f282...
+I (1000) app_init: ESP-IDF:          v6.1-dirty
+I (1004) efuse_init: Min chip rev:     v0.0
+I (1008) efuse_init: Max chip rev:     v0.99 
+I (1012) efuse_init: Chip rev:         v0.0
+I (1016) heap_init: Initializing. RAM available for dynamic allocation:
+I (1022) heap_init: At 2F032CB0 len 00048300 (288 KiB): RAM
+I (1027) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM
+I (1033) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM
+I (1038) esp_psram: Adding pool of 15824K of PSRAM memory to heap allocator
+I (1045) spi_flash: detected chip: generic
+I (1049) spi_flash: flash io: qio
+I (1052) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1058) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1065) oct_psram: psram CS IO is dedicated
+I (1069) coexist: coex firmware version: a830d28
+I (1073) coexist: coexist rom version cdcf52b
+I (1077) main_task: Started on CPU0
+I (1088) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1088) main_task: Calling app_main()
+I (1109) S31-Korvo: Initializing RGB LCD: 800x480 RGB565, pclk=26000000 Hz, fb_count=1
+I (1116) S31-Korvo: RGB LCD initialized
+I (1117) esp_lvgl:adapter: Decoder initialized successfully
+I (1117) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1123) esp_lvgl:bridge_v9: Initializing hardware resources
+I (1125) esp_lvgl:bridge_v9: Hardware resources initialized successfully
+I (1132) esp_lvgl:bridge: Initializing hardware resources
+I (1137) esp_lvgl:bridge: Hardware resources initialized successfully
+I (1144) S31-Korvo: I2C bus initialized: SDA=0, SCL=1
+I (1148) gt1151: IC version: GT1158_000101(Patch)_0102(Mask)_00(SensorID)
+I (1154) S31-Korvo: GT1151 touch initialized
+W (1158) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (1168) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: disabled)
+I (1176) esp_lvgl:adapter: LVGL task started successfully
+I (1197) S31-Korvo: Display registered to esp_lvgl_adapter
+I (1198) mmap_assets: MMAP Assets [assets] mounted successfully. (Lib: v2.0.1, Bin: v1.0.0)
+I (1201) ui_fonts: loaded font en16.bin: 8376 bytes, line_height=17
+I (1207) ui_fonts: loaded font en20.bin: 10432 bytes, line_height=22
+I (1212) ui_fonts: loaded font en40.bin: 3592 bytes, line_height=29
+I (1218) ui_fonts: loaded font icon20.bin: 10776 bytes, line_height=21
+I (1301) ui_fonts: loaded font sc16.bin: 1339376 bytes, line_height=21
+I (1381) ui_fonts: loaded font sc22.bin: 2403648 bytes, line_height=28
+I (1456) ui_fonts: loaded font sc12.bin: 851752 bytes, line_height=15
+I (1533) ui_fonts: loaded font sc14.bin: 1081680 bytes, line_height=18
+I (1632) ui_fonts: bg_loading.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1735) ui_fonts: bg_desktop.bin decoded: 800x480 rgb565 (768000 bytes, psram)
+I (1735) ui_fonts: UI assets ready (vinyl=1 icons=1/1/1/1 gif=1 bg=1/1)
+[UI] fonts done, stack_hwm=7156
+[UI] loading done, stack_hwm=7092
+[UI] home done, stack_hwm=6932
+[UI] all screens done, stack_hwm=6932
+W (1820) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1822) S31-Korvo: Audio I2S initialized
+I (1824) BTDM_INIT: BTDM version [39ed4dc]
+W (1826) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+I (1839) BREDR_INIT: BT controller compile version [beae498]
+I (1941) BTDM_INIT: BTDM controller init OK
+I (1941) phy_init: phy_version 100,dd4c590,Jul 14 2026,10:33:03
+I (2016) phy: libbtbb version: d5590f7, Jul 14 2026, 10:33:07
+I (2105) BT_AUD_HOST_BDROID: Setting bluedroid discovery operations
+I (2106) BT_AUD_AVRC_CT: CT init success
+W (2106) BT_BTC: A2DP Enable with AVRC
+W (2108) BT_AVRC: For AVRCP Target Cateory 1 and 3, SDP record shall contain additional protocol list
+I (2120) BT_AUD_HOST_BDROID: GAP event: 10
+I (2121) BT_AUD_HOST_BDROID: GAP event: 10
+I (2124) BT_AUD_HOST_BDROID: GAP event: 10
+I (2129) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (2134) BT_AUD_A2D_SRC: bt_a2d_event_cb unhandled event: 5
+I (2139) BT_AUD_A2D_SRC: Setting A2DP source operations
+I (2144) BT_AUD_A2D_SRC: A2DP source initialized
+I (2148) BT_AUD_HOST_BDROID: Setting bluedroid scan mode: connectable true, discoverable false
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=1)
+[RES] url from NVS cache: https://192.168.43.130:8443/manifest.json
+[OM] cookie loaded from NVS (787 bytes)
+[OM] init base=https://192.168.43.130:8444 has_cookie=1 hist=0 recent=0
+[OM] WiFi 未连接，无法联网
+[OM] 账号校验请求失败（网络或接口不可达）
+I (2182) ES8389: Work in Slave mode
+I (2190) main_task: Returned from app_main()
+I (2197) ES8389: Clock source: BCLK PIN
+I (2207) ES8389: Reference signal: Enabled
+[SD] rescan start
+I (2207) S31-Korvo: Enable SD card power/control GPIO39, level=0
+I (2209) S31-Korvo: Mount SD card: mount=/sdcard, width=4, freq=40000 kHz, uhs1=0, CLK=24 CMD=25 D0=20 D1=21 D2=22 D3=23
+I (2219) SD_HOST: src_freq_hz: 500000000
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+I (2374) pp: pp rom version: 395df10
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+I (2385) net80211: net80211 rom version: 395df10
+[SD] scan done: 12 file(s) in music
+I (2409) wifi:wifi driver task: 2f063918, prio:23, stack:6656, core=0
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+I (2426) wifi:wifi firmware version: e12a754
+I (2426) wifi:wifi certification version: v7.0
+I (2429) wifi:config NVS flash: enabled
+I (2433) wifi:config nano formatting: disabled
+I (2437) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (2444) wifi:Init data frame dynamic rx buffer num: 16
+I (2449) wifi:Init dynamic rx mgmt buffer num: 5
+I (2453) wifi:Init management short buffer num: 6
+I (2457) wifi:Init static tx buffer num: 2
+I (2461) wifi:Init tx cache buffer num: 8
+I (2465) wifi:Init static tx FG buffer num: 2
+I (2469) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (2475) wifi:Init static rx buffer num: 2
+I (2479) wifi:Init dynamic rx buffer num: 16
+I (2483) wifi_init: accept mbox: 6
+[AUDIO] RESUME bookmark: id=9 file=陶喆-找自己.mp3 pos=230s vol=28
+I (2486) wifi_init: tcpip mbox: 32
+I (2495) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x50470fac-0x50470fac, wk:0, run:0]
+I (2495) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x5046e738-0x5046e738, wk:0, run:0]
+I (2495) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x5046e438-0x5046e438, wk:0, run:0]
+I (2494) ESP_GMF_TASK: Waiting to run... [tsk:TSK_0x5046e3b8-0x5046e3b8, wk:0, run:0]
+[AUDIO] HTTP stream pipelines ready (spk=0x504707bc bt=0x50473030)
+I (2496) wifi_init: udp mbox: 6
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+I (2534) wifi_init: tcp mbox: 6
+I (2544) wifi_init: tcp tx win: 5760
+I (2547) wifi_init: tcp rx win: 5760
+I (2551) wifi_init: tcp mss: 1440
+I (2554) wifi_init: WiFi/LWIP prefer SPIRAM
+I (2558) wifi:Set ps type: 0, coexist: 0
+
+I (2562) wifi:Set ps type: 0, coexist: 0
+
+I (2566) wifi:Disabled PMF config for STA
+W (2570) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2574) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (2579) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (2584) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (2590) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (2595) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2600) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2605) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2610) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2615) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2620) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2625) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2631) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2636) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2641) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2646) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2652) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2658) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2665) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2671) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2677) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2683) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2690) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2696) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2702) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (2709) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (2716) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (2719) wifi:enable tsf
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (2976) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (2977) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (2980) wifi:state: init -> auth (0xb0)
+I (2989) wifi:state: auth -> init (0x1c0)
+I (2989) wifi:Coexist: Wi-Fi connect fail, apply reconnect coex policy
+
+[WIFI] disconnected reason=202
+[WIFI] retry in 1s (attempt 1)
+[WIFI] auto-reconnect
+I (4001) wifi:flush txq
+I (4001) wifi:stop sw txq
+I (4001) wifi:lmac stop hw txq
+I (4001) wifi:Set ps type: 0, coexist: 0
+
+I (4002) wifi:Disabled PMF config for STA
+W (4006) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (4011) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (4016) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (4021) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (4026) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (4031) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (4036) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (4041) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (4046) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (4051) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (4057) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (4062) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (4067) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (4072) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (4077) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (4082) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (4088) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (4095) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (4101) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (4107) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (4113) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (4120) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (4126) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (4132) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (4138) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (4145) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (4152) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (4156) wifi:enable tsf
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+I (4171) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (4176) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (4182) wifi:state: init -> auth (0xb0)
+I (4190) wifi:state: auth -> assoc (0x0)
+I (4212) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (4213) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (4220) wifi:state: assoc -> run (0x10)
+I (4224) wifi:(trc)phytype:CBW20-SGI, snr:62, maxRate:144, highestRateIdx:0
+W (4230) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (4239) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:62, ampduState:wait operational
+I (4250) wifi:ifidx:0, rssi:-34, nf:-96, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (4261) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (4281) wifi:connected with 汐殇的nova 11, aid = 15, channel 2, BW20, bssid = 12:08:66:ac:77:da
+I (4281) wifi:security: WPA2-PSK, phy: bgn, rssi: -34, cipher(pairwise:0x3, group:0x3), pmf:0
+I (4288) wifi:pm start, type: 0, twt_start:0
+
+I (4291) wifi:pm start, type:0, aid:0xf, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (4303) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (4383) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (4662) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (4668) BT_APPL: reset flags
+I (4674) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+I (5389) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-35
+[TIME] starting SNTP...
+[TIME] synced: 2027-01-01 15:17:12 (UTC+8)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=12197096 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128131 li=63488 dma=96123
+[NET] ca.pem loaded 1158 bytes
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (8667) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[OM] api /__health -> http=200 bytes=204 996ms
+W (9793) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (9794) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (9794) BT_AUD_HOST_BDROID: GAP event: 16
+W (9797) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (9801) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (9809) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=1
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (12672) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (12680) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881952 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=127655 li=62464 dma=95647
+[BT] auto connect backoff 10000 ms before round 2
+W (17800) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (17801) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (17801) BT_AUD_HOST_BDROID: GAP event: 16
+W (17804) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (17809) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (17816) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=2
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881952 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[OM] api /__health -> http=200 bytes=200 56ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881952 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (26677) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (26685) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881952 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=127655 li=62464 dma=95647
+[OM] api /__health -> http=200 bytes=200 21ms (reuse)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (30682) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+W (31804) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (31805) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (31805) BT_AUD_HOST_BDROID: GAP event: 16
+W (31808) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (31813) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (31822) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=3
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (34687) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (34695) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=127655 li=62464 dma=95647
+[BT] auto connect backoff 30000 ms before round 3
+[OM] api /__health -> http=200 bytes=200 44ms (reuse)
+W (39814) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (39815) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (39815) BT_AUD_HOST_BDROID: GAP event: 16
+W (39818) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (39823) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (39830) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=4
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[OM] api /__health -> http=200 bytes=200 21ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=128747 li=62464 dma=96739
+I (63238) wifi:state: run -> init (0x0)
+I (63239) wifi:teardown, set twt_inactive_time_secs:6, sp_count:0
+I (63240) wifi:pm stop, total sleep time: 0 us / 58936971 us
+
+I (63244) wifi:flush txq
+I (63245) wifi:stop sw txq
+I (63247) wifi:lmac stop hw txq
+I (63251) wifi:Deinit lldesc rx mblock:2
+[WIFI] off
+[WIFI] suspended for offline load
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] scan done: 20 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=20
+I (63730) photo_cache: thumb hit 01_海边教室.jpg 5ms
+I (63896) photo_cache: thumb hit 02_晴空天台.jpeg 83ms
+I (63935) photo_cache: thumb hit 03_镜面晚霞.jpg 3ms
+I (63966) photo_cache: thumb hit 04_沙湖晨光.jpg 3ms
+I (63995) photo_cache: thumb hit 05_少年侧影.jpg 3ms
+I (64026) photo_cache: thumb hit 06_白色雪景.jpg 3ms
+I (64056) photo_cache: thumb hit 07_纯白高亮背景.jpg 3ms
+I (64078) photo_cache: thumb hit 08_夜空烟火.jpg 3ms
+I (64108) photo_cache: thumb hit 09_竖屏人像.jpg 3ms
+I (64138) photo_cache: thumb hit 10_小图居中测试.jpg 3ms
+I (64168) photo_cache: thumb hit 11_正方形贴纸.jpg 3ms
+I (64198) photo_cache: thumb hit 12_超宽全景.jpg 3ms
+I (64228) photo_cache: thumb hit 13_高对比棋盘.jpg 3ms
+I (64258) photo_cache: thumb hit 14_暗色夜景.jpg 3ms
+I (64289) photo_cache: thumb hit 15_手机原图_12MP.jpg 4ms
+I (64319) photo_cache: thumb hit 16_手机竖拍_12MP.JPG 3ms
+I (64349) photo_cache: thumb hit 17_24MP_超采样测试.jpg 4ms
+I (64379) photo_cache: thumb hit 18_很长的相册文件名省略号测试.jpg 3ms
+I (64409) photo_cache: thumb hit 19_渐变色彩条.jpg 4ms
+I (64439) photo_cache: thumb hit 20_高亮暖黄背景.jpg 4ms
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=11881768 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=140463 li=62464 dma=108455
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (68692) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (68700) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] scan done: 20 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=20
+I (70025) photo_cache: slots ready: 3 x 768000 B psram
+I (72279) photo_cache: scale photo 1000x752->640x480 sw 29ms
+[ALBUM] decode 15/20 ok 4000x3000 -> 640x480 2411ms (15_手机原图_12MP.jpg)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (72697) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=7843668 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=111247 li=44032 dma=79239
+W (73820) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x40
+
+W (73821) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (73821) BT_AUD_HOST_BDROID: GAP event: 16
+W (73824) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (73829) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (73836) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=5
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+I (74935) photo_cache: scale photo 752x1000->360x480 sw 18ms
+[ALBUM] decode 16/20 ok 3000x4000 -> 360x480 2578ms (16_手机竖拍_12MP.JPG)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+I (76702) BT_AUD_A2D_SRC: A2DP Src: Connecting to peer: 0d:be:1a:3c:2b:ea
+I (76710) BT_AUD_A2D_SRC: A2DP connection state: Connecting, addr[0d:be:1a:3c:2b:ea]
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5771780 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=108207 li=40960 dma=76199
+I (79613) photo_cache: scale photo 1504x1000->720x480 sw 37ms
+[ALBUM] decode 17/20 ok 6000x4000 -> 720x480 4764ms (17_24MP_超采样测试.jpg)
+I (79973) photo_cache: scale photo 1920x1080->800x448 sw 39ms
+[ALBUM] decode 18/20 ok 1920x1080 -> 800x448 149ms (18_很长的相册文件名省略号测试.jpg)
+[BT] auto connect paused after 3 rounds (toggle BT or connect manually to retry)
+W (81830) BT_SDP: SDP - Rcvd conn cnf with error: 0x4  CID 0x41
+
+W (81831) BT_HCI: hcif conn complete: hdl 0xfff, st 0x4
+I (81831) BT_AUD_HOST_BDROID: GAP event: 16
+W (81834) BT_BTC: BTA_AV_OPEN_EVT::FAILED status: 2
+
+I (81839) BT_AUD_A2D_SRC: A2DP connection state: Disconnected, addr[0d:be:1a:3c:2b:ea]
+I (81846) BT_AUD_A2D_SRC: A2DP connection handle cleared
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] scan done: 20 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=20
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] scan done: 20 file(s) in photos
+[ALBUM] scan: mounted=1 alloc=1 photos=20
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143407 li=62464 dma=111399
+I (103172) photo_cache: preview hit 15_手机原图_12MP.jpg 640x480 304ms
+[ALBUM] decode 15/20 ok 4000x3000 -> 640x480 362ms (15_手机原图_12MP.jpg)
+I (103304) photo_cache: scale photo 1024x600->800x464 sw 34ms
+[ALBUM] decode 14/20 ok 1024x600 -> 800x464 112ms (14_暗色夜景.jpg)
+I (104658) photo_cache: preview hit 17_24MP_超采样测试.jpg 720x480 304ms
+[ALBUM] decode 17/20 ok 6000x4000 -> 720x480 309ms (17_24MP_超采样测试.jpg)
+I (105663) photo_cache: scale photo 1920x1080->800x448 sw 159ms
+[ALBUM] decode 18/20 ok 1920x1080 -> 800x448 298ms (18_很长的相册文件名省略号测试.jpg)
+I (107654) photo_cache: preview hit 15_手机原图_12MP.jpg 640x480 290ms
+[ALBUM] decode 15/20 ok 4000x3000 -> 640x480 294ms (15_手机原图_12MP.jpg)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143407 li=62464 dma=111399
+I (108427) photo_cache: scale photo 1024x600->800x464 sw 195ms
+[ALBUM] decode 14/20 ok 1024x600 -> 800x464 274ms (14_暗色夜景.jpg)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=143495 li=62464 dma=111487
+[SD] id=1 name=01_海边教室.jpg path=/sdcard/photos/01_海边教室.jpg size=16940
+[SD] id=2 name=02_晴空天台.jpeg path=/sdcard/photos/02_晴空天台.jpeg size=28335
+[SD] id=3 name=03_镜面晚霞.jpg path=/sdcard/photos/03_镜面晚霞.jpg size=24953
+[SD] id=4 name=04_沙湖晨光.jpg path=/sdcard/photos/04_沙湖晨光.jpg size=38407
+[SD] id=5 name=05_少年侧影.jpg path=/sdcard/photos/05_少年侧影.jpg size=44036
+[SD] id=6 name=06_白色雪景.jpg path=/sdcard/photos/06_白色雪景.jpg size=29831
+[SD] id=7 name=07_纯白高亮背景.jpg path=/sdcard/photos/07_纯白高亮背景.jpg size=6443
+[SD] id=8 name=08_夜空烟火.jpg path=/sdcard/photos/08_夜空烟火.jpg size=89049
+[SD] id=9 name=09_竖屏人像.jpg path=/sdcard/photos/09_竖屏人像.jpg size=47169
+[SD] id=10 name=10_小图居中测试.jpg path=/sdcard/photos/10_小图居中测试.jpg size=5100
+[SD] id=11 name=11_正方形贴纸.jpg path=/sdcard/photos/11_正方形贴纸.jpg size=24675
+[SD] id=12 name=12_超宽全景.jpg path=/sdcard/photos/12_超宽全景.jpg size=46416
+[SD] id=13 name=13_高对比棋盘.jpg path=/sdcard/photos/13_高对比棋盘.jpg size=26386
+[SD] id=14 name=14_暗色夜景.jpg path=/sdcard/photos/14_暗色夜景.jpg size=31152
+[SD] id=15 name=15_手机原图_12MP.jpg path=/sdcard/photos/15_手机原图_12MP.jpg size=188012
+[SD] id=16 name=16_手机竖拍_12MP.JPG path=/sdcard/photos/16_手机竖拍_12MP.JPG size=116605
+[SD] id=17 name=17_24MP_超采样测试.jpg path=/sdcard/photos/17_24MP_超采样测试.jpg size=696293
+[SD] id=18 name=18_很长的相册文件名省略号测试.jpg path=/sdcard/photos/18_很长的相册文件名省略号测试.jpg size=45647
+[SD] id=19 name=19_渐变色彩条.jpg path=/sdcard/photos/19_渐变色彩条.jpg size=35452
+[SD] id=20 name=20_高亮暖黄背景.jpg path=/sdcard/photos/20_高亮暖黄背景.jpg size=31192
+[SD] scan done: 20 file(s) in photos
+[ALBUM] list scan: mounted=1 alloc=1 photos=20
+I (172150) pp: pp rom version: 395df10
+I (172151) net80211: net80211 rom version: 395df10
+I (172152) wifi:wifi driver task: 2f061da4, prio:23, stack:6656, core=0
+I (172163) wifi:wifi firmware version: e12a754
+I (172163) wifi:wifi certification version: v7.0
+I (172163) wifi:config NVS flash: enabled
+I (172166) wifi:config nano formatting: disabled
+I (172170) wifi:mac_version:HAL_MAC_ESP32AX_764,ut_version:N, band mode:0x1
+I (172177) wifi:Init data frame dynamic rx buffer num: 16
+I (172182) wifi:Init dynamic rx mgmt buffer num: 5
+I (172187) wifi:Init management short buffer num: 6
+I (172191) wifi:Init static tx buffer num: 2
+I (172195) wifi:Init tx cache buffer num: 8
+I (172199) wifi:Init static tx FG buffer num: 2
+I (172203) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)
+I (172209) wifi:Init static rx buffer num: 2
+I (172213) wifi:Init dynamic rx buffer num: 16
+I (172218) wifi_init: accept mbox: 6
+I (172221) wifi_init: tcpip mbox: 32
+I (172224) wifi_init: udp mbox: 6
+I (172227) wifi_init: tcp mbox: 6
+I (172230) wifi_init: tcp tx win: 5760
+I (172234) wifi_init: tcp rx win: 5760
+I (172237) wifi_init: tcp mss: 1440
+I (172240) wifi_init: WiFi/LWIP prefer SPIRAM
+I (172245) wifi:Set ps type: 0, coexist: 0
+
+I (172249) wifi:Set ps type: 0, coexist: 0
+
+I (172253) wifi:Disabled PMF config for STA
+W (172257) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (172262) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (172267) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (172272) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (172278) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (172283) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (172288) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (172293) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (172299) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (172304) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (172309) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (172315) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (172320) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (172325) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (172331) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (172336) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (172342) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (172349) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (172355) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (172362) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (172368) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (172374) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (172381) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (172387) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (172394) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+I (172400) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).
+
+I (172407) wifi:mode : sta (1c:29:04:d0:57:b8)
+I (172411) wifi:enable tsf
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[WIFI] resumed
+I (172669) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (172669) wifi:(connect)dot11_authmode:0x3, pairwise_cipher:0x3, group_cipher:0x3
+I (172673) wifi:state: init -> auth (0xb0)
+I (172715) wifi:state: auth -> assoc (0x0)
+I (172740) wifi:(assoc)RESP, Extended Capabilities length:1, operating_mode_notification:0
+I (172741) wifi:(assoc)RESP, Extended Capabilities, MBSSID:0, TWT Responder:0, OBSS Narrow Bandwidth RU In OFDMA Tolerance:0
+I (172749) wifi:state: assoc -> run (0x10)
+I (172752) wifi:(trc)phytype:CBW20-SGI, snr:50, maxRate:144, highestRateIdx:0
+W (172759) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+I (172768) wifi:(trc)band:2G, rate(S-MCS7, rateIdx:0), ampdu(rate:S-MCS7, schedIdx(0, stop:8)), snr:50, ampduState:wait operational
+I (172779) wifi:ifidx:0, rssi:-35, nf:-85, phytype(0x3, CBW20-SGI), phymode(0x3, 11bgn), max_rate:144, he:0, vht:0, ht:1
+I (172790) wifi:(ht)max.RxAMPDULenExponent:3(65535 bytes), MMSS:4(2 us)
+I (172811) wifi:connected with 汐殇的nova 11, aid = 16, channel 2, BW20, bssid = 12:08:66:ac:77:da
+I (172811) wifi:security: WPA2-PSK, phy: bgn, rssi: -35, cipher(pairwise:0x3, group:0x3), pmf:0
+I (172818) wifi:pm start, type: 0, twt_start:0
+
+I (172822) wifi:pm start, type:0, aid:0x10, trans-BSSID:12:08:66:ac:77:da, BSSID[5]:0xda, mbssid(max-indicator:0, index:0), he:0
+I (172833) wifi:set rx beacon pti, rx_bcn_pti: 10, bcn_timeout: 25000, mt_pti: 10, mt_time: 10000
+I (172842) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123371 li=55296 dma=91363
+I (173949) esp_netif_handlers: sta ip: 192.168.43.94, mask: 255.255.255.0, gw: 192.168.43.1
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-35
+[NET] ca.pem loaded 1158 bytes
+[OM] api /user/account -> http=200 bytes=2398 684ms
+[ui_fonts] decode 200x200 14ms
+[OM] api /likelist?uid=612661935 -> http=200 bytes=8958 572ms (reuse)
+[OM] likelist loaded n=200
+[OM] 已登录：爱学习的杰尼龟
+[OM] 正在加载推荐内容…
+[OM] api /search/hot/detail -> http=200 bytes=2306 277ms (reuse)
+[OM] api /personalized?limit=8 -> http=200 bytes=2776 518ms (reuse)
+[OM] api /top/artists?limit=4&offset=0 -> http=200 bytes=1212 305ms (reuse)
+[OM] home hot=10 rec=8 artists=4
+[OM] 正在获取我的歌单…
+[ui_fonts] decode 200x200 19ms
+[ui] slow tick 157ms
+[OM] api /user/playlist?uid=612661935&limit=16&offset=0 -> http=200 bytes=25652 412ms (reuse)
+[OM] 点击歌单查看曲目
+[NET] ca.pem loaded 1158 bytes
+[ui_fonts] decode 200x200 20ms
+[ui] slow tick 181ms
+[ui_fonts] decode 200x200 13ms
+[ui_fonts] decode 200x200 12ms
+[ui_fonts] decode 200x200 16ms
+[ui_fonts] decode 200x200 15ms
+[ui_fonts] decode 200x200 17ms
+[ui] slow tick 60ms
+[OM] cover p14068522461 ok 6880 bytes
+[ui] slow tick 102ms
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[ui_fonts] decode 200x200 13ms
+[ui_fonts] decode 200x200 13ms
+[ui] slow tick 104ms
+[OM] cover p14163571845 ok 7031 bytes
+[ui_fonts] decode 200x200 13ms
+[ui] slow tick 244ms
+[ui] slow tick 64ms
+[OM] cover p13975898949 ok 10631 bytes
+[ui_fonts] decode 200x200 14ms
+[ui] slow tick 95ms
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=204 292ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 21ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 36ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 21ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=204 283ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 19ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 18ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=204 257ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 16ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 20ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 79ms (reuse)
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=5401576 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=123171 li=55296 dma=91163
+[OM] api /__health -> http=200 bytes=200 17ms (reuse)
