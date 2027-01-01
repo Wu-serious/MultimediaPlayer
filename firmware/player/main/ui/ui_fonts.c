@@ -1,11 +1,16 @@
 #include "ui_fonts.h"
 
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
 
 #include "esp_log.h"
 #include "esp_heap_caps.h"
 #include "esp_mmap_assets.h"
 #include "esp_jpeg_dec.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "mmap_generate_assets.h"
 
 #define VINYL_W 210
@@ -26,7 +31,10 @@ static lv_font_t *s_font_en20 = NULL;
 static lv_font_t *s_font_en40 = NULL;
 static lv_font_t *s_font_cn16 = NULL;
 static lv_font_t *s_font_cn22 = NULL;
+static lv_font_t *s_font_cn12 = NULL;
+static lv_font_t *s_font_cn14 = NULL;
 static lv_font_t *s_font_icon20 = NULL;
+
 
 static lv_image_dsc_t s_vinyl_dsc;
 static bool s_vinyl_ok = false;
@@ -202,18 +210,22 @@ esp_err_t ui_fonts_init(void)
     s_font_icon20 = load_font_from_assets(MMAP_ASSETS_ICON20_BIN, "icon20.bin");
     s_font_cn16 = load_font_from_assets(MMAP_ASSETS_SC16_BIN, "sc16.bin");
     s_font_cn22 = load_font_from_assets(MMAP_ASSETS_SC22_BIN, "sc22.bin");
+    s_font_cn12 = load_font_from_assets(MMAP_ASSETS_SC12_BIN, "sc12.bin");
+    s_font_cn14 = load_font_from_assets(MMAP_ASSETS_SC14_BIN, "sc14.bin");
 
     if (!s_font_en16 || !s_font_en20 || !s_font_en40 || !s_font_icon20 || !s_font_cn16 || !s_font_cn22) {
         ESP_LOGE(TAG, "one or more UI fonts failed to load");
         return ESP_FAIL;
     }
 
-    /* 回退链：英文缺字 -> 中文 16（含 ASCII）-> 图标；中文 22 缺字 -> 英文 16 */
+    /* 回退链：英文缺字 -> 中文 16（含 ASCII）-> 图标；中文 22 缺字 -> 英文 16；12/14 子集缺字 -> 中文 16 */
     s_font_en16->fallback = s_font_cn16;
     s_font_en20->fallback = s_font_cn16;
     s_font_en40->fallback = s_font_en20;
     s_font_cn16->fallback = s_font_icon20;
     s_font_cn22->fallback = s_font_en16;
+    if (s_font_cn12) s_font_cn12->fallback = s_font_cn16 ? s_font_cn16 : s_font_en16;
+    if (s_font_cn14) s_font_cn14->fallback = s_font_cn16 ? s_font_cn16 : s_font_en16;
 
     /* LVGL 默认字体 = en16（同时具备中文回退），替代全部内置 Montserrat */
     g_ui_font_default = *s_font_en16;
@@ -281,6 +293,16 @@ lv_font_t *ui_font_cn16(void)
     return s_font_cn16;
 }
 
+lv_font_t *ui_font_cn12(void)
+{
+    return s_font_cn12 ? s_font_cn12 : s_font_cn16;
+}
+
+lv_font_t *ui_font_cn14(void)
+{
+    return s_font_cn14 ? s_font_cn14 : s_font_cn16;
+}
+
 lv_font_t *ui_font_cn22(void)
 {
     return s_font_cn22;
@@ -329,4 +351,166 @@ const lv_image_dsc_t *ui_asset_icon_settings(void)
 const lv_image_dsc_t *ui_asset_gif_cat(void)
 {
     return s_gif_cat_ok ? &s_gif_cat_dsc : NULL;
+}
+
+/* ============================================================
+ *  S1：真实封面/头像（SD 缓存 JPEG → PSRAM RGB565，LRU 20 张）
+ * ============================================================ */
+#define UI_COVER_CACHE 36   /* P1：20→36，歌单 30 首来回滚动不再反复解码（PSRAM 约 2.9MB） */
+typedef struct {
+    bool    valid;
+    char    key[24];
+    uint32_t used;
+    lv_image_dsc_t dsc;
+    uint8_t *px;
+} ui_cover_slot_t;
+static ui_cover_slot_t s_cov_slots[UI_COVER_CACHE];
+static uint32_t s_cov_clock = 0;
+
+/* 解码失败缓存（按 key + 文件大小记录）：避免列表每次刷新都对同一张坏图/PNG
+ * 反复走 SD 读取 + JPEG 解码，拖垮 LVGL 任务并干扰音频播放 */
+#define UI_COVER_FAIL_MAX 16
+typedef struct {
+    char     key[24];
+    long     size;
+    uint32_t used;
+} ui_cover_fail_t;
+static ui_cover_fail_t s_cov_fail[UI_COVER_FAIL_MAX];
+static uint32_t s_cov_fail_clock = 0;
+
+static bool cover_fail_hit(const char *k, long size)
+{
+    for (int i = 0; i < UI_COVER_FAIL_MAX; i++) {
+        if (s_cov_fail[i].key[0] && s_cov_fail[i].size == size &&
+            strcmp(s_cov_fail[i].key, k) == 0) {
+            s_cov_fail[i].used = ++s_cov_fail_clock;
+            return true;
+        }
+    }
+    return false;
+}
+
+static void cover_fail_add(const char *k, long size)
+{
+    int slot = 0;
+    for (int i = 0; i < UI_COVER_FAIL_MAX; i++) {
+        if (!s_cov_fail[i].key[0]) { slot = i; break; }
+        if (s_cov_fail[i].used < s_cov_fail[slot].used) slot = i;
+    }
+    snprintf(s_cov_fail[slot].key, sizeof(s_cov_fail[slot].key), "%s", k);
+    s_cov_fail[slot].size = size;
+    s_cov_fail[slot].used = ++s_cov_fail_clock;
+}
+
+static bool decode_jpeg_file(const char *path, lv_image_dsc_t *out)
+{
+    FILE *fp = fopen(path, "rb");
+    if (!fp) return false;
+    fseek(fp, 0, SEEK_END);
+    long sz = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    if (sz <= 0 || sz > 400 * 1024) { fclose(fp); return false; }
+    uint8_t *inbuf = (uint8_t *)heap_caps_malloc((size_t)sz, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!inbuf) inbuf = (uint8_t *)malloc((size_t)sz);
+    if (!inbuf) { fclose(fp); return false; }
+    size_t rd = fread(inbuf, 1, (size_t)sz, fp);
+    fclose(fp);
+    if (rd != (size_t)sz) { free(inbuf); return false; }
+
+    jpeg_dec_config_t cfg = DEFAULT_JPEG_DEC_CONFIG();
+    cfg.output_type = JPEG_PIXEL_FORMAT_RGB565_LE;
+    jpeg_dec_handle_t jd = NULL;
+    if (jpeg_dec_open(&cfg, &jd) != JPEG_ERR_OK || !jd) { free(inbuf); return false; }
+    jpeg_dec_io_t io;
+    memset(&io, 0, sizeof(io));
+    jpeg_dec_header_info_t info;
+    memset(&info, 0, sizeof(info));
+    io.inbuf = inbuf;
+    io.inbuf_len = (int)sz;
+    io.inbuf_remain = (int)sz;
+    if (jpeg_dec_parse_header(jd, &io, &info) != JPEG_ERR_OK) {
+        jpeg_dec_close(jd);
+        free(inbuf);
+        return false;
+    }
+    int w = (int)info.width, h = (int)info.height;
+    int out_len = 0;
+    if (w <= 0 || h <= 0 || w > 320 || h > 320 ||
+        jpeg_dec_get_outbuf_len(jd, &out_len) != JPEG_ERR_OK || out_len <= 0) {
+        jpeg_dec_close(jd);
+        free(inbuf);
+        return false;
+    }
+    uint8_t *buf = (uint8_t *)heap_caps_aligned_alloc(16, (size_t)out_len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!buf) buf = (uint8_t *)heap_caps_aligned_alloc(16, (size_t)out_len, MALLOC_CAP_8BIT);
+    if (!buf) { jpeg_dec_close(jd); free(inbuf); return false; }
+    io.inbuf = inbuf;
+    io.inbuf_len = (int)sz;
+    io.inbuf_remain = (int)sz;
+    io.outbuf = buf;
+    io.out_size = out_len;
+    uint32_t dec_t0 = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
+    jpeg_error_t ret = jpeg_dec_process(jd, &io);
+    uint32_t dec_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS) - dec_t0;
+    jpeg_dec_close(jd);
+    free(inbuf);
+    if (ret != JPEG_ERR_OK) { heap_caps_free(buf); return false; }
+    if (dec_ms >= 5) printf("[ui_fonts] decode %dx%d %lums\r\n", w, h, (unsigned long)dec_ms);
+
+    memset(out, 0, sizeof(*out));
+    out->header.magic = LV_IMAGE_HEADER_MAGIC;
+    out->header.cf = LV_COLOR_FORMAT_RGB565;
+    out->header.flags = 0;
+    out->header.w = (uint32_t)w;
+    out->header.h = (uint32_t)h;
+    out->header.stride = (uint32_t)w * 2u;
+    out->data_size = (uint32_t)out_len;
+    out->data = buf;
+    return true;
+}
+
+const lv_image_dsc_t *ui_cover_peek(const char *key)
+{
+    if (!key || !key[0]) return NULL;
+    char k[24];
+    snprintf(k, sizeof(k), "%.20s", key);
+    for (int i = 0; i < UI_COVER_CACHE; i++) {
+        if (s_cov_slots[i].valid && strcmp(s_cov_slots[i].key, k) == 0) {
+            s_cov_slots[i].used = ++s_cov_clock;
+            return &s_cov_slots[i].dsc;
+        }
+    }
+    return NULL;
+}
+
+const lv_image_dsc_t *ui_cover_get(const char *key)
+{
+    const lv_image_dsc_t *hit = ui_cover_peek(key);
+    if (hit) return hit;
+    if (!key || !key[0]) return NULL;
+    char k[24];
+    snprintf(k, sizeof(k), "%.20s", key);
+    char path[128];
+    snprintf(path, sizeof(path), "/sdcard/online/cover/%s.jpg", k);
+    struct stat st;
+    if (stat(path, &st) != 0 || st.st_size < 512) return NULL;
+    if (cover_fail_hit(k, (long)st.st_size)) return NULL;
+    lv_image_dsc_t tmp;
+    if (!decode_jpeg_file(path, &tmp)) {
+        cover_fail_add(k, (long)st.st_size);
+        printf("[ui_fonts] cover decode fail %s\r\n", k);
+        return NULL;
+    }
+    int slot = 0;
+    for (int i = 0; i < UI_COVER_CACHE; i++) {
+        if (!s_cov_slots[i].valid) { slot = i; break; }
+        if (s_cov_slots[i].used < s_cov_slots[slot].used) slot = i;
+    }
+    if (s_cov_slots[slot].valid && s_cov_slots[slot].px) heap_caps_free(s_cov_slots[slot].px);
+    s_cov_slots[slot].valid = true;
+    s_cov_slots[slot].px = (uint8_t *)tmp.data;
+    s_cov_slots[slot].dsc = tmp;
+    snprintf(s_cov_slots[slot].key, sizeof(s_cov_slots[slot].key), "%s", k);
+    s_cov_slots[slot].used = ++s_cov_clock;
+    return &s_cov_slots[slot].dsc;
 }
