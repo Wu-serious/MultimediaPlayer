@@ -6,6 +6,7 @@
 #include <strings.h>
 
 #include "esp_timer.h"
+#include "esp_attr.h"
 #include "nvs.h"
 #include "lvgl.h"
 #include "ui_fonts.h"
@@ -52,7 +53,7 @@ static struct {
 
 static chapter_t s_chapters[BOOK_MAX_CHAPTERS];
 static int       s_chapter_count = 0;
-static char      s_page_buf[RD_PAGE_BUF];
+static EXT_RAM_BSS_ATTR char      s_page_buf[RD_PAGE_BUF];
 
 /* ============================================================
  *  UTF-8 流读取

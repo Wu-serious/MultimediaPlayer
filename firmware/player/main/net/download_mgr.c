@@ -16,6 +16,7 @@
 #include "esp_vfs_fat.h"
 #include "psa/crypto.h"
 
+#include "esp_attr.h"
 #include "audio.h"
 #include "net_common.h"
 #include "sd_store.h"
@@ -541,15 +542,15 @@ static void dl_task(void *arg)
     dl_cleanup_stale();
 
     /* 先暂停播放再下载 */
-    audio_snapshot_t a;
-    audio_get_snapshot(&a);
-    if (a.state == AUDIO_STATE_PLAYING) {
+    static EXT_RAM_BSS_ATTR audio_snapshot_t s_dl_snap;   /* 放 PSRAM，避免局部 10KB 压栈 */
+    audio_get_snapshot(&s_dl_snap);
+    if (s_dl_snap.state == AUDIO_STATE_PLAYING) {
         audio_send_cmd(AUDIO_CMD_PAUSE);
         printf("%s pause audio\r\n", TAG);
         for (int i = 0; i < 10; i++) {
             vTaskDelay(pdMS_TO_TICKS(100));
-            audio_get_snapshot(&a);
-            if (a.state != AUDIO_STATE_PLAYING) break;
+            audio_get_snapshot(&s_dl_snap);
+            if (s_dl_snap.state != AUDIO_STATE_PLAYING) break;
         }
     }
 

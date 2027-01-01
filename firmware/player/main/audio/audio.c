@@ -10,12 +10,14 @@
 
 #include "bsp/esp32_s31_korvo.h"   /* 已包含 bsp/audio.h / bsp/sdcard.h */
 #include "esp_heap_caps.h"
+#include "esp_attr.h"
 #include "nvs_flash.h"
 #include "nvs.h"
 #include "sd_store.h"
 #include "wav.h"
 #include "gmf_backend.h"
 #include "bt_ctrl.h"
+#include "online_music.h"
 
 /* =========================================================================
    W05/W06 内联模块：MP3 帧索引 + NVS 进度存储
@@ -492,6 +494,8 @@ static audio_snapshot_t s_snap = {
     .message     = "booting",
 };
 
+/* 大快照临时缓冲（10KB 级）：放 PSRAM，避免在 6KB audio_task 栈上开 audio_snapshot_t 局部变量 */
+static EXT_RAM_BSS_ATTR audio_snapshot_t s_tmp_snap;
 static QueueHandle_t s_cmd_q = NULL;
 static QueueHandle_t s_evt_q = NULL;
 static esp_codec_dev_handle_t s_spk = NULL;
@@ -499,6 +503,11 @@ static esp_codec_dev_handle_t s_spk = NULL;
 /* 扫描结果暂存（仅音频任务访问） */
 static sd_file_t s_files[SD_STORE_MAX_FILES];
 static int       s_track = -1;     /* 当前曲目下标 */
+static bool      s_online_mode = false;   /* W14：当前列表/播放是否处于在线会话 */
+static int       s_local_count_cache = 0; /* 本地 s_files 有效数量（供退出在线恢复快照） */
+static char      s_om_cur_id[20] = "";
+static bool      s_om_cur_cached = false;
+static bool      s_om_is_http = false;    /* 当前在线曲目是否走 HTTP 流（区别于本地缓存） */
 
 /* W05：章节归属表（下标对应 s_files[]） */
 static char s_book[AUDIO_MAX_TRACKS][AUDIO_BOOK_NAME_MAX];
@@ -535,6 +544,17 @@ static int            s_resume_idx = -1;
 static int            s_resume_pos = 0;
 
 /* ---------------------------------------------------------------- 快照工具 */
+
+bool audio_wifi_stream_active(void)
+{
+    bool online, playing;
+    portENTER_CRITICAL(&s_lock);
+    online = s_online_mode;
+    playing = (s_snap.state == AUDIO_STATE_PLAYING);
+    portEXIT_CRITICAL(&s_lock);
+    return online && playing && gmf_backend_is_running() &&
+           gmf_backend_get_route() == GMF_OUT_SPEAKER;
+}
 
 bool audio_get_snapshot(audio_snapshot_t *out)
 {
@@ -710,6 +730,9 @@ static void rescan_storage(void)
     portEXIT_CRITICAL(&s_lock);
 
     s_track = -1;
+    s_local_count_cache = kept;
+    s_online_mode = false;
+    s_om_cur_id[0] = '\0';
     s_resume_idx = -1;
     s_resume_pos = 0;
     printf("[SD] rescan done: mount_ok=%d tracks=%d message=%s\r\n",
@@ -816,11 +839,41 @@ static void on_bt_route(bt_route_evt_t evt, void *ctx)
     (void)xQueueSend(s_cmd_q, &m, 0);
 }
 
+/* W14：om_work_task 就绪播放参数后通知 audio_task（工作线程上下文，仅投命令队列） */
+static void on_om_job_ready(void)
+{
+    if (!s_cmd_q) return;
+    audio_msg_t m = {.cmd = (uint8_t)AUDIO_PRIV_OM_PLAY, .arg = 0};
+    (void)xQueueSend(s_cmd_q, &m, 0);
+}
+
 /* 当前播放位置（毫秒）：软件计时，暂停时冻结在起点（W08：供歌词同步用毫秒精度） */
+static uint32_t s_om_total_bytes = 0;   /* W14：当前在线曲目总字节数（206 续播时用于进度折算） */
+
 static int current_pos_ms(void)
 {
     if (s_snap.state != AUDIO_STATE_PLAYING) {
         return s_pos_base_ms;
+    }
+    /* W14：HTTP 流式按 IN IO 实际消费字节折算位置——网络瞬断/欠载时字节不增长，
+     * 位置随之停住，避免墙上时钟累计导致歌声停下而进度/歌词照走（错位）。
+     * 双读一致才采信（attr.pos 由 GMF 任务并发更新，uint64 读取需防撕裂）。 */
+    if (s_online_mode && s_om_is_http) {
+        static int s_om_bytes_pos_ms = -1;
+        uint64_t b1 = gmf_backend_get_in_pos_bytes();
+        uint64_t b2 = gmf_backend_get_in_pos_bytes();
+        uint64_t tot = gmf_backend_get_in_total_bytes();
+        /* W14：蓝牙续播走 Range 请求，206 响应不含 Content-Length → GMF 报 total=0，
+         * 之前导致位置折算失效、进度条和歌词冻结在续播点。用起播任务里带的总字节数兜底。 */
+        if (tot == 0 && s_om_total_bytes > 0) tot = s_om_total_bytes;
+        int dur_ms = s_snap.dur_sec * 1000;
+        if (b1 > 0 && b1 == b2 && tot > 0 && dur_ms > 0) {
+            int ms = (int)((b1 * (uint64_t)dur_ms) / tot);
+            if (ms > dur_ms) ms = dur_ms;
+            s_om_bytes_pos_ms = ms;
+            return ms;
+        }
+        if (s_om_bytes_pos_ms >= 0) return s_om_bytes_pos_ms;
     }
     uint32_t elapsed_ms = (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount() - s_pos_anchor_tick);
     int ms = s_pos_base_ms + (int)elapsed_ms;
@@ -847,6 +900,7 @@ static void freeze_position(void)
 /* W06：立即保存当前进度 */
 static void save_progress_now(void)
 {
+    if (s_online_mode) return; /* W14：在线歌曲不写本地 SD 断点书签，避免串扰本地进度 */
     if (s_track < 0 || s_track >= s_snap.track_count) {
         return;
     }
@@ -863,32 +917,151 @@ static inline uint32_t perf_ms(void)
     return (uint32_t)pdTICKS_TO_MS(xTaskGetTickCount());
 }
 
+/* W14：把本地 s_files 的名字/章节表恢复到快照（退出在线会话时调用，不重挂载 SD） */
+static void apply_local_names_to_snap(void)
+{
+    int kept = s_local_count_cache;
+    if (kept <= 0) {
+        kept = s_snap.track_count;
+        if (kept > 0 && s_snap.is_online) kept = 0;
+    }
+    build_chapter_map(kept);
+    portENTER_CRITICAL(&s_lock);
+    s_snap.track_count = kept;
+    s_snap.is_online = false;
+    s_snap.online_id[0] = '\0';
+    s_snap.online_cached = false;
+    s_snap.current = -1;
+    for (int i = 0; i < kept; i++) {
+        memcpy(s_snap.names[i], s_files[i].name, sizeof(s_snap.names[i]));
+        s_snap.names[i][AUDIO_TRACK_NAME_MAX - 1] = '\0';
+    }
+    s_snap.generation++;
+    portEXIT_CRITICAL(&s_lock);
+    s_online_mode = false;
+    s_track = -1;
+}
+
+/* 在线歌单快照名：UTF-8 安全截断到 47 字节 */
+static void make_om_track_name(const char *name, const char *artist, char *out, size_t cap)
+{
+    char tmp[160];
+    if (artist && artist[0]) snprintf(tmp, sizeof(tmp), "%s - %s", artist, name);
+    else snprintf(tmp, sizeof(tmp), "%s", name);
+    size_t lim = strlen(tmp);
+    if (lim >= cap) {
+        lim = cap - 1;
+        while (lim > 0 && ((unsigned char)tmp[lim] & 0xC0) == 0x80) lim--;
+    }
+    memcpy(out, tmp, lim);
+    out[lim] = '\0';
+}
+
+/* audio_task 收到 AUDIO_PRIV_OM_PLAY 时：拉取 om 模块准备好的目标地址并起播 */
+static void start_om_play_job(void)
+{
+    om_play_job_t job;
+    while (online_music_take_play_job(&job)) {
+        static EXT_RAM_BSS_ATTR om_snapshot_t os;   /* 结构约 6.6KB，放 PSRAM（不占 audio_task 栈） */
+        online_music_get_snapshot(&os);
+        int cnt = os.list_count;
+        if (cnt > AUDIO_MAX_TRACKS) cnt = AUDIO_MAX_TRACKS;
+        if (job.idx < 0 || job.idx >= cnt) {
+            printf("[AUDIO] OM play job idx=%d out of range cnt=%d\r\n", job.idx, cnt);
+            continue;
+        }
+
+        /* 首次进入在线模式或歌单变化时刷新快照 names */
+        portENTER_CRITICAL(&s_lock);
+        if (!s_online_mode || s_snap.track_count != cnt) {
+            for (int i = 0; i < cnt; i++) {
+                make_om_track_name(os.songs[i].name, os.songs[i].artist,
+                                   s_snap.names[i], sizeof(s_snap.names[i]));
+                s_ch_no[i] = 1;
+                s_ch_cnt[i] = 1;
+                snprintf(s_book[i], sizeof(s_book[i]), "ONLINE");
+            }
+            s_snap.track_count = cnt;
+            s_snap.is_online = true;
+            s_snap.mount_ok = true;
+            s_snap.generation++;
+        }
+        snprintf(s_snap.online_id, sizeof(s_snap.online_id), "%s", os.playing_id);
+        s_snap.online_cached = os.playing_cached;
+        portEXIT_CRITICAL(&s_lock);
+        s_online_mode = true;
+        s_resume_idx = -1; /* 清掉本地断点书签，避免影响在线曲目 */
+
+        /* 停止本地或其他在跑的管线 */
+        gmf_backend_stop_all_pipes();
+
+        esp_err_t perr;
+        if (job.target[0] == '/') {
+            /* 本地缓存文件：按文件路径播放（支持字节偏移） */
+            s_om_is_http = false;
+            perr = gmf_backend_play_local_file(job.target, job.idx, job.start_byte);
+        } else {
+            /* HTTP 直链：流式播放 */
+            s_om_is_http = true;
+            perr = gmf_backend_play_stream(job.target, job.idx, job.start_byte);
+        }
+        s_om_cur_id[0] = '\0';
+        strncpy(s_om_cur_id, os.playing_id, sizeof(s_om_cur_id) - 1);
+        s_om_cur_cached = os.playing_cached;
+
+        if (perr != ESP_OK) {
+            printf("[AUDIO] OM start failed target=%s -> notify om to retry/fallback\r\n",
+                   job.target[0] == '/' ? "cache_file" : "http_url");
+            snap_set_state(AUDIO_STATE_ERROR, job.idx, "stream connect fail");
+            online_music_notify_stream_error();
+            continue;
+        }
+
+        gmf_backend_set_volume(snap_get_volume());
+        s_track = job.idx;
+        s_om_total_bytes = job.total_bytes;
+        s_pos_base_ms = job.start_pos_ms > 0 ? job.start_pos_ms : 0;
+        s_pos_anchor_tick = xTaskGetTickCount();
+        s_last_save_tick = s_pos_anchor_tick;
+        online_music_set_cur_pos_ms(s_pos_base_ms, true);
+        snap_set_state(AUDIO_STATE_PLAYING, job.idx, "");
+        snap_set_runtime(s_pos_base_ms, job.dur_ms / 1000, 1, 1, "ONLINE",
+                         s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
+        printf("[AUDIO] OM PLAY idx=%d name=%s mode=%s pos_ms=%d dur_ms=%d\r\n",
+               job.idx, s_snap.names[job.idx],
+               (job.target[0] == '/') ? "CACHE" : "STREAM", s_pos_base_ms, job.dur_ms);
+    }
+}
+
 /* 起播指定曲目（可选从 start_sec 定位，仅 MP3 支持精确定位） */
 static void start_track(int index, int start_sec)
 {
     uint32_t t_entry = perf_ms();
-    audio_snapshot_t snap;
-    audio_get_snapshot(&snap);
+    audio_get_snapshot(&s_tmp_snap);
 
-    if (index < 0 || index >= snap.track_count) {
-        printf("[AUDIO] invalid index=%d count=%d\r\n", index, snap.track_count);
+    if (s_online_mode) {
+        /* 本地 start_track 只允许在本地列表上执行 */
+        s_online_mode = false;
+    }
+    if (index < 0 || index >= s_local_count_cache) {
+        printf("[AUDIO] invalid index=%d count=%d\r\n", index, s_local_count_cache);
         snap_set_state(AUDIO_STATE_ERROR, -1, "invalid id");
         return;
     }
 
     char path[SD_STORE_PATH_LEN];
-    sd_store_music_path(snap.names[index], path, sizeof(path));
+    sd_store_music_path(s_tmp_snap.names[index], path, sizeof(path));
 
     uint32_t t_pre0 = perf_ms();
     char err[32] = {0};
-    if (!precheck_file(path, snap.names[index], err, sizeof(err))) {
-        printf("[AUDIO] wav error: id=%d file=%s reason=%s\r\n", index + 1, snap.names[index], err);
+    if (!precheck_file(path, s_tmp_snap.names[index], err, sizeof(err))) {
+        printf("[AUDIO] wav error: id=%d file=%s reason=%s\r\n", index + 1, s_tmp_snap.names[index], err);
         snap_set_state(AUDIO_STATE_ERROR, index, err);
         return;
     }
     uint32_t pre_ms = perf_ms() - t_pre0;
 
-    bool is_mp3 = has_ext(snap.names[index], ".mp3");
+    bool is_mp3 = has_ext(s_tmp_snap.names[index], ".mp3");
     int dur = 0;
     uint32_t start_byte = 0;
     mp3_index_t *idx = NULL;
@@ -959,7 +1132,7 @@ static void start_track(int index, int start_sec)
     snap_set_runtime(start_sec * 1000, dur, s_ch_no[index], s_ch_cnt[index], s_book[index],
                      s_sleep_deadline ? (int)(pdTICKS_TO_MS(s_sleep_deadline - xTaskGetTickCount()) / 1000) : 0);
     printf("[AUDIO] PLAY id=%d file=%s sec=%d/%d ch=%d/%d book=%s\r\n",
-           index + 1, snap.names[index], start_sec, dur,
+           index + 1, s_tmp_snap.names[index], start_sec, dur,
            s_ch_no[index], s_ch_cnt[index], s_book[index]);
 
     printf("[AUDIO] PERF play id=%d total=%lums pre=%lums idx=%lums gmf=%lums\r\n",
@@ -1062,6 +1235,8 @@ static void audio_task(void *arg)
         vTaskDelete(NULL);
         return;
     }
+    s_local_count_cache = s_snap.track_count;
+    online_music_set_job_cb(on_om_job_ready);
 
     uint32_t cmd_count = 0;
     uint32_t tick_ms = 0;
@@ -1071,6 +1246,19 @@ static void audio_task(void *arg)
     for (;;) {
         /* 1. 排空 GMF 事件（自然播完 / 解码错误） */
         while (xQueueReceive(s_evt_q, &evt, 0) == pdTRUE) {
+            if (s_online_mode) {
+                /* W14：在线会话事件路由给 om 模块；提前 EOF（距标称时长还有 5s 以上）视为断流而非播完 */
+                int pos_s = current_pos_sec();
+                bool early_eof = s_om_is_http && s_snap.dur_sec > 15 && pos_s < s_snap.dur_sec - 5;
+                printf("[AUDIO] OM GMF evt=%d pos=%ds dur=%ds early_eof=%d\r\n",
+                       (int)evt.evt, pos_s, s_snap.dur_sec, (int)early_eof);
+                if (evt.evt == GMF_EVT_FINISHED && !early_eof) {
+                    online_music_notify_stream_finished();
+                } else {
+                    online_music_notify_stream_error();
+                }
+                continue;
+            }
             if (evt.evt == GMF_EVT_FINISHED) {
                 printf("[AUDIO] EOF id=%d\r\n", evt.track + 1);
                 /* 末位置保存（保存周期之外也保证退出/播完进度准确） */
@@ -1153,6 +1341,49 @@ static void audio_task(void *arg)
                 save_progress_now();
             }
         }
+        if (s_online_mode) {
+            online_music_set_cur_pos_ms(current_pos_ms(), s_snap.state == AUDIO_STATE_PLAYING);
+        }
+        /* W14：流式供流监视——300ms 粒度查瞬时断供，1s 粒度查慢速供给 */
+        if (s_online_mode && s_om_is_http && s_snap.state == AUDIO_STATE_PLAYING) {
+            static uint64_t s_fl_bytes = 0;      /* 300ms 窗口基准 */
+            static uint32_t s_fl_ms = 0;
+            static uint32_t s_fl_zero = 0;       /* 连续零增长累计 */
+            static uint64_t s_sl_bytes = 0;      /* 1s 慢速窗口累计 */
+            static uint32_t s_sl_ms = 0;
+            uint64_t b = gmf_backend_get_in_pos_bytes();
+            if (b + 4096 < s_fl_bytes || s_fl_ms == 0) {   /* 切歌/续播：重新起算 */
+                s_fl_bytes = b; s_fl_ms = now_ms; s_fl_zero = 0;
+                s_sl_bytes = 0; s_sl_ms = now_ms;
+            }
+            /* 1s 慢速统计 */
+            if (s_sl_ms && now_ms - s_sl_ms >= 1000) {
+                uint32_t sdt = now_ms - s_sl_ms;
+                uint64_t sd = (b > s_sl_bytes) ? (b - s_sl_bytes) : 0;
+                if (sd * 1000u / (uint64_t)sdt < 8000)
+                    printf("[AUDIO] FLOW slow %lluB/s\r\n",
+                           (unsigned long long)(sd * 1000u / (uint64_t)sdt));
+                s_sl_bytes = b; s_sl_ms = now_ms;
+            }
+            /* 300ms 断供检测 */
+            if (s_fl_ms && now_ms - s_fl_ms >= 300) {
+                uint32_t dt = now_ms - s_fl_ms;
+                uint64_t d = (b > s_fl_bytes) ? (b - s_fl_bytes) : 0;
+                if (d == 0) {
+                    s_fl_zero += dt;
+                    if (s_fl_zero == dt || s_fl_zero >= 600)
+                        printf("[AUDIO] FLOW stall zero=%lums int=%lu\r\n",
+                               (unsigned long)s_fl_zero,
+                               (unsigned long)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+                } else {
+                    if (s_fl_zero > 0)
+                        printf("[AUDIO] FLOW stall end %lums, resumed +%lluB/%lums\r\n",
+                               (unsigned long)s_fl_zero, (unsigned long long)d, (unsigned long)dt);
+                    s_fl_zero = 0;
+                }
+                s_fl_bytes = b; s_fl_ms = now_ms;
+            }
+        }
         if (s_track >= 0 && s_track < s_snap.track_count) {
             snap_set_runtime(current_pos_ms(), s_snap.dur_sec,
                              s_ch_no[s_track], s_ch_cnt[s_track], s_book[s_track], sleep_left);
@@ -1168,15 +1399,17 @@ static void audio_task(void *arg)
             (void)gmf_backend_min_free_heap();  /* 周期内采样最小堆 */
             if (tick_ms >= STAT_INTERVAL_MS) {
                 tick_ms = 0;
-                audio_snapshot_t snap;
-                audio_get_snapshot(&snap);
+                audio_get_snapshot(&s_tmp_snap);
                 printf("[AUDIO] STAT state=%d track=%d vol=%d min_heap=%lu err_cnt=%lu"
-                       " pos=%ds dur=%ds ch=%d/%d sleep=%ds\r\n",
-                       (int)snap.state, s_track + 1, snap.volume,
+                       " pos=%ds dur=%ds ch=%d/%d sleep=%ds int=%u li=%u dma=%u\r\n",
+                       (int)s_tmp_snap.state, s_track + 1, s_tmp_snap.volume,
                        (unsigned long)gmf_backend_min_free_heap(),
                        (unsigned long)gmf_backend_error_count(),
-                       snap.pos_sec, snap.dur_sec, snap.chapter, snap.chapter_count,
-                       snap.sleep_left_sec);
+                       s_tmp_snap.pos_sec, s_tmp_snap.dur_sec, s_tmp_snap.chapter, s_tmp_snap.chapter_count,
+                       s_tmp_snap.sleep_left_sec,
+                       (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+                       (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
+                       (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA));
             }
             continue;
         }
@@ -1190,22 +1423,44 @@ static void audio_task(void *arg)
         portEXIT_CRITICAL(&s_lock);
 
         switch ((audio_cmd_t)msg.cmd) {
+        case AUDIO_PRIV_OM_PLAY:
+            start_om_play_job();
+            break;
+        case AUDIO_CMD_PLAY_LOCAL:
+            online_music_stop_play_session();
+            apply_local_names_to_snap();
+            if ((int)msg.arg >= 0 && (int)msg.arg < s_local_count_cache) {
+                start_track((int)msg.arg, 0);
+            } else {
+                snap_set_state(AUDIO_STATE_STOPPED, -1, "");
+            }
+            break;
         case AUDIO_CMD_TOGGLE:
             if (st == AUDIO_STATE_PLAYING) {
                 save_progress_now();
                 freeze_position();
                 gmf_backend_pause();
+                online_music_set_cur_pos_ms(current_pos_ms(), false);
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
                 printf("[AUDIO] pause id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
             } else if (st == AUDIO_STATE_PAUSED) {
                 if (!gmf_backend_is_running()) {
                     /* 断连保护等已 stop+reset 管线，resume 无效，需从冻结位置重新起播 */
-                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
-                    start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
+                    if (s_online_mode) {
+                        /* W14：从冻结位置刷新直链续播（原来 play_index 会从头开始丢进度） */
+                        printf("[AUDIO] OM resume from frozen pos idx=%d pos=%dms\r\n",
+                               s_track + 1, s_pos_base_ms);
+                        online_music_set_cur_pos_ms(s_pos_base_ms, false);
+                        online_music_resume_stream();
+                    } else {
+                        printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
+                        start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
+                    }
                 } else {
                     gmf_backend_resume();
                     s_pos_anchor_tick = xTaskGetTickCount();
                     snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
+                    online_music_set_cur_pos_ms(current_pos_ms(), true);
                     printf("[AUDIO] resume id=%d\r\n", s_track + 1);
                 }
             } else {
@@ -1216,12 +1471,18 @@ static void audio_task(void *arg)
         case AUDIO_CMD_PLAY:
             if (st == AUDIO_STATE_PAUSED) {
                 if (!gmf_backend_is_running()) {
-                    printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
-                    start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
+                    if (s_online_mode) {
+                        printf("[AUDIO] OM restart from online_music_play_index idx=%d\r\n", s_track);
+                        online_music_play_index(s_track >= 0 ? s_track : 0);
+                    } else {
+                        printf("[AUDIO] restart after stop id=%d pos=%ds\r\n", s_track + 1, s_pos_base_ms / 1000);
+                        start_track(s_track >= 0 ? s_track : 0, (s_pos_base_ms + 500) / 1000);
+                    }
                 } else {
                     gmf_backend_resume();
                     s_pos_anchor_tick = xTaskGetTickCount();
                     snap_set_state(AUDIO_STATE_PLAYING, s_track, "");
+                    online_music_set_cur_pos_ms(current_pos_ms(), true);
                     printf("[AUDIO] resume id=%d\r\n", s_track + 1);
                 }
             } else if (st == AUDIO_STATE_PLAYING) {
@@ -1265,7 +1526,11 @@ static void audio_task(void *arg)
             break;
         }
         case AUDIO_CMD_PLAY_INDEX:
-            start_track((int)msg.arg, 0);
+            if (s_online_mode) {
+                online_music_play_index((int)msg.arg);
+            } else {
+                start_track((int)msg.arg, 0);
+            }
             break;
         case AUDIO_CMD_RESCAN:
             printf("[AUDIO] rescan requested\r\n");
@@ -1278,10 +1543,10 @@ static void audio_task(void *arg)
             chapter_step(-1);
             break;
         case AUDIO_CMD_SEEK_FWD:
-            seek_by(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC);
+            if (!s_online_mode) seek_by(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC);
             break;
         case AUDIO_CMD_SEEK_BACK:
-            seek_by(-(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC));
+            if (!s_online_mode) seek_by(-(msg.arg > 0 ? (int)msg.arg : SEEK_DEFAULT_SEC));
             break;
         case AUDIO_CMD_SLEEP_SET: {
             int mins = msg.arg > 0 ? (int)msg.arg : SLEEP_DEFAULT_MIN;
@@ -1319,7 +1584,16 @@ static void audio_task(void *arg)
             bt_ctrl_set_volume(snap_get_volume());
             if (st == AUDIO_STATE_PLAYING && s_track >= 0) {
                 /* 用当前位置起播蓝牙管线（扬声器管线已被 set_route 停掉） */
-                start_track(s_track, pos);
+                if (s_online_mode) {
+                    /* W14 修复：在线流式曲目绝不能走本地文件 start_track（wav open failed -> state=ERROR，
+                     * 点播放键也无法恢复，必须重点歌曲）。改为刷新直链、从当前毫秒进度无缝续播。 */
+                    int ms = current_pos_ms();
+                    online_music_set_cur_pos_ms(ms, false);
+                    printf("[AUDIO] OM resume on BT route idx=%d pos=%dms\r\n", s_track + 1, ms);
+                    online_music_resume_stream();
+                } else {
+                    start_track(s_track, pos);
+                }
             }
             break;
         }
@@ -1330,16 +1604,25 @@ static void audio_task(void *arg)
         case AUDIO_PRIV_BT_DISCONNECTED: {
             bool was_bt_route = (gmf_backend_get_route() == GMF_OUT_BT);
             gmf_backend_stop_bt_sync();
+            if (!was_bt_route) {
+                /* W14 修复：当前并未走蓝牙输出（如蓝牙自动连接失败/未连上就收到断开事件，
+                 * 声音实际走在扬声器管线）。此时不能冻结进度或置暂停，否则界面暂停、
+                 * 歌词停住而扬声器仍在播放；保持原播放状态即可。 */
+                portENTER_CRITICAL(&s_lock);
+                s_snap.bt_out = false;
+                portEXIT_CRITICAL(&s_lock);
+                printf("[AUDIO] BT disconnected ignored (route=speaker, state=%d)\r\n", (int)st);
+                break;
+            }
             if (st == AUDIO_STATE_PLAYING) {
                 save_progress_now();
                 freeze_position();
+                online_music_set_cur_pos_ms(current_pos_ms(), false);
                 snap_set_state(AUDIO_STATE_PAUSED, s_track, "");
                 printf("[AUDIO] BT disconnect pause id=%d pos=%ds\r\n",
                        s_track + 1, s_pos_base_ms / 1000);
             }
-            if (was_bt_route) {
-                gmf_backend_set_route(GMF_OUT_SPEAKER);
-            }
+            gmf_backend_set_route(GMF_OUT_SPEAKER);
             portENTER_CRITICAL(&s_lock);
             s_snap.bt_out = false;
             portEXIT_CRITICAL(&s_lock);
@@ -1378,6 +1661,13 @@ void audio_play_index(int index)
         return;
     }
     audio_msg_t m = {.cmd = (uint8_t)AUDIO_CMD_PLAY_INDEX, .arg = (int16_t)index};
+    (void)xQueueSend(s_cmd_q, &m, 0);
+}
+
+void audio_play_local_index(int index)
+{
+    if (!s_cmd_q) return;
+    audio_msg_t m = {.cmd = (uint8_t)AUDIO_CMD_PLAY_LOCAL, .arg = (int16_t)index};
     (void)xQueueSend(s_cmd_q, &m, 0);
 }
 

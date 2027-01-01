@@ -13,10 +13,12 @@ idf_component_register(SRCS "main.c"
                             "net/net_common.c"
                             "net/ota_update.c"
                             "net/download_mgr.c"
+                            "net/online_music.c"
+                            "qr/qrcodegen.c"
                             "wav/wav.c"
                             "bt/bt_ctrl.c"
                             "books/reader.c"
-                    INCLUDE_DIRS "." "ui" "audio" "storage" "net" "wav" "bt" "books"
+                    INCLUDE_DIRS "." "ui" "audio" "storage" "net" "wav" "bt" "books" "qr"
                     REQUIRES esp32_s31_korvo
                              esp_mmap_assets
                              gmf_core gmf_io gmf_audio gmf_loader

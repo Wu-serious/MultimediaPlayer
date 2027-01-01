@@ -6,6 +6,7 @@
 #include "resource_manifest.h"
 #include "ota_update.h"
 #include "download_mgr.h"
+#include "online_music.h"
 #include "nvs_flash.h"
 
 void app_main(void)
@@ -31,4 +32,5 @@ void app_main(void)
     resource_manifest_init(); /* W11：HTTPS 资源清单缓存 */
     ota_update_init();        /* W11：最小 HTTPS OTA */
     download_mgr_init();      /* W12：资源下载与离线入库 */
+    online_music_init();      /* W14：网易云在线音源服务 */
 }

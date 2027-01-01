@@ -8,6 +8,7 @@
  * 事件回调在 BT 任务上下文，仅更新受自旋锁保护的快照，不直接操作 UI。
  */
 #include "bt_ctrl.h"
+#include "audio.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -182,6 +183,21 @@ static void bt_auto_connect_task(void *arg)
             }
             portEXIT_CRITICAL(&s_mux);
             if (!on || conn || addr[0] == 0) goto done;
+            /* W14：在线流式播放（扬声器输出）期间暂停主动寻呼——每次寻呼/SDP 都会抢 2.4G 射频，
+             * 实测让正在播放的 WiFi 音频断供 0.3~1.8s（听感就是歌曲卡顿/一顿一顿）。
+             * 播放期间只等耳机主动回连（手机端/耳机端发起配对重连不受影响）；暂停或停播后自动继续重试。 */
+            while (audio_wifi_stream_active()) {
+                portENTER_CRITICAL(&s_mux);
+                bool still = s_power_on && s_inited && !s_snap.connected;
+                portEXIT_CRITICAL(&s_mux);
+                if (!still) break;
+                vTaskDelay(pdMS_TO_TICKS(500));
+            }
+            portENTER_CRITICAL(&s_mux);
+            on = s_power_on && s_inited;
+            conn = s_snap.connected;
+            portEXIT_CRITICAL(&s_mux);
+            if (!on || conn) goto done;
             char addr_s[18];
             fmt_addr(addr, addr_s, sizeof(addr_s));
             printf("%s AUTO CONNECT %s (%s) round=%d attempt=%d\r\n",
