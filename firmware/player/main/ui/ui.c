@@ -5,6 +5,7 @@
 #include "time_sync.h"
 #include "sd_store.h"
 #include "audio.h"
+#include "voice.h"
 #include "bt_ctrl.h"
 #include "wifi_mgr.h"
 #include "resource_manifest.h"
@@ -125,6 +126,7 @@ static lv_obj_t *s_set_scr     = NULL;   /* 设置页 */
 static lv_obj_t *s_wifi_scr    = NULL;   /* WiFi 页 */
 static lv_obj_t *s_res_scr     = NULL;   /* 在线资源页（W11） */
 static lv_obj_t *s_fw_scr      = NULL;   /* 固件管理与升级页（W11 OTA，独立入口） */
+static lv_obj_t *s_voice_scr   = NULL;   /* 语音测试页（W15） */
 static lv_obj_t *s_list_scr    = NULL;
 static lv_obj_t *s_list_title  = NULL;
 static lv_obj_t *s_om_scr      = NULL;   /* 网易云音乐在线页（W14） */
@@ -1359,8 +1361,10 @@ static void wifi_open(void);
 static void bt_open(void);
 static void res_open(void);
 static void fw_open(void);
+static void voice_open(void);
 static void set_res_cb(lv_event_t *e);
 static void set_fw_cb(lv_event_t *e);
+static void set_voice_cb(lv_event_t *e);
 
 static void set_label_if_changed(lv_obj_t *lab, const char *txt)
 {
@@ -1517,6 +1521,12 @@ static void set_bt_cb(lv_event_t *e)
     bt_open();
 }
 
+static void set_voice_cb(lv_event_t *e)
+{
+    (void)e;
+    voice_open();
+}
+
 /* 圆形“上箭头”固件图标（对应模拟器 make_fw_icon） */
 static lv_obj_t *make_fw_icon(lv_obj_t *parent, int x, int y, int size)
 {
@@ -1542,7 +1552,7 @@ static lv_obj_t *make_fw_icon(lv_obj_t *parent, int x, int y, int size)
 static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const char *name,
                                 const char *sub, lv_event_cb_t cb, bool ring_icon)
 {
-    lv_obj_t *row = make_light_card(scr, 60, y, 680, 72);
+    lv_obj_t *row = make_light_card(scr, 60, y, 680, 64);
     lv_obj_add_flag(row, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(row, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_bg_opa(row, LV_OPA_60, 0);
@@ -1551,11 +1561,11 @@ static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const cha
     lv_obj_add_event_cb(row, cb, LV_EVENT_CLICKED, NULL);
 
     if (ring_icon) {
-        make_fw_icon(row, 18, 14, 44);
+        make_fw_icon(row, 16, 12, 40);
     } else {
         lv_obj_t *ic = lv_obj_create(row);
-        lv_obj_set_pos(ic, 18, 14);
-        lv_obj_set_size(ic, 44, 44);
+        lv_obj_set_pos(ic, 16, 12);
+        lv_obj_set_size(ic, 40, 40);
         lv_obj_set_style_bg_color(ic, lv_color_hex(COL_SET_HL_DK), 0);
         lv_obj_set_style_bg_opa(ic, LV_OPA_COVER, 0);
         lv_obj_set_style_radius(ic, LV_RADIUS_CIRCLE, 0);
@@ -1573,13 +1583,13 @@ static void make_settings_entry(lv_obj_t *scr, int y, const char *sym, const cha
 
     lv_obj_t *nm = lv_label_create(row);
     lv_label_set_text(nm, name);
-    lv_obj_set_pos(nm, 78, 14);
+    lv_obj_set_pos(nm, 74, 8);
     lv_obj_set_style_text_font(nm, FONT_CN22, 0);
     lv_obj_set_style_text_color(nm, lv_color_hex(COL_SET_TEXT), 0);
 
     lv_obj_t *sb = lv_label_create(row);
     lv_label_set_text(sb, sub);
-    lv_obj_set_pos(sb, 78, 42);
+    lv_obj_set_pos(sb, 74, 34);
     lv_obj_set_style_text_font(sb, FONT_CN16, 0);
     lv_obj_set_style_text_color(sb, lv_color_hex(COL_SET_DIM), 0);
 
@@ -1598,10 +1608,157 @@ static void build_settings_screen(void)
     make_light_back_btn(scr, set_back_cb);
     add_dark_clock_label(scr, 66, 22);
     make_light_title(scr, "设置");
-    make_settings_entry(scr, 84, LV_SYMBOL_WIFI, "WiFi", "管理 WiFi 开关与网络", set_wifi_cb, false);
-    make_settings_entry(scr, 172, LV_SYMBOL_BLUETOOTH, "蓝牙", "管理蓝牙开关与设备", set_bt_cb, false);
-    make_settings_entry(scr, 260, LV_SYMBOL_DOWNLOAD, "在线资源", "资源清单与文件下载", set_res_cb, false);
-    make_settings_entry(scr, 348, LV_SYMBOL_UP, "固件管理与升级", "检查更新与固件升级", set_fw_cb, true);
+    make_settings_entry(scr, 80, LV_SYMBOL_WIFI, "WiFi", "管理 WiFi 开关与网络", set_wifi_cb, false);
+    make_settings_entry(scr, 150, LV_SYMBOL_BLUETOOTH, "蓝牙", "管理蓝牙开关与设备", set_bt_cb, false);
+    make_settings_entry(scr, 220, LV_SYMBOL_DOWNLOAD, "在线资源", "资源清单与文件下载", set_res_cb, false);
+    make_settings_entry(scr, 290, LV_SYMBOL_UP, "固件管理与升级", "检查更新与固件升级", set_fw_cb, true);
+    make_settings_entry(scr, 360, LV_SYMBOL_VOLUME_MAX, "语音测试", "麦克风录音 60 秒与回放（W15）", set_voice_cb, false);
+}
+
+/* ============================================================
+ *  语音测试页（W15 T1：16kHz 双通道 60s 录音 → w15_rec.wav）
+ *    入口：设置 → 语音测试；首次进入懒创建
+ * ============================================================ */
+static lv_obj_t *s_voice_state_lab = NULL;
+static lv_obj_t *s_voice_ch_lab = NULL;
+static lv_timer_t *s_voice_timer = NULL;
+static int       s_voice_seen_state = -999;
+static uint32_t  s_voice_seen_ms = 0xFFFFFFFFu;
+static int       s_voice_seen_wakes = -1;
+
+static void voice_back_cb(lv_event_t *e)
+{
+    (void)e;
+    if (s_set_scr) lv_screen_load_anim(s_set_scr, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 220, 0, false);
+}
+
+static void voice_rec_cb(lv_event_t *e)
+{
+    (void)e;
+    voice_rec_start(60);
+}
+
+static void voice_stop_cb(lv_event_t *e)
+{
+    (void)e;
+    voice_rec_stop();
+    voice_monitor_stop();
+}
+
+static void voice_mon_cb(lv_event_t *e)
+{
+    (void)e;
+    voice_monitor_start();
+}
+
+static void voice_page_refresh(void)
+{
+    voice_snapshot_t v;
+    if (!voice_get_snapshot(&v)) return;
+    char b[128];
+    if (v.state != s_voice_seen_state || v.elapsed_ms != (int)s_voice_seen_ms ||
+        v.wake_count != s_voice_seen_wakes) {
+        s_voice_seen_state = (int)v.state;
+        s_voice_seen_ms = (uint32_t)v.elapsed_ms;
+        s_voice_seen_wakes = v.wake_count;
+        switch (v.state) {
+            case VOICE_STATE_RECORDING:
+                snprintf(b, sizeof(b), "录制中  %.1f / %.0f 秒", v.elapsed_ms / 1000.0, v.duration_ms / 1000.0);
+                break;
+            case VOICE_STATE_MONITORING:
+                snprintf(b, sizeof(b), "监听中  %.1f 秒（说「你好小智」）", v.elapsed_ms / 1000.0);
+                break;
+            case VOICE_STATE_DONE:
+                snprintf(b, sizeof(b), "录音完成（%.1f 秒）", v.elapsed_ms / 1000.0);
+                break;
+            case VOICE_STATE_ERROR:
+                snprintf(b, sizeof(b), "失败：%s", v.msg);
+                break;
+            default:
+                snprintf(b, sizeof(b), "%s", v.msg[0] ? v.msg : "空闲");
+                break;
+        }
+        set_label_if_changed(s_voice_state_lab, b);
+        if (v.state == VOICE_STATE_MONITORING) {
+            snprintf(b, sizeof(b), "已唤醒 %d 次   已监听 %.1f 秒", v.wake_count, v.elapsed_ms / 1000.0);
+        } else {
+            snprintf(b, sizeof(b), "通道电平  左(ch0) RMS=%d pk=%d   右(ch1) RMS=%d pk=%d",
+                     v.ch0_rms, v.peak0, v.ch1_rms, v.peak1);
+        }
+        set_label_if_changed(s_voice_ch_lab, b);
+    }
+}
+
+static void voice_page_timer_cb(lv_timer_t *t)
+{
+    (void)t;
+    if (s_voice_scr && lv_screen_active() == s_voice_scr) {
+        voice_page_refresh();
+    }
+}
+
+static void build_voice_screen(void)
+{
+    lv_obj_t *scr = lv_obj_create(NULL);
+    s_voice_scr = scr;
+    set_light_theme(scr);
+    make_light_back_btn(scr, voice_back_cb);
+    add_dark_clock_label(scr, 66, 22);
+    make_light_title(scr, "语音测试");
+
+    lv_obj_t *card = make_light_card(scr, 60, 84, 680, 150);
+    s_voice_state_lab = lv_label_create(card);
+    lv_label_set_text(s_voice_state_lab, "");
+    lv_obj_set_pos(s_voice_state_lab, 20, 18);
+    lv_obj_set_size(s_voice_state_lab, 640, 36);
+    lv_obj_set_style_text_font(s_voice_state_lab, FONT_CN22, 0);
+    lv_obj_set_style_text_color(s_voice_state_lab, lv_color_hex(COL_SET_TEXT), 0);
+
+    s_voice_ch_lab = lv_label_create(card);
+    lv_label_set_text(s_voice_ch_lab, "");
+    lv_obj_set_pos(s_voice_ch_lab, 20, 78);
+    lv_obj_set_size(s_voice_ch_lab, 640, 40);
+    lv_obj_set_style_text_font(s_voice_ch_lab, FONT_CN16, 0);
+    lv_obj_set_style_text_color(s_voice_ch_lab, lv_color_hex(COL_SET_DIM), 0);
+
+    lv_obj_t *btn_rec = make_card_btn(scr, "开始录音 60 秒",
+                                      lv_color_hex(COL_SET_HL), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(btn_rec, 300, 52);
+    lv_obj_set_pos(btn_rec, 60, 252);
+    lv_obj_add_event_cb(btn_rec, voice_rec_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *btn_stop = make_card_btn(scr, "停止",
+                                       lv_color_hex(0xC0392B), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(btn_stop, 130, 52);
+    lv_obj_set_pos(btn_stop, 372, 252);
+    lv_obj_add_event_cb(btn_stop, voice_stop_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *btn_mon = make_card_btn(scr, "唤醒测试",
+                                      lv_color_hex(0x2D6A4F), lv_color_hex(0xFFFFFF));
+    lv_obj_set_size(btn_mon, 150, 52);
+    lv_obj_set_pos(btn_mon, 514, 252);
+    lv_obj_add_event_cb(btn_mon, voice_mon_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *hint = lv_label_create(scr);
+    lv_label_set_text(hint,
+        "录音：按 60 秒录制并保存为 music/w15_rec.wav，可在「音乐」回放验证。\n"
+        "唤醒测试：点「唤醒测试」后在约 1 米处清楚说「你好小智」，页面显示唤醒次数与耗时。");
+    lv_obj_set_pos(hint, 62, 330);
+    lv_obj_set_size(hint, 676, 80);
+    lv_obj_set_style_text_font(hint, FONT_CN16, 0);
+    lv_obj_set_style_text_color(hint, lv_color_hex(COL_SET_DIM), 0);
+
+    if (!s_voice_timer) {
+        s_voice_timer = lv_timer_create(voice_page_timer_cb, 200, NULL);
+    }
+    voice_page_refresh();
+}
+
+static void voice_open(void)
+{
+    if (!s_voice_scr) build_voice_screen();
+    voice_page_refresh();
+    lv_screen_load_anim(s_voice_scr, LV_SCR_LOAD_ANIM_MOVE_LEFT, 220, 0, false);
 }
 
 /* ---- WiFi 页 ---- */

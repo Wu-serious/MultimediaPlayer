@@ -216,7 +216,8 @@ int sd_store_scan_dir(const char *subdir, const char *ext1, const char *ext2,
 
 int sd_store_scan_music(sd_file_t *out, int max_files)
 {
-    return sd_store_scan_dir(SD_STORE_DIR_MUSIC, ".mp3", NULL, out, max_files);
+    /* W15：music 目录同时纳入 .wav（语音采集测试录音 w15_rec.wav 可直接在音乐列表回放） */
+    return sd_store_scan_dir(SD_STORE_DIR_MUSIC, ".mp3", ".wav", out, max_files);
 }
 
 int sd_store_scan_books(sd_file_t *out, int max_files)

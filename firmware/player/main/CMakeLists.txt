@@ -19,6 +19,7 @@ idf_component_register(SRCS "main.c"
                             "bt/bt_ctrl.c"
                             "books/reader.c"
                             "voice/voice_probe.c"
+                            "voice/voice.c"
                     INCLUDE_DIRS "." "ui" "audio" "storage" "net" "wav" "bt" "books" "qr" "voice"
                     REQUIRES esp32_s31_korvo
                              esp_mmap_assets

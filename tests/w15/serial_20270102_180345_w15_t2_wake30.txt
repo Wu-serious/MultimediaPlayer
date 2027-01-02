@@ -1,0 +1,1387 @@
+# serial_logger: port=COM7 baud=115200 started=2027-01-02T18:03:45
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] auto connect backoff 10000 ms before round 2
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=2
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+E (20967) esp-tls: [sock=54] select() timeout
+E (20968) esp-tls: Failed to open new connection
+E (20968) transport_base: Failed to open a new connection
+E (20970) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=3
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+E (32990) esp-tls: [sock=54] select() timeout
+E (32990) esp-tls: Failed to open new connection
+E (32990) transport_base: Failed to open a new connection
+E (32992) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+[NET] ca.pem loaded 1158 bytes
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=2 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] auto connect backoff 30000 ms before round 3
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=4
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+E (45211) esp-tls: [sock=54] select() timeout
+E (45211) esp-tls: Failed to open new connection
+E (45211) transport_base: Failed to open a new connection
+E (45213) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+E (57234) esp-tls: [sock=54] select() timeout
+E (57234) esp-tls: Failed to open new connection
+E (57234) transport_base: Failed to open a new connection
+E (57236) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113403 li=47104 dma=81395
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113291 li=47104 dma=81283
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+E (69455) esp-tls: [sock=54] select() timeout
+E (69456) esp-tls: Failed to open new connection
+E (69456) transport_base: Failed to open a new connection
+E (69458) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=5
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=3 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=112199 li=47104 dma=80191
+[BT] auto connect paused after 3 rounds (toggle BT or connect manually to retry)
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=6
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+E (81479) esp-tls: [sock=54] select() timeout
+E (81479) esp-tls: Failed to open new connection
+E (81479) transport_base: Failed to open a new connection
+E (81481) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=116471 li=47104 dma=84463
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=116471 li=47104 dma=84279
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=116471 li=47104 dma=84463
+E (93699) esp-tls: [sock=54] select() timeout
+E (93699) esp-tls: Failed to open new connection
+E (93699) transport_base: Failed to open a new connection
+E (93701) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10595260 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=116471 li=47104 dma=84463
+W (101713) ADEV_CODEC: Channel mask is not set, default to 0x3
+W (101713) ADEV_CODEC: MCLK multiple is not set, default to 256
+[VOICE] mon cfg: aec=0 se=0 ns=0 vad=1 wn=1 agc=1 mode=1 model=wn10_nihaoxiaozhi
+W (102089) dl::Model: minimize() will delete unused inference variables, breaking model testing/debugging.
+[VOICE] wakenet threshold -> 0.50
+[VOICE] mon start: feed_chunk=512 feed_ch=2 bytes=2048 batch=4
+[VOICE] dbg iter=0 read ret=0
+[VOICE] dbg iter=0 fed 8192 bytes
+[VOICE] dbg fetch got=1 ret_value=0 state=0
+[VOICE] dbg fetch got=2 ret_value=0 state=0
+[VOICE] dbg fetch got=3 ret_value=0 state=0
+[VOICE] dbg fetch got=4 ret_value=0 state=0
+W (102179) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[VOICE] dbg fetch got=5 ret_value=-1 state=0
+[VOICE] dbg iter=0 drained got=5
+[W15][WAKE] heartbeat t=0s wakes=0
+[VOICE] dbg iter=1 read ret=0
+[VOICE] dbg iter=1 fed 8192 bytes
+[VOICE] dbg fetch got=1 ret_value=0 state=0
+[VOICE] dbg fetch got=2 ret_value=0 state=0
+[VOICE] dbg fetch got=3 ret_value=0 state=0
+[VOICE] dbg fetch got=4 ret_value=0 state=0
+W (102314) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[VOICE] dbg fetch got=5 ret_value=-1 state=0
+[VOICE] dbg iter=1 drained got=5
+[VOICE] dbg iter=2 read ret=0
+[VOICE] dbg iter=2 fed 8192 bytes
+[VOICE] dbg fetch got=1 ret_value=0 state=0
+[VOICE] dbg fetch got=2 ret_value=0 state=0
+[VOICE] dbg fetch got=3 ret_value=0 state=0
+[VOICE] dbg fetch got=4 ret_value=0 state=0
+W (102431) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[VOICE] dbg fetch got=5 ret_value=-1 state=0
+[VOICE] dbg iter=2 drained got=5
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (102564) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (102685) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (102821) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (102939) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103075) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103196) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103331) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103450) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103586) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103705) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103840) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (103961) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104094) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104230) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104357) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104605) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104741) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104859) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (104995) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105116) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105250) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105370) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105506) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105624) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (105722) esp-tls: [sock=54] select() timeout
+E (105722) esp-tls: Failed to open new connection
+E (105722) transport_base: Failed to open a new connection
+E (105724) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (105760) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (105881) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (106015) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106150) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106271) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106404) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106525) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106661) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106780) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (106915) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107036) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107170) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=1 t=5.181s vol=-49.4 word_idx=1 model_idx=1
+W (107291) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107426) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (107545) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107680) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107802) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (107934) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108070) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108191) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108325) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108445) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108581) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108699) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108836) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (108956) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109089) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109210) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=2 t=7.255s vol=-42.4 word_idx=1 model_idx=1
+W (109353) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109465) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109600) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109721) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109855) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (109990) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110111) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110245) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110365) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110501) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110620) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110755) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (110876) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111010) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111130) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111266) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111385) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111520) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=3 t=9.526s vol=-35.3 word_idx=1 model_idx=1
+W (111642) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111775) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (111910) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112031) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=10s wakes=3
+W (112285) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112421) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (112540) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112675) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112796) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (112930) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113050) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113186) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113305) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113440) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=4 t=11.463s vol=-51.1 word_idx=1 model_idx=1
+W (113561) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113695) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113830) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (113951) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114085) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114205) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114346) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114460) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114595) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114716) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114850) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (114970) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115106) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115225) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115360) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115482) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115615) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=5 t=13.641s vol=-52.1 word_idx=1 model_idx=1
+W (115750) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (115871) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116005) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116125) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116261) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116379) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116515) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116636) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116770) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (116890) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117026) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117144) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117280) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117401) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (117535) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117670) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=6 t=15.693s vol=-53.5 word_idx=1 model_idx=1
+W (117791) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (117925) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (117944) esp-tls: [sock=54] select() timeout
+E (117945) esp-tls: Failed to open new connection
+E (117945) transport_base: Failed to open a new connection
+E (117947) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+W (118046) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118181) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118300) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118435) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118556) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118690) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118810) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (118946) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119065) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119200) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119321) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119455) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119590) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119711) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (119844) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=7 t=17.856s vol=-48.7 word_idx=1 model_idx=1
+W (119966) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120101) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120220) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120355) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120476) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120610) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120730) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120866) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (120985) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121120) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121241) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121375) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121510) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121632) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121765) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (121885) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=8 t=19.906s vol=-51.4 word_idx=1 model_idx=1
+W (122021) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (122145) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=20s wakes=8
+W (122275) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (122396) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (122530) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (122650) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (122786) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (122905) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123040) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123161) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123294) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123430) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123551) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123685) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123805) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (123941) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=9 t=21.956s vol=-52.5 word_idx=1 model_idx=1
+W (124060) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124195) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124316) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124450) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124570) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124706) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124825) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (124960) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125081) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125215) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125356) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125471) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125604) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125725) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125861) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (125980) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126115) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=10 t=24.121s vol=-47.1 word_idx=1 model_idx=1
+W (126237) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126370) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126490) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126626) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126745) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (126880) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127001) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127135) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127270) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127391) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (127525) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127645) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127782) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (127900) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128035) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128156) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=11 t=26.187s vol=-53.6 word_idx=1 model_idx=1
+W (128290) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128410) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128546) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128665) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128800) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (128921) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129055) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129190) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129311) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129445) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129565) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129701) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129820) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (129955) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (129967) esp-tls: [sock=54] select() timeout
+E (129967) esp-tls: Failed to open new connection
+E (129967) transport_base: Failed to open a new connection
+E (129970) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (130076) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (130210) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=12 t=28.221s vol=-53.5 word_idx=1 model_idx=1
+W (130333) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (130466) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (130585) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (130720) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (130841) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (130974) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131110) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131231) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131365) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131621) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131739) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131875) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (131996) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (132130) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=30s wakes=12
+W (132250) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=13 t=30.289s vol=-53.5 word_idx=1 model_idx=1
+W (132387) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (132504) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (132640) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (132761) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (132895) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133030) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133151) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133285) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133405) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133541) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133660) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133795) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (133916) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134050) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134170) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134306) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134425) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=14 t=32.451s vol=-54.3 word_idx=1 model_idx=1
+W (134560) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134681) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134815) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (134950) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135071) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135204) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135325) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135462) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135580) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135715) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135836) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (135970) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136090) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136226) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136351) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136480) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=15 t=34.503s vol=-53.9 word_idx=1 model_idx=1
+W (136601) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136738) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136870) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (136992) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137125) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137245) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137381) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137500) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (137635) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137756) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (137890) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138010) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138146) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138265) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138400) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138521) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138655) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=16 t=36.681s vol=-53.9 word_idx=1 model_idx=1
+W (138790) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (138911) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139045) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139301) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139419) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139555) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139676) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139810) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (139930) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140066) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140184) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140320) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140441) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140575) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140710) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=17 t=38.716s vol=-51.0 word_idx=1 model_idx=1
+W (140831) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (140966) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141085) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141221) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141344) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141475) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141596) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141730) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141850) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (141986) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (142105) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=40s wakes=17
+E (142188) esp-tls: [sock=54] select() timeout
+E (142188) esp-tls: Failed to open new connection
+E (142188) transport_base: Failed to open a new connection
+E (142191) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+W (142240) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (142361) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (142495) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (142630) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (142751) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (142884) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143005) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=18 t=41.026s vol=-34.7 word_idx=1 model_idx=1
+W (143147) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143260) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143395) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143516) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143650) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143770) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (143906) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144025) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144160) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144281) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144415) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144550) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144671) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144804) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (144925) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=19 t=42.946s vol=-52.4 word_idx=1 model_idx=1
+W (145061) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145180) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145315) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145436) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145569) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145690) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145826) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (145945) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146080) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146201) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146337) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146470) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146591) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146725) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (146845) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=20 t=44.883s vol=-50.4 word_idx=1 model_idx=1
+W (146981) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147100) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147235) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147356) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147490) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (147610) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147746) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (147865) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148000) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148121) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148255) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148390) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148511) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148645) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148765) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (148901) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149020) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=21 t=47.046s vol=-49.7 word_idx=1 model_idx=1
+W (149155) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149276) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149410) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149530) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149666) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149785) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (149920) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150041) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150175) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150310) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150431) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150564) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150685) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150822) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (150939) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151075) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=22 t=49.098s vol=-54.0 word_idx=1 model_idx=1
+W (151196) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151331) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151450) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151586) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151705) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151840) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (151961) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152095) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152230) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=50s wakes=22
+W (152358) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (152605) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152741) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152860) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (152995) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153116) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153250) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=23 t=51.261s vol=-52.7 word_idx=1 model_idx=1
+W (153370) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153506) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153625) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153760) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (153881) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154015) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154150) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (154211) esp-tls: [sock=54] select() timeout
+E (154211) esp-tls: Failed to open new connection
+E (154211) transport_base: Failed to open a new connection
+E (154214) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (154271) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154405) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (154525) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154661) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154779) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (154915) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155036) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155170) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155290) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=24 t=53.329s vol=-53.2 word_idx=1 model_idx=1
+W (155427) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155551) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155680) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155801) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (155935) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156070) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156191) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156324) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156445) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156581) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156700) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156834) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (156956) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157090) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157210) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157352) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157465) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+[W15][WAKE] count=25 t=55.491s vol=-53.1 word_idx=1 model_idx=1
+W (157600) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157721) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157855) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (157990) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158111) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158245) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158365) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158501) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158620) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158755) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (158876) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159009) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159130) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159266) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159384) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159520) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=26 t=57.543s vol=-55.2 word_idx=1 model_idx=1
+W (159641) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159775) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (159910) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160031) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160285) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160421) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160540) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160675) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160796) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (160929) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161050) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161186) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161304) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161440) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161561) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=27 t=59.592s vol=-51.1 word_idx=1 model_idx=1
+W (161695) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161830) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (161951) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162085) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162205) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=60s wakes=27
+W (162347) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162460) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (162595) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162716) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162850) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (162970) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163106) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163224) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163360) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163481) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163614) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (163750) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=28 t=61.773s vol=-54.1 word_idx=1 model_idx=1
+W (163871) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164005) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164125) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164261) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164380) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164515) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164636) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164769) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (164890) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165026) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165145) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165280) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165401) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165534) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165670) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (165791) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=29 t=63.821s vol=-49.5 word_idx=1 model_idx=1
+W (165925) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166045) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166182) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166300) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (166432) esp-tls: [sock=54] select() timeout
+E (166432) esp-tls: Failed to open new connection
+E (166432) transport_base: Failed to open a new connection
+E (166435) HTTP_CLIENT: Connection failed, sock < 0
+W (166435) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+W (166556) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166690) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166810) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (166946) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167065) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167200) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167321) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167455) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (167590) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167711) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167844) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (167965) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=30 t=65.986s vol=-53.1 word_idx=1 model_idx=1
+W (168101) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168220) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168355) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168476) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168610) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168730) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168866) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (168985) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169120) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169241) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169374) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169510) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169631) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169765) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (169885) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170021) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=31 t=68.036s vol=-55.5 word_idx=1 model_idx=1
+W (170140) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170275) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170396) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170530) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170650) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170786) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (170904) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171040) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171161) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171295) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171430) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171551) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171685) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171805) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (171941) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172059) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172195) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=70s wakes=31
+[W15][WAKE] count=32 t=70.201s vol=-54.4 word_idx=1 model_idx=1
+W (172317) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172450) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (172570) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172706) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172825) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (172960) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173081) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173215) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173357) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173471) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173604) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173724) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173861) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (173979) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174115) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174236) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] count=33 t=72.266s vol=-51.8 word_idx=1 model_idx=1
+W (174370) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174490) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174626) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174744) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (174880) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175001) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175134) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175270) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175391) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175524) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175645) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175781) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (175899) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176035) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176155) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176289) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176410) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176546) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176664) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176799) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (176921) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177054) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177190) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177311) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177445) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (177565) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177701) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177819) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (177955) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (178076) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (178209) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (178331) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (178462) esp-tls: [sock=54] select() timeout
+E (178462) esp-tls: Failed to open new connection
+E (178462) transport_base: Failed to open a new connection
+E (178465) HTTP_CLIENT: Connection failed, sock < 0
+W (178467) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (178584) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (178720) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (178840) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (178975) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179109) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179230) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179364) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179621) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179739) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179874) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (179996) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180129) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180249) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180385) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180504) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180639) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180761) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (180894) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181030) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181150) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181284) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181404) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181541) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181659) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181794) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (181916) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182049) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182169) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=80s wakes=33
+W (182305) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182424) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (182560) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182681) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182814) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (182950) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183071) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183205) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183324) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183461) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183579) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183715) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183835) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (183969) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184090) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184225) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184350) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184480) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184601) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184734) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184870) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (184991) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185124) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185245) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185381) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185499) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185635) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185755) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (185889) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186009) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186146) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186264) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186399) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186520) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186654) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186789) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (186910) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187044) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187300) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187419) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (187554) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187676) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187809) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (187929) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188066) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188184) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188319) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188441) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188574) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188710) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188830) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (188964) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189084) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189221) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189344) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189475) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189595) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189729) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189850) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (189985) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190104) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190240) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190360) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190494) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190630) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (190690) esp-tls: [sock=54] select() timeout
+E (190690) esp-tls: Failed to open new connection
+E (190690) transport_base: Failed to open a new connection
+E (190693) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+W (190751) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (190884) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191005) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191141) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191259) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191395) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191516) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191649) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191770) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (191905) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192024) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192159) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=90s wakes=33
+W (192281) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192414) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (192550) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192671) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192804) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (192924) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193061) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193179) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193315) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193436) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193569) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193689) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193826) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (193944) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194079) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194201) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194337) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194470) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194590) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194724) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194845) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (194980) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195099) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195235) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195356) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195489) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195609) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195745) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (195864) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196000) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196120) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196254) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196390) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196511) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196644) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196765) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (196901) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197019) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197155) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197275) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197409) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (197530) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197666) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197784) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (197920) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198040) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198174) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198310) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198431) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198564) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198685) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198821) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (198939) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199075) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199196) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199330) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199450) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199585) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199705) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199840) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (199961) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200094) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200230) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200357) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200605) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200741) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200859) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (200995) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201116) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201249) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201370) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201506) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201624) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201759) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (201881) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (202014) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (202150) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=100s wakes=33
+W (202270) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (202405) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (202525) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (202661) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (202713) esp-tls: [sock=54] select() timeout
+E (202713) esp-tls: Failed to open new connection
+E (202713) transport_base: Failed to open a new connection
+E (202716) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (202779) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (202915) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (203036) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203169) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203290) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203425) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203545) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203680) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203801) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (203934) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204070) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204191) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204324) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204445) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204581) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204699) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204835) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (204955) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205089) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205210) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205352) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205465) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205600) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205721) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205854) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (205990) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206111) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206244) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206365) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206501) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206620) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206755) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (206876) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207009) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207130) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207266) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207384) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (207520) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207641) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207775) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (207910) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208031) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208285) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208421) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208539) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208675) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208796) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (208929) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209050) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209186) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209304) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209440) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209561) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209694) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209829) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (209951) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210084) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210205) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210346) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210460) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210594) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210716) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210849) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (210970) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211105) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211224) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211359) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211480) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211614) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211750) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (211870) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212004) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212124) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=110s wakes=33
+W (212261) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212379) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212515) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (212635) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212769) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (212889) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213026) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213144) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213280) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213401) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213534) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213669) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213791) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (213924) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214044) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214180) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214300) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214435) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214556) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214689) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (214810) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (214935) esp-tls: [sock=54] select() timeout
+E (214935) esp-tls: Failed to open new connection
+E (214935) transport_base: Failed to open a new connection
+E (214938) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+W (214946) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (215064) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215200) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215321) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215454) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215589) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215711) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215844) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (215965) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216101) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216219) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216355) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216476) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216609) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216730) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216866) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (216984) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217120) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217241) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217374) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217509) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (217631) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217764) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (217885) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218020) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218139) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218275) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218396) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218529) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218649) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218786) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (218904) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219040) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219161) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219294) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219430) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219551) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219684) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219804) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (219941) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220059) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220195) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220316) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220449) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220570) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220706) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220824) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (220960) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221081) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221214) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221357) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221471) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221604) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221725) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221861) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (221979) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (222114) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=120s wakes=33
+W (222236) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (222369) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (222490) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (222626) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (222744) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (222879) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223001) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223134) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223270) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223391) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223525) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223645) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223781) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (223899) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224035) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224156) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224289) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224410) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224546) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224664) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224800) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (224921) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225054) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225190) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225311) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225444) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225565) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225701) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225819) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (225955) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226076) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226209) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226331) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226466) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226584) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226720) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (226841) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (226961) esp-tls: [sock=54] select() timeout
+E (226961) esp-tls: Failed to open new connection
+E (226961) transport_base: Failed to open a new connection
+E (226964) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health open failed: ESP_ERR_HTTP_CONNECT
+W (226975) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227110) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[NET] ca.pem loaded 1158 bytes
+W (227231) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227364) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227485) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (227621) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227739) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227875) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (227996) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228129) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228250) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228386) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228504) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228640) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228761) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (228894) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229030) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229151) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229284) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229405) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229541) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229660) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229795) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (229916) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230049) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230170) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230306) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230424) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230560) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230682) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230814) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (230950) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231071) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231205) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231325) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231461) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231579) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231715) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231836) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (231969) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232090) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232226) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=130s wakes=33
+W (232351) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232480) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (232601) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232735) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232870) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (232990) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233124) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233245) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233381) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233499) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233635) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233756) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (233889) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234009) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234145) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234264) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234400) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234521) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234654) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234790) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (234910) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235044) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235165) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235301) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235419) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235555) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235676) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235809) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (235930) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236066) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236184) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236320) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236441) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236574) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236710) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236831) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (236964) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237085) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237221) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237345) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237475) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (237596) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237730) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237850) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (237986) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238104) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238240) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238361) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238494) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238630) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238750) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (238884) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239004) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239141) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+E (239182) esp-tls: [sock=54] select() timeout
+E (239182) esp-tls: Failed to open new connection
+E (239182) transport_base: Failed to open a new connection
+E (239185) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+W (239260) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239395) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239516) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239649) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239769) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (239906) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240024) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240159) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240281) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240415) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240549) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240670) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240804) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (240925) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241061) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241179) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241315) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241436) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241569) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241689) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241826) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (241944) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242080) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242201) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[W15][WAKE] heartbeat t=140s wakes=33
+W (242337) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242470) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+[AUDIO] STAT state=0 track=0 vol=34 min_heap=10245688 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=113819 li=47104 dma=81811
+W (242591) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242724) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242844) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (242981) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243099) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243235) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243356) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243490) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243610) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243746) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (243864) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244000) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244121) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244254) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244390) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244511) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244645) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
+W (244765) AFE: Ringbuffer of AFE is empty, Please use feed() to write data
