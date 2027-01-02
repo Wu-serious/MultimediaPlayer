@@ -78,6 +78,11 @@
   - 未处理：PNG/libpng 57 KB（esp_lv_decoder 源码写死调用 libpng，无 Kconfig 开关，待后续如需再本地覆盖组件裁剪）；`x509_crt_bundle` 67.8 KB 与 `nm_py_phrases` 80 KB 因 W18/W14 仍需保留。
   - 回归：实机启动 0 panic/assert，`MODEL_PROBE PASS`，字库/界面/蓝牙初始化/WiFi 连接正常，日志见 `tests/w15/serial_20270102_134929_w15_trim.txt`。
 
+- 2027-01-02（W15 第二轮裁剪）：`player.bin` 4,037,184 → **3,873,392 B（槽余 569.4 KiB，约 13%）**，再省约 160 KiB（累计较裁剪前省 417 KiB / 4,300,464→3,873,392）。
+  - 日志默认级别 INFO→WARN（`CONFIG_LOG_DEFAULT_LEVEL_WARN`，INFO 级 ESP_LOG 字符串与调用编译期剔除；项目自有 printf 日志仍保留）；断言改 `CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT`（保留检查、去掉文件行号字符串）；LVGL 关闭未用 `LV_USE_FLEX`/`LV_USE_GRID`。
+  - 实机验证：0 panic/assert，`MODEL_PROBE PASS`，内部 RAM 空闲约 150 KB（较前次 +22 KB），日志 `tests/w15/serial_20270102_142830_w15_trim2.txt`。
+  - 二次评估后**保留未动**：`x509_crt_bundle`（在线音乐流式播放直连网易 CDN 的 HTTPS 依赖 `crt_bundle_attach`，`gmf_backend.c` 未加载 ca.pem，去掉会破坏流式播放）；`esp_lv_decoder` 的 libpng 57 KB（其源码无条件调用 libpng，无 Kconfig，需本地覆盖该组件才能裁掉）。
+
 ## 4. 验证记录
 
 - 分区表由 `gen_esp32part.py` 校验通过；`build/partition_table/partition-table.bin` 为 3072 B、7 个条目。
