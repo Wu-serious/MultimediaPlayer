@@ -70,6 +70,14 @@
   - 编译余量：`0x440000 - 0x419eb0 = 0x26150`（152.8 KiB 空闲）。注意：W16 接入 MultiNet 后固件还会增大（`libmultinet.a` 约 1.2 MB 库体，链入预估再增 150~250 KB），届时 4.25 MiB 槽很可能不够，需再评估（当前未执行 W16）。
   - 自检：`voice_probe_init()` 验证 `esp_srmodel_init("model")` 加载模型、`esp_wn_handle_from_name` 获取接口、临时创建并销毁 AFE（`MR` 格式，仅探测）：`MODEL_PROBE PASS`，`feed_chunk=512 samples (32ms)`，AFE 创建期间 `int_free=112.7KB / psram_free=11.3MB`，销毁后恢复。日志见 `tests/w15/serial_20270102_124637_w15_step1_model_probe.txt`（0 panic）。
 
+- 2027-01-02（W15 裁剪，只保留 W21 前所需能力）：`player.bin` 由 4,300,464 B（0x419eb0，槽余 152.8 KiB）降至 **4,037,184 B（槽余 409.4 KiB）**，共省约 **257 KiB**。
+  - LVGL：关闭未用控件与特性（chart/calendar/table/tabview/spinbox/roller/dropdown/keyboard/arc/led/checkbox/msgbox/list/spinner/switch/scale/win/menu/tileview/animimg/imagebutton/span/observer/theme_simple、内置 Montserrat14、demos/examples），`liblvgl` 281.3→224.7 KB。保留实际使用：obj/label/image/gif/textarea/slider/bar/line/canvas/button。
+  - 蓝牙：关闭 HFP（client/AG/WBS）、AVRCP cover art，BT trace 降为 ERROR，`libbt` 418.4→340.0 KB；`BT_A2DP_SEP_NUM_MAX` 必须保持 2（AAC+SBC 两个 SEP，降 1 会导致 A2DP 初始化堆越界崩溃）。
+  - 网络：关闭 IPv6、DHCPS、mDNS 查询、WiFi SoftAP/企业级/WPA3兼容，`liblwip` 97.9→67.9 KB、`libnet80211` 208.6→175.9 KB、`libwpa_supplicant` 74.8→51.8 KB。
+  - 音频：关闭非 ES8389 codec 驱动（ES8389 保留）、关闭未用 GMF ALC（21.2→16.8 KB）。
+  - 未处理：PNG/libpng 57 KB（esp_lv_decoder 源码写死调用 libpng，无 Kconfig 开关，待后续如需再本地覆盖组件裁剪）；`x509_crt_bundle` 67.8 KB 与 `nm_py_phrases` 80 KB 因 W18/W14 仍需保留。
+  - 回归：实机启动 0 panic/assert，`MODEL_PROBE PASS`，字库/界面/蓝牙初始化/WiFi 连接正常，日志见 `tests/w15/serial_20270102_134929_w15_trim.txt`。
+
 ## 4. 验证记录
 
 - 分区表由 `gen_esp32part.py` 校验通过；`build/partition_table/partition-table.bin` 为 3072 B、7 个条目。
