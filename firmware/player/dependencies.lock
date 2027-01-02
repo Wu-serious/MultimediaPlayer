@@ -108,7 +108,7 @@ dependencies:
       require: private
       version: '>=5.0'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 2.6.2
   espressif/esp_asrc:
@@ -751,6 +751,7 @@ direct_dependencies:
 - esp32_s31_korvo
 - espressif/button
 - espressif/cmake_utilities
+- espressif/esp-sr
 - espressif/esp_asrc
 - espressif/esp_audio_codec
 - espressif/esp_cam_sensor
@@ -765,6 +766,6 @@ direct_dependencies:
 - espressif/gmf_loader
 - espressif/led_strip
 - idf
-manifest_hash: 1912c5585a402da562c35a881a5068ae0b0f423e718e574dfd537980071cee30
+manifest_hash: 21fca4965e70ef232f85e1a3de73cad48105d0da13a36332332dd139759e11d8
 target: esp32s31
 version: 3.0.0

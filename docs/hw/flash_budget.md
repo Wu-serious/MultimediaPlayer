@@ -13,19 +13,21 @@
 | nvs | data | nvs | 0x9000 | 24 KB（0x6000） | 配网信息、播放进度等键值设置 |
 | otadata | data | ota | 0xF000 | 8 KB（0x2000） | 记录当前从 ota_0 还是 ota_1 启动（OTA 槽选择） |
 | phy_init | data | phy | 0x11000 | 4 KB | 射频校准数据 |
-| ota_0 | app | ota_0 | 0x20000 | 4 MB | 应用槽 A（当前运行固件） |
-| ota_1 | app | ota_1 | 0x420000 | 4 MB | 应用槽 B（OTA 空中升级写入备用槽） |
-| models | data | spiffs | 0x820000 | 3.875 MB（0x3E0000，原 1 MB / 5 MB） | 语音模型预留区（W15 字库压缩+合并 sc12→sc14 后扩至 3.875 MB） |
-| assets | data | spiffs | 0xC00000 | 4 MB（0x400000，原 6.875 MB） | 字库（中/日/韩，RLE 压缩 sc14/16/22）、图片等 UI 资源 |
+| ota_0 | app | ota_0 | 0x20000 | 4.25 MB（0x440000） | 应用槽 A（当前运行固件） |
+| ota_1 | app | ota_1 | 0x460000 | 4.25 MB（0x440000） | 应用槽 B（OTA 空中升级写入备用槽） |
+| model | data | spiffs | 0x8A0000 | 3.375 MB（0x360000） | 语音模型区（esp-sr 要求标签单数 `model`，mmap 读 `srmodels.bin`） |
+| assets | data | spiffs | 0xC00000 | 4 MB（0x400000） | 字库（中/日/韩，RLE 压缩 sc14/16/22）、图片等 UI 资源（偏移自字库压缩后保持不变） |
 
 - 总计：16 MB（0x1000000），无空洞。
-- **双应用槽 + otadata** 是 W01 的硬性要求，用于后续 OTA 升级与失败回滚（新固件写入另一槽，启动失败可回切）。
-- 烧录偏移（`build/flash_args`）：
+- **双应用槽 + otadata** 用于 OTA 升级与失败回滚。
+- 烧录偏移（`build/flash_args`，分区表调整后整包烧录必须带 `model` 与 `assets`）：
   ```
-  0x2000   bootloader/bootloader.bin
-  0x8000   partition_table/partition-table.bin
-  0xf000   ota_data_initial.bin
-  0x20000  player.bin
+  0x2000    bootloader/bootloader.bin
+  0x8000    partition_table/partition-table.bin
+  0xf000    ota_data_initial.bin
+  0x8a0000  srmodels/srmodels.bin
+  0xc00000  mmap_build/assets/assets/assets.bin
+  0x20000   player.bin
   ```
 
 ## 2. 当前固件体积（2026-12-22 23:04 构建）
@@ -60,7 +62,13 @@
 - **红线**：`player.bin` 超过 **3.48 MB**（单槽 85%）时先做组件裁剪（去未用字体/字库、关调试日志、`-Os`）。
 - **resources 类资源不放进应用槽**：图片、字库、语音模型一律放 `assets` / `models`，避免挤占 OTA 槽。
 - 语音模型预算目前未占用；W14 为容纳中/日/韩字库（约 5.5 MB），`models` 一度由 5 MB 缩至 1 MB、`assets` 扩至 6.875 MB（起点 0x920000）。
-- 2027-01-01（W15）：字库启用 RLE 压缩（`CONFIG_LV_USE_FONT_COMPRESSED=y`，`gen_nm_fonts.py` 去 `--no-compress`）+ 合并 sc12→sc14（去掉 sc12.bin、27 处 `FONT_CN12` 改指 `FONT_CN14`），assets.bin 由 5.71 MB 降至 3.858 MB（余 145.6 KB）。分区重划为 `models` 3.875 MB（0x820000）+ `assets` 4 MB（0xC00000），既容纳 W15 唤醒词模型（int16 ~826 KB），也够 W16 命令词模型 `mn7_cn`（2.66 MB）。启动日志见 `tests/w15/serial_20270101_192842_w15_compressed_font.txt`（0 panic）。
+- 2027-01-01（W15 基线）：字库启用 RLE 压缩 + 合并 sc12→sc14，assets.bin 降至 3.858 MB（余 145.6 KB），分区 `models` 3.875 MB + `assets` 4 MB（提交 `e61fe20`）。
+- 2027-01-02（W15 第 1 步）：esp-sr 2.6.2 接入后，`你好小智` + AFE 预编译库使固件净增约 306 KB。即便切 `-Os` 后 `player.bin` 仍达 **4,300,464 B（0x419eb0，4.10 MiB）**，超出原 4 MiB 槽 103.7 KiB（原因：esp-sr 预编译库本身为 `-O2` 机器码，不受工程 `-Os` 影响）。
+  - 因此一次调整分区：`ota_0`/`ota_1` 各 **4.25 MiB（0x440000）**，`model`（改名自 `models`，移到 `0x8A0000`）**3.375 MiB（0x360000）**，`assets` 保持 `0xC00000` 4 MiB 不变。
+  - 模型方案确认：`MODEL_IN_FLASH` + 唤醒词「你好小智」`wn10_nihaoxiaozhi`（`_p2` 845,200 B，打包后 `srmodels.bin` 845,371 B）。`model` 分区 3.375 MiB 可同时容纳后续 W16 的 `mn7_cn`（目录共 2,671,387 B，合计约 3.35 MiB + 包索引头，在 3.375 MiB 内；若开 W16 需实测一次打包大小，推荐 ≥3.4 MiB 时复核）。
+  - `-Os` 下 GCC 新增 `format-truncation` 告警，根 `CMakeLists.txt` 加 `-Wno-error=format-truncation`（保留警告输出、不当错误）。
+  - 编译余量：`0x440000 - 0x419eb0 = 0x26150`（152.8 KiB 空闲）。注意：W16 接入 MultiNet 后固件还会增大（`libmultinet.a` 约 1.2 MB 库体，链入预估再增 150~250 KB），届时 4.25 MiB 槽很可能不够，需再评估（当前未执行 W16）。
+  - 自检：`voice_probe_init()` 验证 `esp_srmodel_init("model")` 加载模型、`esp_wn_handle_from_name` 获取接口、临时创建并销毁 AFE（`MR` 格式，仅探测）：`MODEL_PROBE PASS`，`feed_chunk=512 samples (32ms)`，AFE 创建期间 `int_free=112.7KB / psram_free=11.3MB`，销毁后恢复。日志见 `tests/w15/serial_20270102_124637_w15_step1_model_probe.txt`（0 panic）。
 
 ## 4. 验证记录
 

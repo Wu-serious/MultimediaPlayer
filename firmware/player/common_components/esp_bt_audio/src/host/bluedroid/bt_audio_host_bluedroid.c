@@ -932,7 +932,7 @@ static void filter_inquiry_scan_result(esp_bt_gap_cb_param_t *param)
         }
     }
     if (event_data.name[0] == '\0' && bdname_prop[0] != '\0') {
-        snprintf(event_data.name, sizeof(event_data.name), "%s", bdname_prop);
+        snprintf(event_data.name, sizeof(event_data.name), "%.*s", (int)sizeof(event_data.name) - 1, bdname_prop);
     }
     bt_audio_evt_dispatch(ESP_BT_AUDIO_EVT_DST_USR, ESP_BT_AUDIO_EVENT_DEVICE_DISCOVERED, &event_data);
 }
