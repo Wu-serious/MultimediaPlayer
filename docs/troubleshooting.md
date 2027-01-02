@@ -194,6 +194,18 @@
 | 91 | 蓝牙播放/断开后回扬声器播放《小镇姑娘》等歌曲偶尔卡顿 | 关耳机后 `bt_ctrl.c` 自动重连任务后台 3 轮×3 次寻呼，每次寻呼/SDP 抢 2.4G 射频，导致 HTTP 音频断供 0.3~1.8s（日志所有 `[AUDIO] FLOW stall` 与 `[BT] AUTO CONNECT` 严格重合） | 新增 `audio_wifi_stream_active()`（在线模式+播放态+扬声器输出）；`bt_auto_connect_task` 每次寻呼前若在线流式播放中则挂起等待（0.5s 轮询，暂停/停播/已连上即继续），耳机主动回连与手动连接不受影响 | 蓝牙/WiFi 共存场景下后台寻呼是音频断供的隐蔽来源；排查卡顿时把 FLOW 断供时间轴与 BT/WiFi 事件对齐 |
 | O13 | W14 实现汇总：自建 HTTPS 网关（token 鉴权、cookie 透传、封面代理强制 JPEG、响应白名单瘦身、长连接）+ 固件 `online_music`（配置/扫码登录/搜索/歌单/喜欢/推荐/直链/歌词/封面/缓存/分页/直链过期续播/登录态保护）+ 全量移植网易云 UI（独立搜索结果页、拼音输入法、封面异步加载）+ 中日韩字库与分区调整 + 相册缩略图/预览缓存 + 蓝牙断链与音频链路修复 | T1/T2/T3 全部通过（`tests/w14/w14_test_result.md`）：歌单/搜索/流式播放正常且日志 0 panic；分页 offset 正常追加；网关关闭保留登录态并在恢复后自动补校验；直链过期自动刷新续播；缩略图/预览缓存命中 2~5ms / 290ms；蓝牙续播、断链暂停不重启、断链后可播、播放中不因寻呼卡顿；正式版 `0.7.0` MD5 `58e3474cd1cc288f94d0ec05b3b6a495`（player.bin 3,993,552 B / 0x3cefd0） |
 
+## 九·七、W15：麦克风采集、WAV 录音回放与 AFE/WakeNet 唤醒（16kHz 统一、模型放 Flash）
+
+| # | 现象 | 根因 | 解决办法 | 教训 / 预防 |
+|---|---|---|---|---|
+| 92 | 点「开始录音 60 秒」立即重启，`Stack protection fault` 落在 `voice_task`/`do_record` 入口 | `do_record()` 里声明局部 `audio_snapshot_t a`，其 `names[200][..]` 使栈帧约 9.9KB，超过 `voice_task` 的 8KB 任务栈 | 快照改静态 `s_aud_snap`；任务栈提到 12KB | 大结构体快照（含定长大数组）绝不能放小任务栈；新建任务按最坏调用链 + 格式化/文件系统开销估算栈深 |
+| 93 | 录好的 `w15_rec.wav` 播放报「播放错误」，`wav error: reason=no data chunk` | `wav_header_write()` 字段偏移写错：`block_align` 写到 30、`"data"`/size 写到 34/38，头结构错位 | 按标准 44B 头修正：`byte_rate@28`、`block_align@32`、`bits@34`、`"data"@36`、`size@40` | 手写二进制头逐字段对照规范；播放失败先看 `wav_parse` 的 reason 再改播放器 |
+| 94 | WAV 头修好后仍报 `ESP_GMF_ASMP_DEC: Failed to open simple decoder handle` → `gmf decode error` | 之前为裁体积关闭了 `AUDIO_SIMPLE_DEC_WAV_SUPPORT` 与 `AUDIO_DECODER_PCM_SUPPORT`，GMF 只注册了 MP3 解码器，所有 WAV 都打不开 | 重新开启两项（固件 +4KB）；注意改这两个 Kconfig 后 `esp_audio_codec` 的 reg 对象未被 ninja 重建，需删除对应 `.obj`/`.a` 强制重编 | 裁剪 Kconfig 要记录下游依赖；sdkconfig 变更后个别组件可能漏重编，链接产物校验用 `idf_size --archives` |
+| 95 | 唤醒监听页面停在 0.0 秒，串口刷 `Ringbuffer of AFE is empty, Please use feed()` | ①`fetch_with_delay(afe, 0)` 的超时 0 被 esp-sr 当作永久等待，首次 fetch 阻塞饿死 feed；②超时时并不返回 NULL，而是返回 `ret_value=-1` 的结果对象，排空循环把它当有效帧无限空转 | fetch 超时用有限值（2ms）；排空循环以 `ret_value != 0` 判定结束并设帧数上限 | esp-sr fetch 语义与直觉相反：0=永久等、超时非 NULL；单任务 feed/fetch 交替必须有限超时 + ret_value 判断 |
+| 96 | `MM` 双麦监听时 `Ringbuffer of AFE(FEED) is full` 持续刷屏，处理滞后、丢帧 | 双麦 SE（波束/BSS）每帧处理耗时超过 64ms（1024 采样帧），跟不上实时喂入 | `cfg->se_init=false`（T2/T3 安静 1m 场景单通道 WakeNet 足够）；每喂一帧立即排空输出 | 环满=处理慢于实时、环空=喂入被饿死，先分清方向再对症；AFE 算法组合按算力预算裁剪 |
+| 97 | 1m 安静唤醒漏检多（10~12/30）；调高增益后 30/30，但外放音乐 15min 误唤醒 9 次 | ①1m 人声仅 -50~-61dBFS 偏低；②阈值 0.50 放太宽，外放音乐 -40~-48dBFS 直接进麦且比人声更响 | 监听 PGA 33.5dB + `agc_init=true (AFE_AGC_MODE_WAKENET)`；阈值 0.50→0.60（模型默认 0.596）：T2 召回不掉、T3 0 误唤醒 | 拾音电平与检测阈值联动调参；外放场景音乐电平高于远场人声，静态阈值需在召回与误唤之间取平衡并实测两组用例 |
+| O14 | W15 实现汇总：方案 A（I2S/播放/采集统一 16kHz，`GMF rate_cvt` 目标 16000）+ `main/voice`（60s WAV 录音自动重扫、AFE+WakeNet 监听任务、1.5s 冷却、10s 心跳）+ 语音测试页（录音/停止/唤醒测试按钮与实时计数）+ 本地扫描纳入 `.wav` + 重新启用 WAV/PCM 解码 + `model` 分区（esp-sr 要求单数，0x8a0000 3.375MiB，整包含 `srmodels.bin`）+ 第二轮固件裁剪（-417KB） | T1/T2/T3 全部通过（`tests/w15/w15_test_result.md`）：T1 60.000s 录音回放与双通道响应正常；T2 安静 1m 30/30（100%）；T3 外放音乐 37.6min 0 误唤醒（10s 心跳全程在线）；固件 `player.bin` 0x3b45a0（MD5 `ac9246caa0fa2b49d501bb82703ba2ca`） |
+
 ## 十、可复用的定位手法
 
 - **固件是否编进新代码**：`strings build/player.bin | grep -F "<关键字符串>"`，先区分「没编进去」还是「没烧进去」。
@@ -213,6 +225,8 @@
 - **WiFi 驱动异常会拖慢 CPU 软解（#70-#72）**：串口同时出现 `wifi:m f null` 刷屏 + `task_wdt` 指向 `album_dec` 时，不要只盯解码库；先看 WDT 的 CPU/task 与 WiFi 告警频率，必要时临时关闭 WiFi 对照；相册等离线重负载场景可暂停 WiFi、退出恢复。
 - **两个核心速度不一致（#70）**：同一解码任务 CPU1 慢、CPU0 正常时，优先做 pin 核对照；本板 WiFi 开启时 CPU1 取指/缓存受影响，CPU0 更稳。
 - **ESP-IDF 运行时重初始化顺序（#72）**：`esp_netif_create_default_wifi_sta()` 前必须有“是否已创建”保护；`esp_wifi_init` 失败后不能留下半初始化 netif/事件回调，否则二次调用会 assert 重启。
+- **esp-sr AFE 环形缓冲方向判断（#95/#96）**：`Ringbuffer ... is full` = 算法处理慢于实时（裁 SE/降复杂度），`Ringbuffer ... is empty` 刷屏 = 喂入被饿死（查 fetch 是否阻塞）；`fetch_with_delay` 超时传 0 等于永久等待，且超时返回的是 `ret_value=-1` 的结果对象而不是 NULL，单任务 feed/fetch 交替必须用有限超时并按 `ret_value` 判空。
+- **组件注册型 Kconfig 改动后产物未变化（#94）**：`esp_audio_codec` 这类用注册表 + 预编译库的组件，改 `CONFIG_*_SUPPORT` 后若链接产物体积不变，先删对应 `reg` 目标文件强制重编，再用 `idf_size --archives` 核对库体积；不要只看编译通过。
 - **GMF 管道对象的「原型 vs 实例」**：`esp_gmf_pool_register_io()` 注册的只是工厂模板，`esp_gmf_pool_new_io()` 会 `esp_gmf_obj_dupl()` 出每条管道自己的实例；任何运行时控制（discard/clear_stream/参数）必须用 `ESP_GMF_PIPELINE_GET_OUT_INSTANCE(pipe)` 取实际对象，对模板操作不会报错但完全无效。
 - **任务挂死但无崩溃**：串口不再打印音频日志但应用层点击仍有 `[OM] PLAY` 输出，说明音频任务卡在阻塞调用；结合 GMF 日志 `Stop timeout ... retrying` 与 `xQueueSend`/`vQueueDelete` 竞态，优先检查是否对已失效队列/对象操作或阻塞等待未设上限。
 - **周期/随机卡顿定位音频断供**：用 `[AUDIO] FLOW`（`pos` 字节增量 300ms 粒度）时间轴对照 BT/WiFi 后台事件（`AUTO CONNECT`、`/__health`、封面下载、`tcp_read`）即可区分网络断供、TLS 握手尖峰与解码卡顿。
