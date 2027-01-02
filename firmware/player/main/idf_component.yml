@@ -21,3 +21,5 @@ dependencies:
     version: "~2.7"
   espressif/esp_asrc:
     version: "~1.2"
+  espressif/esp-sr:
+    version: "~2.6"

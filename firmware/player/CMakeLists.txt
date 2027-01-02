@@ -16,6 +16,8 @@ include_directories("${CMAKE_CURRENT_LIST_DIR}/main/ui")
 # W07：IDF 6.1 bluedroid 的 bta_dm_act.c 在 -Werror 下触发
 # -Wstringop-truncation 误报（与 bt_audio 官方例程一致，关闭该告警）
 add_compile_options(-Wno-stringop-truncation)
+# W15：切换 -Os 后 GCC 内联分析新增 format-truncation 告警（均为定长缓冲安全拷贝），仅豁免其为错误
+add_compile_options(-Wno-error=format-truncation)
 
 set(PROJECT_VER "0.7.0")
 project(player)

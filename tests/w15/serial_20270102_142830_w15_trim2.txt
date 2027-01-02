@@ -1,0 +1,170 @@
+# serial_logger: port=COM7 baud=115200 started=2027-01-02T14:28:30
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x1 (POWERON),boot:0x78 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x17e4
+load:0x2f06a2b0,len:0xde0
+load:0x2f06cfb0,len:0x3460
+entry 0x2f06a2ba
+I (26) boot: ESP-IDF v6.1-dirty 2nd stage bootloader
+I (26) boot: compile time Jan  2 2027 12:02:30
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v0.0
+I (30) boot: efuse block revision: v0.1
+I (33) qio_mode: Enabling default flash chip QIO
+I (38) boot.esp32s31: SPI Speed      : 80MHz
+I (42) boot.esp32s31: SPI Mode       : QIO
+I (45) boot.esp32s31: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00440000
+I (89) boot:  4 ota_1            OTA app          00 11 00460000 00440000
+I (95) boot:  5 model            Unknown data     01 82 008a0000 00360000
+I (102) boot:  6 assets           Unknown data     01 82 00c00000 00400000
+I (110) boot: End of partition table
+I (113) esp_image: segment 0: paddr=00020020 vaddr=402d0020 size=cea0ch (846348) map
+I (252) esp_image: segment 1: paddr=000eea34 vaddr=2f000000 size=015e4h (  5604) load
+I (255) esp_image: segment 2: paddr=000f0020 vaddr=40000020 size=2c30cch (2896076) map
+I (704) esp_image: segment 3: paddr=003b30f4 vaddr=2f0015e4 size=14a30h ( 84528) load
+I (721) esp_image: segment 4: paddr=003c7b2c vaddr=2f016080 size=09f1ch ( 40732) load
+I (736) boot: Loaded app from partition at offset 0x20000
+I (736) boot: Disabling RNG early entropy source...
+W (974) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+[UI] fonts done, stack_hwm=7308
+[UI] loading done, stack_hwm=6988
+[UI] home done, stack_hwm=6900
+[UI] all screens done, stack_hwm=6900
+W (1452) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+W (1455) BTDM_SLEEP: Using 136 kHz RC as clock source, use with caution as it may not maintain ACL or Sync process due to low clock accuracy!
+[BT] init OK (A2DP Source, dev=S31-Player, power=1, saved=1)
+[RES] url from NVS cache: https://192.168.43.130:8443/manifest.json
+[OM] cookie loaded from NVS (787 bytes)
+[OM] init base=https://192.168.43.130:8444 has_cookie=1 hist=0 recent=0
+[OM] WiFi 未连接，无法联网
+[OM] 账号校验请求失败（网络或接口不可达），登录状态已保留
+[VOICE] model partition loaded: num=1
+[VOICE]   model[0]=wn10_nihaoxiaozhi info=wakenet10_tts4h12q16p2_你好小智_3_0.5819_0.596
+[VOICE] wakenet=wn10_nihaoxiaozhi word=wn10_nihaoxiaozhi iface=0x40367ab0
+[SD] rescan start
+Name: SDABC
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 29638MB
+CSD: ver=2, sector_size=512, capacity=60698624 read_bl_len=9
+SSR: bus_width=4
+[SD] static DMA buf 4096B ready
+[SD] mounted at /sdcard
+[SD] id=1 name=SeVen.13-Limitless（无限）.mp3 path=/sdcard/music/SeVen.13-Limitless（无限）.mp3 size=3811831
+[SD] id=2 name=TINY7-零距离的思念.mp3 path=/sdcard/music/TINY7-零距离的思念.mp3 size=2979117
+[SD] id=3 name=恋恋故人难-吹梦到西洲.mp3 path=/sdcard/music/恋恋故人难-吹梦到西洲.mp3 size=5060275
+[SD] id=4 name=方大同-特别的人.mp3 path=/sdcard/music/方大同-特别的人.mp3 size=4146199
+[SD] id=5 name=方大同-麦恩莉.mp3 path=/sdcard/music/方大同-麦恩莉.mp3 size=4614731
+[SD] id=6 name=蔡依林-今天你要嫁给我.mp3 path=/sdcard/music/蔡依林-今天你要嫁给我.mp3 size=4354342
+[SD] id=7 name=郑润泽-瞬.mp3 path=/sdcard/music/郑润泽-瞬.mp3 size=4559978
+[SD] id=8 name=陶喆-小镇姑娘.mp3 path=/sdcard/music/陶喆-小镇姑娘.mp3 size=4731759
+[SD] id=9 name=陶喆-找自己.mp3 path=/sdcard/music/陶喆-找自己.mp3 size=4876373
+[SD] id=10 name=陶喆-普通朋友.mp3 path=/sdcard/music/陶喆-普通朋友.mp3 size=4083087
+[SD] id=11 name=陶喆-爱我还是他.mp3 path=/sdcard/music/陶喆-爱我还是他.mp3 size=4683694
+[SD] id=12 name=马也_Crabbit-海屿你.mp3 path=/sdcard/music/马也_Crabbit-海屿你.mp3 size=4735917
+[SD] scan done: 12 file(s) in music
+[WIFI] creds from SD wifi.txt ssid=汐殇的nova 11
+[SD] rescan done: mount_ok=1 tracks=12 message=ok
+W (1935) dl::Model: minimize() will delete unused inference variables, breaking model testing/debugging.
+W (1996) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (2002) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+[VOICE] AFE create OK: feed_chunk=512 samples(32.0ms) fetch_chunk=512
+W (2007) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+[VOICE] heap after AFE create: int_free=135035 int_largest=69632 psram_free=11367236
+W (2018) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+[VOICE] AFE destroy OK
+W (2031) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20[VOICE] heap after AFE destroy: int_free=149963 int_largest=71680 psram_free=12317504
+
+[VOICE] MODEL_PROBE PASS
+W (2046) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (2053) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (2058) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (2063) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (2069) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (2074) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (2079) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (2084) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (2089) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (2094) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (2099) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (2106) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (2112) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (2118) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (2124) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (2131) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (2137) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (2143) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (2149) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (2156) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[AUDIO] RESUME bookmark: id=3 file=恋恋故人难-吹梦到西洲.mp3 pos=1s vol=28
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+[AUDIO] HTTP stream pipelines ready (spk=0x50457aa8 bt=0x50451254)
+[AUDIO] GMF backend ready: spk(io_codec_dev) + bt(io_bt, own task) pipelines
+[WIFI] disconnected reason=202
+[WIFI] retry in 1s (attempt 1)
+[WIFI] auto-reconnect
+W (3312) wifi:(phy)rate:0x0(  LP-1Mbps), pwr:20, txing:20
+W (3312) wifi:(phy)rate:0x1(  LP-2Mbps), pwr:20, txing:20
+W (3312) wifi:(phy)rate:0x2(LP-5.5Mbps), pwr:20, txing:20
+W (3316) wifi:(phy)rate:0x3( LP-11Mbps), pwr:20, txing:20
+W (3321) wifi:(phy)rate:0x5(  SP-2Mbps), pwr:20, txing:20
+W (3326) wifi:(phy)rate:0x6(SP-5.5Mbps), pwr:20, txing:20
+W (3331) wifi:(phy)rate:0x7( SP-11Mbps), pwr:20, txing:20
+W (3337) wifi:(phy)rate:0x8(    48Mbps), pwr:18, txing:18
+W (3342) wifi:(phy)rate:0x9(    24Mbps), pwr:19, txing:19
+W (3347) wifi:(phy)rate:0xa(    12Mbps), pwr:20, txing:20
+W (3352) wifi:(phy)rate:0xb(     6Mbps), pwr:20, txing:20
+W (3357) wifi:(phy)rate:0xc(    54Mbps), pwr:18, txing:18
+W (3362) wifi:(phy)rate:0xd(    36Mbps), pwr:19, txing:19
+W (3367) wifi:(phy)rate:0xe(    18Mbps), pwr:20, txing:20
+W (3372) wifi:(phy)rate:0xf(     9Mbps), pwr:20, txing:20
+W (3377) wifi:(phy)rate:0x10, mcs:0x0, pwr(bw20:20, bw40:19), txing:20
+W (3384) wifi:(phy)rate:0x11, mcs:0x1, pwr(bw20:20, bw40:19), txing:20
+W (3390) wifi:(phy)rate:0x12, mcs:0x2, pwr(bw20:20, bw40:19), txing:20
+W (3396) wifi:(phy)rate:0x13, mcs:0x3, pwr(bw20:20, bw40:19), txing:20
+W (3402) wifi:(phy)rate:0x14, mcs:0x4, pwr(bw20:19, bw40:18), txing:19
+W (3409) wifi:(phy)rate:0x15, mcs:0x5, pwr(bw20:19, bw40:18), txing:19
+W (3415) wifi:(phy)rate:0x16, mcs:0x6, pwr(bw20:18, bw40:17), txing:18
+W (3421) wifi:(phy)rate:0x17, mcs:0x7, pwr(bw20:18, bw40:17), txing:18
+W (3427) wifi:(phy)rate:0x18, mcs:0x8, pwr(bw20:16, bw40:16), txing:16
+W (3434) wifi:(phy)rate:0x19, mcs:0x9, pwr(bw20:15, bw40:15), txing:15
+[WIFI] cfg ret=ESP_OK disable_pmf ret=ESP_OK start ret=ESP_OK
+[WIFI] connect ssid=汐殇的nova 11 ret=ESP_OK
+W (3552) wifi:(trc)band:2G, phymode:3, highestRateIdx:0, lowestRateIdx:11, dataSchedTableSize:14
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=1
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[WIFI] connected ssid=汐殇的nova 11 ip=192.168.43.94 rssi=-49
+[TIME] starting SNTP...
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=10619560 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=137011 li=71680 dma=105003
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=2
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=1
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+[TIME] synced: 2027-01-02 14:28:44 (UTC+8)
+[NET] ca.pem loaded 1158 bytes
+[BT] AUTO CONNECT iKF-Air Clip² (0d:be:1a:3c:2b:ea) round=1 attempt=3
+[BT] CONNECT addr=0d:be:1a:3c:2b:ea
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=10619560 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=136635 li=71680 dma=104627
+[BT] auto connect backoff 10000 ms before round 2
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=10619560 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=136635 li=71680 dma=104627
+[BT] CONN disconnected addr=0d:be:1a:3c:2b:ea tech=1
+[AUDIO] cmd=101 arg=0 total=2
+[AUDIO] BT disconnected ignored (route=speaker, state=0)
+E (22161) esp-tls: [sock=54] select() timeout
+E (22162) esp-tls: Failed to open new connection
+E (22162) transport_base: Failed to open a new connection
+E (22164) HTTP_CLIENT: Connection failed, sock < 0
+[OM] api /__health conn lost (ESP_ERR_HTTP_CONNECT), reconnect retry
+[NET] ca.pem loaded 1158 bytes
+[AUDIO] STAT state=0 track=0 vol=28 min_heap=10619560 err_cnt=0 pos=0s dur=0s ch=0/0 sleep=0s int=137735 li=71680 dma=105727

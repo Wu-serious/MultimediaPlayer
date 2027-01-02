@@ -7,6 +7,8 @@
 #include "ota_update.h"
 #include "download_mgr.h"
 #include "online_music.h"
+#include "voice_probe.h"
+#include "voice.h"
 #include "nvs_flash.h"
 
 void app_main(void)
@@ -33,4 +35,6 @@ void app_main(void)
     ota_update_init();        /* W11：最小 HTTPS OTA */
     download_mgr_init();      /* W12：资源下载与离线入库 */
     online_music_init();      /* W14：网易云在线音源服务 */
+    voice_init();             /* W15：麦克风采集/录音任务（方案 A：16kHz） */
+    voice_probe_init();       /* W15 第1步：模型分区/AFE 自检（完成后立即释放，不影响播放） */
 }

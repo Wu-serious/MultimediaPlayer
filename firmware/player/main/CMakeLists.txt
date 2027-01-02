@@ -18,7 +18,9 @@ idf_component_register(SRCS "main.c"
                             "wav/wav.c"
                             "bt/bt_ctrl.c"
                             "books/reader.c"
-                    INCLUDE_DIRS "." "ui" "audio" "storage" "net" "wav" "bt" "books" "qr"
+                            "voice/voice_probe.c"
+                            "voice/voice.c"
+                    INCLUDE_DIRS "." "ui" "audio" "storage" "net" "wav" "bt" "books" "qr" "voice"
                     REQUIRES esp32_s31_korvo
                              esp_mmap_assets
                              gmf_core gmf_io gmf_audio gmf_loader
@@ -26,7 +28,8 @@ idf_component_register(SRCS "main.c"
                              esp_wifi esp_netif esp_event lwip
                              esp_bt_audio
                              esp_timer espressif__esp_new_jpeg esp_driver_jpeg
-                             esp_http_client app_update mbedtls espressif__cjson fatfs)
+                             esp_http_client app_update mbedtls espressif__cjson fatfs
+                             espressif__esp-sr)
 
 # W08：把 assets/ 下的字库、封面打包成 assets 分区镜像（mmap_assets 格式），
 # 并生成 mmap_generate_assets.h 资源清单；FLASH_IN_PROJECT 让 flash 目标附带烧写该分区。
